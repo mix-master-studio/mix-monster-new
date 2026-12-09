@@ -3,89 +3,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ミックスモンスター風 クォータービューRPG</title>
+<title>ミックスマスター風 クォータービューRPG</title>
+<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js" crossorigin="anonymous" defer onload="if(typeof initTwemoji==='function') initTwemoji();"></script>
 <style>
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    background-color: #f0f4f8;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #2d3748;
+    background: linear-gradient(160deg, #e0f2fe 0%, #f0f4f8 55%, #fefce8 100%);
+    font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1e293b;
     display: flex;
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
+    padding-bottom: 24px;
+  }
+  img.emoji {
+    height: 1em;
+    width: 1em;
+    margin: 0 0.08em;
+    vertical-align: -0.14em;
+    display: inline-block;
+    pointer-events: none;
+    user-select: none;
   }
   .game-wrapper {
     width: 100%;
     max-width: 540px;
     background: #ffffff;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
     overflow: hidden;
+    border-radius: 0 0 18px 18px;
   }
+  .top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: linear-gradient(90deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
+    color: #ffffff;
+  }
+  .top-title { font-size: 14px; font-weight: 900; letter-spacing: 0.5px; }
+  .top-sub { font-size: 10.5px; color: #fde047; font-weight: 800; }
   .canvas-box {
     position: relative;
     width: 100%;
-    background: linear-gradient(180deg, #1b365d 0%, #2b5876 100%);
+    background: linear-gradient(180deg, #0f172a 0%, #1e3a5f 100%);
     touch-action: none;
   }
-  canvas { display: block; width: 100%; height: auto; cursor: pointer; }
+  #gameCanvas { display: block; width: 100%; height: auto; cursor: pointer; }
   .hint-badge {
-    position: absolute; top: 12px; left: 12px;
-    background: rgba(0,0,0,0.55); color: #fff;
-    padding: 6px 12px; border-radius: 20px; font-size: 12px;
-    pointer-events: none;
+    position: absolute; top: 8px; left: 8px;
+    background: rgba(15, 23, 42, 0.72); color: #f8fafc;
+    padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    pointer-events: none; border: 1px solid rgba(255,255,255,0.22);
   }
+  .field-controls {
+    position: absolute; top: 8px; right: 8px;
+    display: flex; gap: 5px;
+  }
+  .mini-pill-btn {
+    border: 1.5px solid rgba(255,255,255,0.45);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    color: #fff;
+    background: rgba(30, 41, 59, 0.85);
+  }
+  .mini-pill-btn.active {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border-color: #fde68a;
+  }
+  .player-hud {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 12px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .hud-bar-wrap { flex: 1; }
+  .hud-bar-bg {
+    width: 100%; height: 8px; background: #334155; border-radius: 999px; overflow: hidden; margin-top: 3px;
+  }
+  .hud-hp-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.2s; }
+  .hud-exp-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); transition: width 0.2s; }
   .status-bar {
-    display: flex; justify-content: space-around;
-    padding: 12px 8px; border-bottom: 1px solid #edf2f7; text-align: center;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 9px 6px; border-bottom: 1.5px solid #e2e8f0; text-align: center; background: #ffffff;
   }
-  .status-item .label { font-size: 11px; color: #718096; }
-  .status-item .value { font-size: 16px; font-weight: 700; color: #1a202c; }
-  .mix-panel { padding: 14px 16px 24px; background: #f8fafc; }
-  .panel-title { font-size: 13px; font-weight: 700; color: #4a5568; margin-bottom: 8px; display: flex; justify-content: space-between; }
-  .party-slots { display: flex; gap: 8px; margin-bottom: 14px; }
+  .status-item .label { font-size: 10px; color: #64748b; font-weight: 800; }
+  .status-item .value { font-size: 14px; font-weight: 900; color: #0f172a; }
+  .tab-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    padding: 10px 12px 0; background: #f8fafc;
+  }
+  .tab-btn {
+    padding: 8px 4px; border: 1.5px solid #cbd5e1; border-bottom: 3px solid #94a3b8;
+    border-radius: 10px; background: #ffffff; color: #475569;
+    font-size: 12px; font-weight: 900; cursor: pointer;
+  }
+  .tab-btn.active {
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+    color: #ffffff; border-color: #7dd3fc; border-bottom-color: #0369a1;
+  }
+  .mix-panel { padding: 12px 14px 20px; background: #f8fafc; }
+  .panel-title {
+    font-size: 12.5px; font-weight: 900; color: #334155;
+    margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .party-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
+  .box-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+    max-height: 220px; overflow-y: auto; padding: 4px;
+    background: #eef2f7; border: 1.5px solid #cbd5e1; border-radius: 12px; margin-bottom: 12px;
+  }
   .slot {
-    flex: 1; background: #fff; border: 2px solid #cbd5e0; border-radius: 10px;
-    padding: 8px 4px; text-align: center; cursor: pointer; transition: 0.15s;
+    background: #fff; border: 2px solid #cbd5e1; border-radius: 12px;
+    padding: 7px 4px; text-align: center; cursor: pointer; transition: 0.14s;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
   }
-  .slot.selected { border-color: #ed8936; background: #fffaf0; box-shadow: 0 0 0 2px rgba(237,137,54,0.3); }
-  .slot .name { font-size: 12px; font-weight: 700; color: #2d3748; }
-  .slot .lv { font-size: 11px; color: #718096; }
-  .mix-controls { display: flex; gap: 8px; }
+  .slot.party-slot { border-color: #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); }
+  .slot.selected {
+    border-color: #f59e0b !important;
+    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+  }
+  .slot.empty { cursor: default; opacity: 0.72; justify-content: center; min-height: 98px; }
+  .portrait-canvas { width: 48px; height: 48px; display: block; margin: 0 auto; }
+  .slot .name { font-size: 10.5px; font-weight: 900; color: #1e293b; line-height: 1.2; word-break: keep-all; }
+  .slot .lv { font-size: 10px; color: #0284c7; font-weight: 800; }
+  .slot .meta { font-size: 9px; color: #64748b; font-weight: 700; }
+  .mix-preview {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px;
+    padding: 7px 10px; margin-bottom: 10px; font-size: 11.5px; font-weight: 800;
+    color: #92400e; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .mix-controls { display: flex; gap: 6px; flex-wrap: wrap; }
   .btn {
-    flex: 1; padding: 12px; border: none; border-radius: 10px;
-    font-size: 14px; font-weight: 700; cursor: pointer; color: #fff;
+    flex: 1 1 auto; padding: 10px 8px; border: none; border-radius: 11px;
+    font-size: 12.5px; font-weight: 900; cursor: pointer; color: #fff;
+    border-bottom: 3px solid rgba(0,0,0,0.25);
   }
-  .btn-mix { background: linear-gradient(135deg, #ed8936, #dd6b20); }
-  .btn-mix:disabled { background: #cbd5e0; cursor: not-allowed; }
-  .btn-release { background: #718096; flex: 0.45; }
+  .btn-mix { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .btn-swap { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+  .btn-release { background: linear-gradient(135deg, #94a3b8, #64748b); flex: 0.55; }
+  .btn:disabled { background: #cbd5e1 !important; color: #94a3b8; border-bottom-color: #94a3b8; cursor: not-allowed; }
   .log-box {
-    margin-top: 10px; font-size: 12px; color: #2b6cb0;
-    background: #ebf8ff; padding: 8px 12px; border-radius: 8px; text-align: center;
+    margin-top: 10px; font-size: 11.5px; font-weight: 800; color: #0369a1;
+    background: #e0f2fe; border: 1px solid #bae6fd; padding: 8px 10px; border-radius: 10px; text-align: center;
   }
+  .zukan-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    max-height: 360px; overflow-y: auto; padding: 2px;
+  }
+  .zukan-card {
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 8px; text-align: center;
+  }
+  .zukan-card.found { border-color: #7dd3fc; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); }
+  .zukan-card.unknown { background: #f1f5f9; opacity: 0.78; }
+  .area-card {
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .area-card.current { border-color: #0284c7; background: #f0f9ff; }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
 <div class="game-wrapper">
+  <div class="top-header">
+    <div class="top-title">🧙 ミックスマスター風 RPG</div>
+    <div class="top-sub" id="areaBanner">🌿 マジリタの草原</div>
+  </div>
+
   <div class="canvas-box">
     <canvas id="gameCanvas" width="600" height="440"></canvas>
-    <div class="hint-badge">敵をタップで攻撃 ➔ コアを拾って仲間化！</div>
-  </div>
-  <div class="status-bar">
-    <div class="status-item"><div class="label">連れ歩き</div><div class="value" id="partyCountText">0 / 3 体</div></div>
-    <div class="status-item"><div class="label">討伐数</div><div class="value" id="killText">0</div></div>
-    <div class="status-item"><div class="label">MIX成功</div><div class="value" id="mixText">0 回</div></div>
-  </div>
-  <div class="mix-panel">
-    <div class="panel-title"><span>連れて歩くメイト（2体選んでMIX合成）</span><span id="selectHint">0体選択中</span></div>
-    <div class="party-slots" id="partySlots"></div>
-    <div class="mix-controls">
-      <button class="btn btn-mix" id="mixBtn" disabled>✨ MIX合成する</button>
-      <button class="btn btn-release" id="releaseBtn" disabled>逃がす</button>
+    <div class="hint-badge">敵をタップで攻撃 ➔ コアを拾って仲間に！</div>
+    <div class="field-controls">
+      <button class="mini-pill-btn" id="autoHuntBtn">🔄 オート: OFF</button>
     </div>
-    <div class="log-box" id="logBox">フィールドのモンスターをタップして倒し、コアを捕獲しよう！</div>
+  </div>
+
+  <div class="player-hud">
+    <div style="min-width:74px;">🧙 Lv.<span id="pLvText">1</span></div>
+    <div class="hud-bar-wrap">
+      <div>HP <span id="pHpText">100/100</span></div>
+      <div class="hud-bar-bg"><div class="hud-hp-fill" id="pHpBar" style="width:100%;"></div></div>
+    </div>
+    <div class="hud-bar-wrap">
+      <div>EXP <span id="pExpText">0/30</span></div>
+      <div class="hud-bar-bg"><div class="hud-exp-fill" id="pExpBar" style="width:0%;"></div></div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-item"><div class="label">連れ歩き</div><div class="value" id="partyCountText">1 / 3</div></div>
+    <div class="status-item"><div class="label">ボックス</div><div class="value" id="boxCountText">0 / 24</div></div>
+    <div class="status-item"><div class="label">図鑑</div><div class="value" id="zukanCountText">1 / 10</div></div>
+    <div class="status-item"><div class="label">討伐 / MIX</div><div class="value" id="killMixText">0 / 0</div></div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" id="tabBtn_party" onclick="switchSubTab('party')">🧬 編成・MIX</button>
+    <button class="tab-btn" id="tabBtn_zukan" onclick="switchSubTab('zukan')">📖 図鑑・配合</button>
+    <button class="tab-btn" id="tabBtn_area" onclick="switchSubTab('area')">🗺️ エリア</button>
+  </div>
+
+  <div class="mix-panel">
+    <div id="tabPanel_party">
+      <div class="panel-title">
+        <span>⚔️ 連れ歩きメイト（共闘します・最大3体）</span>
+        <span id="selectHint" style="color:#d97706;">0体選択中</span>
+      </div>
+      <div class="party-slots" id="partySlots"></div>
+
+      <div class="panel-title">
+        <span>📦 ヘンチボックス（パーティとMIX可能）</span>
+        <span style="font-size:10.5px; color:#64748b;">2体選んでMIX / 1体選んで入替</span>
+      </div>
+      <div class="box-grid" id="boxGrid"></div>
+
+      <div class="mix-preview" id="mixPreview">2体選ぶとMIX配合の予測が表示されます</div>
+
+      <div class="mix-controls">
+        <button class="btn btn-mix" id="mixBtn" disabled>✨ MIX合成</button>
+        <button class="btn btn-swap" id="swapBtn" disabled>🔄 編成入替</button>
+        <button class="btn btn-release" id="releaseBtn" disabled>逃がす</button>
+      </div>
+    </div>
+
+    <div id="tabPanel_zukan" class="hidden">
+      <div class="panel-title">
+        <span>📖 モンスター図鑑＆MIX配合表</span>
+        <span id="zukanHeaderCount" style="color:#0284c7;">1 / 10種</span>
+      </div>
+      <div class="zukan-grid" id="zukanGrid"></div>
+    </div>
+
+    <div id="tabPanel_area" class="hidden">
+      <div class="panel-title">
+        <span>🗺️ 狩場エリア選択（全機種共通デザイン）</span>
+      </div>
+      <div id="areaList"></div>
+      <button class="btn btn-release" style="width:100%; margin-top:6px;" onclick="resetSaveData()">🗑️ セーブデータを初期化</button>
+    </div>
+
+    <div class="log-box" id="logBox">魔法使いの冒険スタート！敵をタップしてコアを集めよう！</div>
   </div>
 </div>
 
@@ -94,6 +262,38 @@ const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const TILE_W = 52, TILE_H = 26, MAP_SIZE = 10;
 const ORIGIN_X = canvas.width / 2, ORIGIN_Y = 95;
+const SAVE_KEY = 'mixmaster_qv_save_v1';
+
+let twemojiReady = false;
+function initTwemoji() {
+  if (typeof twemoji === 'undefined' || twemojiReady) return;
+  twemojiReady = true;
+  const parseEl = (el) => {
+    try { twemoji.parse(el, { folder: 'svg', ext: '.svg' }); } catch (e) {}
+  };
+  parseEl(document.body);
+  const obs = new MutationObserver(muts => {
+    muts.forEach(m => {
+      if (m.target) parseEl(m.target);
+    });
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+}
+
+function roundRectPath(c, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  c.beginPath();
+  c.moveTo(x + rad, y);
+  c.lineTo(x + w - rad, y);
+  c.quadraticCurveTo(x + w, y, x + w, y + rad);
+  c.lineTo(x + w, y + h - rad);
+  c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+  c.lineTo(x + rad, y + h);
+  c.quadraticCurveTo(x, y + h, x, y + h - rad);
+  c.lineTo(x, y + rad);
+  c.quadraticCurveTo(x, y, x + rad, y);
+  c.closePath();
+}
 
 function worldToScreen(wx, wy) {
   return { x: ORIGIN_X + (wx - wy) * (TILE_W / 2), y: ORIGIN_Y + (wx + wy) * (TILE_H / 2) };
@@ -102,134 +302,669 @@ function screenToWorld(sx, sy) {
   const dx = sx - ORIGIN_X, dy = sy - ORIGIN_Y;
   return { x: (dx / (TILE_W / 2) + dy / (TILE_H / 2)) / 2, y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2 };
 }
+
 const MONSTER_SPECS = {
-  slime:      { name: 'ぷるぷるスライム', hp: 30, lv: 1, color: '#4299e1', scale: 1.0 },
-  goblin:     { name: '森のゴブリン',     hp: 45, lv: 2, color: '#38a169', scale: 1.0 },
-  dragon:     { name: 'レッドドラゴン',   hp: 70, lv: 3, color: '#e53e3e', scale: 1.1 },
-  kingslime:  { name: 'キングスライム',   hp: 90, lv: 4, color: '#3182ce', scale: 1.25 },
-  orc:        { name: 'ゴブリンロード',   hp: 110, lv: 5, color: '#276749', scale: 1.25 },
-  chaosdragon:{ name: 'カオスドラゴン',   hp: 180, lv: 8, color: '#805ad5', scale: 1.4 }
+  slime:       { id: 1, name: 'ぷるぷるスライム',   race: '水系',   hp: 36,  atk: 7,  exp: 10, baseLv: 1,  color: '#38bdf8', dark: '#0369a1', scale: 0.95, recipe: '草原で野生出現' },
+  goblin:      { id: 2, name: '森のゴブリン',       race: '自然系', hp: 55,  atk: 11, exp: 16, baseLv: 2,  color: '#4ade80', dark: '#166534', scale: 1.0,  recipe: '草原・森で野生出現' },
+  bat:         { id: 3, name: 'シャドウバット',     race: '悪魔系', hp: 62,  atk: 13, exp: 19, baseLv: 2,  color: '#9f7aea', dark: '#44337a', scale: 1.0,  recipe: '草原・森で野生出現' },
+  golem:       { id: 4, name: 'ロックゴーレム',     race: '鉄系',   hp: 115, atk: 18, exp: 32, baseLv: 4,  color: '#94a3b8', dark: '#334155', scale: 1.15, recipe: 'スライム × ゴブリン（または森・火山）' },
+  kingslime:   { id: 5, name: 'キングスライム',     race: '水系',   hp: 140, atk: 22, exp: 42, baseLv: 5,  color: '#3b82f6', dark: '#1e3a8a', scale: 1.25, recipe: 'スライム × スライム' },
+  orc:         { id: 6, name: 'ゴブリンロード',     race: '自然系', hp: 165, atk: 27, exp: 52, baseLv: 6,  color: '#16a34a', dark: '#14532d', scale: 1.22, recipe: 'ゴブリン × ゴブリン' },
+  dragon:      { id: 7, name: 'レッドドラゴン',     race: '火系',   hp: 210, atk: 34, exp: 75, baseLv: 7,  color: '#ef4444', dark: '#991b1b', scale: 1.22, recipe: 'コウモリ × スライムorゴブリン（または火山）' },
+  cerberus:    { id: 8, name: 'ケルベロス',         race: '獣系',   hp: 275, atk: 44, exp: 105,baseLv: 9,  color: '#ea580c', dark: '#7c2d12', scale: 1.28, recipe: 'コウモリ×コウモリ / ゴーレム×ロード' },
+  chaosdragon: { id: 9, name: 'カオスドラゴン',     race: '混沌系', hp: 400, atk: 62, exp: 170,baseLv: 12, color: '#9333ea', dark: '#3b0764', scale: 1.38, recipe: 'ドラゴン × (キングスライム/ロード/ドラゴン/ケルベロス)' },
+  seraph:      { id: 10,name: 'セラフィムドラゴン', race: '神聖系', hp: 620, atk: 90, exp: 260,baseLv: 16, color: '#facc15', dark: '#b45309', scale: 1.45, recipe: 'カオスドラゴン × (キングスライム/ケルベロス/カオス)' }
+};
+
+const AREAS = [
+  { id: 0, name: '🌿 マジリタの草原', reqLv: 1, skyTop: '#0f172a', skyBot: '#1e3a5f', tileA: '#48bb78', tileB: '#38a169', plazaA: '#edf2f7', plazaB: '#cbd5e0', pool: ['slime', 'slime', 'goblin', 'bat'] },
+  { id: 1, name: '🌲 迷いの森・古代遺跡', reqLv: 3, skyTop: '#064e3b', skyBot: '#115e59', tileA: '#2f855a', tileB: '#276749', plazaA: '#e2e8f0', plazaB: '#cbd5e1', pool: ['goblin', 'bat', 'golem', 'golem', 'kingslime'] },
+  { id: 2, name: '🌋 灼熱のドラゴン火山', reqLv: 6, skyTop: '#450a0a', skyBot: '#7c2d12', tileA: '#9b2c2c', tileB: '#742a2a', plazaA: '#fed7aa', plazaB: '#fdba74', pool: ['golem', 'dragon', 'dragon', 'cerberus', 'chaosdragon'] }
+];
+
+const MIX_TABLE = {
+  'slime+slime': 'kingslime',
+  'goblin+goblin': 'orc',
+  'goblin+slime': 'golem',
+  'bat+slime': 'dragon',
+  'bat+goblin': 'dragon',
+  'bat+bat': 'cerberus',
+  'golem+orc': 'cerberus',
+  'dragon+kingslime': 'chaosdragon',
+  'dragon+orc': 'chaosdragon',
+  'dragon+dragon': 'chaosdragon',
+  'cerberus+dragon': 'chaosdragon',
+  'chaosdragon+kingslime': 'seraph',
+  'cerberus+chaosdragon': 'seraph',
+  'chaosdragon+chaosdragon': 'seraph'
 };
 
 function getMixResult(typeA, typeB) {
   const pair = [typeA, typeB].sort().join('+');
-  if (pair === 'slime+slime') return 'kingslime';
-  if (pair === 'goblin+goblin') return 'orc';
-  if (pair === 'dragon+dragon' || pair === 'dragon+kingslime' || pair === 'dragon+orc') return 'chaosdragon';
-  if (pair === 'goblin+slime') return 'dragon';
-  if (pair === 'kingslime+orc') return 'chaosdragon';
-  return 'dragon';
+  if (MIX_TABLE[pair]) return MIX_TABLE[pair];
+  const avgId = Math.round((MONSTER_SPECS[typeA].id + MONSTER_SPECS[typeB].id) / 2);
+  if (avgId >= 8) return 'chaosdragon';
+  if (avgId >= 6) return 'dragon';
+  if (avgId >= 4) return 'orc';
+  return 'golem';
 }
 
-const player = { x: 7.4, y: 2.2, targetX: 7.4, targetY: 2.2, dir: 7, walkFrame: 0, attackTimer: 0 };
+let nextUid = 1;
+function createHench(type, lvOverride = null, isMixBorn = false) {
+  const spec = MONSTER_SPECS[type];
+  const lv = lvOverride || spec.baseLv;
+  const mult = 1 + (lv - spec.baseLv) * 0.22 + (isMixBorn ? 0.25 : 0);
+  const maxHp = Math.max(20, Math.round(spec.hp * mult));
+  return {
+    uid: nextUid++,
+    type,
+    lv,
+    exp: 0,
+    nextExp: lv * 22,
+    hp: maxHp,
+    maxHp,
+    atk: Math.max(4, Math.round(spec.atk * mult)),
+    isMixBorn: Boolean(isMixBorn),
+    bobOffset: Math.random() * 6,
+    atkCd: 0
+  };
+}
+
+const player = {
+  x: 7.4, y: 2.2, targetX: 7.4, targetY: 2.2,
+  dir: 7, walkFrame: 0, attackTimer: 0,
+  lv: 1, exp: 0, nextExp: 30, hp: 100, maxHp: 100, atk: 16
+};
 const pathHistory = [];
 for (let i = 0; i < 90; i++) pathHistory.push({ x: 7.4, y: 2.2 });
 
-let party = []; // 最大3体
-let selectedSlots = [];
+let party = [createHench('slime', 1, false)];
+let box = [];
+let discovered = ['slime'];
+let selectedUids = [];
 let droppedCores = [];
+let projectiles = [];
 let effects = [];
-let killCount = 0, mixCount = 0;
+let killCount = 0, mixCount = 0, currentAreaIdx = 0;
+let autoHunt = false;
+let currentSubTab = 'party';
 
 const fountain = { x: 4.5, y: 4.5, r: 1.7 };
 const trees = [{ x: 1.2, y: 1.2 }, { x: 7.8, y: 0.8 }, { x: 1.0, y: 7.5 }, { x: 8.2, y: 8.2 }];
 const lamps = [{ x: 2.6, y: 2.6 }, { x: 6.4, y: 2.6 }, { x: 2.6, y: 6.4 }, { x: 6.4, y: 6.4 }];
 
 let wildMonsters = [];
-function spawnMonster(type) {
+function spawnMonster(typeOverride = null) {
+  const area = AREAS[currentAreaIdx] || AREAS[0];
+  const type = typeOverride || area.pool[Math.floor(Math.random() * area.pool.length)];
   let x, y;
   do {
     x = 1.0 + Math.random() * (MAP_SIZE - 2.0);
     y = 1.0 + Math.random() * (MAP_SIZE - 2.0);
-  } while (Math.hypot(x - fountain.x, y - fountain.y) < fountain.r + 0.8);
+  } while (Math.hypot(x - fountain.x, y - fountain.y) < fountain.r + 0.9);
   const spec = MONSTER_SPECS[type];
-  wildMonsters.push({ type, x, y, sx: x, sy: y, hp: spec.hp, maxHp: spec.hp, timer: Math.random() * 6, hurtTimer: 0 });
+  wildMonsters.push({
+    type, x, y, sx: x, sy: y,
+    hp: spec.hp, maxHp: spec.hp, atk: spec.atk, exp: spec.exp,
+    timer: Math.random() * 6, hurtTimer: 0, atkCd: 40 + Math.floor(Math.random() * 30)
+  });
 }
 
-['slime', 'slime', 'goblin', 'goblin', 'dragon'].forEach(t => spawnMonster(t));
+function resetAreaSpawns() {
+  wildMonsters = [];
+  targetMonster = null;
+  for (let i = 0; i < 5; i++) spawnMonster();
+}
 
+function setLog(msg) { document.getElementById('logBox').textContent = msg; }
+
+function registerDiscovered(type) {
+  if (!discovered.includes(type)) discovered.push(type);
+}
+
+function saveGame() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      nextUid, playerLv: player.lv, playerExp: player.exp, playerNextExp: player.nextExp,
+      playerHp: player.hp, playerMaxHp: player.maxHp, playerAtk: player.atk,
+      party, box, discovered, killCount, mixCount, currentAreaIdx
+    }));
+  } catch (e) {}
+}
+
+function loadGame() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (typeof d.nextUid === 'number') nextUid = d.nextUid;
+    if (typeof d.playerLv === 'number') player.lv = d.playerLv;
+    if (typeof d.playerExp === 'number') player.exp = d.playerExp;
+    if (typeof d.playerNextExp === 'number') player.nextExp = d.playerNextExp;
+    if (typeof d.playerMaxHp === 'number') player.maxHp = d.playerMaxHp;
+    if (typeof d.playerHp === 'number') player.hp = Math.min(player.maxHp, Math.max(10, d.playerHp));
+    if (typeof d.playerAtk === 'number') player.atk = d.playerAtk;
+    if (Array.isArray(d.party)) party = d.party.filter(m => m && MONSTER_SPECS[m.type]).slice(0, 3);
+    if (Array.isArray(d.box)) box = d.box.filter(m => m && MONSTER_SPECS[m.type]).slice(0, 24);
+    if (Array.isArray(d.discovered)) discovered = Array.from(new Set(d.discovered.filter(k => MONSTER_SPECS[k])));
+    if (typeof d.killCount === 'number') killCount = d.killCount;
+    if (typeof d.mixCount === 'number') mixCount = d.mixCount;
+    if (typeof d.currentAreaIdx === 'number' && AREAS[d.currentAreaIdx]) currentAreaIdx = d.currentAreaIdx;
+    if (party.length === 0 && box.length === 0) party = [createHench('slime', 1, false)];
+    party.forEach(m => registerDiscovered(m.type));
+    box.forEach(m => registerDiscovered(m.type));
+  } catch (e) {}
+}
+
+function resetSaveData() {
+  if (!confirm('セーブデータを初期化しますか？')) return;
+  localStorage.removeItem(SAVE_KEY);
+  location.reload();
+}
+
+// ==========================================
+// 統一ベクター描画（全スマホ・PCで同一デザイン）
+// ==========================================
+function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
+  const spec = MONSTER_SPECS[type];
+  const pulse = Math.sin(timer * 4.5) * 2.2;
+  c.save();
+  c.translate(cx, cy);
+  c.scale(sc, sc);
+  c.lineJoin = 'round';
+  c.lineCap = 'round';
+
+  const outline = flashWhite ? '#ffffff' : '#1e293b';
+
+  if (type === 'slime' || type === 'kingslime') {
+    const isKing = type === 'kingslime';
+    const sq = Math.sin(timer * 5) * 1.4;
+    if (isKing) {
+      [-15, 15, 0].forEach((ox, idx) => {
+        const oy = idx === 2 ? -18 : 2;
+        const bob = Math.sin(timer * 6 + idx) * 2;
+        c.fillStyle = flashWhite ? '#ffffff' : '#60a5fa';
+        c.strokeStyle = outline; c.lineWidth = 1.4;
+        c.beginPath(); c.ellipse(ox, oy + bob, 5, 4, 0, Math.PI, 0);
+        c.quadraticCurveTo(ox + 5, oy + 2 + bob, ox, oy + 2 + bob);
+        c.quadraticCurveTo(ox - 5, oy + 2 + bob, ox - 5, oy + bob);
+        c.fill(); c.stroke();
+      });
+    }
+    const g = c.createRadialGradient(-4, -6, 2, 0, -2, 16);
+    g.addColorStop(0, flashWhite ? '#ffffff' : '#e0f2fe');
+    g.addColorStop(0.45, flashWhite ? '#ffffff' : spec.color);
+    g.addColorStop(1, flashWhite ? '#fef08a' : spec.dark);
+    c.fillStyle = g;
+    c.strokeStyle = outline; c.lineWidth = 1.8;
+    c.beginPath();
+    c.moveTo(-13 - sq * 0.5, 4);
+    c.bezierCurveTo(-14, -10 + sq, -6, -15 + sq, 0, -15 + sq);
+    c.bezierCurveTo(6, -15 + sq, 14, -10 + sq, 13 + sq * 0.5, 4);
+    c.quadraticCurveTo(0, 7, -13 - sq * 0.5, 4);
+    c.closePath();
+    c.fill(); c.stroke();
+
+    // ぷるぷるハイライト
+    c.fillStyle = 'rgba(255,255,255,0.75)';
+    c.beginPath(); c.ellipse(-5, -8 + sq * 0.5, 3, 1.6, -0.5, 0, Math.PI * 2); c.fill();
+
+    // モンスターらしい目と牙
+    c.fillStyle = '#0f172a';
+    c.beginPath(); c.arc(-4.2, -3 + sq * 0.4, 1.9, 0, Math.PI * 2); c.arc(4.2, -3 + sq * 0.4, 1.9, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ffffff';
+    c.beginPath(); c.arc(-4.7, -3.6 + sq * 0.4, 0.7, 0, Math.PI * 2); c.arc(3.7, -3.6 + sq * 0.4, 0.7, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#0f172a'; c.lineWidth = 1.2;
+    c.beginPath(); c.arc(0, -1 + sq * 0.4, 3.2, 0.15, Math.PI - 0.15); c.stroke();
+    c.fillStyle = '#ffffff';
+    c.beginPath(); c.moveTo(-2.5, 0 + sq * 0.4); c.lineTo(-1.5, 2.5 + sq * 0.4); c.lineTo(-0.5, 0 + sq * 0.4); c.fill();
+    c.beginPath(); c.moveTo(0.5, 0 + sq * 0.4); c.lineTo(1.5, 2.5 + sq * 0.4); c.lineTo(2.5, 0 + sq * 0.4); c.fill();
+
+    if (isKing) {
+      c.fillStyle = '#facc15'; c.strokeStyle = '#92400e'; c.lineWidth = 1.3;
+      c.beginPath();
+      c.moveTo(-6, -13 + sq); c.lineTo(-7, -21 + sq); c.lineTo(-2.5, -17 + sq);
+      c.lineTo(0, -23 + sq); c.lineTo(2.5, -17 + sq); c.lineTo(7, -21 + sq); c.lineTo(6, -13 + sq);
+      c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#ef4444'; c.beginPath(); c.arc(0, -16.5 + sq, 1.6, 0, Math.PI * 2); c.fill();
+    }
+  } else if (type === 'goblin' || type === 'orc') {
+    const isLord = type === 'orc';
+    const by = pulse * 0.4;
+    // 体と腰蓑
+    c.fillStyle = flashWhite ? '#ffffff' : (isLord ? '#475569' : '#78350f');
+    c.strokeStyle = outline; c.lineWidth = 1.6;
+    roundRectPath(c, -8, -2 + by, 16, 10, 3); c.fill(); c.stroke();
+    if (isLord) {
+      c.fillStyle = '#94a3b8';
+      c.beginPath(); c.arc(-9, 0 + by, 5, Math.PI * 0.8, Math.PI * 2.1); c.fill(); c.stroke();
+      c.beginPath(); c.arc(9, 0 + by, 5, -0.1, Math.PI * 0.2, true); c.fill(); c.stroke();
+    }
+    // 尖った耳
+    c.fillStyle = flashWhite ? '#ffffff' : spec.dark;
+    c.beginPath(); c.moveTo(-8, -9 + by); c.lineTo(-18, -14 + by); c.lineTo(-8, -5 + by); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(8, -9 + by); c.lineTo(18, -14 + by); c.lineTo(8, -5 + by); c.closePath(); c.fill(); c.stroke();
+    // 頭
+    const hg = c.createRadialGradient(-3, -12 + by, 2, 0, -9 + by, 11);
+    hg.addColorStop(0, flashWhite ? '#ffffff' : '#86efac');
+    hg.addColorStop(1, flashWhite ? '#ffffff' : spec.color);
+    c.fillStyle = hg;
+    c.beginPath(); c.arc(0, -9 + by, 9.5, 0, Math.PI * 2); c.fill(); c.stroke();
+    // 険しい眉＆黄色の目
+    c.fillStyle = '#fde047';
+    c.beginPath(); c.arc(-3.5, -10 + by, 2.1, 0, Math.PI * 2); c.arc(3.5, -10 + by, 2.1, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#991b1b';
+    c.beginPath(); c.arc(-3.5, -10 + by, 0.9, 0, Math.PI * 2); c.arc(3.5, -10 + by, 0.9, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#0f172a'; c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(-6.5, -13 + by); c.lineTo(-1.5, -11 + by); c.moveTo(6.5, -13 + by); c.lineTo(1.5, -11 + by); c.stroke();
+    // 牙のある口
+    c.fillStyle = '#1e293b';
+    c.beginPath(); c.arc(0, -5 + by, 4, 0, Math.PI); c.fill();
+    c.fillStyle = '#ffffff';
+    c.beginPath(); c.moveTo(-3.2, -5 + by); c.lineTo(-2.2, -7.8 + by); c.lineTo(-1.2, -5 + by); c.fill();
+    c.beginPath(); c.moveTo(1.2, -5 + by); c.lineTo(2.2, -7.8 + by); c.lineTo(3.2, -5 + by); c.fill();
+    // 兜や武器
+    if (isLord) {
+      c.fillStyle = '#64748b'; c.strokeStyle = outline; c.lineWidth = 1.4;
+      c.beginPath(); c.arc(0, -12 + by, 9.8, Math.PI, 0); c.fill(); c.stroke();
+      c.fillStyle = '#fef08a';
+      c.beginPath(); c.moveTo(-7, -15 + by); c.lineTo(-13, -24 + by); c.lineTo(-3, -18 + by); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(7, -15 + by); c.lineTo(13, -24 + by); c.lineTo(3, -18 + by); c.closePath(); c.fill(); c.stroke();
+      // 戦斧
+      c.fillStyle = '#78350f'; c.fillRect(10, -12 + by, 3, 18);
+      c.fillStyle = '#cbd5e1'; c.beginPath(); c.moveTo(12, -13 + by); c.lineTo(21, -18 + by); c.lineTo(19, -5 + by); c.closePath(); c.fill(); c.stroke();
+    } else {
+      // 棘付き棍棒
+      c.fillStyle = '#92400e'; c.strokeStyle = outline; c.lineWidth = 1.3;
+      c.beginPath(); c.moveTo(9, 2 + by); c.lineTo(15, -11 + by); c.lineTo(18, -9 + by); c.lineTo(11, 4 + by); c.closePath(); c.fill(); c.stroke();
+    }
+  } else if (type === 'bat') {
+    const flap = Math.sin(timer * 10) * 6;
+    const fy = -11 + pulse * 0.7;
+    // コウモリ翼
+    c.fillStyle = flashWhite ? '#ffffff' : spec.dark;
+    c.strokeStyle = outline; c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(-4, fy); c.lineTo(-22, fy - 10 + flap); c.lineTo(-16, fy + 3 + flap * 0.5); c.lineTo(-11, fy + 1); c.lineTo(-7, fy + 6); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(4, fy); c.lineTo(22, fy - 10 + flap); c.lineTo(16, fy + 3 + flap * 0.5); c.lineTo(11, fy + 1); c.lineTo(7, fy + 6); c.closePath(); c.fill(); c.stroke();
+    // 悪魔の角耳
+    c.fillStyle = flashWhite ? '#ffffff' : spec.color;
+    c.beginPath(); c.moveTo(-6, fy - 5); c.lineTo(-9, fy - 16); c.lineTo(-2, fy - 8); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(6, fy - 5); c.lineTo(9, fy - 16); c.lineTo(2, fy - 8); c.closePath(); c.fill(); c.stroke();
+    // 本体
+    c.beginPath(); c.arc(0, fy, 9, 0, Math.PI * 2); c.fill(); c.stroke();
+    // 紅眼＆牙
+    c.fillStyle = '#f43f5e';
+    c.beginPath(); c.arc(-3.5, fy - 1, 2, 0, Math.PI * 2); c.arc(3.5, fy - 1, 2, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ffffff';
+    c.beginPath(); c.moveTo(-3.5, fy + 3); c.lineTo(-2.5, fy + 6.5); c.lineTo(-1.5, fy + 3); c.fill();
+    c.beginPath(); c.moveTo(1.5, fy + 3); c.lineTo(2.5, fy + 6.5); c.lineTo(3.5, fy + 3); c.fill();
+  } else if (type === 'golem') {
+    const by = pulse * 0.3;
+    c.strokeStyle = outline; c.lineWidth = 1.8;
+    // 巨大な岩の両腕
+    c.fillStyle = flashWhite ? '#ffffff' : spec.dark;
+    roundRectPath(c, -18, -8 + by, 7, 15, 2.5); c.fill(); c.stroke();
+    roundRectPath(c, 11, -8 + by, 7, 15, 2.5); c.fill(); c.stroke();
+    // 岩の胴体
+    c.fillStyle = flashWhite ? '#ffffff' : spec.color;
+    roundRectPath(c, -11, -13 + by, 22, 20, 4); c.fill(); c.stroke();
+    // 胸のルーンコア
+    c.fillStyle = '#f59e0b';
+    c.beginPath(); c.moveTo(0, -5 + by); c.lineTo(4, -1 + by); c.lineTo(0, 3 + by); c.lineTo(-4, -1 + by); c.closePath(); c.fill();
+    // 頭＆発行単眼/双眸
+    roundRectPath(c, -7, -21 + by, 14, 10, 3); c.fillStyle = flashWhite ? '#ffffff' : '#cbd5e1'; c.fill(); c.stroke();
+    c.fillStyle = '#f59e0b';
+    c.fillRect(-4.5, -17 + by, 3, 2.5); c.fillRect(1.5, -17 + by, 3, 2.5);
+  } else if (type === 'cerberus') {
+    const by = pulse * 0.4;
+    c.strokeStyle = outline; c.lineWidth = 1.6;
+    // 炎のたてがみ
+    c.fillStyle = flashWhite ? '#ffffff' : '#f97316';
+    c.beginPath(); c.arc(0, -6 + by, 13, 0, Math.PI * 2); c.fill(); c.stroke();
+    // 3つの頭
+    [[-10, -10], [10, -10], [0, -15]].forEach(([hx, hy]) => {
+      c.fillStyle = flashWhite ? '#ffffff' : spec.dark;
+      c.beginPath(); c.moveTo(hx - 4, hy - 3 + by); c.lineTo(hx - 6, hy - 10 + by); c.lineTo(hx - 1, hy - 5 + by); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(hx + 4, hy - 3 + by); c.lineTo(hx + 6, hy - 10 + by); c.lineTo(hx + 1, hy - 5 + by); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : spec.color;
+      c.beginPath(); c.arc(hx, hy + by, 6.2, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#fef08a';
+      c.beginPath(); c.arc(hx - 2, hy - 1 + by, 1.3, 0, Math.PI * 2); c.arc(hx + 2, hy - 1 + by, 1.3, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#ffffff';
+      c.beginPath(); c.moveTo(hx - 2.2, hy + 2.5 + by); c.lineTo(hx - 1.4, hy + 4.8 + by); c.lineTo(hx - 0.6, hy + 2.5 + by); c.fill();
+      c.beginPath(); c.moveTo(hx + 0.6, hy + 2.5 + by); c.lineTo(hx + 1.4, hy + 4.8 + by); c.lineTo(hx + 2.2, hy + 2.5 + by); c.fill();
+    });
+    // トゲ首輪
+    c.fillStyle = '#1e293b'; roundRectPath(c, -8, -3 + by, 16, 4, 2); c.fill();
+    c.fillStyle = '#e2e8f0';
+    c.beginPath(); c.arc(-4, -1 + by, 1.2, 0, Math.PI * 2); c.arc(0, -1 + by, 1.2, 0, Math.PI * 2); c.arc(4, -1 + by, 1.2, 0, Math.PI * 2); c.fill();
+  } else {
+    // ドラゴン系（dragon / chaosdragon / seraph）
+    const isChaos = type === 'chaosdragon';
+    const isSeraph = type === 'seraph';
+    const fy = -14 + pulse * 1.1;
+    const flap = Math.sin(timer * 6.5) * 5;
+    c.strokeStyle = outline; c.lineWidth = 1.6;
+
+    // 尻尾
+    c.strokeStyle = flashWhite ? '#ffffff' : spec.dark; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(0, fy + 8); c.quadraticCurveTo(14, fy + 16, 18, fy + 6); c.stroke();
+    c.strokeStyle = outline; c.lineWidth = 1.6;
+
+    // 翼
+    c.fillStyle = flashWhite ? '#ffffff' : (isSeraph ? '#e0f2fe' : spec.dark);
+    c.beginPath(); c.moveTo(-4, fy); c.lineTo(-26, fy - 14 + flap); c.lineTo(-19, fy + 3 + flap * 0.4); c.lineTo(-11, fy + 6); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(4, fy); c.lineTo(26, fy - 14 + flap); c.lineTo(19, fy + 3 + flap * 0.4); c.lineTo(11, fy + 6); c.closePath(); c.fill(); c.stroke();
+
+    // 聖なる輪または混沌オーラ結晶
+    if (isSeraph) {
+      c.strokeStyle = '#fde047'; c.lineWidth = 2.2;
+      c.beginPath(); c.ellipse(0, fy - 22, 11, 3.5, 0, 0, Math.PI * 2); c.stroke();
+    } else if (isChaos) {
+      c.fillStyle = '#c084fc';
+      c.beginPath(); c.moveTo(-16, fy - 14); c.lineTo(-13, fy - 9); c.lineTo(-16, fy - 4); c.lineTo(-19, fy - 9); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(16, fy - 14); c.lineTo(19, fy - 9); c.lineTo(16, fy - 4); c.lineTo(13, fy - 9); c.closePath(); c.fill();
+    }
+
+    // 胴体と腹甲
+    c.strokeStyle = outline; c.lineWidth = 1.7;
+    const dg = c.createRadialGradient(-3, fy - 4, 2, 0, fy + 2, 16);
+    dg.addColorStop(0, flashWhite ? '#ffffff' : (isSeraph ? '#fef9c3' : '#fca5a5'));
+    dg.addColorStop(0.5, flashWhite ? '#ffffff' : spec.color);
+    dg.addColorStop(1, flashWhite ? '#ffffff' : spec.dark);
+    c.fillStyle = dg;
+    c.beginPath(); c.ellipse(0, fy + 4, 11, 11, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = isSeraph ? '#ffffff' : '#fef3c7';
+    c.beginPath(); c.ellipse(0, fy + 6, 6, 7, 0, 0, Math.PI * 2); c.fill();
+
+    // 角と頭
+    c.fillStyle = isChaos ? '#facc15' : (isSeraph ? '#38bdf8' : '#fef3c7');
+    c.beginPath(); c.moveTo(-6, fy - 8); c.lineTo(-12, fy - 21); c.lineTo(-2, fy - 11); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(6, fy - 8); c.lineTo(12, fy - 21); c.lineTo(2, fy - 11); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = dg;
+    c.beginPath(); c.arc(0, fy - 4, 9.5, 0, Math.PI * 2); c.fill(); c.stroke();
+
+    // 鋭い目＆口元の牙
+    c.fillStyle = isChaos ? '#f43f5e' : (isSeraph ? '#0284c7' : '#facc15');
+    c.beginPath(); c.arc(-3.6, fy - 5, 2.1, 0, Math.PI * 2); c.arc(3.6, fy - 5, 2.1, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#0f172a';
+    c.beginPath(); c.arc(-3.6, fy - 5, 0.8, 0, Math.PI * 2); c.arc(3.6, fy - 5, 0.8, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ffffff';
+    c.beginPath(); c.moveTo(-4, fy); c.lineTo(-2.8, fy + 3.2); c.lineTo(-1.6, fy); c.fill();
+    c.beginPath(); c.moveTo(1.6, fy); c.lineTo(2.8, fy + 3.2); c.lineTo(4, fy); c.fill();
+  }
+  c.restore();
+}
+
+function renderPortraitCanvas(canvasEl, type) {
+  const c = canvasEl.getContext('2d');
+  c.clearRect(0, 0, canvasEl.width, canvasEl.height);
+  const spec = MONSTER_SPECS[type];
+  const sc = Math.min(1.15, (1.15 / Math.max(0.95, spec.scale * 0.95)));
+  drawMonsterArt(c, type, canvasEl.width / 2, canvasEl.height * 0.68, sc, 0.6, false);
+}
+
+// ==========================================
+// UI描画
+// ==========================================
+function switchSubTab(tab) {
+  currentSubTab = tab;
+  ['party', 'zukan', 'area'].forEach(t => {
+    document.getElementById('tabBtn_' + t).classList.toggle('active', t === tab);
+    document.getElementById('tabPanel_' + t).classList.toggle('hidden', t !== tab);
+  });
+  if (tab === 'zukan') renderZukanUI();
+  if (tab === 'area') renderAreaUI();
+}
+
+function findHenchLoc(uid) {
+  const pIdx = party.findIndex(m => m.uid === uid);
+  if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
+  const bIdx = box.findIndex(m => m.uid === uid);
+  if (bIdx !== -1) return { place: 'box', idx: bIdx, mon: box[bIdx] };
+  return null;
+}
+
+function makeHenchCard(mon, isParty) {
+  const spec = MONSTER_SPECS[mon.type];
+  const div = document.createElement('div');
+  div.className = 'slot' + (isParty ? ' party-slot' : '') + (selectedUids.includes(mon.uid) ? ' selected' : '');
+  const pCanvas = document.createElement('canvas');
+  pCanvas.width = 64; pCanvas.height = 64; pCanvas.className = 'portrait-canvas';
+  renderPortraitCanvas(pCanvas, mon.type);
+  div.appendChild(pCanvas);
+
+  const info = document.createElement('div');
+  const mixMark = mon.isMixBorn ? '🧬' : '';
+  info.innerHTML = `<div class="name">${mixMark}${spec.name}</div><div class="lv">Lv.${mon.lv}</div><div class="meta">HP:${mon.hp}/${mon.maxHp} 攻:${mon.atk}</div>`;
+  div.appendChild(info);
+  div.onclick = () => toggleUidSelect(mon.uid);
+  return div;
+}
+
+function toggleUidSelect(uid) {
+  if (selectedUids.includes(uid)) {
+    selectedUids = selectedUids.filter(id => id !== uid);
+  } else {
+    if (selectedUids.length >= 2) selectedUids.shift();
+    selectedUids.push(uid);
+  }
+  renderAllUI();
+}
+
+function renderAllUI() {
+  document.getElementById('pLvText').textContent = player.lv;
+  document.getElementById('pHpText').textContent = `${Math.ceil(player.hp)}/${player.maxHp}`;
+  document.getElementById('pHpBar').style.width = `${Math.max(0, Math.min(100, (player.hp / player.maxHp) * 100))}%`;
+  document.getElementById('pExpText').textContent = `${player.exp}/${player.nextExp}`;
+  document.getElementById('pExpBar').style.width = `${Math.max(0, Math.min(100, (player.exp / player.nextExp) * 100))}%`;
+  document.getElementById('areaBanner').textContent = AREAS[currentAreaIdx].name;
+
+  const pSlots = document.getElementById('partySlots');
+  pSlots.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    if (party[i]) {
+      pSlots.appendChild(makeHenchCard(party[i], true));
+    } else {
+      const empty = document.createElement('div');
+      empty.className = 'slot empty';
+      empty.innerHTML = `<div class="name" style="color:#94a3b8;">空き枠</div><div class="meta">捕獲か移動で配置</div>`;
+      pSlots.appendChild(empty);
+    }
+  }
+
+  const bGrid = document.getElementById('boxGrid');
+  bGrid.innerHTML = '';
+  if (box.length === 0) {
+    bGrid.innerHTML = `<div style="grid-column:span 3; text-align:center; padding:18px 8px; font-size:11px; color:#64748b; font-weight:700;">ボックスは空です（4体目以降を捕獲するとここに入ります）</div>`;
+  } else {
+    box.forEach(m => bGrid.appendChild(makeHenchCard(m, false)));
+  }
+
+  document.getElementById('partyCountText').textContent = `${party.length} / 3`;
+  document.getElementById('boxCountText').textContent = `${box.length} / 24`;
+  document.getElementById('zukanCountText').textContent = `${discovered.length} / ${Object.keys(MONSTER_SPECS).length}`;
+  document.getElementById('killMixText').textContent = `${killCount} / ${mixCount}`;
+  document.getElementById('selectHint').textContent = `${selectedUids.length}体選択中`;
+
+  const previewEl = document.getElementById('mixPreview');
+  if (selectedUids.length === 2) {
+    const a = findHenchLoc(selectedUids[0]);
+    const b = findHenchLoc(selectedUids[1]);
+    if (a && b) {
+      const resType = getMixResult(a.mon.type, b.mon.type);
+      const resSpec = MONSTER_SPECS[resType];
+      const resLv = Math.min(99, Math.floor((a.mon.lv + b.mon.lv) * 0.65) + 1);
+      const known = discovered.includes(resType);
+      previewEl.innerHTML = `🧬 <b>${MONSTER_SPECS[a.mon.type].name}</b> × <b>${MONSTER_SPECS[b.mon.type].name}</b> ➡️ <b style="color:#d97706;">${known ? resSpec.name : '？？？'} (Lv.${resLv})</b>`;
+    }
+  } else if (selectedUids.length === 1) {
+    const a = findHenchLoc(selectedUids[0]);
+    if (a) {
+      const actionHint = a.place === 'party' ? 'もう1体でMIX / 「編成入替」でボックスへ' : 'もう1体でMIX / 「編成入替」で連れ歩きへ';
+      previewEl.textContent = `選択中：${MONSTER_SPECS[a.mon.type].name}(Lv.${a.mon.lv}) ｜ ${actionHint}`;
+    }
+  } else {
+    previewEl.textContent = '2体選ぶとMIX配合の予測が表示されます';
+  }
+
+  document.getElementById('mixBtn').disabled = (selectedUids.length !== 2);
+  document.getElementById('swapBtn').disabled = (selectedUids.length !== 1);
+  document.getElementById('releaseBtn').disabled = (selectedUids.length === 0 || (party.length + box.length - selectedUids.length) < 1);
+  if (currentSubTab === 'zukan') renderZukanUI();
+  if (currentSubTab === 'area') renderAreaUI();
+}
+
+function renderZukanUI() {
+  const zGrid = document.getElementById('zukanGrid');
+  zGrid.innerHTML = '';
+  const allKeys = Object.keys(MONSTER_SPECS);
+  document.getElementById('zukanHeaderCount').textContent = `${discovered.length} / ${allKeys.length}種`;
+
+  allKeys.forEach(key => {
+    const spec = MONSTER_SPECS[key];
+    const found = discovered.includes(key);
+    const card = document.createElement('div');
+    card.className = 'zukan-card ' + (found ? 'found' : 'unknown');
+    if (found) {
+      const pCanvas = document.createElement('canvas');
+      pCanvas.width = 64; pCanvas.height = 64; pCanvas.className = 'portrait-canvas';
+      renderPortraitCanvas(pCanvas, key);
+      card.appendChild(pCanvas);
+      const txt = document.createElement('div');
+      txt.innerHTML = `<div style="font-size:11.5px; font-weight:900; color:#1e293b;">No.${spec.id} ${spec.name}</div>` +
+        `<div style="font-size:10px; color:#0284c7; font-weight:800;">[${spec.race}] 基本Lv.${spec.baseLv}</div>` +
+        `<div style="font-size:9.5px; color:#475569; margin-top:3px;">📖 ${spec.recipe}</div>`;
+      card.appendChild(txt);
+    } else {
+      card.innerHTML = `<div style="font-size:26px; padding:10px 0;">❓</div>` +
+        `<div style="font-size:11px; font-weight:900; color:#64748b;">No.${spec.id} ？？？</div>` +
+        `<div style="font-size:9.5px; color:#64748b; margin-top:3px;">💡 ${spec.recipe}</div>`;
+    }
+    zGrid.appendChild(card);
+  });
+}
+
+function renderAreaUI() {
+  const list = document.getElementById('areaList');
+  list.innerHTML = '';
+  AREAS.forEach((ar, idx) => {
+    const unlocked = player.lv >= ar.reqLv;
+    const isCur = currentAreaIdx === idx;
+    const card = document.createElement('div');
+    card.className = 'area-card' + (isCur ? ' current' : '');
+    const poolNames = Array.from(new Set(ar.pool)).map(k => MONSTER_SPECS[k].name).join('・');
+    card.innerHTML = `<div style="text-align:left;">` +
+      `<div style="font-size:13px; font-weight:900; color:#1e293b;">${ar.name}</div>` +
+      `<div style="font-size:10.5px; color:#475569; font-weight:700;">推奨Lv.${ar.reqLv}+ ／ 出現：${poolNames}</div>` +
+      `</div>`;
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + (isCur ? 'btn-mix' : 'btn-swap');
+    btn.style.flex = '0 0 auto'; btn.style.padding = '7px 12px'; btn.style.fontSize = '11px';
+    btn.disabled = !unlocked || isCur;
+    btn.textContent = isCur ? '冒険中' : (unlocked ? '移動する' : `Lv.${ar.reqLv}解放`);
+    btn.onclick = () => {
+      currentAreaIdx = idx;
+      resetAreaSpawns();
+      setLog(`${ar.name} へ移動した！`);
+      saveGame();
+      renderAllUI();
+    };
+    card.appendChild(btn);
+    list.appendChild(card);
+  });
+}
+
+document.getElementById('mixBtn').addEventListener('click', () => {
+  if (selectedUids.length !== 2) return;
+  const a = findHenchLoc(selectedUids[0]);
+  const b = findHenchLoc(selectedUids[1]);
+  if (!a || !b) return;
+  const resultType = getMixResult(a.mon.type, b.mon.type);
+  const newLv = Math.min(99, Math.floor((a.mon.lv + b.mon.lv) * 0.65) + 1);
+  const newMon = createHench(resultType, newLv, true);
+
+  party = party.filter(m => m.uid !== a.mon.uid && m.uid !== b.mon.uid);
+  box = box.filter(m => m.uid !== a.mon.uid && m.uid !== b.mon.uid);
+  if (party.length < 3) party.push(newMon);
+  else box.push(newMon);
+
+  registerDiscovered(resultType);
+  selectedUids = [];
+  mixCount++;
+  effects.push({ x: player.x, y: player.y, text: `✨MIX成功！${MONSTER_SPECS[resultType].name}`, color: '#fbbf24', life: 60 });
+  setLog(`✨ MIX成功！『${MONSTER_SPECS[resultType].name} (Lv.${newLv})』が誕生した！`);
+  saveGame();
+  renderAllUI();
+});
+
+document.getElementById('swapBtn').addEventListener('click', () => {
+  if (selectedUids.length !== 1) return;
+  const loc = findHenchLoc(selectedUids[0]);
+  if (!loc) return;
+  if (loc.place === 'party') {
+    if (box.length >= 24) return setLog('ボックスがいっぱいです！');
+    party.splice(loc.idx, 1);
+    box.push(loc.mon);
+    setLog(`📦 ${MONSTER_SPECS[loc.mon.type].name} をボックスへ預けました。`);
+  } else {
+    if (party.length >= 3) return setLog('連れ歩きがいっぱいです（3体まで）。先に1体預けてね！');
+    box.splice(loc.idx, 1);
+    party.push(loc.mon);
+    setLog(`⚔️ ${MONSTER_SPECS[loc.mon.type].name} を連れ歩きに加えました！`);
+  }
+  selectedUids = [];
+  saveGame();
+  renderAllUI();
+});
+
+document.getElementById('releaseBtn').addEventListener('click', () => {
+  if (selectedUids.length === 0) return;
+  if ((party.length + box.length - selectedUids.length) < 1) {
+    return setLog('⚠️ 最低1体は手元に残す必要があります！');
+  }
+  party = party.filter(m => !selectedUids.includes(m.uid));
+  box = box.filter(m => !selectedUids.includes(m.uid));
+  selectedUids = [];
+  setLog('選択したメイトを野生に逃がしました。');
+  saveGame();
+  renderAllUI();
+});
+
+document.getElementById('autoHuntBtn').addEventListener('click', () => {
+  autoHunt = !autoHunt;
+  const btn = document.getElementById('autoHuntBtn');
+  btn.textContent = autoHunt ? '🔄 オート: ON' : '🔄 オート: OFF';
+  btn.classList.toggle('active', autoHunt);
+  setLog(autoHunt ? '🔄 オート狩りをONにしました！自動で敵とコアを探します。' : '⏸️ オート狩りをOFFにしました。');
+});
+
+// ==========================================
+// フィールド操作＆戦闘
+// ==========================================
 let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
 window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
-function setLog(msg) { document.getElementById('logBox').textContent = msg; }
-
-function renderPartyUI() {
-  const container = document.getElementById('partySlots');
-  container.innerHTML = '';
-  for (let i = 0; i < 3; i++) {
-    const slot = document.createElement('div');
-    slot.className = 'slot' + (selectedSlots.includes(i) ? ' selected' : '');
-    if (party[i]) {
-      const spec = MONSTER_SPECS[party[i].type];
-      slot.innerHTML = `<div class="name">${spec.name}</div><div class="lv">Lv.${spec.lv}</div>`;
-      slot.onclick = () => toggleSlotSelect(i);
-    } else {
-      slot.innerHTML = `<div class="name" style="color:#a0aec0">空きスロット</div><div class="lv">-</div>`;
-    }
-    container.appendChild(slot);
-  }
-  document.getElementById('partyCountText').textContent = `${party.length} / 3 体`;
-  document.getElementById('selectHint').textContent = `${selectedSlots.length}体選択中`;
-  document.getElementById('mixBtn').disabled = (selectedSlots.length !== 2);
-  document.getElementById('releaseBtn').disabled = (selectedSlots.length === 0);
-}
-
-function toggleSlotSelect(idx) {
-  if (selectedSlots.includes(idx)) {
-    selectedSlots = selectedSlots.filter(i => i !== idx);
-  } else {
-    if (selectedSlots.length >= 2) selectedSlots.shift();
-    selectedSlots.push(idx);
-  }
-  renderPartyUI();
-}
-
-document.getElementById('mixBtn').addEventListener('click', () => {
-  if (selectedSlots.length !== 2) return;
-  const [i1, i2] = selectedSlots.sort((a, b) => b - a);
-  const m1 = party[i1], m2 = party[i2];
-  const resultType = getMixResult(m1.type, m2.type);
-  party.splice(i1, 1);
-  party.splice(i2, 1);
-  party.push({ type: resultType, bobOffset: Math.random() * 5 });
-  selectedSlots = [];
-  mixCount++;
-  document.getElementById('mixText').textContent = `${mixCount} 回`;
-  effects.push({ x: player.x, y: player.y, text: `✨ MIX成功！${MONSTER_SPECS[resultType].name}誕生！`, color: '#ed8936', life: 60 });
-  setLog(`MIX成功！『${MONSTER_SPECS[resultType].name}』が仲間になった！`);
-  renderPartyUI();
-});
-
-document.getElementById('releaseBtn').addEventListener('click', () => {
-  if (selectedSlots.length === 0) return;
-  const sorted = [...selectedSlots].sort((a, b) => b - a);
-  sorted.forEach(idx => party.splice(idx, 1));
-  selectedSlots = [];
-  setLog('選択したメイトを野生に逃がしました。');
-  renderPartyUI();
-});
 function handlePointer(clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
   const sx = (clientX - rect.left) * (canvas.width / rect.width);
   const sy = (clientY - rect.top) * (canvas.height / rect.height);
 
-  // 野生モンスターのタップ判定
   let clickedMon = null;
   for (let m of wildMonsters) {
     const mp = worldToScreen(m.x, m.y);
-    if (Math.hypot(sx - mp.x, sy - (mp.y - 8)) < 26) {
+    if (Math.hypot(sx - mp.x, sy - (mp.y - 10)) < 28) {
       clickedMon = m;
       break;
     }
   }
-
   if (clickedMon) {
     targetMonster = clickedMon;
     clickMarker = null;
-    setLog(`${MONSTER_SPECS[clickedMon.type].name}をターゲット！`);
+    setLog(`🎯 ${MONSTER_SPECS[clickedMon.type].name} を魔法ターゲット！`);
     return;
   }
 
@@ -243,7 +978,10 @@ function handlePointer(clientX, clientY) {
 }
 
 canvas.addEventListener('mousedown', e => handlePointer(e.clientX, e.clientY));
-canvas.addEventListener('touchstart', e => { e.preventDefault(); handlePointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+canvas.addEventListener('touchstart', e => {
+  e.preventDefault();
+  if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: false });
 
 function getDirection8(dx, dy) {
   const angle = Math.atan2((dx + dy) * 0.5, dx - dy) * 180 / Math.PI;
@@ -255,6 +993,59 @@ function getDirection8(dx, dy) {
   if (angle >= -157.5 && angle < -112.5) return 3;
   if (angle >= -112.5 && angle < -67.5) return 4;
   return 5;
+}
+
+function awardExp(expAmount) {
+  player.exp += expAmount;
+  let leveled = false;
+  while (player.exp >= player.nextExp) {
+    player.exp -= player.nextExp;
+    player.lv++;
+    player.maxHp += 18;
+    player.hp = player.maxHp;
+    player.atk += 4;
+    player.nextExp = Math.floor(player.nextExp * 1.32);
+    effects.push({ x: player.x, y: player.y, text: `🆙 魔法使い Lv.${player.lv}!`, color: '#fde047', life: 55 });
+    leveled = true;
+  }
+  party.forEach(mate => {
+    mate.exp += expAmount;
+    while (mate.exp >= mate.nextExp && mate.lv < 99) {
+      mate.exp -= mate.nextExp;
+      mate.lv++;
+      const spec = MONSTER_SPECS[mate.type];
+      mate.maxHp += Math.max(4, Math.floor(spec.hp * 0.18));
+      mate.hp = mate.maxHp;
+      mate.atk += Math.max(2, Math.floor(spec.atk * 0.18));
+      mate.nextExp = Math.floor(mate.nextExp * 1.25);
+      leveled = true;
+    }
+  });
+  return leveled;
+}
+
+function damageWildMonster(mon, dmg, color) {
+  if (!wildMonsters.includes(mon)) return;
+  mon.hp -= dmg;
+  mon.hurtTimer = 9;
+  effects.push({ x: mon.x, y: mon.y, text: `-${dmg}`, color: color || '#ffffff', life: 28 });
+
+  if (mon.hp <= 0) {
+    wildMonsters = wildMonsters.filter(m => m !== mon);
+    if (targetMonster === mon) targetMonster = null;
+    killCount++;
+    awardExp(mon.exp);
+
+    if (Math.random() < 0.85) {
+      droppedCores.push({ type: mon.type, x: mon.x, y: mon.y, phase: 0 });
+      setLog(`✨ ${MONSTER_SPECS[mon.type].name}のコアが出現！(+${mon.exp}EXP)`);
+    } else {
+      setLog(`💥 ${MONSTER_SPECS[mon.type].name}を討伐！(+${mon.exp}EXP)`);
+    }
+    saveGame();
+    renderAllUI();
+    setTimeout(() => spawnMonster(), 2000);
+  }
 }
 
 function update() {
@@ -270,15 +1061,34 @@ function update() {
     player.targetX = Math.max(0.3, Math.min(MAP_SIZE - 0.3, player.x + (kx / len) * 0.6));
     player.targetY = Math.max(0.3, Math.min(MAP_SIZE - 0.3, player.y + (ky / len) * 0.6));
     clickMarker = null;
+  } else if (autoHunt && !targetMonster) {
+    if (droppedCores.length > 0 && (party.length < 3 || box.length < 24)) {
+      let nearCore = droppedCores[0];
+      let minD = Math.hypot(nearCore.x - player.x, nearCore.y - player.y);
+      droppedCores.forEach(c => {
+        const d = Math.hypot(c.x - player.x, c.y - player.y);
+        if (d < minD) { minD = d; nearCore = c; }
+      });
+      player.targetX = nearCore.x;
+      player.targetY = nearCore.y;
+    } else if (wildMonsters.length > 0) {
+      let nearMon = wildMonsters[0];
+      let minD = Math.hypot(nearMon.x - player.x, nearMon.y - player.y);
+      wildMonsters.forEach(m => {
+        const d = Math.hypot(m.x - player.x, m.y - player.y);
+        if (d < minD) { minD = d; nearMon = m; }
+      });
+      targetMonster = nearMon;
+    }
   }
 
-  // ターゲットモンスターへの追尾＆攻撃
+  // 魔法使いのターゲット追尾＆遠距離魔法弾攻撃
   if (targetMonster) {
     if (!wildMonsters.includes(targetMonster)) {
       targetMonster = null;
     } else {
       const mDist = Math.hypot(targetMonster.x - player.x, targetMonster.y - player.y);
-      if (mDist > 1.1) {
+      if (mDist > 2.2) {
         player.targetX = targetMonster.x;
         player.targetY = targetMonster.y;
       } else {
@@ -286,38 +1096,39 @@ function update() {
         player.targetY = player.y;
         player.dir = getDirection8(targetMonster.x - player.x, targetMonster.y - player.y);
         if (player.attackTimer <= 0) {
-          player.attackTimer = 28;
-          const dmg = 18 + party.length * 6;
-          targetMonster.hp -= dmg;
-          targetMonster.hurtTimer = 10;
-          effects.push({ x: targetMonster.x, y: targetMonster.y, text: `-${dmg}`, color: '#fff', life: 30 });
-
-          if (targetMonster.hp <= 0) {
-            const dead = targetMonster;
-            wildMonsters = wildMonsters.filter(m => m !== dead);
-            targetMonster = null;
-            killCount++;
-            document.getElementById('killText').textContent = killCount;
-            // コアドロップ判定（高確率で魂を落とす）
-            if (Math.random() < 0.85) {
-              droppedCores.push({ type: dead.type, x: dead.x, y: dead.y, phase: 0 });
-              setLog(`✨ ${MONSTER_SPECS[dead.type].name}のコアがドロップ！近づいて拾おう！`);
-            } else {
-              setLog(`${MONSTER_SPECS[dead.type].name}を倒した！`);
-            }
-            setTimeout(() => spawnMonster(['slime', 'goblin', 'dragon'][Math.floor(Math.random() * 3)]), 2500);
-          }
+          player.attackTimer = 26;
+          projectiles.push({
+            x: player.x, y: player.y, target: targetMonster,
+            dmg: player.atk, color: '#38bdf8', coreColor: '#fde047', size: 7
+          });
         }
       }
     }
   }
 
+  // 連れ歩きメイトの共闘攻撃
+  party.forEach((mate, idx) => {
+    if (mate.atkCd > 0) mate.atkCd--;
+    if (targetMonster && wildMonsters.includes(targetMonster) && mate.atkCd <= 0) {
+      const histIdx = Math.min(pathHistory.length - 1, (idx + 1) * 18);
+      const pos = pathHistory[histIdx] || { x: player.x, y: player.y };
+      if (Math.hypot(targetMonster.x - pos.x, targetMonster.y - pos.y) <= 3.3) {
+        mate.atkCd = 42 + idx * 5;
+        const spec = MONSTER_SPECS[mate.type];
+        projectiles.push({
+          x: pos.x, y: pos.y, target: targetMonster,
+          dmg: mate.atk, color: spec.color, coreColor: '#ffffff', size: 5
+        });
+      }
+    }
+  });
+
   if (player.attackTimer > 0) player.attackTimer--;
 
+  // プレイヤー移動
   const dx = player.targetX - player.x, dy = player.targetY - player.y;
   const dist = Math.hypot(dx, dy);
-  const step = 3.6 / 60;
-
+  const step = 3.8 / 60;
   if (dist > 0.05) {
     let nextX = player.x + (dx / dist) * step, nextY = player.y + (dy / dist) * step;
     if (Math.hypot(nextX - fountain.x, nextY - fountain.y) > fountain.r) {
@@ -333,30 +1144,82 @@ function update() {
     player.walkFrame = 0;
   }
 
-  // ドロップコアの取得判定
+  // 中央の泉でHP自然回復
+  if (Math.hypot(player.x - fountain.x, player.y - fountain.y) < fountain.r + 0.85) {
+    let healed = false;
+    if (player.hp < player.maxHp) { player.hp = Math.min(player.maxHp, player.hp + 0.6); healed = true; }
+    party.forEach(m => { if (m.hp < m.maxHp) { m.hp = Math.min(m.maxHp, m.hp + 0.5); healed = true; } });
+    if (healed && Math.random() < 0.08) {
+      effects.push({ x: player.x, y: player.y, text: '💧+HP回復', color: '#68d391', life: 24 });
+      renderAllUI();
+    }
+  }
+
+  // 魔法弾の移動・着弾
+  for (let i = projectiles.length - 1; i >= 0; i--) {
+    const pr = projectiles[i];
+    if (!wildMonsters.includes(pr.target)) { projectiles.splice(i, 1); continue; }
+    const pdx = pr.target.x - pr.x, pdy = pr.target.y - pr.y;
+    const pdist = Math.hypot(pdx, pdy);
+    if (pdist < 0.28) {
+      damageWildMonster(pr.target, pr.dmg, pr.coreColor === '#fde047' ? '#fde047' : '#ffffff');
+      projectiles.splice(i, 1);
+    } else {
+      pr.x += (pdx / pdist) * 0.24;
+      pr.y += (pdy / pdist) * 0.24;
+    }
+  }
+
+  // コア取得
   for (let i = droppedCores.length - 1; i >= 0; i--) {
     const c = droppedCores[i];
     c.phase += 0.1;
-    if (Math.hypot(player.x - c.x, player.y - c.y) < 0.75) {
+    if (Math.hypot(player.x - c.x, player.y - c.y) < 0.85) {
+      const spec = MONSTER_SPECS[c.type];
       if (party.length < 3) {
-        party.push({ type: c.type, bobOffset: Math.random() * 5 });
-        effects.push({ x: player.x, y: player.y, text: `GET! ${MONSTER_SPECS[c.type].name}`, color: '#68d391', life: 45 });
-        setLog(`『${MONSTER_SPECS[c.type].name}』を仲間にした！（連れ歩き中）`);
+        party.push(createHench(c.type));
+        registerDiscovered(c.type);
+        effects.push({ x: player.x, y: player.y, text: `GET! ${spec.name}`, color: '#68d391', life: 45 });
+        setLog(`✨『${spec.name}』を連れ歩きに加えた！`);
         droppedCores.splice(i, 1);
-        renderPartyUI();
+        saveGame(); renderAllUI();
+      } else if (box.length < 24) {
+        box.push(createHench(c.type));
+        registerDiscovered(c.type);
+        effects.push({ x: player.x, y: player.y, text: `📦BOX! ${spec.name}`, color: '#38bdf8', life: 45 });
+        setLog(`📦『${spec.name}』をボックスに収納した！`);
+        droppedCores.splice(i, 1);
+        saveGame(); renderAllUI();
       } else {
-        setLog('連れ歩きがいっぱいです（3体まで）。MIX合成か逃がすで空きを作ろう！');
+        setLog('⚠️ 連れ歩きもボックスも満杯です！MIXするか逃がして空きを作ろう！');
       }
     }
   }
 
   if (clickMarker) { clickMarker.alpha -= 0.03; if (clickMarker.alpha <= 0) clickMarker = null; }
+
+  // 野生モンスターの移動＆反撃
   wildMonsters.forEach(m => {
-    m.timer += 0.025;
+    m.timer += 0.024;
     if (m.hurtTimer > 0) m.hurtTimer--;
-    const range = m.type === 'dragon' ? 0.9 : 0.6;
-    m.x = m.sx + Math.cos(m.timer) * range;
-    m.y = m.sy + Math.sin(m.timer * 1.2) * range;
+    if (m.atkCd > 0) m.atkCd--;
+    const range = MONSTER_SPECS[m.type].id >= 7 ? 0.85 : 0.55;
+    m.x = Math.max(0.5, Math.min(MAP_SIZE - 0.5, m.sx + Math.cos(m.timer) * range));
+    m.y = Math.max(0.5, Math.min(MAP_SIZE - 0.5, m.sy + Math.sin(m.timer * 1.2) * range));
+
+    if (targetMonster === m && Math.hypot(m.x - player.x, m.y - player.y) < 1.6 && m.atkCd <= 0) {
+      m.atkCd = 75;
+      const dmg = Math.max(1, m.atk - Math.floor(player.lv * 1.2));
+      player.hp -= dmg;
+      effects.push({ x: player.x, y: player.y, text: `-${dmg}`, color: '#f87171', life: 28 });
+      if (player.hp <= 0) {
+        player.hp = player.maxHp;
+        player.x = 7.4; player.y = 2.2; player.targetX = 7.4; player.targetY = 2.2;
+        targetMonster = null;
+        setLog('💧 HPが0になったため、回復の泉のそばへ帰還しました！');
+      }
+      renderAllUI();
+    }
   });
 
   for (let i = effects.length - 1; i >= 0; i--) {
@@ -364,8 +1227,10 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
 }
+
 function drawMapBase() {
-  const top = worldToScreen(0, 0), right = worldToScreen(MAP_SIZE, 0);
+  const area = AREAS[currentAreaIdx] || AREAS[0];
+  const right = worldToScreen(MAP_SIZE, 0);
   const bottom = worldToScreen(MAP_SIZE, MAP_SIZE), left = worldToScreen(0, MAP_SIZE);
 
   ctx.fillStyle = '#2d3748';
@@ -381,7 +1246,7 @@ function drawMapBase() {
       ctx.lineTo(p.x, p.y + TILE_H); ctx.lineTo(p.x - TILE_W / 2, p.y + TILE_H / 2);
       ctx.closePath();
       const isPlaza = (wx >= 2 && wx <= 7 && wy >= 2 && wy <= 7);
-      ctx.fillStyle = isPlaza ? ((wx + wy) % 2 === 0 ? '#edf2f7' : '#cbd5e0') : ((wx + wy) % 2 === 0 ? '#48bb78' : '#38a169');
+      ctx.fillStyle = isPlaza ? ((wx + wy) % 2 === 0 ? area.plazaA : area.plazaB) : ((wx + wy) % 2 === 0 ? area.tileA : area.tileB);
       ctx.fill();
       ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.stroke();
     }
@@ -391,16 +1256,16 @@ function drawMapBase() {
 function drawFountain() {
   const p = worldToScreen(fountain.x + 0.5, fountain.y + 0.5);
   const t = Date.now() * 0.004;
-  ctx.fillStyle = '#a0aec0'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 4, 66, 33, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#edf2f7'; ctx.beginPath(); ctx.ellipse(p.x, p.y, 64, 32, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 4, 66, 33, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f1f5f9'; ctx.beginPath(); ctx.ellipse(p.x, p.y, 64, 32, 0, 0, Math.PI * 2); ctx.fill();
   const wg = ctx.createRadialGradient(p.x, p.y, 5, p.x, p.y, 55);
-  wg.addColorStop(0, '#90cdf4'); wg.addColorStop(1, '#3182ce');
+  wg.addColorStop(0, '#90cdf4'); wg.addColorStop(1, '#2563eb');
   ctx.fillStyle = wg; ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 54, 26, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 1.5;
   const wave = (t % 1);
   ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 15 + wave * 35, 7 + wave * 17, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = '#cbd5e0'; ctx.fillRect(p.x - 6, p.y - 24, 12, 24);
-  ctx.fillStyle = '#ebf8ff'; ctx.beginPath(); ctx.arc(p.x, p.y - 26 + Math.sin(t * 3) * 2, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.arc(p.x, p.y - 26 + Math.sin(t * 3) * 2, 10, 0, Math.PI * 2); ctx.fill();
 }
 
 function drawTree(t) {
@@ -408,7 +1273,8 @@ function drawTree(t) {
   ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 16, 8, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#744210'; ctx.fillRect(p.x - 4, p.y - 12, 8, 20);
   const g = ctx.createRadialGradient(p.x - 5, p.y - 25, 3, p.x, p.y - 20, 20);
-  g.addColorStop(0, '#68d391'); g.addColorStop(1, '#276749');
+  g.addColorStop(0, currentAreaIdx === 2 ? '#fb923c' : '#68d391');
+  g.addColorStop(1, currentAreaIdx === 2 ? '#9a3412' : '#276749');
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y - 20, 17, 0, Math.PI * 2); ctx.fill();
 }
 
@@ -424,100 +1290,139 @@ function drawLamp(l) {
 function drawCore(c) {
   const p = worldToScreen(c.x, c.y);
   const fy = p.y - 10 + Math.sin(c.phase) * 4;
-  ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 6, 9, 4.5, 0, 0, Math.PI * 2); ctx.fill();
-  const g = ctx.createRadialGradient(p.x, fy, 2, p.x, fy, 12);
-  g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, '#f6e05e'); g.addColorStop(1, 'rgba(237,137,54,0)');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, fy, 12, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 6, 9, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+  const g = ctx.createRadialGradient(p.x, fy, 2, p.x, fy, 13);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, '#facc15'); g.addColorStop(1, 'rgba(237,137,54,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, fy, 13, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(p.x, fy - 6); ctx.lineTo(p.x + 5, fy); ctx.lineTo(p.x, fy + 6); ctx.lineTo(p.x - 5, fy); ctx.closePath(); ctx.stroke();
 }
 
 function drawPlayer() {
   const p = worldToScreen(player.x, player.y);
-  const bob = Math.abs(Math.sin(player.walkFrame)) * 4;
-  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 12, 6, 0, 0, Math.PI * 2); ctx.fill();
+  const bob = Math.abs(Math.sin(player.walkFrame)) * 3.5;
+  const t = Date.now() * 0.005;
+
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.fillStyle = 'rgba(0,0,0,0.32)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 13, 6.5, 0, 0, Math.PI * 2); ctx.fill();
 
   const cy = p.y - 8 - bob;
-  ctx.fillStyle = '#e53e3e'; ctx.beginPath(); ctx.moveTo(p.x, cy - 4); ctx.lineTo(p.x - 11, cy + 12); ctx.lineTo(p.x + 11, cy + 12); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#3182ce'; ctx.beginPath(); ctx.roundRect(p.x - 7, cy - 3, 14, 13, 4); ctx.fill();
-  ctx.fillStyle = '#fbd38d'; ctx.beginPath(); ctx.arc(p.x, cy - 11, 9, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#ecc94b'; ctx.beginPath(); ctx.arc(p.x, cy - 13, 9.5, Math.PI, Math.PI * 2); ctx.fill();
+  const facingLeft = (player.dir === 1 || player.dir === 2 || player.dir === 3);
+  const staffSide = facingLeft ? -13 : 13;
+  const castRaise = player.attackTimer > 14 ? -6 : 0;
+
+  // なびく魔法マント
+  ctx.fillStyle = '#7e22ce'; ctx.strokeStyle = '#1e1b4b'; ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(p.x, cy - 5);
+  ctx.lineTo(p.x - 13, cy + 12);
+  ctx.quadraticCurveTo(p.x, cy + 15, p.x + 13, cy + 12);
+  ctx.closePath(); ctx.fill(); cFillStroke();
+
+  function cFillStroke() { ctx.fill(); ctx.stroke(); }
+
+  // 魔法使いのローブ（紺青＋金の装飾ライン）
+  const rg = ctx.createLinearGradient(p.x, cy - 4, p.x, cy + 14);
+  rg.addColorStop(0, '#312e81'); rg.addColorStop(1, '#1e3a8a');
+  ctx.fillStyle = rg; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(p.x - 7, cy - 3);
+  ctx.lineTo(p.x - 11, cy + 13);
+  ctx.lineTo(p.x + 11, cy + 13);
+  ctx.lineTo(p.x + 7, cy - 3);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // 金のベルト＆ルーン模様
+  ctx.fillStyle = '#facc15';
+  ctx.fillRect(p.x - 7.5, cy + 3, 15, 2.5);
+  ctx.fillRect(p.x - 1.2, cy - 2, 2.4, 14);
+
+  // 顔
+  ctx.fillStyle = '#fde68a'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); cArc(ctx, p.x, cy - 9, 8.2); ctx.fill(); ctx.stroke();
 
   if (![3, 4, 5].includes(player.dir)) {
-    const es = (player.dir === 6 || player.dir === 7) ? 3 : (player.dir === 1 || player.dir === 2) ? -3 : 0;
-    ctx.fillStyle = '#1a202c'; ctx.beginPath();
-    ctx.arc(p.x + es - 2.5, cy - 10, 1.5, 0, Math.PI * 2); ctx.arc(p.x + es + 2.5, cy - 10, 1.5, 0, Math.PI * 2);
-    ctx.fill();
+    const es = (player.dir === 6 || player.dir === 7) ? 2.5 : (player.dir === 1 || player.dir === 2) ? -2.5 : 0;
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.arc(p.x + es - 2.6, cy - 8.5, 1.5, 0, Math.PI * 2); ctx.arc(p.x + es + 2.6, cy - 8.5, 1.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f472b6';
+    ctx.beginPath(); ctx.arc(p.x + es - 4.5, cy - 6.8, 1.3, 0, Math.PI * 2); ctx.arc(p.x + es + 4.5, cy - 6.8, 1.3, 0, Math.PI * 2); ctx.fill();
   }
 
-  // 攻撃時の斬撃エフェクト
-  if (player.attackTimer > 18) {
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(p.x, cy, 24, -0.5, 1.8); ctx.stroke();
+  // とんがり魔法使い帽子（広いツバ＋金帯＋星飾り）
+  ctx.fillStyle = '#1e1b4b'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.ellipse(p.x, cy - 13.5, 14, 4.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(p.x - 9, cy - 14);
+  ctx.quadraticCurveTo(p.x - 5, cy - 27, p.x + 5, cy - 31);
+  ctx.quadraticCurveTo(p.x + 7, cy - 21, p.x + 9, cy - 14);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#facc15';
+  ctx.fillRect(p.x - 7.5, cy - 16.2, 15, 2.5);
+  // 帽子の星紋章
+  ctx.beginPath(); ctx.arc(p.x, cy - 21, 2.1, 0, Math.PI * 2); ctx.fill();
+
+  // 光る水晶の魔法杖
+  const sx = p.x + staffSide, sy = cy + 6 + castRaise;
+  ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.8;
+  ctx.beginPath(); ctx.moveTo(sx, sy + 9); ctx.lineTo(sx, sy - 16); ctx.stroke();
+  ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(sx, sy - 17, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  const orbGlow = ctx.createRadialGradient(sx, sy - 18, 1, sx, sy - 18, 10 + Math.sin(t * 2) * 2);
+  orbGlow.addColorStop(0, '#ffffff');
+  orbGlow.addColorStop(0.45, '#38bdf8');
+  orbGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+  ctx.fillStyle = orbGlow;
+  ctx.beginPath(); ctx.arc(sx, sy - 18, 11, 0, Math.PI * 2); ctx.fill();
+
+  if (player.attackTimer > 16) {
+    ctx.strokeStyle = 'rgba(250, 204, 21, 0.85)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(sx, sy - 18, 13, 0, Math.PI * 2); ctx.stroke();
   }
+  ctx.restore();
 }
+
+function cArc(c, x, y, r) { c.arc(x, y, r, 0, Math.PI * 2); }
 
 function drawMonsterSprite(type, wx, wy, timer, isWild, mObj) {
   const p = worldToScreen(wx, wy);
   const spec = MONSTER_SPECS[type];
   const sc = spec.scale;
-  const pulse = Math.sin(timer * 5) * 2.5;
+  const flash = Boolean(mObj && mObj.hurtTimer > 0 && mObj.hurtTimer % 2 === 1);
 
-  ctx.save();
-  ctx.translate(p.x, p.y);
-  ctx.scale(sc, sc);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 12 * sc, 5.5 * sc, 0, 0, Math.PI * 2); ctx.fill();
 
-  if (mObj && mObj.hurtTimer > 0) ctx.filter = 'brightness(2)';
-
-  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(0, 8, 12, 5.5, 0, 0, Math.PI * 2); ctx.fill();
-
-  if (type === 'slime' || type === 'kingslime') {
-    const g = ctx.createRadialGradient(-3, -4, 2, 0, 0, 14);
-    g.addColorStop(0, '#ebf8ff'); g.addColorStop(0.4, spec.color); g.addColorStop(1, '#1a365d');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 4 - Math.abs(pulse), 12 + pulse * 0.4, 10 - pulse * 0.4, 0, Math.PI, 0); ctx.fill();
-    ctx.fillStyle = '#1a202c'; ctx.fillRect(-4, -3 - Math.abs(pulse), 2, 2); ctx.fillRect(2, -3 - Math.abs(pulse), 2, 2);
-    if (type === 'kingslime') {
-      ctx.fillStyle = '#ecc94b'; ctx.beginPath();
-      ctx.moveTo(-5, -10 - Math.abs(pulse)); ctx.lineTo(-3, -16 - Math.abs(pulse)); ctx.lineTo(0, -12 - Math.abs(pulse));
-      ctx.lineTo(3, -16 - Math.abs(pulse)); ctx.lineTo(5, -10 - Math.abs(pulse)); ctx.fill();
-    }
-  } else if (type === 'goblin' || type === 'orc') {
-    ctx.fillStyle = spec.color; ctx.beginPath(); ctx.arc(0, -6 + pulse * 0.5, 10, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(-9, -8); ctx.lineTo(-16, -11); ctx.lineTo(-8, -3);
-    ctx.moveTo(9, -8); ctx.lineTo(16, -11); ctx.lineTo(8, -3); ctx.fill();
-    ctx.fillStyle = type === 'orc' ? '#d69e2e' : '#975a16';
-    ctx.beginPath(); ctx.arc(9, -2, 6, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fed7d7'; ctx.fillRect(-4, -8, 2, 2); ctx.fillRect(2, -8, 2, 2);
-  } else if (type === 'dragon' || type === 'chaosdragon') {
-    const fy = -16 + pulse * 1.2;
-    ctx.fillStyle = type === 'chaosdragon' ? '#553c9a' : '#c53030';
-    ctx.beginPath();
-    ctx.moveTo(0, fy); ctx.lineTo(-24, fy - 14 - pulse * 1.5); ctx.lineTo(-12, fy + 6);
-    ctx.moveTo(0, fy); ctx.lineTo(24, fy - 14 - pulse * 1.5); ctx.lineTo(12, fy + 6); ctx.fill();
-    ctx.fillStyle = spec.color; ctx.beginPath(); ctx.arc(0, fy, 14, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fefcbf'; ctx.beginPath();
-    ctx.moveTo(-6, fy - 10); ctx.lineTo(-10, fy - 20); ctx.lineTo(-2, fy - 12);
-    ctx.moveTo(6, fy - 10); ctx.lineTo(10, fy - 20); ctx.lineTo(2, fy - 12); ctx.fill();
-    ctx.fillStyle = '#faf089'; ctx.fillRect(-5, fy - 3, 2.5, 2.5); ctx.fillRect(2.5, fy - 3, 2.5, 2.5);
+  if (!isWild) {
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.78)'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 13.5 * sc, 6.5 * sc, 0, 0, Math.PI * 2); ctx.stroke();
   }
-  ctx.restore();
 
-  // 野生モンスターのHPバー
+  drawMonsterArt(ctx, type, p.x, p.y, sc, timer, flash);
+
   if (isWild && mObj) {
-    const barW = 28;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(p.x - barW / 2, p.y - 34 * sc, barW, 4);
-    ctx.fillStyle = '#48bb78'; ctx.fillRect(p.x - barW / 2, p.y - 34 * sc, barW * (mObj.hp / mObj.maxHp), 4);
+    const barW = 30;
+    const barY = p.y - 34 * sc;
+    ctx.fillStyle = 'rgba(15,23,42,0.75)'; ctx.fillRect(p.x - barW / 2, barY, barW, 4.5);
+    ctx.fillStyle = '#4ade80'; ctx.fillRect(p.x - barW / 2, barY, barW * Math.max(0, mObj.hp / mObj.maxHp), 4.5);
     if (targetMonster === mObj) {
-      ctx.strokeStyle = '#f56565'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 16, 8, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 17 * sc, 8.5 * sc, 0, 0, Math.PI * 2); ctx.stroke();
     }
-  } else {
-    // 連れ歩きメイトの足元リング
-    ctx.strokeStyle = 'rgba(104, 211, 145, 0.7)'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 13, 6.5, 0, 0, Math.PI * 2); ctx.stroke();
   }
 }
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const area = AREAS[currentAreaIdx] || AREAS[0];
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  bgGrad.addColorStop(0, area.skyTop);
+  bgGrad.addColorStop(1, area.skyBot);
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
   drawMapBase();
 
   if (clickMarker) {
@@ -535,7 +1440,6 @@ function draw() {
     ...wildMonsters.map(m => ({ depth: m.x + m.y, fn: () => drawMonsterSprite(m.type, m.x, m.y, m.timer, true, m) }))
   ];
 
-  // 連れ歩きメイト（プレイヤーの軌跡を追従）
   const now = Date.now() * 0.002;
   party.forEach((mate, idx) => {
     const histIdx = Math.min(pathHistory.length - 1, (idx + 1) * 18);
@@ -549,18 +1453,33 @@ function draw() {
   renderList.sort((a, b) => a.depth - b.depth);
   renderList.forEach(item => item.fn());
 
+  // 魔法弾描画
+  projectiles.forEach(pr => {
+    const sp = worldToScreen(pr.x, pr.y);
+    const g = ctx.createRadialGradient(sp.x, sp.y - 14, 1, sp.x, sp.y - 14, pr.size * 1.8);
+    g.addColorStop(0, pr.coreColor);
+    g.addColorStop(0.5, pr.color);
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(sp.x, sp.y - 14, pr.size * 1.8, 0, Math.PI * 2); ctx.fill();
+  });
+
   // ダメージ・獲得テキスト演出
   effects.forEach(ef => {
     const ep = worldToScreen(ef.x, ef.y);
-    ctx.font = 'bold 13px sans-serif';
+    ctx.font = '900 13px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#000'; ctx.fillText(ef.text, ep.x + 1, ep.y - 30 - (45 - ef.life) * 0.4 + 1);
-    ctx.fillStyle = ef.color; ctx.fillText(ef.text, ep.x, ep.y - 30 - (45 - ef.life) * 0.4);
+    ctx.fillStyle = '#0f172a'; ctx.fillText(ef.text, ep.x + 1, ep.y - 32 - (45 - ef.life) * 0.4 + 1);
+    ctx.fillStyle = ef.color; ctx.fillText(ef.text, ep.x, ep.y - 32 - (45 - ef.life) * 0.4);
   });
 }
 
 function loop() { update(); draw(); requestAnimationFrame(loop); }
-renderPartyUI();
+
+loadGame();
+resetAreaSpawns();
+renderAllUI();
+initTwemoji();
 loop();
 </script>
 </body>
