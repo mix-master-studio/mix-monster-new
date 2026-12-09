@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ミックスマスター風 クォータービューRPG</title>
+<title>水都エルディアの魔法使い｜モンスター配合RPG</title>
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js" crossorigin="anonymous" defer onload="if(typeof initTwemoji==='function') initTwemoji();"></script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    background: linear-gradient(160deg, #e0f2fe 0%, #f0f4f8 55%, #fefce8 100%);
+    background: linear-gradient(160deg, #dbeafe 0%, #f0f4f8 55%, #fefce8 100%);
     font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #1e293b;
     display: flex;
@@ -35,29 +35,18 @@
     overflow: hidden;
     border-radius: 0 0 18px 18px;
   }
-  .top-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 12px;
-    background: linear-gradient(90deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
-    color: #ffffff;
-  }
-  .top-title { font-size: 13.5px; font-weight: 900; letter-spacing: 0.4px; }
-  .top-sub { font-size: 10.5px; color: #fde047; font-weight: 800; }
   .canvas-box {
     position: relative;
     width: 100%;
-    background: #0f172a;
+    background: #164e63;
     touch-action: none;
   }
   #gameCanvas { display: block; width: 100%; height: auto; cursor: pointer; }
-  .hint-badge {
+  .area-badge {
     position: absolute; top: 8px; left: 8px;
-    background: rgba(15, 23, 42, 0.78); color: #f8fafc;
-    padding: 5px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
-    pointer-events: none; border: 1px solid rgba(255,255,255,0.22);
-    max-width: 64%;
+    background: rgba(15, 23, 42, 0.80); color: #fde047;
+    padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 900;
+    pointer-events: none; border: 1.5px solid rgba(253, 224, 71, 0.45);
   }
   .field-controls {
     position: absolute; top: 8px; right: 8px;
@@ -71,7 +60,7 @@
     font-weight: 900;
     cursor: pointer;
     color: #fff;
-    background: rgba(30, 41, 59, 0.88);
+    background: rgba(15, 23, 42, 0.86);
   }
   .mini-pill-btn.active {
     background: linear-gradient(135deg, #f59e0b, #d97706);
@@ -169,7 +158,6 @@
     background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px;
     padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
-  .area-card.current { border-color: #0284c7; background: #f0f9ff; }
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
     display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 999;
@@ -199,14 +187,9 @@
 <body>
 
 <div class="game-wrapper">
-  <div class="top-header">
-    <div class="top-title">🧙 ミックスマスター風 RPG</div>
-    <div class="top-sub" id="areaBanner">🏰 マジリタの都市</div>
-  </div>
-
   <div class="canvas-box">
     <canvas id="gameCanvas" width="540" height="660"></canvas>
-    <div class="hint-badge" id="fieldHint">都市の施設や門をタップして移動しよう！</div>
+    <div class="area-badge" id="areaBanner">🏰 水都エルディア</div>
     <div class="field-controls">
       <button class="mini-pill-btn hidden" id="autoHuntBtn">🔄 オート: OFF</button>
     </div>
@@ -245,9 +228,9 @@
       <div class="party-slots" id="partySlots"></div>
 
       <div id="townQuickNav">
-        <div class="panel-title"><span>🏰 都市の施設ガイド（タップで歩いて移動）</span></div>
+        <div class="panel-title"><span>🏰 水都エルディアの施設（タップで歩いて移動）</span></div>
         <div class="quick-nav-grid">
-          <button class="btn btn-gate" onclick="walkToFacility('gate')">⛩️ 都市の門（狩場へ）</button>
+          <button class="btn btn-gate" onclick="walkToFacility('gate')">⛩️ 都市の門（橋の先へ）</button>
           <button class="btn btn-mix" onclick="walkToFacility('mix')">🧪 ミックス研究所</button>
           <button class="btn btn-swap" onclick="walkToFacility('storage')">📦 預かり所</button>
           <button class="btn btn-heal" onclick="walkToFacility('fountain')">💧 回復の泉</button>
@@ -257,14 +240,14 @@
       <div id="fieldQuickNav" class="hidden">
         <div class="panel-title"><span>🌿 狩場アクション</span></div>
         <div class="quick-nav-grid">
-          <button class="btn btn-gate" style="grid-column: span 2;" onclick="returnToTown()">⛩️ 都市の門へ戻る（マジリタの都市へ）</button>
+          <button class="btn btn-gate" style="grid-column: span 2;" onclick="returnToTown()">⛩️ 水都エルディアへ戻る</button>
         </div>
       </div>
     </div>
 
     <div id="tabPanel_zukan" class="hidden">
       <div class="panel-title">
-        <span>📖 モンスター図鑑＆MIX配合表</span>
+        <span>📖 モンスター図鑑＆配合表</span>
         <span id="zukanHeaderCount" style="color:#0284c7;">1 / 10種</span>
       </div>
       <div class="zukan-grid" id="zukanGrid"></div>
@@ -274,12 +257,12 @@
       <div class="panel-title"><span>⚙️ セーブデータ管理（自動保存）</span></div>
       <p style="font-size:11px; color:#475569; margin:0 0 10px; line-height:1.5;">
         ゲーム進行・レベル・連れ歩き・預かり所・図鑑はこの端末のブラウザ内に自動保存されます。<br>
-        MIX合成やモンスターの預け入れ・引き出しは、都市の「🧪 ミックス研究所」「📦 預かり所」で行えます。
+        配合合成やモンスターの出し入れは、水都エルディアの「🧪 ミックス研究所」「📦 預かり所」で行えます。
       </p>
       <button class="btn btn-release" style="width:100%;" onclick="resetSaveData()">🗑️ セーブデータを初期化する</button>
     </div>
 
-    <div class="log-box" id="logBox">ようこそマジリタの都市へ！北の「⛩️ 都市の門」から狩場へ出発しよう！</div>
+    <div class="log-box" id="logBox">水都エルディアへようこそ！橋の先の「⛩️ 都市の門」から冒険へ出発しよう！</div>
   </div>
 </div>
 
@@ -287,15 +270,15 @@
 <div id="mixModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
-      <div class="modal-title">🧪 ミックス研究所（MIX合成施設）</div>
+      <div class="modal-title">🧪 ミックス研究所（配合施設）</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 8px;">連れ歩き・預かり所の中から2体を選んでMIX合成します！（レベルも引き継いで強化！）</p>
-    <div class="mix-preview" id="mixPreview">2体選ぶとMIX配合の結果予測が表示されます</div>
+    <p style="font-size:11px; color:#475569; margin:0 0 8px;">連れ歩き・預かり所の中から2体を選んで配合します！（レベルも引き継いで強化！）</p>
+    <div class="mix-preview" id="mixPreview">2体選ぶと配合結果の予測が表示されます</div>
     <div id="mixResultBanner" class="mix-preview hidden" style="background:#dcfce7; border-color:#22c55e; color:#166534;"></div>
     <div class="panel-title"><span>モンスター一覧（2体選択）</span><span id="mixSelectHint" style="color:#d97706;">0 / 2 選択</span></div>
     <div class="box-grid" id="mixMonsterGrid" style="max-height:240px;"></div>
-    <button class="btn btn-mix" id="modalMixExecBtn" style="width:100%;" disabled onclick="executeMixInModal()">✨ MIX合成を実行する！</button>
+    <button class="btn btn-mix" id="modalMixExecBtn" style="width:100%;" disabled onclick="executeMixInModal()">✨ 配合を実行する！</button>
   </div>
 </div>
 
@@ -303,7 +286,7 @@
 <div id="storageModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
-      <div class="modal-title">📦 ヘンチ預かり所</div>
+      <div class="modal-title">📦 モンスター預かり所</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
     <p style="font-size:11px; color:#475569; margin:0 0 8px;">連れ歩き（最大3体）と預かりボックス（最大24体）を入れ替えたり、逃がしたりできます。</p>
@@ -321,7 +304,7 @@
       <div class="modal-title">⛩️ 都市の門 — 出発エリア選択</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 10px;">都市の外にあるモンスター狩場エリアを選んで出発しよう！</p>
+    <p style="font-size:11px; color:#475569; margin:0 0 10px;">橋の先にあるモンスター生息エリアを選んで出発しよう！</p>
     <div id="gateAreaList"></div>
   </div>
 </div>
@@ -329,8 +312,8 @@
 <script>
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
-const TILE_W = 54, TILE_H = 34;
-const SAVE_KEY = 'mixmaster_qv_save_v2';
+const TILE_W = 52, TILE_H = 32;
+const SAVE_KEY = 'eldia_qv_save_v1';
 
 let twemojiReady = false;
 function initTwemoji() {
@@ -379,22 +362,22 @@ function screenToWorld(sx, sy) {
 }
 
 const MONSTER_SPECS = {
-  slime:       { id: 1, name: 'ぷるぷるスライム',   race: '水系',   hp: 36,  atk: 7,  exp: 10, baseLv: 1,  color: '#38bdf8', dark: '#0369a1', scale: 0.95, recipe: '草原で野生出現' },
-  goblin:      { id: 2, name: '森のゴブリン',       race: '自然系', hp: 55,  atk: 11, exp: 16, baseLv: 2,  color: '#4ade80', dark: '#166534', scale: 1.0,  recipe: '草原・森で野生出現' },
-  bat:         { id: 3, name: 'シャドウバット',     race: '悪魔系', hp: 62,  atk: 13, exp: 19, baseLv: 2,  color: '#9f7aea', dark: '#44337a', scale: 1.0,  recipe: '草原・森で野生出現' },
-  golem:       { id: 4, name: 'ロックゴーレム',     race: '鉄系',   hp: 115, atk: 18, exp: 32, baseLv: 4,  color: '#94a3b8', dark: '#334155', scale: 1.15, recipe: 'スライム × ゴブリン（または森・火山）' },
-  kingslime:   { id: 5, name: 'キングスライム',     race: '水系',   hp: 140, atk: 22, exp: 42, baseLv: 5,  color: '#3b82f6', dark: '#1e3a8a', scale: 1.25, recipe: 'スライム × スライム' },
-  orc:         { id: 6, name: 'ゴブリンロード',     race: '自然系', hp: 165, atk: 27, exp: 52, baseLv: 6,  color: '#16a34a', dark: '#14532d', scale: 1.22, recipe: 'ゴブリン × ゴブリン' },
-  dragon:      { id: 7, name: 'レッドドラゴン',     race: '火系',   hp: 210, atk: 34, exp: 75, baseLv: 7,  color: '#ef4444', dark: '#991b1b', scale: 1.22, recipe: 'コウモリ × スライムorゴブリン（または火山）' },
-  cerberus:    { id: 8, name: 'ケルベロス',         race: '獣系',   hp: 275, atk: 44, exp: 105,baseLv: 9,  color: '#ea580c', dark: '#7c2d12', scale: 1.28, recipe: 'コウモリ×コウモリ / ゴーレム×ロード' },
-  chaosdragon: { id: 9, name: 'カオスドラゴン',     race: '混沌系', hp: 400, atk: 62, exp: 170,baseLv: 12, color: '#9333ea', dark: '#3b0764', scale: 1.38, recipe: 'ドラゴン × (キングスライム/ロード/ドラゴン/ケルベロス)' },
-  seraph:      { id: 10,name: 'セラフィムドラゴン', race: '神聖系', hp: 620, atk: 90, exp: 260,baseLv: 16, color: '#facc15', dark: '#b45309', scale: 1.45, recipe: 'カオスドラゴン × (キングスライム/ケルベロス/カオス)' }
+  slime:       { id: 1,  name: 'ぷるぷるスライム',   race: '水系',   hp: 36,  atk: 7,  exp: 10, baseLv: 1,  color: '#38bdf8', dark: '#0369a1', scale: 0.95, recipe: 'エメラルド草原で出現' },
+  goblin:      { id: 2,  name: '森のゴブリン',       race: '自然系', hp: 55,  atk: 11, exp: 16, baseLv: 2,  color: '#4ade80', dark: '#166534', scale: 1.0,  recipe: 'エメラルド草原・翡翠の古代遺跡で出現' },
+  bat:         { id: 3,  name: 'シャドウバット',     race: '悪魔系', hp: 62,  atk: 13, exp: 19, baseLv: 2,  color: '#9f7aea', dark: '#44337a', scale: 1.0,  recipe: 'エメラルド草原・翡翠の古代遺跡で出現' },
+  golem:       { id: 4,  name: 'ロックゴーレム',     race: '鉄系',   hp: 115, atk: 18, exp: 32, baseLv: 4,  color: '#94a3b8', dark: '#334155', scale: 1.15, recipe: 'スライム×ゴブリン（または遺跡・火山）' },
+  kingslime:   { id: 5,  name: 'キングスライム',     race: '水系',   hp: 140, atk: 22, exp: 42, baseLv: 5,  color: '#3b82f6', dark: '#1e3a8a', scale: 1.25, recipe: 'スライム × スライム' },
+  orc:         { id: 6,  name: 'ゴブリンロード',     race: '自然系', hp: 165, atk: 27, exp: 52, baseLv: 6,  color: '#16a34a', dark: '#14532d', scale: 1.22, recipe: 'ゴブリン × ゴブリン' },
+  dragon:      { id: 7,  name: 'レッドドラゴン',     race: '火系',   hp: 210, atk: 34, exp: 75, baseLv: 7,  color: '#ef4444', dark: '#991b1b', scale: 1.22, recipe: 'バット×(スライムorゴブリン)／黒曜火山' },
+  cerberus:    { id: 8,  name: 'ケルベロス',         race: '獣系',   hp: 275, atk: 44, exp: 105,baseLv: 9,  color: '#ea580c', dark: '#7c2d12', scale: 1.28, recipe: 'バット×バット / ゴーレム×ロード' },
+  chaosdragon: { id: 9,  name: 'カオスドラゴン',     race: '混沌系', hp: 400, atk: 62, exp: 170,baseLv: 12, color: '#9333ea', dark: '#3b0764', scale: 1.38, recipe: 'ドラゴン×(キングスライム/ロード/ドラゴン/ケルベロス)' },
+  seraph:      { id: 10, name: 'セラフィムドラゴン', race: '神聖系', hp: 620, atk: 90, exp: 260,baseLv: 16, color: '#facc15', dark: '#b45309', scale: 1.45, recipe: 'カオスドラゴン×(キングスライム/ケルベロス/カオス)' }
 };
 
 const AREAS = [
-  { id: 0, name: '🌿 マジリタの草原',     reqLv: 1, skyTop: '#0f172a', skyBot: '#1e3a5f', tileA: '#48bb78', tileB: '#38a169', roadA: '#e2e8f0', roadB: '#cbd5e0', pool: ['slime', 'slime', 'goblin', 'bat'] },
-  { id: 1, name: '🌲 迷いの森・古代遺跡', reqLv: 3, skyTop: '#064e3b', skyBot: '#115e59', tileA: '#2f855a', tileB: '#276749', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['goblin', 'bat', 'golem', 'golem', 'kingslime'] },
-  { id: 2, name: '🌋 灼熱のドラゴン火山', reqLv: 6, skyTop: '#450a0a', skyBot: '#7c2d12', tileA: '#9b2c2c', tileB: '#742a2a', roadA: '#fed7aa', roadB: '#fdba74', pool: ['golem', 'dragon', 'dragon', 'cerberus', 'chaosdragon'] }
+  { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1, skyTop: '#0f291e', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'slime', 'goblin', 'bat'] },
+  { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 3, skyTop: '#0b252c', skyBot: '#134e4a', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['goblin', 'bat', 'golem', 'golem', 'kingslime'] },
+  { id: 2, name: '🔥 紅蓮の黒曜火山',       reqLv: 6, skyTop: '#2b0909', skyBot: '#5c1916', tileA: '#57363b', tileB: '#43282d', roadA: '#9a3412', roadB: '#7c2d12', pool: ['golem', 'dragon', 'dragon', 'cerberus', 'chaosdragon'] }
 ];
 
 const MIX_TABLE = {
@@ -424,30 +407,79 @@ function getMixResult(typeA, typeB) {
   return 'golem';
 }
 
-// 都市＆長方形フィールド設定
-const TOWN_MAP = { w: 12, h: 18 };
+// ==========================================
+// 水都エルディア（お堀＆橋付き長方形都市）＆長方形狩場
+// ==========================================
+const TOWN_MAP = { w: 14, h: 20 }; // 0とw-1, 0とh-1周辺はお堀＋橋
 const FIELD_MAP = { w: 12, h: 20 };
 
-const townFountain = { x: 6.0, y: 9.0, r: 1.45 };
-const townGate     = { x: 1.4, y: 4.4, tx: 2.2, ty: 5.2, label: '⛩️ 都市の門' };
-const townMixLab   = { x: 2.6, y: 8.8, tx: 3.7, ty: 9.2, label: '🧪 ミックス研究所' };
-const townStorage  = { x: 6.4, y: 5.0, tx: 6.8, ty: 6.3, label: '📦 預かり所' };
-const townTrees    = [
-  { x: 1.2, y: 1.3 }, { x: 10.4, y: 1.4 }, { x: 1.3, y: 16.0 },
-  { x: 10.4, y: 16.2 }, { x: 10.2, y: 9.2 }, { x: 2.0, y: 13.0 }
+// 都市内の水路（お堀の内側の青い水路ブロック）
+function isTownCanalTile(wx, wy) {
+  if (wx === 3 && wy >= 3 && wy <= 5) return true;
+  if (wx === 9 && wy >= 12 && wy <= 15) return true;
+  if (wy === 14 && wx >= 3 && wx <= 4) return true;
+  return false;
+}
+
+function isTownBridgeTile(wx, wy) {
+  // 北東の橋（都市の門へ続くメイン橋）と東の小橋
+  if (wy === 0 && (wx === 5 || wx === 6 || wx === 10 || wx === 11)) return true;
+  return false;
+}
+
+function isTownLandTile(wx, wy) {
+  if (isTownBridgeTile(wx, wy)) return true;
+  return wx >= 1 && wx <= 12 && wy >= 1 && wy <= 18;
+}
+
+const townFountain = { x: 6.5, y: 9.8, r: 1.35 };
+const townGate     = { x: 5.5, y: 0.5, tx: 5.5, ty: 1.3, label: '⛩️ 都市の門' };
+const townMixLab   = { x: 4.0, y: 6.4, tx: 4.9, ty: 7.4, label: '🧪 ミックス研究所' };
+const townStorage  = { x: 9.2, y: 6.4, tx: 8.3, ty: 7.4, label: '📦 預かり所' };
+
+// 街並み用の装飾民家・商店
+const townHouses = [
+  { x: 2.2, y: 2.3, roof: '#b45309', wall: '#fef3c7' },
+  { x: 8.4, y: 2.6, roof: '#991b1b', wall: '#fde68a' },
+  { x: 11.4, y: 3.4, roof: '#b45309', wall: '#fef3c7' },
+  { x: 2.2, y: 11.2, roof: '#0f766e', wall: '#fef3c7' },
+  { x: 11.2, y: 10.6, roof: '#b45309', wall: '#fde68a' },
+  { x: 5.8, y: 16.2, roof: '#991b1b', wall: '#fef3c7' },
+  { x: 11.0, y: 16.4, roof: '#b45309', wall: '#fde68a' }
 ];
-const townLamps    = [
-  { x: 4.0, y: 10.8 }, { x: 8.0, y: 10.8 }, { x: 4.0, y: 7.2 }, { x: 8.0, y: 7.2 }
+const townTrees = [
+  { x: 1.8, y: 6.5 }, { x: 1.8, y: 8.6 }, { x: 11.6, y: 7.5 },
+  { x: 2.2, y: 16.5 }, { x: 7.6, y: 16.5 }, { x: 4.2, y: 1.8 }
+];
+const townLamps = [
+  { x: 4.7, y: 11.8 }, { x: 8.3, y: 11.8 }, { x: 4.7, y: 4.4 }, { x: 7.8, y: 4.4 }
 ];
 
-const fieldReturnGate = { x: 9.5, y: 16.5, tx: 9.5, ty: 16.5, label: '⛩️ 都市へ戻る門' };
-const fieldTrees = [
-  { x: 1.4, y: 1.4 }, { x: 10.4, y: 1.5 }, { x: 1.4, y: 10.0 },
-  { x: 10.4, y: 10.0 }, { x: 1.5, y: 18.2 }, { x: 10.5, y: 18.2 }
-];
-const fieldLamps = [
-  { x: 8.2, y: 15.2 }, { x: 10.5, y: 15.2 }
-];
+// 狩場エリアの施設・地形データ
+const fieldReturnGate = { x: 6.0, y: 18.6, tx: 6.0, ty: 17.5, label: '⛩️ 都市へ戻る門' };
+const FIELD_FEATURES = {
+  0: { // エメラルド草原
+    ponds: [{ x: 3.2, y: 8.5, rx: 1.35, ry: 1.1 }, { x: 9.2, y: 12.2, rx: 1.2, ry: 0.95 }],
+    rocks: [{ x: 2.2, y: 3.5 }, { x: 9.8, y: 4.8 }, { x: 8.2, y: 7.4 }],
+    trees: [{ x: 1.4, y: 1.5 }, { x: 10.4, y: 1.6 }, { x: 1.4, y: 12.5 }, { x: 10.4, y: 15.8 }, { x: 1.6, y: 17.8 }],
+    flowers: [{ x: 5.2, y: 5.5 }, { x: 7.4, y: 9.8 }, { x: 4.5, y: 14.2 }, { x: 8.5, y: 16.0 }],
+    pillars: []
+  },
+  1: { // 翡翠の古代遺跡
+    ponds: [{ x: 8.8, y: 9.0, rx: 1.4, ry: 1.1 }],
+    rocks: [{ x: 3.0, y: 4.0 }, { x: 8.8, y: 14.2 }],
+    trees: [{ x: 1.5, y: 1.6 }, { x: 10.4, y: 2.0 }, { x: 1.5, y: 16.8 }, { x: 10.5, y: 16.8 }],
+    flowers: [],
+    pillars: [{ x: 3.5, y: 7.5, glow: true }, { x: 8.2, y: 5.5, glow: true }, { x: 3.6, y: 13.0, glow: false }, { x: 8.4, y: 13.0, glow: false }]
+  },
+  2: { // 紅蓮の黒曜火山
+    ponds: [{ x: 3.4, y: 6.8, rx: 1.45, ry: 1.15 }, { x: 8.8, y: 11.2, rx: 1.4, ry: 1.1 }],
+    rocks: [{ x: 2.5, y: 12.6 }, { x: 8.8, y: 4.5 }, { x: 5.5, y: 3.5 }],
+    trees: [{ x: 1.5, y: 2.0 }, { x: 10.3, y: 2.0 }, { x: 1.5, y: 17.5 }, { x: 10.4, y: 17.5 }],
+    flowers: [],
+    pillars: [{ x: 3.2, y: 10.5, glow: true }, { x: 8.6, y: 7.8, glow: true }]
+  }
+};
 
 let nextUid = 1;
 function createHench(type, lvOverride = null, isMixBorn = false) {
@@ -464,7 +496,7 @@ function createHench(type, lvOverride = null, isMixBorn = false) {
 }
 
 const player = {
-  x: 7.2, y: 11.6, targetX: 7.2, targetY: 11.6,
+  x: 6.5, y: 12.8, targetX: 6.5, targetY: 12.8,
   dir: 4, walkFrame: 0, attackTimer: 0,
   lv: 1, exp: 0, nextExp: 30, hp: 100, maxHp: 100, atk: 16
 };
@@ -484,11 +516,11 @@ let projectiles = [];
 let effects = [];
 let wildMonsters = [];
 let killCount = 0, mixCount = 0;
-let currentZone = 'town'; // 'town' | 'field'
+let currentZone = 'town';
 let currentAreaIdx = 0;
 let autoHunt = false;
 let currentSubTab = 'main';
-let activeModal = null; // null | 'mix' | 'storage' | 'gate'
+let activeModal = null;
 let pendingFacility = null;
 let insideTriggerId = null;
 
@@ -502,18 +534,47 @@ function snapCameraToPlayer() {
   camY = raw.y;
 }
 
+function isBlocked(nx, ny) {
+  const ms = getMapSize();
+  if (currentZone === 'town') {
+    const onBridge = (ny >= 0.3 && ny <= 1.5 && ((nx >= 5.1 && nx <= 6.9) || (nx >= 10.1 && nx <= 11.9)));
+    if (!onBridge && (nx < 1.35 || nx > ms.w - 1.35 || ny < 1.35 || ny > ms.h - 1.35)) return true;
+    const tx = Math.floor(nx), ty = Math.floor(ny);
+    if (isTownCanalTile(tx, ty)) return true;
+    if (Math.hypot(nx - townFountain.x, ny - townFountain.y) < townFountain.r) return true;
+    if (Math.hypot(nx - townMixLab.x, ny - townMixLab.y) < 0.9) return true;
+    if (Math.hypot(nx - townStorage.x, ny - townStorage.y) < 0.9) return true;
+    for (let h of townHouses) {
+      if (Math.hypot(nx - h.x, ny - h.y) < 0.85) return true;
+    }
+    return false;
+  } else {
+    if (nx < 0.6 || nx > ms.w - 0.6 || ny < 0.6 || ny > ms.h - 0.6) return true;
+    const feat = FIELD_FEATURES[currentAreaIdx];
+    for (let pd of feat.ponds) {
+      if (Math.hypot((nx - pd.x) / pd.rx, (ny - pd.y) / pd.ry) < 0.95) return true;
+    }
+    for (let rk of feat.rocks) {
+      if (Math.hypot(nx - rk.x, ny - rk.y) < 0.72) return true;
+    }
+    for (let pl of feat.pillars) {
+      if (Math.hypot(nx - pl.x, ny - pl.y) < 0.68) return true;
+    }
+    return false;
+  }
+}
+
 function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field') return;
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const type = typeOverride || area.pool[Math.floor(Math.random() * area.pool.length)];
   const ms = getMapSize();
-  let x, y;
-  let tries = 0;
+  let x, y, tries = 0;
   do {
-    x = 1.1 + Math.random() * (ms.w - 2.2);
-    y = 1.1 + Math.random() * (ms.h - 2.2);
+    x = 1.2 + Math.random() * (ms.w - 2.4);
+    y = 1.2 + Math.random() * (ms.h - 2.4);
     tries++;
-  } while (tries < 25 && Math.hypot(x - fieldReturnGate.x, y - fieldReturnGate.y) < 3.6);
+  } while (tries < 30 && (isBlocked(x, y) || Math.hypot(x - fieldReturnGate.x, y - fieldReturnGate.y) < 3.8));
   const spec = MONSTER_SPECS[type];
   wildMonsters.push({
     type, x, y, sx: x, sy: y,
@@ -530,8 +591,8 @@ function enterTown(fromField = false) {
   droppedCores = [];
   projectiles = [];
   pendingFacility = null;
-  player.x = fromField ? 2.4 : 7.2;
-  player.y = fromField ? 5.6 : 11.6;
+  player.x = fromField ? 5.5 : 6.5;
+  player.y = fromField ? 2.2 : 12.8;
   player.targetX = player.x;
   player.targetY = player.y;
   player.hp = player.maxHp;
@@ -541,7 +602,7 @@ function enterTown(fromField = false) {
   snapCameraToPlayer();
   updateZoneUI();
   renderAllUI();
-  setLog(fromField ? '🏰 都市に帰還しました！HPが全回復した！' : '🏰 ようこそマジリタの都市へ！北の「⛩️ 都市の門」から狩場へ出発しよう！');
+  setLog(fromField ? '🏰 水都エルディアに帰還しました！HPが全回復した！' : '🏰 水都エルディアへようこそ！橋の先の「⛩️ 都市の門」から冒険へ出発しよう！');
 }
 
 function enterField(areaIdx) {
@@ -552,8 +613,8 @@ function enterField(areaIdx) {
   projectiles = [];
   pendingFacility = null;
   closeFacilityModal();
-  player.x = 8.4;
-  player.y = 15.0;
+  player.x = 6.0;
+  player.y = 16.5;
   player.targetX = player.x;
   player.targetY = player.y;
   insideTriggerId = 'returnGate';
@@ -575,8 +636,7 @@ function returnToTown() {
 
 function updateZoneUI() {
   const isTown = currentZone === 'town';
-  document.getElementById('areaBanner').textContent = isTown ? '🏰 マジリタの都市' : AREAS[currentAreaIdx].name;
-  document.getElementById('fieldHint').textContent = isTown ? '施設・門をタップで移動＆利用！' : '敵をタップで魔法攻撃 ➔ コアを拾おう！';
+  document.getElementById('areaBanner').textContent = isTown ? '🏰 水都エルディア' : AREAS[currentAreaIdx].name;
   const autoBtn = document.getElementById('autoHuntBtn');
   autoBtn.classList.toggle('hidden', isTown);
   autoBtn.textContent = autoHunt ? '🔄 オート: ON' : '🔄 オート: OFF';
@@ -586,10 +646,7 @@ function updateZoneUI() {
 }
 
 function setLog(msg) { document.getElementById('logBox').textContent = msg; }
-
-function registerDiscovered(type) {
-  if (!discovered.includes(type)) discovered.push(type);
-}
+function registerDiscovered(type) { if (!discovered.includes(type)) discovered.push(type); }
 
 function saveGame() {
   try {
@@ -642,7 +699,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
   c.scale(sc, sc);
   c.lineJoin = 'round';
   c.lineCap = 'round';
-
   const outline = flashWhite ? '#ffffff' : '#1e293b';
 
   if (type === 'slime' || type === 'kingslime') {
@@ -793,7 +849,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     const isSeraph = type === 'seraph';
     const fy = -14 + pulse * 1.1;
     const flap = Math.sin(timer * 6.5) * 5;
-    c.strokeStyle = outline; c.lineWidth = 1.6;
     c.strokeStyle = flashWhite ? '#ffffff' : spec.dark; c.lineWidth = 4;
     c.beginPath(); c.moveTo(0, fy + 8); c.quadraticCurveTo(14, fy + 16, 18, fy + 6); c.stroke();
     c.strokeStyle = outline; c.lineWidth = 1.6;
@@ -862,8 +917,8 @@ function walkToFacility(which) {
   if (currentZone !== 'town') return;
   if (which === 'fountain') {
     pendingFacility = null;
-    player.targetX = 6.0;
-    player.targetY = 10.9;
+    player.targetX = 6.5;
+    player.targetY = 11.4;
     setLog('💧 回復の泉へ向かっています…');
     return;
   }
@@ -949,7 +1004,7 @@ function renderMixModal() {
       preview.innerHTML = `🧬 <b>${MONSTER_SPECS[a.mon.type].name}</b> × <b>${MONSTER_SPECS[b.mon.type].name}</b> ➡️ <b style="color:#d97706;">${known ? resSpec.name : '？？？'} (Lv.${resLv})</b>`;
     }
   } else {
-    preview.textContent = '2体選ぶとMIX配合の結果予測が表示されます';
+    preview.textContent = '2体選ぶと配合結果の予測が表示されます';
   }
   document.getElementById('modalMixExecBtn').disabled = (mixSelectedUids.length !== 2);
 }
@@ -974,9 +1029,9 @@ function executeMixInModal() {
   const resName = MONSTER_SPECS[resType].name;
   const banner = document.getElementById('mixResultBanner');
   banner.classList.remove('hidden');
-  banner.textContent = `🎉 MIX大成功！『${resName} (Lv.${newLv})』が誕生しました！`;
-  effects.push({ x: player.x, y: player.y, text: `✨MIX成功！${resName}`, color: '#fde047', life: 60 });
-  setLog(`🧪 ミックス研究所で『${resName} (Lv.${newLv})』を合成した！`);
+  banner.textContent = `🎉 配合大成功！『${resName} (Lv.${newLv})』が誕生しました！`;
+  effects.push({ x: player.x, y: player.y, text: `✨配合成功！${resName}`, color: '#fde047', life: 60 });
+  setLog(`🧪 ミックス研究所で『${resName} (Lv.${newLv})』を配合した！`);
   saveGame();
   renderMixModal();
   renderAllUI();
@@ -1005,7 +1060,7 @@ function renderStorageModal() {
       div.appendChild(info);
       const btn = document.createElement('button');
       btn.className = 'btn btn-swap';
-      btn.style.padding = '4px 6px'; btn.style.fontSize = '9.5px'; btn.style.width = '100%'; btn.style.marginTop = '3px';
+      btn.style.cssText = 'padding:4px 6px; font-size:9.5px; width:100%; margin-top:3px;';
       btn.textContent = '📦 預ける';
       btn.disabled = (box.length >= 24);
       btn.onclick = () => {
@@ -1086,7 +1141,7 @@ function renderGateModal() {
       `</div>`;
     const btn = document.createElement('button');
     btn.className = 'btn btn-gate';
-    btn.style.flex = '0 0 auto'; btn.style.padding = '8px 12px'; btn.style.fontSize = '11px';
+    btn.style.cssText = 'flex:0 0 auto; padding:8px 12px; font-size:11px;';
     btn.disabled = !unlocked;
     btn.textContent = unlocked ? '🚪 出発する' : `Lv.${ar.reqLv}解放`;
     btn.onclick = () => enterField(idx);
@@ -1169,7 +1224,7 @@ document.getElementById('autoHuntBtn').addEventListener('click', () => {
   const btn = document.getElementById('autoHuntBtn');
   btn.textContent = autoHunt ? '🔄 オート: ON' : '🔄 オート: OFF';
   btn.classList.toggle('active', autoHunt);
-  setLog(autoHunt ? '🔄 オート狩りをONにしました！自動で敵とコアを探します。' : '⏸️ オート狩りをOFFにしました。');
+  setLog(autoHunt ? '🔄 オート狩りをONにしました！' : '⏸️ オート狩りをOFFにしました。');
 });
 
 // ==========================================
@@ -1189,9 +1244,9 @@ function handlePointer(clientX, clientY) {
 
   if (currentZone === 'town') {
     const facs = [
-      { id: 'gate', obj: townGate, r: 42 },
-      { id: 'mix', obj: townMixLab, r: 42 },
-      { id: 'storage', obj: townStorage, r: 42 }
+      { id: 'gate', obj: townGate, r: 44 },
+      { id: 'mix', obj: townMixLab, r: 44 },
+      { id: 'storage', obj: townStorage, r: 44 }
     ];
     for (let f of facs) {
       const fp = worldToScreen(f.obj.x, f.obj.y);
@@ -1203,12 +1258,12 @@ function handlePointer(clientX, clientY) {
     }
   } else {
     const rp = worldToScreen(fieldReturnGate.x, fieldReturnGate.y);
-    if (Math.hypot(sx - rp.x, sy - (rp.y - 14)) < 42) {
+    if (Math.hypot(sx - rp.x, sy - (rp.y - 14)) < 44) {
       pendingFacility = 'returnGate';
       player.targetX = fieldReturnGate.tx;
       player.targetY = fieldReturnGate.ty;
       clickMarker = { x: fieldReturnGate.tx, y: fieldReturnGate.ty, alpha: 1.0 };
-      setLog('⛩️ 都市へ戻る門へ向かっています…');
+      setLog('⛩️ 水都エルディアへ戻る門へ向かっています…');
       return;
     }
 
@@ -1231,7 +1286,7 @@ function handlePointer(clientX, clientY) {
 
   const wPos = screenToWorld(sx, sy);
   const ms = getMapSize();
-  if (wPos.x >= 0.4 && wPos.x <= ms.w - 0.4 && wPos.y >= 0.4 && wPos.y <= ms.h - 0.4) {
+  if (wPos.x >= 0.3 && wPos.x <= ms.w - 0.3 && wPos.y >= 0.3 && wPos.y <= ms.h - 0.3) {
     targetMonster = null;
     pendingFacility = null;
     player.targetX = wPos.x;
@@ -1307,10 +1362,26 @@ function damageWildMonster(mon, dmg, color) {
   }
 }
 
-function isBlockedInTown(nx, ny) {
-  if (Math.hypot(nx - townFountain.x, ny - townFountain.y) < townFountain.r) return true;
-  if (Math.hypot(nx - townMixLab.x, ny - townMixLab.y) < 0.85) return true;
-  if (Math.hypot(nx - townStorage.x, ny - townStorage.y) < 0.85) return true;
+function tryMovePlayer(dx, dy, step) {
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = player.x + (dx / len) * step;
+  const ny = player.y + (dy / len) * step;
+  if (!isBlocked(nx, ny)) {
+    player.x = nx; player.y = ny;
+    return true;
+  }
+  if (!isBlocked(nx, player.y) && Math.abs(nx - player.x) > 0.005) {
+    player.x = nx;
+    return true;
+  }
+  if (!isBlocked(player.x, ny) && Math.abs(ny - player.y) > 0.005) {
+    player.y = ny;
+    return true;
+  }
+  const px1 = player.x + (-dy / len) * step * 0.85, py1 = player.y + (dx / len) * step * 0.85;
+  if (!isBlocked(px1, py1)) { player.x = px1; player.y = py1; return true; }
+  const px2 = player.x + (dy / len) * step * 0.85, py2 = player.y + (-dx / len) * step * 0.85;
+  if (!isBlocked(px2, py2)) { player.x = px2; player.y = py2; return true; }
   return false;
 }
 
@@ -1352,7 +1423,6 @@ function update() {
     }
   }
 
-  // 狩場でのターゲット追尾＆遠距離魔法弾
   if (currentZone === 'field' && targetMonster) {
     if (!wildMonsters.includes(targetMonster)) {
       targetMonster = null;
@@ -1376,7 +1446,6 @@ function update() {
     }
   }
 
-  // 連れ歩きメイト共闘
   if (currentZone === 'field') {
     party.forEach((mate, idx) => {
       if (mate.atkCd > 0) mate.atkCd--;
@@ -1397,32 +1466,31 @@ function update() {
 
   if (player.attackTimer > 0) player.attackTimer--;
 
-  // プレイヤー移動
   const dx = player.targetX - player.x, dy = player.targetY - player.y;
   const dist = Math.hypot(dx, dy);
-  const step = 4.0 / 60;
-  if (dist > 0.05) {
-    const nextX = player.x + (dx / dist) * step;
-    const nextY = player.y + (dy / dist) * step;
-    if (currentZone !== 'town' || !isBlockedInTown(nextX, nextY)) {
-      player.x = nextX; player.y = nextY;
+  const step = 4.1 / 60;
+  if (dist > 0.06) {
+    const moved = tryMovePlayer(dx, dy, step);
+    if (moved) {
       pathHistory.unshift({ x: player.x, y: player.y });
       if (pathHistory.length > 90) pathHistory.pop();
+      player.dir = getDirection8(dx, dy);
+      player.walkFrame += 0.25;
     } else {
-      player.targetX = player.x; player.targetY = player.y;
+      player.walkFrame = 0;
+      if (!pendingFacility) {
+        player.targetX = player.x;
+        player.targetY = player.y;
+      }
     }
-    player.dir = getDirection8(dx, dy);
-    player.walkFrame += 0.25;
   } else {
     player.walkFrame = 0;
   }
 
-  // カメラ追従
   const targetCam = worldToScreenRaw(player.x, player.y);
   camX += (targetCam.x - camX) * 0.16;
   camY += (targetCam.y - camY) * 0.16;
 
-  // 都市の施設トリガー判定＆泉回復
   if (currentZone === 'town') {
     if (Math.hypot(player.x - townFountain.x, player.y - townFountain.y) < townFountain.r + 0.95) {
       let healed = false;
@@ -1446,7 +1514,7 @@ function update() {
         break;
       }
     }
-    if (pendingFacility && Math.hypot(player.x - player.targetX, player.y - player.targetY) < 0.25) {
+    if (pendingFacility && Math.hypot(player.x - player.targetX, player.y - player.targetY) < 0.35) {
       const f = pendingFacility;
       pendingFacility = null;
       insideTriggerId = f;
@@ -1458,9 +1526,8 @@ function update() {
       insideTriggerId = null;
     }
   } else {
-    // 狩場の帰還門判定
     const rDist = Math.hypot(player.x - fieldReturnGate.tx, player.y - fieldReturnGate.ty);
-    if (pendingFacility === 'returnGate' && rDist < 0.8) {
+    if (pendingFacility === 'returnGate' && rDist < 0.85) {
       returnToTown();
       return;
     } else if (rDist < 1.0 && insideTriggerId !== 'returnGate') {
@@ -1470,7 +1537,6 @@ function update() {
       insideTriggerId = null;
     }
 
-    // 魔法弾更新
     for (let i = projectiles.length - 1; i >= 0; i--) {
       const pr = projectiles[i];
       if (!wildMonsters.includes(pr.target)) { projectiles.splice(i, 1); continue; }
@@ -1485,7 +1551,6 @@ function update() {
       }
     }
 
-    // ドロップコア取得
     for (let i = droppedCores.length - 1; i >= 0; i--) {
       const c = droppedCores[i];
       c.phase += 0.1;
@@ -1502,32 +1567,32 @@ function update() {
           box.push(createHench(c.type));
           registerDiscovered(c.type);
           effects.push({ x: player.x, y: player.y, text: `📦BOX! ${spec.name}`, color: '#38bdf8', life: 45 });
-          setLog(`📦『${spec.name}』を都市の預かりボックスに送った！`);
+          setLog(`📦『${spec.name}』を水都の預かりボックスに送った！`);
           droppedCores.splice(i, 1);
           saveGame(); renderAllUI();
         } else {
-          setLog('⚠️ 連れ歩きも預かり所も満杯です！都市でMIXか逃がそう！');
+          setLog('⚠️ 連れ歩きも預かり所も満杯です！都市で配合か逃がそう！');
         }
       }
     }
 
-    // 野生モンスター移動＆反撃
     wildMonsters.forEach(m => {
       m.timer += 0.024;
       if (m.hurtTimer > 0) m.hurtTimer--;
       if (m.atkCd > 0) m.atkCd--;
       const range = MONSTER_SPECS[m.type].id >= 7 ? 0.9 : 0.6;
-      m.x = Math.max(0.5, Math.min(ms.w - 0.5, m.sx + Math.cos(m.timer) * range));
-      m.y = Math.max(0.5, Math.min(ms.h - 0.5, m.sy + Math.sin(m.timer * 1.2) * range));
+      const nx = Math.max(0.7, Math.min(ms.w - 0.7, m.sx + Math.cos(m.timer) * range));
+      const ny = Math.max(0.7, Math.min(ms.h - 0.7, m.sy + Math.sin(m.timer * 1.2) * range));
+      if (!isBlocked(nx, ny)) { m.x = nx; m.y = ny; }
 
-      if (targetMonster === m && Math.hypot(m.x - player.x, m.y - player.y) < 1.6 && m.atkCd <= 0) {
+      if (targetMonster === m && Math.hypot(m.x - player.x, m.y - player.y) < 1.65 && m.atkCd <= 0) {
         m.atkCd = 75;
         const dmg = Math.max(1, m.atk - Math.floor(player.lv * 1.2));
         player.hp -= dmg;
         effects.push({ x: player.x, y: player.y, text: `-${dmg}`, color: '#f87171', life: 28 });
         if (player.hp <= 0) {
           enterTown(true);
-          setLog('💧 HPが0になったため、都市の回復の泉へ帰還しました！');
+          setLog('💧 HPが0になったため、水都の回復の泉へ帰還しました！');
           return;
         }
         renderAllUI();
@@ -1543,62 +1608,227 @@ function update() {
 }
 
 // ==========================================
-// 長方形マップ＆建物描画
+// 都市・狩場デザイン描画
 // ==========================================
+function drawDiamondTile(wx, wy, fill, stroke) {
+  const p = worldToScreen(wx, wy);
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+  ctx.lineTo(p.x + TILE_W / 2, p.y + TILE_H / 2);
+  ctx.lineTo(p.x, p.y + TILE_H);
+  ctx.lineTo(p.x - TILE_W / 2, p.y + TILE_H / 2);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+  }
+}
+
+function drawWaterSurfaceAndMoat() {
+  const t = Date.now() * 0.0025;
+  const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  g.addColorStop(0, '#164e63');
+  g.addColorStop(0.5, '#0e7490');
+  g.addColorStop(1, '#155e75');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // 水面のきらめき波紋
+  ctx.strokeStyle = 'rgba(186, 230, 253, 0.25)';
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < 14; i++) {
+    const wx = (i * 1.7 + Math.sin(t + i) * 0.3) % 16 - 1;
+    const wy = (i * 2.1 + Math.cos(t * 0.8 + i) * 0.3) % 22 - 1;
+    const sp = worldToScreen(wx, wy);
+    ctx.beginPath();
+    ctx.moveTo(sp.x - 10, sp.y);
+    ctx.lineTo(sp.x + 10, sp.y);
+    ctx.stroke();
+  }
+}
+
 function drawMapBase() {
   const ms = getMapSize();
   const isTown = currentZone === 'town';
   const area = AREAS[currentAreaIdx] || AREAS[0];
+  const t = Date.now() * 0.003;
 
-  const right = worldToScreen(ms.w, 0);
-  const bottom = worldToScreen(ms.w, ms.h);
-  const left = worldToScreen(0, ms.h);
+  if (isTown) {
+    // 島の下部石崖（1..13 x 1..19）
+    const pL = worldToScreen(1, 19), pB = worldToScreen(13, 19), pR = worldToScreen(13, 1);
+    ctx.fillStyle = '#927954';
+    ctx.beginPath(); ctx.moveTo(pL.x, pL.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pB.x, pB.y + 18); ctx.lineTo(pL.x, pL.y + 18); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#6f5a3d';
+    ctx.beginPath(); ctx.moveTo(pB.x, pB.y); ctx.lineTo(pR.x, pR.y); ctx.lineTo(pR.x, pR.y + 18); ctx.lineTo(pB.x, pB.y + 18); ctx.closePath(); ctx.fill();
 
-  ctx.fillStyle = '#334155';
-  ctx.beginPath(); ctx.moveTo(left.x, left.y); ctx.lineTo(bottom.x, bottom.y); ctx.lineTo(bottom.x, bottom.y + 20); ctx.lineTo(left.x, left.y + 20); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#1e293b';
-  ctx.beginPath(); ctx.moveTo(bottom.x, bottom.y); ctx.lineTo(right.x, right.y); ctx.lineTo(right.x, right.y + 20); ctx.lineTo(bottom.x, bottom.y + 20); ctx.closePath(); ctx.fill();
+    for (let wx = 0; wx < ms.w; wx++) {
+      for (let wy = 0; wy < ms.h; wy++) {
+        if (!isTownLandTile(wx, wy)) continue;
 
-  for (let wx = 0; wx < ms.w; wx++) {
-    for (let wy = 0; wy < ms.h; wy++) {
-      const p = worldToScreen(wx, wy);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      ctx.lineTo(p.x + TILE_W / 2, p.y + TILE_H / 2);
-      ctx.lineTo(p.x, p.y + TILE_H);
-      ctx.lineTo(p.x - TILE_W / 2, p.y + TILE_H / 2);
-      ctx.closePath();
-
-      if (isTown) {
-        const onAvenue = Math.abs((wx - wy) - (-3)) <= 1.2 && wx >= 1 && wy >= 3 && wx <= 10 && wy <= 15;
-        const inPlaza = wx >= 2 && wx <= 9 && wy >= 5 && wy <= 13;
-        if (onAvenue || inPlaza) {
-          ctx.fillStyle = (wx + wy) % 2 === 0 ? '#f1f5f9' : '#cbd5e1';
-        } else {
-          ctx.fillStyle = (wx + wy) % 2 === 0 ? '#68d391' : '#48bb78';
+        if (isTownBridgeTile(wx, wy)) {
+          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#e6d3a7' : '#d5be8a', 'rgba(120, 88, 42, 0.35)');
+          continue;
         }
-      } else {
-        const nearReturn = Math.hypot(wx - fieldReturnGate.x, wy - fieldReturnGate.y) < 2.2;
-        ctx.fillStyle = nearReturn
+
+        if (isTownCanalTile(wx, wy)) {
+          const wave = Math.sin(t + wx + wy) * 8;
+          drawDiamondTile(wx, wy, `rgb(${24 + wave}, ${135 + wave}, ${175 + wave})`, 'rgba(186,230,253,0.45)');
+          continue;
+        }
+
+        const isMainRoad = (wx >= 5 && wx <= 7 && wy >= 1 && wy <= 16) || (wy >= 7 && wy <= 11 && wx >= 2 && wx <= 11);
+        const isBorderWalk = (wx === 1 || wx === 12 || wy === 1 || wy === 18);
+        if (isMainRoad) {
+          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#efe2be' : '#dfcca0', 'rgba(146, 118, 66, 0.16)');
+        } else if (isBorderWalk) {
+          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#d8c394' : '#cbb27e', 'rgba(120, 92, 48, 0.22)');
+        } else {
+          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#e6d5ab' : '#dcc696', 'rgba(146, 118, 66, 0.12)');
+        }
+      }
+    }
+  } else {
+    const right = worldToScreen(ms.w, 0);
+    const bottom = worldToScreen(ms.w, ms.h);
+    const left = worldToScreen(0, ms.h);
+    ctx.fillStyle = currentAreaIdx === 2 ? '#3f1d24' : '#2d3748';
+    ctx.beginPath(); ctx.moveTo(left.x, left.y); ctx.lineTo(bottom.x, bottom.y); ctx.lineTo(bottom.x, bottom.y + 18); ctx.lineTo(left.x, left.y + 18); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = currentAreaIdx === 2 ? '#230d12' : '#1a202c';
+    ctx.beginPath(); ctx.moveTo(bottom.x, bottom.y); ctx.lineTo(right.x, right.y); ctx.lineTo(right.x, right.y + 18); ctx.lineTo(bottom.x, bottom.y + 18); ctx.closePath(); ctx.fill();
+
+    for (let wx = 0; wx < ms.w; wx++) {
+      for (let wy = 0; wy < ms.h; wy++) {
+        const isTrail = (Math.abs(wx - 5.5) <= 0.8 && wy >= 4 && wy <= 18) || (currentAreaIdx === 1 && (wx + wy) % 5 === 0);
+        const col = isTrail
           ? ((wx + wy) % 2 === 0 ? area.roadA : area.roadB)
           : ((wx + wy) % 2 === 0 ? area.tileA : area.tileB);
+        drawDiamondTile(wx, wy, col, 'rgba(0,0,0,0.08)');
       }
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(0,0,0,0.08)';
-      ctx.stroke();
     }
+
+    // 狩場の池・溶岩・花畑
+    const feat = FIELD_FEATURES[currentAreaIdx];
+    feat.ponds.forEach(pd => {
+      const sp = worldToScreen(pd.x, pd.y);
+      const rxPx = pd.rx * TILE_W * 0.52, ryPx = pd.ry * TILE_H * 0.56;
+      if (currentAreaIdx === 2) {
+        const lg = ctx.createRadialGradient(sp.x, sp.y + 10, 4, sp.x, sp.y + 10, rxPx);
+        lg.addColorStop(0, '#fef08a');
+        lg.addColorStop(0.45, '#f97316');
+        lg.addColorStop(1, '#991b1b');
+        ctx.fillStyle = '#451a03'; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 5, ryPx + 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = lg; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx, ryPx, 0, 0, Math.PI * 2); ctx.fill();
+      } else {
+        const pg = ctx.createRadialGradient(sp.x, sp.y + 10, 4, sp.x, sp.y + 10, rxPx);
+        pg.addColorStop(0, currentAreaIdx === 1 ? '#5eead4' : '#7dd3fc');
+        pg.addColorStop(1, currentAreaIdx === 1 ? '#0f766e' : '#0284c7');
+        ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 4, ryPx + 3, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx, ryPx, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+
+    feat.flowers.forEach(fl => {
+      const sp = worldToScreen(fl.x, fl.y);
+      [[-8, 6, '#f43f5e'], [4, 12, '#facc15'], [10, 4, '#ffffff'], [-2, 16, '#fb923c']].forEach(([ox, oy, col]) => {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(sp.x + ox, sp.y + oy, 3, 0, Math.PI * 2); ctx.fill();
+      });
+    });
   }
+}
+
+function drawCityWallSegment(wx1, wy1, wx2, wy2) {
+  const p1 = worldToScreen(wx1, wy1), p2 = worldToScreen(wx2, wy2);
+  ctx.save();
+  ctx.fillStyle = '#c8b07d';
+  ctx.strokeStyle = '#6b5635';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(p1.x, p1.y);
+  ctx.lineTo(p2.x, p2.y);
+  ctx.lineTo(p2.x, p2.y - 12);
+  ctx.lineTo(p1.x, p1.y - 12);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#e6d3a7';
+  ctx.beginPath(); ctx.arc(p1.x, p1.y - 12, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
+function drawCityWalls() {
+  // 島の周りを囲む城壁（橋の場所 wx:5..7, 10..12 on wy=1 は開口）
+  for (let wx = 1; wx < 13; wx++) {
+    if (!(wx >= 5 && wx <= 6) && !(wx >= 10 && wx <= 11)) {
+      drawCityWallSegment(wx, 1, wx + 1, 1);
+    }
+    drawCityWallSegment(wx, 19, wx + 1, 19);
+  }
+  for (let wy = 1; wy < 19; wy++) {
+    drawCityWallSegment(1, wy, 1, wy + 1);
+    drawCityWallSegment(13, wy, 13, wy + 1);
+  }
+}
+
+function drawTownHouse(h) {
+  const p = worldToScreen(h.x, h.y);
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 22, 10, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = h.wall; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4;
+  roundRectPath(ctx, p.x - 16, p.y - 16, 32, 22, 3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#78350f'; ctx.fillRect(p.x - 4, p.y - 6, 8, 12);
+  ctx.fillStyle = h.roof;
+  ctx.beginPath(); ctx.moveTo(p.x - 20, p.y - 15); ctx.lineTo(p.x, p.y - 31); ctx.lineTo(p.x + 20, p.y - 15); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
+function drawFieldRock(rk) {
+  const p = worldToScreen(rk.x, rk.y);
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 16, 8, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = currentAreaIdx === 2 ? '#451a24' : '#64748b';
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(p.x - 14, p.y + 5);
+  ctx.lineTo(p.x - 10, p.y - 12);
+  ctx.lineTo(p.x + 2, p.y - 17);
+  ctx.lineTo(p.x + 14, p.y - 6);
+  ctx.lineTo(p.x + 12, p.y + 6);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  if (currentAreaIdx === 2) {
+    ctx.strokeStyle = '#f97316'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(p.x - 4, p.y - 6); ctx.lineTo(p.x + 2, p.y + 1); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawFieldPillar(pl) {
+  const p = worldToScreen(pl.x, pl.y);
+  const t = Date.now() * 0.005;
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 15, 7.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = currentAreaIdx === 2 ? '#3f1d24' : '#94a3b8';
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5;
+  roundRectPath(ctx, p.x - 8, p.y - 34, 16, 40, 3); ctx.fill(); ctx.stroke();
+  if (pl.glow) {
+    const col = currentAreaIdx === 2 ? '#f97316' : '#2dd4bf';
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(p.x, p.y - 24 + Math.sin(t) * 1.5, 4.5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
 }
 
 function drawLabelPill(x, y, text, bgColor) {
   ctx.save();
-  ctx.font = '900 11px sans-serif';
+  ctx.font = '900 10.5px sans-serif';
   const tw = ctx.measureText(text).width;
-  const bw = tw + 16, bh = 20;
+  const bw = tw + 14, bh = 18;
   ctx.fillStyle = bgColor || 'rgba(15, 23, 42, 0.85)';
   ctx.strokeStyle = '#ffffff';
-  ctx.lineWidth = 1.4;
-  roundRectPath(ctx, x - bw / 2, y - bh / 2, bw, bh, 10);
+  ctx.lineWidth = 1.3;
+  roundRectPath(ctx, x - bw / 2, y - bh / 2, bw, bh, 9);
   ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#ffffff';
   ctx.textAlign = 'center';
@@ -1607,20 +1837,58 @@ function drawLabelPill(x, y, text, bgColor) {
   ctx.restore();
 }
 
+function drawFacilityIconBadge(x, y, type) {
+  const t = Date.now() * 0.004;
+  const fy = y + Math.sin(t) * 2.5;
+  ctx.save();
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6;
+  if (type === 'mix') {
+    // 紫の渦アイコン
+    ctx.fillStyle = '#9333ea';
+    ctx.beginPath(); ctx.arc(x, fy, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#f3e8ff'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, fy, 6, t, t + Math.PI * 1.4); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, fy, 2.5, 0, Math.PI * 2); ctx.fillStyle = '#fde047'; ctx.fill();
+  } else if (type === 'storage') {
+    // 金の鍵＆箱アイコン
+    ctx.fillStyle = '#0284c7';
+    roundRectPath(ctx, x - 11, fy - 9, 22, 18, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath(); ctx.arc(x - 3, fy, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillRect(x, fy - 1.5, 7, 3);
+  } else if (type === 'fountain') {
+    // 回復の十字紋章
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(x, fy, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(x - 2, fy - 6, 4, 12);
+    ctx.fillRect(x - 6, fy - 2, 12, 4);
+  } else if (type === 'gate') {
+    // 移動ゲート紋章
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath();
+    ctx.moveTo(x, fy - 10); ctx.lineTo(x + 10, fy + 4); ctx.lineTo(x + 3, fy + 4);
+    ctx.lineTo(x + 3, fy + 10); ctx.lineTo(x - 3, fy + 10); ctx.lineTo(x - 3, fy + 4);
+    ctx.lineTo(x - 10, fy + 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
 function drawTownFountain() {
   const p = worldToScreen(townFountain.x, townFountain.y);
   const t = Date.now() * 0.004;
-  ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 4, 58, 30, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#f1f5f9'; ctx.beginPath(); ctx.ellipse(p.x, p.y, 56, 28, 0, 0, Math.PI * 2); ctx.fill();
-  const wg = ctx.createRadialGradient(p.x, p.y, 5, p.x, p.y, 48);
+  ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 4, 54, 28, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f1f5f9'; ctx.beginPath(); ctx.ellipse(p.x, p.y, 52, 26, 0, 0, Math.PI * 2); ctx.fill();
+  const wg = ctx.createRadialGradient(p.x, p.y, 5, p.x, p.y, 44);
   wg.addColorStop(0, '#90cdf4'); wg.addColorStop(1, '#2563eb');
-  ctx.fillStyle = wg; ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 46, 22, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = wg; ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 43, 20, 0, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 1.5;
   const wave = (t % 1);
-  ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 12 + wave * 30, 6 + wave * 15, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = '#cbd5e0'; ctx.fillRect(p.x - 5, p.y - 22, 10, 22);
-  ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.arc(p.x, p.y - 24 + Math.sin(t * 3) * 2, 9, 0, Math.PI * 2); ctx.fill();
-  drawLabelPill(p.x, p.y - 42, '💧 回復の泉', 'rgba(2, 132, 199, 0.88)');
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 11 + wave * 28, 5 + wave * 14, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#cbd5e0'; ctx.fillRect(p.x - 5, p.y - 20, 10, 20);
+  ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.arc(p.x, p.y - 22 + Math.sin(t * 3) * 2, 8, 0, Math.PI * 2); ctx.fill();
+  drawFacilityIconBadge(p.x, p.y - 44, 'fountain');
+  drawLabelPill(p.x, p.y - 64, '💧 回復の泉', 'rgba(2, 132, 199, 0.90)');
 }
 
 function drawGateObject(gateObj, isReturnGate) {
@@ -1628,30 +1896,28 @@ function drawGateObject(gateObj, isReturnGate) {
   const matP = worldToScreen(gateObj.tx, gateObj.ty);
   const t = Date.now() * 0.004;
 
-  // 入口の光るサークル
-  ctx.strokeStyle = isReturnGate ? 'rgba(56, 189, 248, 0.85)' : 'rgba(52, 211, 153, 0.9)';
+  ctx.strokeStyle = isReturnGate ? 'rgba(56, 189, 248, 0.85)' : 'rgba(52, 211, 153, 0.95)';
   ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 22 + Math.sin(t) * 2, 12 + Math.sin(t) * 1, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 21 + Math.sin(t) * 2, 11 + Math.sin(t) * 1, 0, 0, Math.PI * 2); ctx.stroke();
 
-  // 石造りの門柱とアーチ
   ctx.save();
   ctx.lineJoin = 'round';
-  ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
-  roundRectPath(ctx, p.x - 28, p.y - 42, 12, 46, 2); ctx.fill(); ctx.stroke();
-  roundRectPath(ctx, p.x + 16, p.y - 42, 12, 46, 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+  roundRectPath(ctx, p.x - 26, p.y - 40, 11, 44, 2); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, p.x + 15, p.y - 40, 11, 44, 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = isReturnGate ? '#0284c7' : '#059669';
-  roundRectPath(ctx, p.x - 33, p.y - 52, 66, 14, 4); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, p.x - 31, p.y - 50, 62, 13, 4); ctx.fill(); ctx.stroke();
 
-  // 渦巻く転移ゲート
-  const pg = ctx.createRadialGradient(p.x, p.y - 20, 2, p.x, p.y - 20, 22);
+  const pg = ctx.createRadialGradient(p.x, p.y - 18, 2, p.x, p.y - 18, 20);
   pg.addColorStop(0, '#ffffff');
   pg.addColorStop(0.45, isReturnGate ? '#38bdf8' : '#34d399');
   pg.addColorStop(1, 'rgba(15, 23, 42, 0)');
   ctx.fillStyle = pg;
-  ctx.beginPath(); ctx.ellipse(p.x, p.y - 19, 15, 21, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 18, 14, 20, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
-  drawLabelPill(p.x, p.y - 66, isReturnGate ? '⛩️ 都市へ戻る門' : '⛩️ 都市の門（狩場へ）', isReturnGate ? 'rgba(2, 132, 199, 0.92)' : 'rgba(5, 150, 105, 0.92)');
+  drawFacilityIconBadge(p.x, p.y - 68, 'gate');
+  drawLabelPill(p.x, p.y - 88, isReturnGate ? '⛩️ 都市へ戻る門' : '⛩️ 都市の門（外へ）', isReturnGate ? 'rgba(2, 132, 199, 0.92)' : 'rgba(5, 150, 105, 0.92)');
 }
 
 function drawMixBuilding() {
@@ -1663,22 +1929,19 @@ function drawMixBuilding() {
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 18, 10, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 30, 14, 0, 0, Math.PI * 2); ctx.fill();
-  // 壁
+  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 28, 13, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
-  roundRectPath(ctx, p.x - 24, p.y - 26, 48, 32, 4); ctx.fill(); ctx.stroke();
-  // 扉
+  roundRectPath(ctx, p.x - 23, p.y - 25, 46, 30, 4); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#92400e';
-  roundRectPath(ctx, p.x - 7, p.y - 12, 14, 18, 2); ctx.fill(); ctx.stroke();
-  // 紫の三角屋根
+  roundRectPath(ctx, p.x - 7, p.y - 11, 14, 16, 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#7e22ce';
-  ctx.beginPath(); ctx.moveTo(p.x - 30, p.y - 24); ctx.lineTo(p.x, p.y - 50); ctx.lineTo(p.x + 30, p.y - 24); ctx.closePath(); ctx.fill(); ctx.stroke();
-  // 屋根上の光る合成水晶
+  ctx.beginPath(); ctx.moveTo(p.x - 29, p.y - 23); ctx.lineTo(p.x, p.y - 47); ctx.lineTo(p.x + 29, p.y - 23); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#fde047';
-  ctx.beginPath(); ctx.arc(p.x, p.y - 53 + Math.sin(t) * 2, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(p.x, p.y - 50 + Math.sin(t) * 2, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.restore();
 
-  drawLabelPill(p.x, p.y - 68, '🧪 ミックス研究所', 'rgba(180, 83, 9, 0.92)');
+  drawFacilityIconBadge(p.x, p.y - 68, 'mix');
+  drawLabelPill(p.x, p.y - 88, '🧪 ミックス研究所', 'rgba(180, 83, 9, 0.92)');
 }
 
 function drawStorageBuilding() {
@@ -1689,29 +1952,27 @@ function drawStorageBuilding() {
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 18, 10, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 30, 14, 0, 0, Math.PI * 2); ctx.fill();
-  // 木造倉庫の壁
+  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 28, 13, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fde68a'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
-  roundRectPath(ctx, p.x - 25, p.y - 26, 50, 32, 4); ctx.fill(); ctx.stroke();
-  // 扉
+  roundRectPath(ctx, p.x - 24, p.y - 25, 48, 30, 4); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#78350f';
-  roundRectPath(ctx, p.x - 8, p.y - 13, 16, 19, 2); ctx.fill(); ctx.stroke();
-  // 青屋根
+  roundRectPath(ctx, p.x - 8, p.y - 12, 16, 17, 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#0284c7';
-  ctx.beginPath(); ctx.moveTo(p.x - 30, p.y - 24); ctx.lineTo(p.x - 16, p.y - 44); ctx.lineTo(p.x + 16, p.y - 44); ctx.lineTo(p.x + 30, p.y - 24); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(p.x - 28, p.y - 23); ctx.lineTo(p.x - 14, p.y - 42); ctx.lineTo(p.x + 14, p.y - 42); ctx.lineTo(p.x + 28, p.y - 23); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.restore();
 
-  drawLabelPill(p.x, p.y - 60, '📦 預かり所', 'rgba(3, 105, 161, 0.92)');
+  drawFacilityIconBadge(p.x, p.y - 60, 'storage');
+  drawLabelPill(p.x, p.y - 80, '📦 預かり所', 'rgba(3, 105, 161, 0.92)');
 }
 
 function drawTree(t) {
   const p = worldToScreen(t.x, t.y);
-  ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 16, 8, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#744210'; ctx.fillRect(p.x - 4, p.y - 12, 8, 20);
-  const g = ctx.createRadialGradient(p.x - 5, p.y - 25, 3, p.x, p.y - 20, 20);
+  ctx.fillStyle = 'rgba(0,0,0,0.24)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 15, 7.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#744210'; ctx.fillRect(p.x - 3.5, p.y - 12, 7, 19);
+  const g = ctx.createRadialGradient(p.x - 4, p.y - 23, 3, p.x, p.y - 19, 18);
   g.addColorStop(0, (currentZone === 'field' && currentAreaIdx === 2) ? '#fb923c' : '#68d391');
   g.addColorStop(1, (currentZone === 'field' && currentAreaIdx === 2) ? '#9a3412' : '#276749');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y - 20, 17, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y - 19, 15.5, 0, Math.PI * 2); ctx.fill();
 }
 
 function drawLamp(l) {
@@ -1843,13 +2104,19 @@ function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const isTown = currentZone === 'town';
   const area = AREAS[currentAreaIdx] || AREAS[0];
-  const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  bgGrad.addColorStop(0, isTown ? '#1e1b4b' : area.skyTop);
-  bgGrad.addColorStop(1, isTown ? '#312e81' : area.skyBot);
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  if (isTown) {
+    drawWaterSurfaceAndMoat();
+  } else {
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    bgGrad.addColorStop(0, area.skyTop);
+    bgGrad.addColorStop(1, area.skyBot);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
 
   drawMapBase();
+  if (isTown) drawCityWalls();
 
   if (clickMarker) {
     const mp = worldToScreen(clickMarker.x, clickMarker.y);
@@ -1864,12 +2131,15 @@ function draw() {
     renderList.push({ depth: townGate.x + townGate.y, fn: () => drawGateObject(townGate, false) });
     renderList.push({ depth: townMixLab.x + townMixLab.y, fn: drawMixBuilding });
     renderList.push({ depth: townStorage.x + townStorage.y, fn: drawStorageBuilding });
+    townHouses.forEach(h => renderList.push({ depth: h.x + h.y, fn: () => drawTownHouse(h) }));
     townTrees.forEach(t => renderList.push({ depth: t.x + t.y, fn: () => drawTree(t) }));
     townLamps.forEach(l => renderList.push({ depth: l.x + l.y, fn: () => drawLamp(l) }));
   } else {
+    const feat = FIELD_FEATURES[currentAreaIdx];
     renderList.push({ depth: fieldReturnGate.x + fieldReturnGate.y, fn: () => drawGateObject(fieldReturnGate, true) });
-    fieldTrees.forEach(t => renderList.push({ depth: t.x + t.y, fn: () => drawTree(t) }));
-    fieldLamps.forEach(l => renderList.push({ depth: l.x + l.y, fn: () => drawLamp(l) }));
+    feat.rocks.forEach(rk => renderList.push({ depth: rk.x + rk.y, fn: () => drawFieldRock(rk) }));
+    feat.pillars.forEach(pl => renderList.push({ depth: pl.x + pl.y, fn: () => drawFieldPillar(pl) }));
+    feat.trees.forEach(t => renderList.push({ depth: t.x + t.y, fn: () => drawTree(t) }));
     droppedCores.forEach(c => renderList.push({ depth: c.x + c.y, fn: () => drawCore(c) }));
     wildMonsters.forEach(m => renderList.push({ depth: m.x + m.y, fn: () => drawMonsterSprite(m.type, m.x, m.y, m.timer, true, m) }));
   }
