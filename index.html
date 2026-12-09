@@ -453,7 +453,7 @@
         <button class="mini-pill-btn" onclick="adjustZoom(-0.15)" title="縮小">🔍-</button>
         <button class="mini-pill-btn" onclick="adjustZoom(0.15)" title="拡大">🔍+</button>
       </div>
-      <button class="mini-pill-btn hidden" id="autoHuntBtn">🔄 オート: OFF</button>
+      <button class="mini-pill-btn hidden" id="autoHuntBtn" onclick="toggleAutoHunt()">🔄 オート: OFF</button>
     </div>
 
     <div class="zone-banner-overlay" id="zoneBannerOverlay"></div>
@@ -606,6 +606,7 @@ window.addEventListener('resize', resizeGameCanvas);
 // Twemoji (CC-BY 4.0) 統一描画＆画像キャッシュ
 // ==========================================
 let twemojiReady = false;
+let isParsingTwemoji = false;
 const EMOJI_IMG_CACHE = {};
 
 function getTwemojiUrl(emojiStr) {
@@ -657,7 +658,10 @@ function initTwemoji() {
   if (typeof twemoji === 'undefined' || twemojiReady) return;
   twemojiReady = true;
   const parseEl = (el) => {
+    if (!el || isParsingTwemoji) return;
+    isParsingTwemoji = true;
     try { twemoji.parse(el, { folder: 'svg', ext: '.svg' }); } catch (e) {}
+    isParsingTwemoji = false;
   };
   parseEl(document.body);
   const obs = new MutationObserver(muts => {
@@ -745,7 +749,8 @@ const MONSTER_SPECS = {
   chaosdragon: { no: 29, name: 'カオスドラゴン',     race: '竜系',   emoji: '🐲', part: '🔮', hp: 1050, atk: 145, exp: 540, baseLv: 23, color: '#9333ea', dark: '#1e1b4b', scale: 1.38, recipe: '配合：No.22×No.28' },
   seraph:      { no: 30, name: 'セラフィムスター',   race: '神聖系', emoji: '🌟', part: '🪽', hp: 1350, atk: 180, exp: 700, baseLv: 26, color: '#facc15', dark: '#b45309', scale: 1.42, recipe: '配合：No.24×No.29 または No.26×No.29' }
 };
- const AREAS = [
+
+const AREAS = [
   { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,  skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee'] },
   { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 4,  skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['bat', 'spider', 'crab', 'fox', 'golem'] },
   { id: 2, name: '❄️ 蒼氷の雪原',           reqLv: 8,  skyTop: '#0c2340', skyBot: '#1e3a8a', tileA: '#7dd3fc', tileB: '#38bdf8', roadA: '#f0f9ff', roadB: '#e0f2fe', pool: ['scorpion', 'penguin', 'wolf', 'kraken'] },
@@ -781,8 +786,10 @@ const MIX_TABLE = {
 };
 
 function getMixResult(typeA, typeB) {
-  const pair = [typeA, typeB].sort().join('+');
-  if (MIX_TABLE[pair]) return MIX_TABLE[pair];
+  const direct = `${typeA}+${typeB}`;
+  const reverse = `${typeB}+${typeA}`;
+  if (MIX_TABLE[direct]) return MIX_TABLE[direct];
+  if (MIX_TABLE[reverse]) return MIX_TABLE[reverse];
   const noA = MONSTER_SPECS[typeA].no;
   const noB = MONSTER_SPECS[typeB].no;
   const maxNo = Math.max(noA, noB);
@@ -920,8 +927,7 @@ const FIELD_FEATURES = {
     ]
   }
 };
-
-let nextUid = 1;
+ let nextUid = 1;
 function createHench(type, lvOverride = null, isMixBorn = false) {
   const spec = MONSTER_SPECS[type];
   const lv = lvOverride || spec.baseLv;
@@ -1018,7 +1024,7 @@ function snapCameraToPlayer() {
 function isBlocked(nx, ny) {
   const ms = getMapSize();
   if (currentZone === 'town') {
-    const onBridge = (ny >= 0.2 && ny <= 1.9 && (nx >= 8.6 && nx <= 12.4));
+    const onBridge = (ny >= 0.2 && ny <= 2.3 && (nx >= 8.6 && nx <= 12.4));
     if (!onBridge && (nx < 2.2 || nx > ms.w - 2.2 || ny < 2.2 || ny > ms.h - 2.2)) return true;
     const tx = Math.floor(nx), ty = Math.floor(ny);
     if (isTownCanalTile(tx, ty)) return true;
@@ -1146,6 +1152,13 @@ function updateZoneUI() {
   if (dockGate) {
     dockGate.innerHTML = isTown ? '⛩️<br>都市の門' : '🏰<br>水都帰還';
   }
+}
+
+function toggleAutoHunt() {
+  if (currentZone !== 'field') return;
+  autoHunt = !autoHunt;
+  updateZoneUI();
+  showOverlayToast(autoHunt ? '🔄 オート戦闘 ON' : '🔄 オート戦闘 OFF');
 }
 
 function setLog(msg) {
@@ -1303,8 +1316,9 @@ function renderPortraitCanvas(canvasEl, type) {
   const spec = MONSTER_SPECS[type];
   const sc = Math.min(1.15, (1.15 / Math.max(0.95, spec.scale * 0.95)));
   drawMonsterArt(c, type, canvasEl.width / 2, canvasEl.height * 0.68, sc, 0.6, false);
-   }
- // ==========================================
+}
+
+// ==========================================
 // UI & 施設モーダル制御（ドック連携・全画面収容）
 // ==========================================
 function openPartyModal() {
@@ -1554,6 +1568,9 @@ function executeMixInModal() {
     showOverlayToast(`✨ 配合大成功！No.${resSpec.no} ${resSpec.name} Lv.${newLv}`);
     setLog(`🧪 ミックス研究所で No.${resSpec.no}『${resSpec.name} (Lv.${newLv})』の配合に成功した！`);
   } else {
+    if (party.length === 0 && box.length > 0) {
+      party.push(box.shift());
+    }
     mixBonus = Math.min(15, mixBonus + 1);
     mixSelectedUids = [];
     if (banner) {
@@ -1839,6 +1856,8 @@ function handlePointer(clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
   const sx = (clientX - rect.left) * (canvas.width / rect.width);
   const sy = (clientY - rect.top) * (canvas.height / rect.height);
+  const csx = (sx - canvas.width / 2) / camZoom + canvas.width / 2;
+  const csy = (sy - canvas.height / 2) / camZoom + canvas.height / 2;
 
   if (currentZone === 'town') {
     const facs = [
@@ -1848,7 +1867,7 @@ function handlePointer(clientX, clientY) {
     ];
     for (let f of facs) {
       const fp = worldToScreen(f.obj.x, f.obj.y);
-      if (Math.hypot(sx - fp.x, sy - (fp.y - 24)) < f.r) {
+      if (Math.hypot(csx - fp.x, csy - (fp.y - 24)) < f.r) {
         walkToFacility(f.id);
         clickMarker = { x: f.obj.tx, y: f.obj.ty, alpha: 1.0 };
         return;
@@ -1856,7 +1875,7 @@ function handlePointer(clientX, clientY) {
     }
   } else {
     const rp = worldToScreen(fieldReturnGate.x, fieldReturnGate.y);
-    if (Math.hypot(sx - rp.x, sy - (rp.y - 20)) < 46) {
+    if (Math.hypot(csx - rp.x, csy - (rp.y - 20)) < 46) {
       pendingFacility = 'returnGate';
       player.targetX = fieldReturnGate.tx;
       player.targetY = fieldReturnGate.ty;
@@ -1868,7 +1887,7 @@ function handlePointer(clientX, clientY) {
     let clickedMon = null;
     for (let m of wildMonsters) {
       const mp = worldToScreen(m.x, m.y);
-      if (Math.hypot(sx - mp.x, sy - (mp.y - 10)) < 28) {
+      if (Math.hypot(csx - mp.x, csy - (mp.y - 10)) < 28) {
         clickedMon = m;
         break;
       }
@@ -1896,8 +1915,7 @@ function handlePointer(clientX, clientY) {
 canvas.addEventListener('mousedown', e => {
   if (e.button === 0) handlePointer(e.clientX, e.clientY);
 });
-
-function getDirection8(dx, dy) {
+ function getDirection8(dx, dy) {
   const angle = Math.atan2((dx + dy) * 0.5, dx - dy) * 180 / Math.PI;
   if (angle >= -22.5 && angle < 22.5) return 6;
   if (angle >= 22.5 && angle < 67.5) return 7;
@@ -2007,8 +2025,9 @@ function updateInteractPrompt() {
   } else {
     btn.className = 'interact-prompt hidden';
   }
-     }
- function update() {
+}
+
+function update() {
   if (activeModal) return;
 
   const ms = getMapSize();
@@ -2490,6 +2509,60 @@ function drawCityWalls() {
   }
 }
 
+function drawFacilityIconBadge(x, y, kind) {
+  const t = Date.now() * 0.004;
+  const by = y + Math.sin(t) * 2.5;
+  const styles = {
+    mix:      { bg: '#7e22ce', border: '#fde047', emoji: '🧪' },
+    storage:  { bg: '#0284c7', border: '#bae6fd', emoji: '📦' },
+    fountain: { bg: '#0ea5e9', border: '#e0f2fe', emoji: '💧' },
+    gate:     { bg: '#059669', border: '#fde68a', emoji: '⛩️' }
+  };
+  const st = styles[kind] || styles.gate;
+
+  ctx.save();
+  ctx.fillStyle = st.bg;
+  ctx.strokeStyle = st.border;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(x, by, 12, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  const img = getTwemojiImage(st.emoji);
+  if (img && img.loaded) {
+    try { ctx.drawImage(img, x - 7.5, by - 7.5, 15, 15); } catch (e) {}
+  } else {
+    ctx.font = '12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(st.emoji, x, by + 0.5);
+  }
+  ctx.restore();
+}
+
+function drawLabelPill(x, y, text, bgColor) {
+  ctx.save();
+  ctx.font = '900 10.5px sans-serif';
+  const padX = 8;
+  const w = ctx.measureText(text).width + padX * 2;
+  const h = 20;
+
+  ctx.fillStyle = bgColor || 'rgba(15, 23, 42, 0.88)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+  ctx.lineWidth = 1.2;
+  roundRectPath(ctx, x - w / 2, y - h / 2, w, h, 10);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, x, y + 0.5);
+  ctx.restore();
+}
+
 function drawTownHouse(h) {
   const t = Date.now() * 0.004;
   const p = worldToScreen(h.x, h.y);
@@ -2741,9 +2814,8 @@ function drawLamp(l) {
   glow.addColorStop(0, 'rgba(254, 240, 138, 0.95)'); glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
   ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y - 31, 22, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(p.x, p.y - 31, 4.5, 0, Math.PI * 2); ctx.fill();
-}
-
-function drawCore(c) {
+ }
+ function drawCore(c) {
   const p = worldToScreen(c.x, c.y);
   const fy = p.y - 10 + Math.sin(c.phase) * 4;
   ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 6, 9, 4.5, 0, 0, Math.PI * 2); ctx.fill();
