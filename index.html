@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
 <title>水都エルディアの魔法使い｜モンスター配合RPG</title>
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js" crossorigin="anonymous" defer onload="if(typeof initTwemoji==='function') initTwemoji();"></script>
 <style>
@@ -11,15 +11,12 @@
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100dvh;
+    height: 100%;
     overflow: hidden;
     background: #0f172a;
     font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #1e293b;
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    touch-action: pinch-zoom;
+    touch-action: manipulation;
   }
   img.emoji {
     height: 1em;
@@ -31,6 +28,10 @@
     user-select: none;
   }
   .game-wrapper {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
     width: 100%;
     max-width: 540px;
     height: 100dvh;
@@ -38,16 +39,16 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    position: relative;
     box-shadow: 0 0 36px rgba(0, 0, 0, 0.45);
+    touch-action: manipulation;
   }
   .canvas-box {
     position: relative;
     flex: 1 1 auto;
     min-height: 0;
     width: 100%;
-    background: #134e5e;
-    touch-action: pinch-zoom;
+    background: #0f172a;
+    touch-action: none;
     overflow: hidden;
   }
   #gameCanvas {
@@ -55,7 +56,7 @@
     width: 100%;
     height: 100%;
     cursor: pointer;
-    touch-action: pinch-zoom;
+    touch-action: none;
   }
 
   /* ===== HTMLオーバーレイ＆CSSアニメーション ===== */
@@ -174,6 +175,7 @@
     background: rgba(15, 23, 42, 0.86);
     box-shadow: 0 3px 9px rgba(0,0,0,0.3);
     transition: transform 0.12s ease;
+    touch-action: manipulation;
   }
   .mini-pill-btn:active { transform: scale(0.93); }
   .mini-pill-btn.active {
@@ -258,6 +260,7 @@
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     animation: promptFloat 1.3s ease-in-out infinite alternate;
     white-space: nowrap;
+    touch-action: manipulation;
   }
   .interact-prompt.mix { background: linear-gradient(135deg, #d97706, #b45309); }
   .interact-prompt.storage { background: linear-gradient(135deg, #0284c7, #0369a1); }
@@ -273,6 +276,7 @@
     border-top: 2px solid #334155;
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
     z-index: 20;
+    touch-action: manipulation;
   }
   .player-hud-compact {
     display: flex;
@@ -312,13 +316,15 @@
     border-radius: 10px;
     background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
     color: #f8fafc;
-    font-size: clamp(8.5px, 2.3vw, 10px);
+    font-size: clamp(8px, 2.2vw, 10px);
     font-weight: 900;
     cursor: pointer;
     white-space: nowrap;
     text-align: center;
     line-height: 1.2;
+    overflow: hidden;
     transition: transform 0.12s ease, filter 0.12s ease;
+    touch-action: manipulation;
   }
   .dock-btn:active { transform: translateY(1px); }
   .dock-btn.active {
@@ -354,6 +360,7 @@
   .modal-close {
     border: none; background: #e2e8f0; color: #334155; font-weight: 900;
     border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 12px;
+    touch-action: manipulation;
   }
   .panel-title {
     font-size: 11.5px; font-weight: 900; color: #334155;
@@ -369,6 +376,7 @@
     background: #fff; border: 2px solid #cbd5e1; border-radius: 11px;
     padding: 6px 4px; text-align: center; cursor: pointer; transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
     display: flex; flex-direction: column; align-items: center; gap: 2px;
+    touch-action: manipulation;
   }
   .slot:active { transform: scale(0.97); }
   .slot.party-slot { border-color: #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); }
@@ -390,6 +398,7 @@
     padding: 10px 8px; border: none; border-radius: 11px;
     font-size: 12px; font-weight: 900; cursor: pointer; color: #fff;
     border-bottom: 3px solid rgba(0,0,0,0.25);
+    touch-action: manipulation;
   }
   .btn:disabled { background: #cbd5e1 !important; color: #94a3b8; border-bottom-color: #94a3b8; cursor: not-allowed; }
   .btn-gate { background: linear-gradient(135deg, #10b981, #059669); }
@@ -431,7 +440,7 @@
 </head>
 <body>
 
-<div class="game-wrapper">
+<div class="game-wrapper" id="gameWrapper">
   <div class="canvas-box" id="canvasBox">
     <canvas id="gameCanvas" width="540" height="580"></canvas>
     <div class="atmosphere-overlay atmo-town" id="atmoOverlay"></div>
@@ -444,7 +453,7 @@
     <div class="log-pill-overlay" id="logBox">水都エルディアへようこそ！門から冒険へ出発しよう！</div>
 
     <div class="minimap-wrap">
-      <canvas id="minimapCanvas" width="84" height="84"></canvas>
+      <canvas id="minimapCanvas" width="72" height="72"></canvas>
       <div class="minimap-label" id="minimapLabel">ELDIA</div>
     </div>
 
@@ -575,8 +584,8 @@
     </div>
     <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:10px; font-size:10.5px; color:#1e40af; line-height:1.55; margin-bottom:10px;">
       <b>📌 操作のヒント</b><br>
-      ・2本指のピンチアウト／ピンチインや右上の「🔍+ / 🔍-」で拡大縮小できます。<br>
-      ・絵文字画像：Twemoji (CC-BY 4.0) を使用し、全スマホ・PCで同一デザインを表示しています。
+      ・2本指のピンチアウト／ピンチインや右上の「🔍+ / 🔍-」でマップを拡大縮小できます。<br>
+      ・モンスターはすべて高精細ベクター描画で表現しています。
     </div>
     <button class="btn btn-release" style="width:100%; background:linear-gradient(135deg,#ef4444,#dc2626);" onclick="resetSaveData()">🗑️ セーブデータを初期化する</button>
   </div>
@@ -590,20 +599,54 @@ const mCtx = miniCanvas.getContext('2d');
 const TILE_W = 54, TILE_H = 32;
 const SAVE_KEY = 'eldia_qv_save_v3';
 
+let viewW = 540, viewH = 580, canvasDpr = 1;
+
+function getCanvasDpr() {
+  return Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+}
+
 function resizeGameCanvas() {
   const boxEl = document.getElementById('canvasBox');
   if (!boxEl) return;
-  const w = Math.max(300, Math.floor(boxEl.clientWidth));
-  const h = Math.max(260, Math.floor(boxEl.clientHeight));
-  if (canvas.width !== w || canvas.height !== h) {
-    canvas.width = w;
-    canvas.height = h;
+  const w = Math.max(240, Math.floor(boxEl.clientWidth));
+  const h = Math.max(200, Math.floor(boxEl.clientHeight));
+  const dpr = getCanvasDpr();
+  viewW = w;
+  viewH = h;
+  canvasDpr = dpr;
+  const targetW = Math.round(w * dpr);
+  const targetH = Math.round(h * dpr);
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
   }
 }
-window.addEventListener('resize', resizeGameCanvas);
+
+function syncViewportLayout() {
+  const wrap = document.getElementById('gameWrapper');
+  const vv = window.visualViewport;
+  if (wrap && vv) {
+    const w = Math.min(540, Math.floor(vv.width));
+    const h = Math.max(280, Math.floor(vv.height));
+    const leftOffset = Math.floor(vv.offsetLeft + Math.max(0, (vv.width - w) / 2));
+    wrap.style.width = `${w}px`;
+    wrap.style.maxWidth = '540px';
+    wrap.style.height = `${h}px`;
+    wrap.style.top = `${Math.floor(vv.offsetTop)}px`;
+    wrap.style.left = `${leftOffset}px`;
+    wrap.style.transform = 'none';
+  }
+  resizeGameCanvas();
+}
+
+window.addEventListener('resize', syncViewportLayout);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', syncViewportLayout);
+  window.visualViewport.addEventListener('scroll', syncViewportLayout);
+}
 
 // ==========================================
-// Twemoji (CC-BY 4.0) 統一描画＆画像キャッシュ
+// UI用 Twemoji (CC-BY 4.0) 統一描画
 // ==========================================
 let twemojiReady = false;
 let isParsingTwemoji = false;
@@ -636,18 +679,7 @@ function getTwemojiImage(emojiStr) {
   const img = new Image();
   img.crossOrigin = 'anonymous';
   img.loaded = false;
-  img.onload = () => {
-    img.loaded = true;
-    clearTimeout(window.__portraitRefreshTimer);
-    window.__portraitRefreshTimer = setTimeout(() => {
-      try {
-        if (activeModal === 'zukan') renderZukanModal();
-        if (activeModal === 'mix') renderMixModal();
-        if (activeModal === 'storage') renderStorageModal();
-        if (activeModal === 'party') renderPartyModal();
-      } catch (e) {}
-    }, 80);
-  };
+  img.onload = () => { img.loaded = true; };
   img.onerror = () => { img.failed = true; };
   img.src = getTwemojiUrl(emojiStr);
   EMOJI_IMG_CACHE[emojiStr] = img;
@@ -668,12 +700,7 @@ function initTwemoji() {
     muts.forEach(m => { if (m.target) parseEl(m.target); });
   });
   obs.observe(document.body, { childList: true, subtree: true });
-  Object.values(MONSTER_SPECS).forEach(sp => {
-    getTwemojiImage(sp.emoji);
-    if (sp.part) getTwemojiImage(sp.part);
-  });
-  getTwemojiImage('🧙');
-  getTwemojiImage('✨');
+  ['🧪', '📦', '💧', '⛩️'].forEach(getTwemojiImage);
 }
 
 function roundRectPath(c, x, y, w, h, r) {
@@ -701,13 +728,13 @@ function worldToScreenRaw(wx, wy) {
 }
 function worldToScreen(wx, wy) {
   const raw = worldToScreenRaw(wx, wy);
-  return { x: raw.x - camX + canvas.width / 2, y: raw.y - camY + canvas.height / 2 };
+  return { x: raw.x - camX + viewW / 2, y: raw.y - camY + viewH / 2 };
 }
 function screenToWorld(sx, sy) {
-  const csx = (sx - canvas.width / 2) / camZoom + canvas.width / 2;
-  const csy = (sy - canvas.height / 2) / camZoom + canvas.height / 2;
-  const dx = csx - canvas.width / 2 + camX;
-  const dy = csy - canvas.height / 2 + camY;
+  const csx = (sx - viewW / 2) / camZoom + viewW / 2;
+  const csy = (sy - viewH / 2) / camZoom + viewH / 2;
+  const dx = csx - viewW / 2 + camX;
+  const dy = csy - viewH / 2 + camY;
   return {
     x: (dx / (TILE_W / 2) + dy / (TILE_H / 2)) / 2,
     y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2
@@ -718,36 +745,36 @@ function screenToWorld(sx, sy) {
 // 全30種モンスター図鑑データ（No.1〜No.30）
 // ==========================================
 const MONSTER_SPECS = {
-  slime:       { no: 1,  name: 'ぷるぷるスライム',   race: '水系',   emoji: '💧', part: '',   hp: 34,   atk: 7,   exp: 10,  baseLv: 1,  color: '#38bdf8', dark: '#0369a1', scale: 0.92, recipe: 'エメラルド草原で出現' },
-  rabbit:      { no: 2,  name: 'ツノウサギ',         race: '獣系',   emoji: '🐇', part: '🗡️', hp: 40,   atk: 9,   exp: 13,  baseLv: 1,  color: '#f9a8d4', dark: '#be185d', scale: 0.95, recipe: 'エメラルド草原で出現' },
-  goblin:      { no: 3,  name: '森のゴブリン',       race: '自然系', emoji: '👺', part: '🌿', hp: 52,   atk: 11,  exp: 16,  baseLv: 2,  color: '#4ade80', dark: '#166534', scale: 0.98, recipe: 'エメラルド草原で出現' },
-  bat:         { no: 4,  name: 'シャドウバット',     race: '悪魔系', emoji: '🦇', part: '🔮', hp: 58,   atk: 13,  exp: 18,  baseLv: 2,  color: '#a78bfa', dark: '#5b21b6', scale: 0.98, recipe: 'エメラルド草原・遺跡で出現' },
-  frog:        { no: 5,  name: 'ポイズンフロッグ',   race: '水系',   emoji: '🐸', part: '☠️', hp: 66,   atk: 14,  exp: 21,  baseLv: 3,  color: '#34d399', dark: '#065f46', scale: 1.00, recipe: 'エメラルド草原で出現' },
-  bee:         { no: 6,  name: 'キラービー',         race: '虫系',   emoji: '🐝', part: '⚡', hp: 64,   atk: 17,  exp: 24,  baseLv: 3,  color: '#facc15', dark: '#a16207', scale: 1.00, recipe: 'エメラルド草原で出現' },
-  spider:      { no: 7,  name: 'ヴェノムスパイダー', race: '虫系',   emoji: '🕷️', part: '☠️', hp: 84,   atk: 19,  exp: 28,  baseLv: 4,  color: '#818cf8', dark: '#312e81', scale: 1.02, recipe: '翡翠の古代遺跡で出現 / No.5×No.6' },
-  crab:        { no: 8,  name: 'アイアンクラブ',     race: '水系',   emoji: '🦀', part: '🛡️', hp: 105,  atk: 18,  exp: 32,  baseLv: 4,  color: '#fb7185', dark: '#9f1239', scale: 1.05, recipe: '翡翠の古代遺跡で出現 / No.1×No.5' },
-  fox:         { no: 9,  name: 'ファイアフォックス', race: '獣系',   emoji: '🦊', part: '🔥', hp: 96,   atk: 23,  exp: 36,  baseLv: 5,  color: '#fb923c', dark: '#9a3412', scale: 1.05, recipe: '翡翠の古代遺跡で出現 / No.2×No.3' },
-  golem:       { no: 10, name: 'ロックゴーレム',     race: '鉄系',   emoji: '🗿', part: '💎', hp: 135,  atk: 22,  exp: 42,  baseLv: 5,  color: '#94a3b8', dark: '#334155', scale: 1.12, recipe: '翡翠の古代遺跡で出現 / No.1×No.3' },
-  kingslime:   { no: 11, name: 'キングスライム',     race: '水系',   emoji: '🫧', part: '👑', hp: 155,  atk: 25,  exp: 48,  baseLv: 6,  color: '#3b82f6', dark: '#1e3a8a', scale: 1.18, recipe: '配合：No.1×No.1' },
-  orc:         { no: 12, name: 'ゴブリンロード',     race: '自然系', emoji: '👹', part: '⚔️', hp: 175,  atk: 29,  exp: 56,  baseLv: 6,  color: '#16a34a', dark: '#14532d', scale: 1.18, recipe: '配合：No.3×No.3' },
-  scorpion:    { no: 13, name: 'デススコーピオン',   race: '虫系',   emoji: '🦂', part: '☠️', hp: 195,  atk: 34,  exp: 66,  baseLv: 7,  color: '#c084fc', dark: '#581c87', scale: 1.15, recipe: '蒼氷の雪原で出現 / No.6×No.7' },
-  penguin:     { no: 14, name: 'フロストペンギン',   race: '鳥系',   emoji: '🐧', part: '❄️', hp: 215,  atk: 32,  exp: 72,  baseLv: 8,  color: '#38bdf8', dark: '#075985', scale: 1.12, recipe: '蒼氷のクリスタル雪原で出現' },
-  wolf:        { no: 15, name: 'シルバーウルフ',     race: '獣系',   emoji: '🐺', part: '❄️', hp: 230,  atk: 39,  exp: 82,  baseLv: 8,  color: '#cbd5e1', dark: '#475569', scale: 1.18, recipe: '蒼氷の雪原で出現 / No.4×No.9' },
-  kraken:      { no: 16, name: '深海クラーケン',     race: '水系',   emoji: '🐙', part: '🌊', hp: 265,  atk: 38,  exp: 92,  baseLv: 9,  color: '#06b6d4', dark: '#155e75', scale: 1.22, recipe: '蒼氷の雪原で出現 / No.8×No.11' },
-  polarbear:   { no: 17, name: 'アイスグリズリー',   race: '獣系',   emoji: '🐻‍❄️', part: '❄️', hp: 310,  atk: 42,  exp: 105, baseLv: 10, color: '#7dd3fc', dark: '#0369a1', scale: 1.24, recipe: '配合：No.10×No.14' },
-  ghost:       { no: 18, name: 'ファントムロード',   race: '謎系',   emoji: '👻', part: '🔮', hp: 290,  atk: 48,  exp: 115, baseLv: 10, color: '#a855f7', dark: '#4c1d95', scale: 1.20, recipe: '配合：No.4×No.13' },
-  tiger:       { no: 19, name: 'ブレイズタイガー',   race: '獣系',   emoji: '🐯', part: '🔥', hp: 340,  atk: 54,  exp: 132, baseLv: 11, color: '#f97316', dark: '#9a3412', scale: 1.22, recipe: '紅蓮の黒曜火山で出現 / No.9×No.15' },
-  trex:        { no: 20, name: 'ティラノレックス',   race: '竜系',   emoji: '🦖', part: '💥', hp: 410,  atk: 58,  exp: 150, baseLv: 12, color: '#22c55e', dark: '#14532d', scale: 1.26, recipe: '紅蓮の黒曜火山で出現 / No.10×No.12' },
-  knight:      { no: 21, name: 'フレイムナイト',     race: '鉄系',   emoji: '🤺', part: '🔥', hp: 430,  atk: 64,  exp: 168, baseLv: 13, color: '#ef4444', dark: '#7f1d1d', scale: 1.22, recipe: '紅蓮の黒曜火山で出現 / No.12×No.17' },
-  dragon:      { no: 22, name: 'レッドドラゴン',     race: '竜系',   emoji: '🐉', part: '🔥', hp: 490,  atk: 72,  exp: 190, baseLv: 14, color: '#dc2626', dark: '#7f1d1d', scale: 1.28, recipe: '紅蓮の黒曜火山で出現 / No.19×No.20' },
-  cerberus:    { no: 23, name: 'ヘルケルベロス',     race: '悪魔系', emoji: '🐕', part: '🔥', hp: 540,  atk: 80,  exp: 220, baseLv: 15, color: '#ea580c', dark: '#7c2d12', scale: 1.28, recipe: '配合：No.15×No.19' },
-  phoenix:     { no: 24, name: '不死鳥フェニックス', race: '鳥系',   emoji: '🐦‍🔥', part: '✨', hp: 580,  atk: 86,  exp: 250, baseLv: 16, color: '#f59e0b', dark: '#92400e', scale: 1.30, recipe: '配合：No.18×No.22' },
-  medusa:      { no: 25, name: 'サンダーメデューサ', race: '謎系',   emoji: '🐍', part: '⚡', hp: 640,  atk: 94,  exp: 290, baseLv: 17, color: '#a855f7', dark: '#581c87', scale: 1.26, recipe: '星屑の天空神殿で出現 / No.13×No.18' },
-  unicorn:     { no: 26, name: '聖獣ユニコーン',     race: '獣系',   emoji: '🦄', part: '✨', hp: 700,  atk: 102, exp: 330, baseLv: 18, color: '#f472b6', dark: '#9d174d', scale: 1.28, recipe: '星屑の天空神殿で出現 / No.14×No.21' },
-  vampire:     { no: 27, name: '真祖ヴァンパイア',   race: '悪魔系', emoji: '🧛', part: '🦇', hp: 760,  atk: 112, exp: 380, baseLv: 19, color: '#be123c', dark: '#4c0519', scale: 1.28, recipe: '星屑の天空神殿で出現 / No.18×No.23' },
-  devil:       { no: 28, name: 'カオスデビル',       race: '悪魔系', emoji: '👿', part: '⚡', hp: 880,  atk: 126, exp: 450, baseLv: 21, color: '#7e22ce', dark: '#3b0764', scale: 1.34, recipe: '配合：No.23×No.27' },
-  chaosdragon: { no: 29, name: 'カオスドラゴン',     race: '竜系',   emoji: '🐲', part: '🔮', hp: 1050, atk: 145, exp: 540, baseLv: 23, color: '#9333ea', dark: '#1e1b4b', scale: 1.38, recipe: '配合：No.22×No.28' },
-  seraph:      { no: 30, name: 'セラフィムスター',   race: '神聖系', emoji: '🌟', part: '🪽', hp: 1350, atk: 180, exp: 700, baseLv: 26, color: '#facc15', dark: '#b45309', scale: 1.42, recipe: '配合：No.24×No.29 または No.26×No.29' }
+  slime:       { no: 1,  name: 'ぷるぷるスライム',   race: '水系',   hp: 34,   atk: 7,   exp: 10,  baseLv: 1,  color: '#38bdf8', dark: '#0369a1', scale: 0.92, recipe: 'エメラルド草原で出現' },
+  rabbit:      { no: 2,  name: 'ツノウサギ',         race: '獣系',   hp: 40,   atk: 9,   exp: 13,  baseLv: 1,  color: '#f9a8d4', dark: '#be185d', scale: 0.95, recipe: 'エメラルド草原で出現' },
+  goblin:      { no: 3,  name: '森のゴブリン',       race: '自然系', hp: 52,   atk: 11,  exp: 16,  baseLv: 2,  color: '#4ade80', dark: '#166534', scale: 0.98, recipe: 'エメラルド草原で出現' },
+  bat:         { no: 4,  name: 'シャドウバット',     race: '悪魔系', hp: 58,   atk: 13,  exp: 18,  baseLv: 2,  color: '#a78bfa', dark: '#5b21b6', scale: 0.98, recipe: 'エメラルド草原・遺跡で出現' },
+  frog:        { no: 5,  name: 'ポイズンフロッグ',   race: '水系',   hp: 66,   atk: 14,  exp: 21,  baseLv: 3,  color: '#34d399', dark: '#065f46', scale: 1.00, recipe: 'エメラルド草原で出現' },
+  bee:         { no: 6,  name: 'キラービー',         race: '虫系',   hp: 64,   atk: 17,  exp: 24,  baseLv: 3,  color: '#facc15', dark: '#a16207', scale: 1.00, recipe: 'エメラルド草原で出現' },
+  spider:      { no: 7,  name: 'ヴェノムスパイダー', race: '虫系',   hp: 84,   atk: 19,  exp: 28,  baseLv: 4,  color: '#818cf8', dark: '#312e81', scale: 1.02, recipe: '翡翠の古代遺跡で出現 / No.5×No.6' },
+  crab:        { no: 8,  name: 'アイアンクラブ',     race: '水系',   hp: 105,  atk: 18,  exp: 32,  baseLv: 4,  color: '#fb7185', dark: '#9f1239', scale: 1.05, recipe: '翡翠の古代遺跡で出現 / No.1×No.5' },
+  fox:         { no: 9,  name: 'ファイアフォックス', race: '獣系',   hp: 96,   atk: 23,  exp: 36,  baseLv: 5,  color: '#fb923c', dark: '#9a3412', scale: 1.05, recipe: '翡翠の古代遺跡で出現 / No.2×No.3' },
+  golem:       { no: 10, name: 'ロックゴーレム',     race: '鉄系',   hp: 135,  atk: 22,  exp: 42,  baseLv: 5,  color: '#94a3b8', dark: '#334155', scale: 1.12, recipe: '翡翠の古代遺跡で出現 / No.1×No.3' },
+  kingslime:   { no: 11, name: 'キングスライム',     race: '水系',   hp: 155,  atk: 25,  exp: 48,  baseLv: 6,  color: '#3b82f6', dark: '#1e3a8a', scale: 1.18, recipe: '配合：No.1×No.1' },
+  orc:         { no: 12, name: 'ゴブリンロード',     race: '自然系', hp: 175,  atk: 29,  exp: 56,  baseLv: 6,  color: '#16a34a', dark: '#14532d', scale: 1.18, recipe: '配合：No.3×No.3' },
+  scorpion:    { no: 13, name: 'デススコーピオン',   race: '虫系',   hp: 195,  atk: 34,  exp: 66,  baseLv: 7,  color: '#c084fc', dark: '#581c87', scale: 1.15, recipe: '蒼氷の雪原で出現 / No.6×No.7' },
+  penguin:     { no: 14, name: 'フロストペンギン',   race: '鳥系',   hp: 215,  atk: 32,  exp: 72,  baseLv: 8,  color: '#38bdf8', dark: '#075985', scale: 1.12, recipe: '蒼氷のクリスタル雪原で出現' },
+  wolf:        { no: 15, name: 'シルバーウルフ',     race: '獣系',   hp: 230,  atk: 39,  exp: 82,  baseLv: 8,  color: '#cbd5e1', dark: '#475569', scale: 1.18, recipe: '蒼氷の雪原で出現 / No.4×No.9' },
+  kraken:      { no: 16, name: '深海クラーケン',     race: '水系',   hp: 265,  atk: 38,  exp: 92,  baseLv: 9,  color: '#06b6d4', dark: '#155e75', scale: 1.22, recipe: '蒼氷の雪原で出現 / No.8×No.11' },
+  polarbear:   { no: 17, name: 'アイスグリズリー',   race: '獣系',   hp: 310,  atk: 42,  exp: 105, baseLv: 10, color: '#7dd3fc', dark: '#0369a1', scale: 1.24, recipe: '配合：No.10×No.14' },
+  ghost:       { no: 18, name: 'ファントムロード',   race: '謎系',   hp: 290,  atk: 48,  exp: 115, baseLv: 10, color: '#a855f7', dark: '#4c1d95', scale: 1.20, recipe: '配合：No.4×No.13' },
+  tiger:       { no: 19, name: 'ブレイズタイガー',   race: '獣系',   hp: 340,  atk: 54,  exp: 132, baseLv: 11, color: '#f97316', dark: '#9a3412', scale: 1.22, recipe: '紅蓮の黒曜火山で出現 / No.9×No.15' },
+  trex:        { no: 20, name: 'ティラノレックス',   race: '竜系',   hp: 410,  atk: 58,  exp: 150, baseLv: 12, color: '#22c55e', dark: '#14532d', scale: 1.26, recipe: '紅蓮の黒曜火山で出現 / No.10×No.12' },
+  knight:      { no: 21, name: 'フレイムナイト',     race: '鉄系',   hp: 430,  atk: 64,  exp: 168, baseLv: 13, color: '#ef4444', dark: '#7f1d1d', scale: 1.22, recipe: '紅蓮の黒曜火山で出現 / No.12×No.17' },
+  dragon:      { no: 22, name: 'レッドドラゴン',     race: '竜系',   hp: 490,  atk: 72,  exp: 190, baseLv: 14, color: '#dc2626', dark: '#7f1d1d', scale: 1.28, recipe: '紅蓮の黒曜火山で出現 / No.19×No.20' },
+  cerberus:    { no: 23, name: 'ヘルケルベロス',     race: '悪魔系', hp: 540,  atk: 80,  exp: 220, baseLv: 15, color: '#ea580c', dark: '#7c2d12', scale: 1.28, recipe: '配合：No.15×No.19' },
+  phoenix:     { no: 24, name: '不死鳥フェニックス', race: '鳥系',   hp: 580,  atk: 86,  exp: 250, baseLv: 16, color: '#f59e0b', dark: '#92400e', scale: 1.30, recipe: '配合：No.18×No.22' },
+  medusa:      { no: 25, name: 'サンダーメデューサ', race: '謎系',   hp: 640,  atk: 94,  exp: 290, baseLv: 17, color: '#a855f7', dark: '#581c87', scale: 1.26, recipe: '星屑の天空神殿で出現 / No.13×No.18' },
+  unicorn:     { no: 26, name: '聖獣ユニコーン',     race: '獣系',   hp: 700,  atk: 102, exp: 330, baseLv: 18, color: '#f472b6', dark: '#9d174d', scale: 1.28, recipe: '星屑の天空神殿で出現 / No.14×No.21' },
+  vampire:     { no: 27, name: '真祖ヴァンパイア',   race: '悪魔系', hp: 760,  atk: 112, exp: 380, baseLv: 19, color: '#be123c', dark: '#4c0519', scale: 1.28, recipe: '星屑の天空神殿で出現 / No.18×No.23' },
+  devil:       { no: 28, name: 'カオスデビル',       race: '悪魔系', hp: 880,  atk: 126, exp: 450, baseLv: 21, color: '#7e22ce', dark: '#3b0764', scale: 1.34, recipe: '配合：No.23×No.27' },
+  chaosdragon: { no: 29, name: 'カオスドラゴン',     race: '竜系',   hp: 1050, atk: 145, exp: 540, baseLv: 23, color: '#9333ea', dark: '#1e1b4b', scale: 1.38, recipe: '配合：No.22×No.28' },
+  seraph:      { no: 30, name: 'セラフィムスター',   race: '神聖系', hp: 1350, atk: 180, exp: 700, baseLv: 26, color: '#facc15', dark: '#b45309', scale: 1.42, recipe: '配合：No.24×No.29 または No.26×No.29' }
 };
 
 const AREAS = [
@@ -976,8 +1003,8 @@ function initAmbientParticles() {
   ambientParticles = [];
   for (let i = 0; i < 28; i++) {
     ambientParticles.push({
-      x: Math.random() * 600,
-      y: Math.random() * 600,
+      x: Math.random() * viewW,
+      y: Math.random() * viewH,
       r: 1.5 + Math.random() * 2.5,
       vx: (Math.random() - 0.5) * 0.4,
       vy: -0.3 - Math.random() * 0.5,
@@ -1212,11 +1239,123 @@ function resetSaveData() {
 }
 
 // ==========================================
-// TwemojiとCanvasパーツを組み合わせた統一モンスター描画
+// 絵文字不使用・完全ベクターモンスター描画システム（全30種）
 // ==========================================
+function drawCuteEyes(c, y, span, r, irisCol, cheekCol) {
+  c.fillStyle = '#0f172a';
+  c.beginPath();
+  c.arc(-span, y, r, 0, Math.PI * 2);
+  c.arc(span, y, r, 0, Math.PI * 2);
+  c.fill();
+  if (irisCol) {
+    c.fillStyle = irisCol;
+    c.beginPath();
+    c.arc(-span, y + 0.4, r * 0.55, 0, Math.PI * 2);
+    c.arc(span, y + 0.4, r * 0.55, 0, Math.PI * 2);
+    c.fill();
+  }
+  c.fillStyle = '#ffffff';
+  c.beginPath();
+  c.arc(-span - r * 0.28, y - r * 0.3, r * 0.36, 0, Math.PI * 2);
+  c.arc(span - r * 0.28, y - r * 0.3, r * 0.36, 0, Math.PI * 2);
+  c.fill();
+  if (cheekCol) {
+    c.fillStyle = cheekCol;
+    c.beginPath();
+    c.ellipse(-span - 2.6, y + 2.4, 2.1, 1.2, 0, 0, Math.PI * 2);
+    c.ellipse(span + 2.6, y + 2.4, 2.1, 1.2, 0, 0, Math.PI * 2);
+    c.fill();
+  }
+}
+
+function drawFierceEyes(c, y, span, eyeCol, browCol) {
+  c.fillStyle = eyeCol || '#fde047';
+  c.beginPath();
+  c.ellipse(-span, y, 2.3, 1.5, 0.25, 0, Math.PI * 2);
+  c.ellipse(span, y, 2.3, 1.5, -0.25, 0, Math.PI * 2);
+  c.fill();
+  c.fillStyle = '#0f172a';
+  c.beginPath();
+  c.arc(-span, y, 0.9, 0, Math.PI * 2);
+  c.arc(span, y, 0.9, 0, Math.PI * 2);
+  c.fill();
+  c.strokeStyle = browCol || '#0f172a';
+  c.lineWidth = 1.4;
+  c.beginPath();
+  c.moveTo(-span - 2.6, y - 2.3); c.lineTo(-span + 1.8, y - 0.9);
+  c.moveTo(span + 2.6, y - 2.3);  c.lineTo(span - 1.8, y - 0.9);
+  c.stroke();
+}
+
+function drawBatWings(c, cy, span, flap, fillCol, outline) {
+  c.fillStyle = fillCol;
+  c.strokeStyle = outline;
+  c.lineWidth = 1.4;
+  [-1, 1].forEach(dir => {
+    c.beginPath();
+    c.moveTo(dir * 5, cy - 2);
+    c.quadraticCurveTo(dir * (span * 0.55), cy - 15 + flap, dir * span, cy - 8 + flap);
+    c.quadraticCurveTo(dir * (span * 0.72), cy + 1 + flap * 0.5, dir * (span * 0.58), cy + 4);
+    c.quadraticCurveTo(dir * (span * 0.35), cy + 2, dir * 5, cy + 4);
+    c.closePath();
+    c.fill();
+    c.stroke();
+  });
+}
+
+function drawFeatherWings(c, cy, span, flap, colOuter, colInner, outline) {
+  c.strokeStyle = outline;
+  c.lineWidth = 1.3;
+  [-1, 1].forEach(dir => {
+    c.fillStyle = colOuter;
+    c.beginPath();
+    c.moveTo(dir * 4, cy);
+    c.quadraticCurveTo(dir * (span * 0.6), cy - 16 + flap, dir * span, cy - 6 + flap);
+    c.quadraticCurveTo(dir * (span * 0.78), cy + 6 + flap * 0.4, dir * 6, cy + 5);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    c.fillStyle = colInner;
+    c.beginPath();
+    c.moveTo(dir * 5, cy + 1);
+    c.quadraticCurveTo(dir * (span * 0.48), cy - 8 + flap * 0.7, dir * (span * 0.72), cy - 2 + flap * 0.7);
+    c.quadraticCurveTo(dir * (span * 0.45), cy + 4, dir * 6, cy + 4);
+    c.closePath();
+    c.fill();
+  });
+}
+
+function drawCrown(c, x, y, sc, col, outline) {
+  c.save();
+  c.translate(x, y);
+  c.scale(sc, sc);
+  c.fillStyle = col;
+  c.strokeStyle = outline;
+  c.lineWidth = 1.3;
+  c.beginPath();
+  c.moveTo(-7, 2);
+  c.lineTo(-9, -6);
+  c.lineTo(-3, -2);
+  c.lineTo(0, -8);
+  c.lineTo(3, -2);
+  c.lineTo(9, -6);
+  c.lineTo(7, 2);
+  c.closePath();
+  c.fill();
+  c.stroke();
+  c.fillStyle = '#ef4444';
+  c.beginPath();
+  c.arc(0, -2, 1.5, 0, Math.PI * 2);
+  c.fill();
+  c.restore();
+}
+
 function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
   const spec = MONSTER_SPECS[type];
-  const pulse = Math.sin(timer * 4.5) * 2.4;
+  const pulse = Math.sin(timer * 4.5) * 2.1;
+  const flap = Math.sin(timer * 6.5) * 5.0;
+  const sq = Math.sin(timer * 5.2) * 1.4;
+
   c.save();
   c.translate(cx, cy);
   c.scale(sc, sc);
@@ -1224,104 +1363,630 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
   c.lineCap = 'round';
 
   const outline = flashWhite ? '#ffffff' : '#1e293b';
+  const fillMain = (col, dark) => {
+    if (flashWhite) return '#ffffff';
+    const g = c.createRadialGradient(-3, -10 + pulse * 0.4, 2, 0, -4 + pulse * 0.4, 17);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.28, col);
+    g.addColorStop(1, dark);
+    return g;
+  };
+  const bodyGrad = fillMain(spec.color, spec.dark);
+  c.strokeStyle = outline;
+  c.lineWidth = 1.6;
 
-  // 1. 背後オーラ・翼・エフェクト
-  if (spec.race === '神聖系' || spec.no >= 26) {
-    const t = Date.now() * 0.005;
-    c.strokeStyle = 'rgba(250, 204, 21, 0.75)'; c.lineWidth = 2.2;
-    c.beginPath(); c.ellipse(0, -22 + pulse * 0.6, 13, 4, 0, 0, Math.PI * 2); c.stroke();
-  } else if (spec.race === '悪魔系' || spec.race === '混沌系') {
-    const t = Date.now() * 0.005;
-    c.fillStyle = 'rgba(147, 51, 234, 0.35)';
-    c.beginPath(); c.arc(0, -6 + pulse * 0.5, 15 + Math.sin(t * 3) * 2, 0, Math.PI * 2); c.fill();
-  }
-
-  // 2. モンスターベース身体（Canvas幾何立体）
-  c.strokeStyle = outline; c.lineWidth = 1.7;
-  const bgGrad = c.createRadialGradient(-3, -7 + pulse * 0.5, 2, 0, -2 + pulse * 0.5, 17);
-  bgGrad.addColorStop(0, flashWhite ? '#ffffff' : '#ffffff');
-  bgGrad.addColorStop(0.4, flashWhite ? '#ffffff' : spec.color);
-  bgGrad.addColorStop(1, flashWhite ? '#fef08a' : spec.dark);
-  c.fillStyle = bgGrad;
-
-  if (spec.race === '水系') {
-    const sq = Math.sin(timer * 5.2) * 1.5;
-    c.beginPath();
-    c.moveTo(-13 - sq * 0.5, 4);
-    c.bezierCurveTo(-14, -10 + sq, -6, -16 + sq, 0, -16 + sq);
-    c.bezierCurveTo(6, -16 + sq, 14, -10 + sq, 13 + sq * 0.5, 4);
-    c.quadraticCurveTo(0, 7, -13 - sq * 0.5, 4);
-    c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = 'rgba(255,255,255,0.72)';
-    c.beginPath(); c.ellipse(-4.5, -9 + sq * 0.5, 3.2, 1.8, -0.4, 0, Math.PI * 2); c.fill();
-  } else if (spec.race === '竜系') {
-    const flap = Math.sin(timer * 6.5) * 5.5;
-    const fy = -14 + pulse * 0.9;
-    c.fillStyle = flashWhite ? '#ffffff' : spec.dark;
-    c.beginPath(); c.moveTo(-4, fy); c.lineTo(-24, fy - 12 + flap); c.lineTo(-17, fy + 3 + flap * 0.4); c.lineTo(-9, fy + 5); c.closePath(); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(4, fy); c.lineTo(24, fy - 12 + flap); c.lineTo(17, fy + 3 + flap * 0.4); c.lineTo(9, fy + 5); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = bgGrad;
-    c.beginPath(); c.ellipse(0, fy + 3, 11, 11, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-  } else if (spec.race === '鉄系') {
-    roundRectPath(c, -12, -14 + pulse * 0.4, 24, 20, 4); c.fill(); c.stroke();
-    c.fillStyle = '#f59e0b';
-    c.beginPath(); c.arc(0, -4 + pulse * 0.4, 4, 0, Math.PI * 2); c.fill();
-  } else {
-    // 獣・自然・鳥・虫・謎系
-    c.beginPath(); c.arc(0, -6 + pulse * 0.5, 12, 0, Math.PI * 2); c.fill(); c.stroke();
-  }
-
-  // 3. Twemojiパーツ合成描画（絵文字SVG画像を描画）
-  const mainEmojiImg = getTwemojiImage(spec.emoji);
-  if (mainEmojiImg && mainEmojiImg.loaded && !flashWhite) {
-    try {
-      c.drawImage(mainEmojiImg, -14, -20 + pulse * 0.5, 28, 28);
-    } catch (e) {}
-  } else if (!flashWhite) {
-    c.font = '22px sans-serif';
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    c.fillText(spec.emoji, 0, -6 + pulse * 0.5);
-  }
-
-  // 4. 追加装飾パーツ絵文字（王冠・炎・角など）
-  if (spec.part && !flashWhite) {
-    const partImg = getTwemojiImage(spec.part);
-    if (partImg && partImg.loaded) {
-      try {
-        c.drawImage(partImg, 4, -24 + pulse * 0.6, 16, 16);
-      } catch (e) {}
-    } else {
-      c.font = '14px sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText(spec.part, 11, -16 + pulse * 0.6);
+  switch (type) {
+    case 'slime': {
+      const y0 = pulse * 0.4;
+      c.fillStyle = bodyGrad;
+      c.beginPath();
+      c.moveTo(-13 - sq * 0.5, 4);
+      c.bezierCurveTo(-14, -10 + sq + y0, -6, -17 + sq + y0, 0, -17 + sq + y0);
+      c.bezierCurveTo(6, -17 + sq + y0, 14, -10 + sq + y0, 13 + sq * 0.5, 4);
+      c.quadraticCurveTo(0, 7, -13 - sq * 0.5, 4);
+      c.closePath(); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = 'rgba(255,255,255,0.75)';
+        c.beginPath(); c.ellipse(-5, -10 + sq * 0.6 + y0, 3.3, 1.7, -0.45, 0, Math.PI * 2); c.fill();
+        drawCuteEyes(c, -4 + y0 * 0.6, 4.2, 2.0, null, 'rgba(244,114,182,0.55)');
+        c.strokeStyle = '#0f172a'; c.lineWidth = 1.2;
+        c.beginPath(); c.arc(0, -1.5 + y0 * 0.6, 2.2, 0.15, Math.PI - 0.15); c.stroke();
+      }
+      break;
     }
-  }
 
-  // 5. 凶暴なモンスターの目＆牙
-  if (spec.no >= 10 || spec.race === '悪魔系' || spec.race === '竜系') {
-    c.fillStyle = '#dc2626';
-    c.beginPath();
-    c.arc(-4, -5 + pulse * 0.4, 1.6, 0, Math.PI * 2);
-    c.arc(4, -5 + pulse * 0.4, 1.6, 0, Math.PI * 2);
-    c.fill();
+    case 'rabbit': {
+      const y0 = pulse * 0.6;
+      c.fillStyle = flashWhite ? '#ffffff' : '#ffffff';
+      c.beginPath(); c.arc(-9, -1 + y0, 3.4, 0, Math.PI * 2); c.fill(); c.stroke();
+      [-4.5, 4.5].forEach((ex, i) => {
+        c.fillStyle = bodyGrad;
+        c.beginPath(); c.ellipse(ex, -19 + y0, 3.2, 8.2, i === 0 ? -0.18 : 0.18, 0, Math.PI * 2); c.fill(); c.stroke();
+        if (!flashWhite) {
+          c.fillStyle = '#fbcfe8';
+          c.beginPath(); c.ellipse(ex, -18.5 + y0, 1.5, 5.2, i === 0 ? -0.18 : 0.18, 0, Math.PI * 2); c.fill();
+        }
+      });
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(0, -5 + y0, 10.5, 9.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#facc15';
+      c.beginPath(); c.moveTo(-2.3, -12 + y0); c.lineTo(0, -21 + y0); c.lineTo(2.3, -12 + y0); c.closePath(); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawCuteEyes(c, -6 + y0, 3.8, 1.8, '#be185d', 'rgba(244,114,182,0.5)');
+        c.fillStyle = '#fb7185';
+        c.beginPath(); c.arc(0, -3.5 + y0, 1.3, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'goblin': {
+      const y0 = pulse * 0.5;
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.moveTo(-8, -11 + y0); c.lineTo(-16, -15 + y0); c.lineTo(-9, -7 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(8, -11 + y0); c.lineTo(16, -15 + y0); c.lineTo(9, -7 + y0); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#78350f';
+      c.beginPath(); c.roundRect ? c.roundRect(9, -11 + y0, 4, 14, 2) : c.rect(9, -11 + y0, 4, 14); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.arc(0, -6 + y0, 10.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#15803d';
+      c.beginPath(); c.ellipse(0, -15 + y0, 9.5, 4.5, -0.1, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, -7 + y0, 3.8, '#fef08a', '#14532d');
+        c.strokeStyle = '#0f172a'; c.lineWidth = 1.2;
+        c.beginPath(); c.moveTo(-4, -2 + y0); c.quadraticCurveTo(0, 0.5 + y0, 4, -2 + y0); c.stroke();
+      }
+      break;
+    }
+
+    case 'bat': {
+      const y0 = -6 + pulse * 0.8;
+      drawBatWings(c, y0, 21, flap, flashWhite ? '#ffffff' : '#5b21b6', outline);
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.moveTo(-6, y0 - 7); c.lineTo(-8, y0 - 16); c.lineTo(-2, y0 - 10); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(6, y0 - 7); c.lineTo(8, y0 - 16); c.lineTo(2, y0 - 10); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(0, y0, 9, 8.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, y0 - 1.5, 3.2, '#fde047', '#3b0764');
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.moveTo(-3, y0 + 3); c.lineTo(-2, y0 + 6); c.lineTo(-1, y0 + 3); c.fill();
+        c.beginPath(); c.moveTo(1, y0 + 3); c.lineTo(2, y0 + 6); c.lineTo(3, y0 + 3); c.fill();
+      }
+      break;
+    }
+
+    case 'frog': {
+      const y0 = pulse * 0.45;
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(0, -3 + y0, 13, 9.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(-5.5, -12 + y0, 4.2, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(5.5, -12 + y0, 4.2, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#a855f7';
+        c.beginPath(); c.arc(-5, -3 + y0, 2.2, 0, Math.PI * 2); c.arc(5, -2 + y0, 2.0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#fef08a';
+        c.beginPath(); c.arc(-5.5, -12 + y0, 2.5, 0, Math.PI * 2); c.arc(5.5, -12 + y0, 2.5, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#0f172a';
+        c.beginPath(); c.arc(-5.5, -12 + y0, 1.2, 0, Math.PI * 2); c.arc(5.5, -12 + y0, 1.2, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#064e3b'; c.lineWidth = 1.3;
+        c.beginPath(); c.moveTo(-6, -5 + y0); c.quadraticCurveTo(0, -3 + y0, 6, -5 + y0); c.stroke();
+      }
+      break;
+    }
+
+    case 'bee': {
+      const y0 = -6 + pulse * 0.9;
+      const wFlap = Math.sin(timer * 14) * 3.5;
+      c.fillStyle = flashWhite ? '#ffffff' : 'rgba(224, 242, 254, 0.85)';
+      c.beginPath(); c.ellipse(-9, y0 - 8 + wFlap * 0.4, 8, 4.2, -0.45, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(9, y0 - 8 + wFlap * 0.4, 8, 4.2, 0.45, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#334155';
+      c.beginPath(); c.moveTo(-2, y0 + 7); c.lineTo(0, y0 + 13); c.lineTo(2, y0 + 7); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(0, y0, 10, 9.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#1e293b';
+        c.fillRect(-8.5, y0 + 1, 17, 2.4);
+        c.fillRect(-7, y0 + 4.5, 14, 2.0);
+        c.strokeStyle = '#1e293b'; c.lineWidth = 1.3;
+        c.beginPath(); c.moveTo(-3, y0 - 9); c.lineTo(-6, y0 - 15); c.moveTo(3, y0 - 9); c.lineTo(6, y0 - 15); c.stroke();
+        drawFierceEyes(c, y0 - 3, 3.8, '#f43f5e', '#78350f');
+      }
+      break;
+    }
+
+    case 'spider': {
+      const y0 = pulse * 0.5;
+      c.strokeStyle = outline; c.lineWidth = 1.8;
+      [-1, 1].forEach(dir => {
+        for (let i = 0; i < 3; i++) {
+          const ly = -5 + i * 3.5 + y0;
+          const step = Math.sin(timer * 8 + i * 1.4) * 1.6;
+          c.beginPath();
+          c.moveTo(dir * 7, ly);
+          c.lineTo(dir * 15, ly - 5 + step);
+          c.lineTo(dir * 18, ly + 4 + step);
+          c.stroke();
+        }
+      });
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(0, -5 + y0, 10.5, 9.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#c084fc';
+        c.beginPath(); c.moveTo(0, -12 + y0); c.lineTo(3, -8 + y0); c.lineTo(0, -4 + y0); c.lineTo(-3, -8 + y0); c.closePath(); c.fill();
+        c.fillStyle = '#ef4444';
+        [-4, -1.5, 1.5, 4].forEach(ex => {
+          c.beginPath(); c.arc(ex, -1.5 + y0, 1.3, 0, Math.PI * 2); c.fill();
+        });
+      }
+      break;
+    }
+
+    case 'crab': {
+      const y0 = pulse * 0.45;
+      c.strokeStyle = outline; c.lineWidth = 1.7;
+      [-1, 1].forEach(dir => {
+        c.beginPath(); c.moveTo(dir * 9, -2 + y0); c.lineTo(dir * 16, 2 + y0); c.moveTo(dir * 9, 1 + y0); c.lineTo(dir * 15, 6 + y0); c.stroke();
+        c.fillStyle = bodyGrad;
+        c.beginPath(); c.arc(dir * 14, -9 + y0, 5.2, 0, Math.PI * 2); c.fill(); c.stroke();
+        if (!flashWhite) {
+          c.fillStyle = '#0f172a';
+          c.beginPath(); c.moveTo(dir * 14, -9 + y0); c.lineTo(dir * 18, -14 + y0); c.lineTo(dir * 11, -13 + y0); c.closePath(); c.fill();
+        }
+      });
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(0, -3 + y0, 12.5, 9, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#fef08a';
+        c.beginPath(); c.arc(-4.5, -13 + y0, 2.3, 0, Math.PI * 2); c.arc(4.5, -13 + y0, 2.3, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = '#0f172a';
+        c.beginPath(); c.arc(-4.5, -13 + y0, 1.0, 0, Math.PI * 2); c.arc(4.5, -13 + y0, 1.0, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'fox': {
+      const y0 = pulse * 0.5;
+      c.fillStyle = flashWhite ? '#ffffff' : '#fb923c';
+      c.beginPath(); c.ellipse(-11, -3 + y0, 7.5, 4.5, -0.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#fef3c7';
+        c.beginPath(); c.arc(-15, -6 + y0, 3.2, 0, Math.PI * 2); c.fill();
+      }
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.moveTo(-7, -11 + y0); c.lineTo(-10, -21 + y0); c.lineTo(-2, -14 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(7, -11 + y0); c.lineTo(10, -21 + y0); c.lineTo(2, -14 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(0, -6 + y0, 10.5, 9.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#fef08a';
+        c.beginPath(); c.moveTo(0, -16 + y0); c.lineTo(2.8, -11 + y0); c.lineTo(0, -9 + y0); c.lineTo(-2.8, -11 + y0); c.closePath(); c.fill();
+        drawFierceEyes(c, -6 + y0, 3.8, '#fde047', '#9a3412');
+        c.fillStyle = '#0f172a'; c.beginPath(); c.arc(0, -2.5 + y0, 1.4, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'golem': {
+      const y0 = pulse * 0.35;
+      c.fillStyle = flashWhite ? '#ffffff' : '#64748b';
+      roundRectPath(c, -17, -11 + y0, 6.5, 14, 2); c.fill(); c.stroke();
+      roundRectPath(c, 10.5, -11 + y0, 6.5, 14, 2); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      roundRectPath(c, -11.5, -16 + y0, 23, 22, 4); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#4ade80';
+        c.beginPath(); c.ellipse(-6, -14 + y0, 4, 2, -0.2, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#38bdf8';
+        c.beginPath(); c.moveTo(0, -7 + y0); c.lineTo(4, -2 + y0); c.lineTo(0, 3 + y0); c.lineTo(-4, -2 + y0); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#0f172a';
+        c.fillRect(-7, -12 + y0, 14, 3.5);
+        c.fillStyle = '#fde047';
+        c.beginPath(); c.arc(-3.5, -10.3 + y0, 1.3, 0, Math.PI * 2); c.arc(3.5, -10.3 + y0, 1.3, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'kingslime': {
+      const y0 = pulse * 0.4;
+      c.fillStyle = bodyGrad;
+      c.beginPath();
+      c.moveTo(-15 - sq * 0.5, 5);
+      c.bezierCurveTo(-16, -12 + sq + y0, -8, -19 + sq + y0, 0, -19 + sq + y0);
+      c.bezierCurveTo(8, -19 + sq + y0, 16, -12 + sq + y0, 15 + sq * 0.5, 5);
+      c.quadraticCurveTo(0, 8, -15 - sq * 0.5, 5);
+      c.closePath(); c.fill(); c.stroke();
+      drawCrown(c, 0, -21 + sq * 0.7 + y0, 1.0, flashWhite ? '#ffffff' : '#facc15', outline);
+      if (!flashWhite) {
+        c.fillStyle = 'rgba(255,255,255,0.75)';
+        c.beginPath(); c.ellipse(-6, -11 + sq * 0.5 + y0, 3.6, 1.8, -0.45, 0, Math.PI * 2); c.fill();
+        drawCuteEyes(c, -4 + y0 * 0.5, 4.8, 2.2, null, null);
+        c.strokeStyle = '#0f172a'; c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(-5, 0 + y0 * 0.5); c.quadraticCurveTo(0, 2.5 + y0 * 0.5, 5, 0 + y0 * 0.5); c.stroke();
+      }
+      break;
+    }
+
+    case 'orc': {
+      const y0 = pulse * 0.45;
+      c.fillStyle = flashWhite ? '#ffffff' : '#94a3b8';
+      c.beginPath(); c.moveTo(11, -18 + y0); c.lineTo(19, -15 + y0); c.lineTo(14, -4 + y0); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.arc(0, -7 + y0, 12.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#475569';
+      c.beginPath(); c.arc(0, -11 + y0, 11.5, Math.PI, 0); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#fef08a';
+      c.beginPath(); c.moveTo(-9, -14 + y0); c.lineTo(-14, -22 + y0); c.lineTo(-5, -17 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(9, -14 + y0); c.lineTo(14, -22 + y0); c.lineTo(5, -17 + y0); c.closePath(); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, -7.5 + y0, 4.2, '#f97316', '#0f172a');
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.moveTo(-5, -1 + y0); c.lineTo(-3.5, -5 + y0); c.lineTo(-2, -1 + y0); c.fill();
+        c.beginPath(); c.moveTo(2, -1 + y0); c.lineTo(3.5, -5 + y0); c.lineTo(5, -1 + y0); c.fill();
+      }
+      break;
+    }
+
+    case 'scorpion': {
+      const y0 = pulse * 0.5;
+      c.strokeStyle = outline; c.lineWidth = 1.6;
+      c.fillStyle = flashWhite ? '#ffffff' : '#9333ea';
+      c.beginPath(); c.arc(0, -17 + y0, 4.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(4, -22 + y0, 3.8, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#fde047';
+      c.beginPath(); c.moveTo(2, -25 + y0); c.lineTo(-3, -29 + y0); c.lineTo(6, -24 + y0); c.closePath(); c.fill(); c.stroke();
+      [-1, 1].forEach(dir => {
+        c.fillStyle = bodyGrad;
+        c.beginPath(); c.ellipse(dir * 13, -3 + y0, 4.5, 3.2, dir * 0.4, 0, Math.PI * 2); c.fill(); c.stroke();
+      });
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(0, -4 + y0, 11, 8.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, -5 + y0, 3.8, '#facc15', '#3b0764');
+      }
+      break;
+    }
+
+    case 'penguin': {
+      const y0 = pulse * 0.45;
+      c.fillStyle = flashWhite ? '#ffffff' : '#fb923c';
+      c.beginPath(); c.ellipse(-5, 5, 4, 2.2, 0, 0, Math.PI * 2); c.ellipse(5, 5, 4, 2.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(-11, -3 + y0, 3.5, 7, 0.35, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(11, -3 + y0, 3.5, 7, -0.35, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(0, -6 + y0, 10.5, 11.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.ellipse(0, -3.5 + y0, 7.2, 8.5, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#e0f2fe';
+        c.fillRect(-8, -2 + y0, 16, 2.8);
+        drawCuteEyes(c, -9 + y0, 3.6, 1.8, null, 'rgba(244,114,182,0.5)');
+        c.fillStyle = '#f97316';
+        c.beginPath(); c.moveTo(-3, -6.5 + y0); c.lineTo(3, -6.5 + y0); c.lineTo(0, -3.2 + y0); c.closePath(); c.fill();
+      }
+      break;
+    }
+
+    case 'wolf': {
+      const y0 = pulse * 0.5;
+      c.fillStyle = flashWhite ? '#ffffff' : '#bae6fd';
+      c.beginPath(); c.moveTo(-11, 2 + y0); c.lineTo(-18, -6 + y0); c.lineTo(-9, -4 + y0); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.moveTo(-8, -12 + y0); c.lineTo(-10, -23 + y0); c.lineTo(-2, -15 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(8, -12 + y0); c.lineTo(10, -23 + y0); c.lineTo(2, -15 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(0, -6 + y0, 11.5, 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#38bdf8';
+        c.beginPath(); c.moveTo(-7, 1 + y0); c.lineTo(0, 6 + y0); c.lineTo(7, 1 + y0); c.closePath(); c.fill();
+        drawFierceEyes(c, -7 + y0, 4.0, '#38bdf8', '#1e293b');
+        c.fillStyle = '#0f172a'; c.beginPath(); c.arc(0, -3 + y0, 1.6, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'kraken': {
+      const y0 = pulse * 0.6;
+      c.fillStyle = bodyGrad;
+      for (let i = -2; i <= 2; i++) {
+        const wave = Math.sin(timer * 6 + i * 1.1) * 2.2;
+        c.beginPath();
+        c.ellipse(i * 4.5, 3 + y0 * 0.4 + Math.abs(wave) * 0.4, 2.8, 6.2, i * 0.16, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+      }
+      c.beginPath(); c.ellipse(0, -8 + y0, 12.5, 11.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = 'rgba(255,255,255,0.45)';
+        c.beginPath(); c.ellipse(-5, -13 + y0, 3.5, 2, -0.4, 0, Math.PI * 2); c.fill();
+        drawFierceEyes(c, -7 + y0, 4.4, '#fde047', '#083344');
+      }
+      break;
+    }
+
+    case 'polarbear': {
+      const y0 = pulse * 0.45;
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.arc(-9, -15 + y0, 4.2, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(9, -15 + y0, 4.2, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#38bdf8';
+      c.beginPath(); c.moveTo(-13, -6 + y0); c.lineTo(-19, -11 + y0); c.lineTo(-11, -1 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(13, -6 + y0); c.lineTo(19, -11 + y0); c.lineTo(11, -1 + y0); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(0, -6 + y0, 13.5, 12, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#e0f2fe';
+        c.beginPath(); c.ellipse(0, -3 + y0, 5.5, 4.2, 0, 0, Math.PI * 2); c.fill();
+        drawFierceEyes(c, -8.5 + y0, 4.6, '#38bdf8', '#0f172a');
+        c.fillStyle = '#0f172a'; c.beginPath(); c.ellipse(0, -4 + y0, 2.2, 1.5, 0, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'ghost': {
+      const y0 = -4 + pulse * 1.1;
+      const sway = Math.sin(timer * 5) * 2.5;
+      c.fillStyle = bodyGrad;
+      c.beginPath();
+      c.moveTo(-12, 5 + y0 * 0.4);
+      c.quadraticCurveTo(-13, -15 + y0, 0, -20 + y0);
+      c.quadraticCurveTo(13, -15 + y0, 12, 5 + y0 * 0.4);
+      c.lineTo(6 + sway * 0.5, 1 + y0 * 0.4);
+      c.lineTo(0 + sway, 7 + y0 * 0.4);
+      c.lineTo(-6 + sway * 0.5, 1 + y0 * 0.4);
+      c.closePath(); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#1e1b4b';
+        c.beginPath(); c.ellipse(0, -7 + y0, 7.2, 6.2, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#f43f5e';
+        c.beginPath(); c.arc(-2.8, -7 + y0, 1.8, 0, Math.PI * 2); c.arc(2.8, -7 + y0, 1.8, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#e879f9';
+        c.beginPath(); c.arc(13, -12 + Math.cos(timer * 4) * 3, 2.5, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'tiger': {
+      const y0 = pulse * 0.5;
+      c.fillStyle = flashWhite ? '#ffffff' : '#ef4444';
+      c.beginPath(); c.moveTo(-11, 1 + y0); c.quadraticCurveTo(-18, -8 + y0, -13, -13 + y0); c.quadraticCurveTo(-11, -6 + y0, -9, 1 + y0); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.arc(-8.5, -14 + y0, 3.6, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(8.5, -14 + y0, 3.6, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(0, -6 + y0, 12, 10.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.strokeStyle = '#1e293b'; c.lineWidth = 1.6;
+        c.beginPath();
+        c.moveTo(0, -16 + y0); c.lineTo(0, -12 + y0);
+        c.moveTo(-9, -6 + y0); c.lineTo(-6, -5 + y0);
+        c.moveTo(9, -6 + y0); c.lineTo(6, -5 + y0);
+        c.stroke();
+        drawFierceEyes(c, -7 + y0, 4.2, '#fde047', '#0f172a');
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.moveTo(-3.5, -1 + y0); c.lineTo(-2.3, 2 + y0); c.lineTo(-1, -1 + y0); c.fill();
+        c.beginPath(); c.moveTo(1, -1 + y0); c.lineTo(2.3, 2 + y0); c.lineTo(3.5, -1 + y0); c.fill();
+      }
+      break;
+    }
+
+    case 'trex': {
+      const y0 = pulse * 0.45;
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.moveTo(-10, -2 + y0); c.lineTo(-20, -4 + y0); c.lineTo(-11, 4 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(-9, -15 + y0); c.lineTo(-12, -20 + y0); c.lineTo(-4, -17 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(1, -8 + y0, 12.5, 10.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#15803d';
+      roundRectPath(c, -2, -5 + y0, 14, 7.5, 3); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#ffffff';
+        for (let tx = 0; tx <= 8; tx += 4) {
+          c.beginPath(); c.moveTo(tx, -5 + y0); c.lineTo(tx + 1.5, -2 + y0); c.lineTo(tx + 3, -5 + y0); c.fill();
+        }
+        drawFierceEyes(c, -11 + y0, 4.2, '#facc15', '#14532d');
+      }
+      break;
+    }
+
+    case 'knight': {
+      const y0 = pulse * 0.45;
+      c.fillStyle = flashWhite ? '#ffffff' : '#f97316';
+      c.beginPath(); c.moveTo(-3, -18 + y0); c.quadraticCurveTo(0, -30 + y0, 8, -22 + y0); c.quadraticCurveTo(3, -17 + y0, 2, -16 + y0); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#fb923c';
+      c.beginPath(); c.moveTo(13, 3 + y0); c.lineTo(17, -18 + y0); c.lineTo(15, 3 + y0); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      roundRectPath(c, -11, -17 + y0, 22, 22, 5); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#1e293b';
+        c.fillRect(-8, -10 + y0, 16, 4.2);
+        c.fillStyle = '#fde047';
+        c.beginPath(); c.arc(-3.5, -8 + y0, 1.5, 0, Math.PI * 2); c.arc(3.5, -8 + y0, 1.5, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#94a3b8'; c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(-11, -3 + y0); c.lineTo(11, -3 + y0); c.stroke();
+      }
+      break;
+    }
+
+    case 'dragon': {
+      const y0 = -4 + pulse * 0.7;
+      drawBatWings(c, y0 - 2, 23, flap, flashWhite ? '#ffffff' : '#991b1b', outline);
+      c.fillStyle = flashWhite ? '#ffffff' : '#facc15';
+      c.beginPath(); c.moveTo(-5, y0 - 9); c.lineTo(-10, y0 - 20); c.lineTo(-2, y0 - 11); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(5, y0 - 9); c.lineTo(10, y0 - 20); c.lineTo(2, y0 - 11); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(0, y0, 11.5, 10.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#fde047';
+        c.beginPath(); c.ellipse(0, y0 + 4, 6, 4.5, 0, 0, Math.PI * 2); c.fill();
+        drawFierceEyes(c, y0 - 2.5, 4.2, '#fde047', '#450a0a');
+      }
+      break;
+    }
+
+    case 'cerberus': {
+      const y0 = pulse * 0.5;
+      c.fillStyle = flashWhite ? '#ffffff' : '#f97316';
+      c.beginPath(); c.ellipse(0, 0 + y0, 14, 7, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      [[-10, -7, -0.25], [10, -7, 0.25], [0, -11, 0]].forEach(([hx, hy, rot]) => {
+        c.save();
+        c.translate(hx, hy + y0);
+        c.rotate(rot);
+        c.fillStyle = bodyGrad;
+        c.beginPath(); c.moveTo(-5, -6); c.lineTo(-7, -13); c.lineTo(-1, -8); c.closePath(); c.fill(); c.stroke();
+        c.beginPath(); c.moveTo(5, -6); c.lineTo(7, -13); c.lineTo(1, -8); c.closePath(); c.fill(); c.stroke();
+        c.beginPath(); c.ellipse(0, 0, 6.8, 6.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        if (!flashWhite) {
+          drawFierceEyes(c, -1, 2.3, '#ef4444', '#0f172a');
+        }
+        c.restore();
+      });
+      break;
+    }
+
+    case 'phoenix': {
+      const y0 = -6 + pulse * 0.9;
+      drawFeatherWings(c, y0, 24, flap, flashWhite ? '#ffffff' : '#f97316', '#fde047', outline);
+      c.fillStyle = flashWhite ? '#ffffff' : '#ef4444';
+      c.beginPath(); c.moveTo(0, y0 - 9); c.lineTo(-4, y0 - 21); c.lineTo(0, y0 - 15); c.lineTo(4, y0 - 20); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(0, y0, 9.5, 9.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, y0 - 2, 3.6, '#fef08a', '#7c2d12');
+        c.fillStyle = '#fde047';
+        c.beginPath(); c.moveTo(-2.5, y0 + 1); c.lineTo(2.5, y0 + 1); c.lineTo(0, y0 + 4.5); c.closePath(); c.fill();
+      }
+      break;
+    }
+
+    case 'medusa': {
+      const y0 = -4 + pulse * 0.6;
+      [-10, -5, 0, 5, 10].forEach((sx, i) => {
+        const w = Math.sin(timer * 7 + i) * 2.5;
+        c.strokeStyle = outline; c.lineWidth = 2.6;
+        c.beginPath(); c.moveTo(sx * 0.5, y0 - 8); c.quadraticCurveTo(sx + w, y0 - 16, sx * 1.2 + w, y0 - 21); c.stroke();
+        c.strokeStyle = flashWhite ? '#ffffff' : '#a855f7'; c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(sx * 0.5, y0 - 8); c.quadraticCurveTo(sx + w, y0 - 16, sx * 1.2 + w, y0 - 21); c.stroke();
+      });
+      c.fillStyle = bodyGrad; c.strokeStyle = outline; c.lineWidth = 1.6;
+      c.beginPath(); c.ellipse(0, y0, 10.5, 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, y0 - 1, 3.8, '#38bdf8', '#3b0764');
+        c.strokeStyle = '#38bdf8'; c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(-14, y0 - 4); c.lineTo(-10, y0); c.lineTo(-13, y0 + 4); c.stroke();
+      }
+      break;
+    }
+
+    case 'unicorn': {
+      const y0 = pulse * 0.5;
+      c.fillStyle = flashWhite ? '#ffffff' : '#f9a8d4';
+      c.beginPath(); c.ellipse(-9, -9 + y0, 5, 9, 0.35, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(1, -6 + y0, 11, 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#fde047';
+      c.beginPath(); c.moveTo(-2, -14 + y0); c.lineTo(2, -28 + y0); c.lineTo(4, -14 + y0); c.closePath(); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawCuteEyes(c, -7 + y0, 3.6, 1.9, '#db2777', 'rgba(244,114,182,0.5)');
+        c.fillStyle = '#fef08a';
+        c.beginPath(); c.arc(13, -16 + Math.sin(timer * 5) * 2, 1.8, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'vampire': {
+      const y0 = pulse * 0.5;
+      c.fillStyle = flashWhite ? '#ffffff' : '#881337';
+      c.beginPath(); c.moveTo(-14, 5 + y0 * 0.5); c.lineTo(-13, -16 + y0); c.lineTo(0, -10 + y0); c.lineTo(13, -16 + y0); c.lineTo(14, 5 + y0 * 0.5); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#fef2f2';
+      c.beginPath(); c.arc(0, -8 + y0, 8.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#1e293b';
+        c.beginPath(); c.arc(0, -12 + y0, 8.5, Math.PI, 0); c.lineTo(0, -10 + y0); c.closePath(); c.fill();
+        drawFierceEyes(c, -8 + y0, 3.2, '#e11d48', '#0f172a');
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.moveTo(-3, -4 + y0); c.lineTo(-2, -1.5 + y0); c.lineTo(-1, -4 + y0); c.fill();
+        c.beginPath(); c.moveTo(1, -4 + y0); c.lineTo(2, -1.5 + y0); c.lineTo(3, -4 + y0); c.fill();
+      }
+      break;
+    }
+
+    case 'devil': {
+      const y0 = -4 + pulse * 0.6;
+      drawBatWings(c, y0, 22, flap, flashWhite ? '#ffffff' : '#4c1d95', outline);
+      c.fillStyle = flashWhite ? '#ffffff' : '#1e1b4b';
+      c.beginPath(); c.moveTo(-5, y0 - 8); c.quadraticCurveTo(-13, y0 - 16, -9, y0 - 23); c.quadraticCurveTo(-5, y0 - 15, -2, y0 - 10); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(5, y0 - 8); c.quadraticCurveTo(13, y0 - 16, 9, y0 - 23); c.quadraticCurveTo(5, y0 - 15, 2, y0 - 10); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(0, y0, 11.5, 10.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, y0 - 2, 4.0, '#facc15', '#1e1b4b');
+        c.strokeStyle = '#c084fc'; c.lineWidth = 1.4;
+        c.beginPath(); c.arc(0, y0 + 2, 14 + Math.sin(timer * 6) * 1.5, 0, Math.PI * 2); c.stroke();
+      }
+      break;
+    }
+
+    case 'chaosdragon': {
+      const y0 = -5 + pulse * 0.8;
+      if (!flashWhite) {
+        c.strokeStyle = 'rgba(192, 132, 252, 0.7)'; c.lineWidth = 2;
+        c.beginPath(); c.ellipse(0, y0 - 18, 12, 3.8, 0, 0, Math.PI * 2); c.stroke();
+      }
+      drawBatWings(c, y0 - 1, 25, flap, flashWhite ? '#ffffff' : '#312e81', outline);
+      c.fillStyle = flashWhite ? '#ffffff' : '#a855f7';
+      c.beginPath(); c.moveTo(-6, y0 - 9); c.lineTo(-12, y0 - 22); c.lineTo(-2, y0 - 12); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(6, y0 - 9); c.lineTo(12, y0 - 22); c.lineTo(2, y0 - 12); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.ellipse(0, y0, 12.5, 11.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, y0 - 2, 4.4, '#f43f5e', '#0f172a');
+        c.fillStyle = '#38bdf8';
+        c.beginPath(); c.moveTo(0, y0 + 2); c.lineTo(3.5, y0 + 6); c.lineTo(0, y0 + 10); c.lineTo(-3.5, y0 + 6); c.closePath(); c.fill();
+      }
+      break;
+    }
+
+    case 'seraph': {
+      const y0 = -6 + pulse * 0.85;
+      if (!flashWhite) {
+        c.strokeStyle = '#fde047'; c.lineWidth = 2.2;
+        c.beginPath(); c.ellipse(0, y0 - 19, 13, 4.2, 0, 0, Math.PI * 2); c.stroke();
+      }
+      drawFeatherWings(c, y0 - 4, 24, flap * 0.7, flashWhite ? '#ffffff' : '#fef9c3', '#fde047', outline);
+      drawFeatherWings(c, y0 + 3, 18, -flap * 0.5, flashWhite ? '#ffffff' : '#fef08a', '#facc15', outline);
+      c.fillStyle = bodyGrad;
+      c.beginPath();
+      c.moveTo(0, y0 - 13); c.lineTo(10, y0); c.lineTo(0, y0 + 12); c.lineTo(-10, y0);
+      c.closePath(); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.arc(0, y0 - 1, 4.8, 0, Math.PI * 2); c.fill();
+        drawCuteEyes(c, y0 - 1, 2.2, 1.3, '#0284c7', null);
+      }
+      break;
+    }
+
+    default: {
+      c.fillStyle = bodyGrad;
+      c.beginPath(); c.arc(0, -6 + pulse * 0.5, 11, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) drawCuteEyes(c, -6 + pulse * 0.5, 3.8, 1.8, null, null);
+      break;
+    }
   }
   c.restore();
 }
 
 function renderPortraitCanvas(canvasEl, type) {
+  const dpr = getCanvasDpr();
+  const cssSize = 46;
+  const target = Math.round(cssSize * dpr);
+  if (canvasEl.width !== target || canvasEl.height !== target) {
+    canvasEl.width = target;
+    canvasEl.height = target;
+  }
   const c = canvasEl.getContext('2d');
-  c.clearRect(0, 0, canvasEl.width, canvasEl.height);
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.clearRect(0, 0, cssSize, cssSize);
   const spec = MONSTER_SPECS[type];
-  const sc = Math.min(1.15, (1.15 / Math.max(0.95, spec.scale * 0.95)));
-  drawMonsterArt(c, type, canvasEl.width / 2, canvasEl.height * 0.68, sc, 0.6, false);
-}
-
-// ==========================================
-// UI & 施設モーダル制御（ドック連携・全画面収容）
-// ==========================================
-function openPartyModal() {
+  const sc = Math.min(0.95, 0.98 / Math.max(0.92, spec.scale * 0.92));
+  drawMonsterArt(c, type, cssSize / 2, cssSize * 0.74, sc, 0.6, false);
+       }
+ function openPartyModal() {
   activeModal = 'party';
   pendingFacility = null;
   renderPartyModal();
@@ -1449,7 +2114,7 @@ function renderPartyModal() {
       const div = document.createElement('div');
       div.className = 'slot party-slot';
       const pCanvas = document.createElement('canvas');
-      pCanvas.width = 64; pCanvas.height = 64; pCanvas.className = 'portrait-canvas';
+      pCanvas.className = 'portrait-canvas';
       renderPortraitCanvas(pCanvas, m.type);
       div.appendChild(pCanvas);
       const info = document.createElement('div');
@@ -1481,7 +2146,7 @@ function renderMixModal() {
     const isSel = mixSelectedUids.includes(m.uid);
     div.className = 'slot' + (p ? ' party-slot' : '') + (isSel ? ' selected' : '');
     const pCanvas = document.createElement('canvas');
-    pCanvas.width = 64; pCanvas.height = 64; pCanvas.className = 'portrait-canvas';
+    pCanvas.className = 'portrait-canvas';
     renderPortraitCanvas(pCanvas, m.type);
     div.appendChild(pCanvas);
     const info = document.createElement('div');
@@ -1604,7 +2269,7 @@ function renderStorageModal() {
       const div = document.createElement('div');
       div.className = 'slot party-slot';
       const pCanvas = document.createElement('canvas');
-      pCanvas.width = 64; pCanvas.height = 64; pCanvas.className = 'portrait-canvas';
+      pCanvas.className = 'portrait-canvas';
       renderPortraitCanvas(pCanvas, m.type);
       div.appendChild(pCanvas);
       const info = document.createElement('div');
@@ -1640,7 +2305,7 @@ function renderStorageModal() {
       const div = document.createElement('div');
       div.className = 'slot';
       const pCanvas = document.createElement('canvas');
-      pCanvas.width = 64; pCanvas.height = 64; pCanvas.className = 'portrait-canvas';
+      pCanvas.className = 'portrait-canvas';
       renderPortraitCanvas(pCanvas, m.type);
       div.appendChild(pCanvas);
       const info = document.createElement('div');
@@ -1718,7 +2383,7 @@ function renderZukanModal() {
     card.className = 'zukan-card ' + (found ? 'found' : 'unknown');
     if (found) {
       const pCanvas = document.createElement('canvas');
-      pCanvas.width = 64; pCanvas.height = 64; pCanvas.className = 'portrait-canvas';
+      pCanvas.className = 'portrait-canvas';
       renderPortraitCanvas(pCanvas, key);
       card.appendChild(pCanvas);
       const dropRatePct = Math.round(getCoreDropRate(key) * 100);
@@ -1778,7 +2443,7 @@ function renderAllUI() {
         const div = document.createElement('div');
         div.className = 'slot party-slot';
         const pCanvas = document.createElement('canvas');
-        pCanvas.width = 64; pCanvas.height = 64; pCanvas.className = 'portrait-canvas';
+        pCanvas.className = 'portrait-canvas';
         renderPortraitCanvas(pCanvas, m.type);
         div.appendChild(pCanvas);
         const info = document.createElement('div');
@@ -1815,7 +2480,8 @@ let touchZoomStart = 1.0;
 let isPinching = false;
 
 canvas.addEventListener('touchstart', e => {
-  if (e.touches.length === 2) {
+  if (e.touches.length >= 2) {
+    e.preventDefault();
     isPinching = true;
     touchDistanceStart = Math.hypot(
       e.touches[0].clientX - e.touches[1].clientX,
@@ -1825,10 +2491,11 @@ canvas.addEventListener('touchstart', e => {
   } else if (e.touches.length === 1 && !isPinching) {
     handlePointer(e.touches[0].clientX, e.touches[0].clientY);
   }
-}, { passive: true });
+}, { passive: false });
 
 canvas.addEventListener('touchmove', e => {
-  if (e.touches.length === 2 && isPinching && touchDistanceStart > 0) {
+  if (e.touches.length >= 2 && isPinching && touchDistanceStart > 0) {
+    e.preventDefault();
     const dist = Math.hypot(
       e.touches[0].clientX - e.touches[1].clientX,
       e.touches[0].clientY - e.touches[1].clientY
@@ -1836,7 +2503,7 @@ canvas.addEventListener('touchmove', e => {
     const factor = dist / touchDistanceStart;
     camZoom = Math.max(0.65, Math.min(1.85, Math.round(touchZoomStart * factor * 100) / 100));
   }
-}, { passive: true });
+}, { passive: false });
 
 canvas.addEventListener('touchend', e => {
   if (e.touches.length < 2) {
@@ -1854,10 +2521,10 @@ canvas.addEventListener('wheel', e => {
 function handlePointer(clientX, clientY) {
   if (activeModal) return;
   const rect = canvas.getBoundingClientRect();
-  const sx = (clientX - rect.left) * (canvas.width / rect.width);
-  const sy = (clientY - rect.top) * (canvas.height / rect.height);
-  const csx = (sx - canvas.width / 2) / camZoom + canvas.width / 2;
-  const csy = (sy - canvas.height / 2) / camZoom + canvas.height / 2;
+  const sx = (clientX - rect.left) * (viewW / rect.width);
+  const sy = (clientY - rect.top) * (viewH / rect.height);
+  const csx = (sx - viewW / 2) / camZoom + viewW / 2;
+  const csy = (sy - viewH / 2) / camZoom + viewH / 2;
 
   if (currentZone === 'town') {
     const facs = [
@@ -1915,7 +2582,8 @@ function handlePointer(clientX, clientY) {
 canvas.addEventListener('mousedown', e => {
   if (e.button === 0) handlePointer(e.clientX, e.clientY);
 });
- function getDirection8(dx, dy) {
+
+function getDirection8(dx, dy) {
   const angle = Math.atan2((dx + dy) * 0.5, dx - dy) * 180 / Math.PI;
   if (angle >= -22.5 && angle < 22.5) return 6;
   if (angle >= 22.5 && angle < 67.5) return 7;
@@ -2248,10 +2916,10 @@ function update() {
     pt.phase += 0.04;
     pt.x += pt.vx + Math.sin(pt.phase) * 0.25;
     pt.y += (currentZone === 'field' && currentAreaIdx === 0) ? 0.45 : pt.vy;
-    if (pt.y < -10) { pt.y = canvas.height + 10; pt.x = Math.random() * canvas.width; }
-    if (pt.y > canvas.height + 10) { pt.y = -10; pt.x = Math.random() * canvas.width; }
-    if (pt.x < -10) pt.x = canvas.width + 10;
-    if (pt.x > canvas.width + 10) pt.x = -10;
+    if (pt.y < -10) { pt.y = viewH + 10; pt.x = Math.random() * viewW; }
+    if (pt.y > viewH + 10) { pt.y = -10; pt.x = Math.random() * viewW; }
+    if (pt.x < -10) pt.x = viewW + 10;
+    if (pt.x > viewW + 10) pt.x = -10;
   });
 
   if (clickMarker) { clickMarker.alpha -= 0.03; if (clickMarker.alpha <= 0) clickMarker = null; }
@@ -2260,12 +2928,8 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-}
-
-// ==========================================
-// 2.5D立体アイソメトリック建築＆オブジェクト描画
-// ==========================================
-function drawIsoBox(wx, wy, wSize, dSize, hPx, colTop, colLeft, colRight, outlineCol) {
+      }
+ function drawIsoBox(wx, wy, wSize, dSize, hPx, colTop, colLeft, colRight, outlineCol) {
   const hw = wSize / 2, hd = dSize / 2;
   const n = worldToScreen(wx - hw, wy - hd);
   const e = worldToScreen(wx + hw, wy - hd);
@@ -2361,20 +3025,22 @@ function drawDiamondTile(wx, wy, fill, stroke) {
   }
 }
 
-function drawWaterSurfaceAndMoat() {
-  const t = Date.now() * 0.0025;
-  const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+function drawWaterBackground() {
+  const g = ctx.createLinearGradient(0, 0, 0, viewH);
   g.addColorStop(0, '#134e5e');
   g.addColorStop(0.5, '#0e7490');
   g.addColorStop(1, '#155e75');
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, viewW, viewH);
+}
 
+function drawWaterRipples() {
+  const t = Date.now() * 0.0025;
   ctx.strokeStyle = 'rgba(186, 230, 253, 0.28)';
   ctx.lineWidth = 1.6;
-  for (let i = 0; i < 22; i++) {
-    const wx = ((i * 1.9 + Math.sin(t + i) * 0.35) % 26) - 2;
-    const wy = ((i * 2.3 + Math.cos(t * 0.8 + i) * 0.35) % 26) - 2;
+  for (let i = 0; i < 32; i++) {
+    const wx = ((i * 2.1 + Math.sin(t + i) * 0.4) % 34) - 6;
+    const wy = ((i * 2.5 + Math.cos(t * 0.8 + i) * 0.4) % 34) - 6;
     const sp = worldToScreen(wx, wy);
     ctx.beginPath();
     ctx.moveTo(sp.x - 12, sp.y);
@@ -2544,22 +3210,24 @@ function drawFacilityIconBadge(x, y, kind) {
 
 function drawLabelPill(x, y, text, bgColor) {
   ctx.save();
-  ctx.font = '900 10.5px sans-serif';
+  ctx.font = '900 10.5px "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif';
+  const rx = Math.round(x);
+  const ry = Math.round(y);
   const padX = 8;
-  const w = ctx.measureText(text).width + padX * 2;
+  const w = Math.ceil(ctx.measureText(text).width) + padX * 2;
   const h = 20;
 
   ctx.fillStyle = bgColor || 'rgba(15, 23, 42, 0.88)';
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
   ctx.lineWidth = 1.2;
-  roundRectPath(ctx, x - w / 2, y - h / 2, w, h, 10);
+  roundRectPath(ctx, rx - w / 2, ry - h / 2, w, h, 10);
   ctx.fill();
   ctx.stroke();
 
   ctx.fillStyle = '#ffffff';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, x, y + 0.5);
+  ctx.fillText(text, rx, ry + 0.5);
   ctx.restore();
 }
 
@@ -2814,8 +3482,9 @@ function drawLamp(l) {
   glow.addColorStop(0, 'rgba(254, 240, 138, 0.95)'); glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
   ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y - 31, 22, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(p.x, p.y - 31, 4.5, 0, Math.PI * 2); ctx.fill();
- }
- function drawCore(c) {
+}
+
+function drawCore(c) {
   const p = worldToScreen(c.x, c.y);
   const fy = p.y - 10 + Math.sin(c.phase) * 4;
   ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 6, 9, 4.5, 0, 0, Math.PI * 2); ctx.fill();
@@ -2921,9 +3590,10 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj) {
 
   if (isWild && mObj) {
     const barW = 32;
-    const barY = p.y - 36 * sc;
-    ctx.fillStyle = 'rgba(15,23,42,0.8)'; ctx.fillRect(p.x - barW / 2, barY, barW, 4.5);
-    ctx.fillStyle = '#4ade80'; ctx.fillRect(p.x - barW / 2, barY, barW * Math.max(0, mObj.hp / mObj.maxHp), 4.5);
+    const barY = Math.round(p.y - 34 * sc);
+    const barX = Math.round(p.x - barW / 2);
+    ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(barX, barY, barW, 4.5);
+    ctx.fillStyle = '#4ade80'; ctx.fillRect(barX, barY, barW * Math.max(0, mObj.hp / mObj.maxHp), 4.5);
     if (targetMonster === mObj) {
       ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 17 * sc, 8.5 * sc, 0, 0, Math.PI * 2); ctx.stroke();
@@ -2932,9 +3602,17 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj) {
 }
 
 function drawMinimap() {
+  const dpr = getCanvasDpr();
+  const w = 72, h = 72;
+  const target = Math.round(w * dpr);
+  if (miniCanvas.width !== target || miniCanvas.height !== target) {
+    miniCanvas.width = target;
+    miniCanvas.height = target;
+  }
+  mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
   const isTown = currentZone === 'town';
   const ms = getMapSize();
-  const w = miniCanvas.width, h = miniCanvas.height;
   mCtx.clearRect(0, 0, w, h);
 
   mCtx.fillStyle = isTown ? '#155e75' : '#0f172a';
@@ -2953,51 +3631,57 @@ function drawMinimap() {
       mCtx.fillStyle = col;
       mCtx.beginPath(); mCtx.arc(ox + wx * scale, oy + wy * scale, r, 0, Math.PI * 2); mCtx.fill();
     };
-    drawDot(townGate.x, townGate.y, '#10b981', 3.5);
-    drawDot(townMixLab.x, townMixLab.y, '#c084fc', 3.5);
-    drawDot(townStorage.x, townStorage.y, '#38bdf8', 3.5);
-    drawDot(townFountain.x, townFountain.y, '#60a5fa', 3.0);
+    drawDot(townGate.x, townGate.y, '#10b981', 3.0);
+    drawDot(townMixLab.x, townMixLab.y, '#c084fc', 3.0);
+    drawDot(townStorage.x, townStorage.y, '#38bdf8', 3.0);
+    drawDot(townFountain.x, townFountain.y, '#60a5fa', 2.6);
   } else {
     const area = AREAS[currentAreaIdx];
     mCtx.fillStyle = area.tileB;
     mCtx.fillRect(ox, oy, ms.w * scale, ms.h * scale);
 
     mCtx.fillStyle = '#38bdf8';
-    mCtx.beginPath(); mCtx.arc(ox + fieldReturnGate.x * scale, oy + fieldReturnGate.y * scale, 3.2, 0, Math.PI * 2); mCtx.fill();
+    mCtx.beginPath(); mCtx.arc(ox + fieldReturnGate.x * scale, oy + fieldReturnGate.y * scale, 2.8, 0, Math.PI * 2); mCtx.fill();
 
     mCtx.fillStyle = '#f87171';
-    wildMonsters.forEach(m => { mCtx.fillRect(ox + m.x * scale - 1.5, oy + m.y * scale - 1.5, 3, 3); });
+    wildMonsters.forEach(m => { mCtx.fillRect(ox + m.x * scale - 1.4, oy + m.y * scale - 1.4, 2.8, 2.8); });
     mCtx.fillStyle = '#facc15';
-    droppedCores.forEach(c => { mCtx.fillRect(ox + c.x * scale - 1.5, oy + c.y * scale - 1.5, 3, 3); });
+    droppedCores.forEach(c => { mCtx.fillRect(ox + c.x * scale - 1.4, oy + c.y * scale - 1.4, 2.8, 2.8); });
   }
 
-  const pulse = 2.6 + Math.sin(Date.now() * 0.01) * 0.9;
+  const pulse = 2.3 + Math.sin(Date.now() * 0.01) * 0.8;
   mCtx.fillStyle = '#ffffff';
-  mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse + 1, 0, Math.PI * 2); mCtx.fill();
+  mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse + 0.9, 0, Math.PI * 2); mCtx.fill();
   mCtx.fillStyle = '#22c55e';
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
 }
 
 function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.clearRect(0, 0, viewW, viewH);
+
   const isTown = currentZone === 'town';
   const area = AREAS[currentAreaIdx] || AREAS[0];
 
-  ctx.save();
-  ctx.translate(canvas.width / 2, canvas.height / 2);
-  ctx.scale(camZoom, camZoom);
-  ctx.translate(-canvas.width / 2, -canvas.height / 2);
-
   if (isTown) {
-    drawWaterSurfaceAndMoat();
+    drawWaterBackground();
   } else {
-    const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, viewH);
     bgGrad.addColorStop(0, area.skyTop);
     bgGrad.addColorStop(1, area.skyBot);
     ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, viewW, viewH);
   }
 
+  ctx.save();
+  ctx.translate(viewW / 2, viewH / 2);
+  ctx.scale(camZoom, camZoom);
+  ctx.translate(-viewW / 2, -viewH / 2);
+
+  if (isTown) {
+    drawWaterRipples();
+  }
   drawMapBase();
   if (isTown) drawCityWalls();
 
@@ -3052,22 +3736,27 @@ function draw() {
     ctx.beginPath(); ctx.arc(sp.x, sp.y - 14, pr.size * 1.8, 0, Math.PI * 2); ctx.fill();
   });
 
+  effects.forEach(ef => {
+    const ep = worldToScreen(ef.x, ef.y);
+    const tx = Math.round(ep.x);
+    const ty = Math.round(ep.y - 32 - (45 - ef.life) * 0.4);
+    ctx.font = '900 13px "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#0f172a';
+    ctx.strokeText(ef.text, tx, ty);
+    ctx.fillStyle = ef.color;
+    ctx.fillText(ef.text, tx, ty);
+  });
+
+  ctx.restore();
+
   ambientParticles.forEach(pt => {
     ctx.globalAlpha = 0.42 + Math.sin(pt.phase) * 0.2;
     ctx.fillStyle = isTown ? '#fef08a' : (currentAreaIdx === 0 ? '#fbcfe8' : (currentAreaIdx === 1 ? '#5eead4' : (currentAreaIdx === 2 ? '#bae6fd' : (currentAreaIdx === 3 ? '#fb923c' : '#e9d5ff'))));
     ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
   });
   ctx.globalAlpha = 1;
-
-  effects.forEach(ef => {
-    const ep = worldToScreen(ef.x, ef.y);
-    ctx.font = '900 13px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#0f172a'; ctx.fillText(ef.text, ep.x + 1, ep.y - 32 - (45 - ef.life) * 0.4 + 1);
-    ctx.fillStyle = ef.color; ctx.fillText(ef.text, ep.x, ep.y - 32 - (45 - ef.life) * 0.4);
-  });
-
-  ctx.restore();
 
   drawMinimap();
 }
@@ -3078,7 +3767,7 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
-resizeGameCanvas();
+syncViewportLayout();
 loadGame();
 enterTown(false);
 initTwemoji();
