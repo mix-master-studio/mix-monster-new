@@ -31,7 +31,7 @@
     width: 100%;
     max-width: 540px;
     background: #ffffff;
-    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
+    box-shadow: 0 10px 34px rgba(15, 23, 42, 0.16);
     overflow: hidden;
     border-radius: 0 0 18px 18px;
   }
@@ -40,32 +40,187 @@
     width: 100%;
     background: #164e63;
     touch-action: none;
+    overflow: hidden;
   }
   #gameCanvas { display: block; width: 100%; height: auto; cursor: pointer; }
-  .area-badge {
-    position: absolute; top: 8px; left: 8px;
-    background: rgba(15, 23, 42, 0.80); color: #fde047;
-    padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 900;
-    pointer-events: none; border: 1.5px solid rgba(253, 224, 71, 0.45);
+
+  .atmosphere-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    transition: background 0.6s ease, opacity 0.6s ease;
   }
+  .atmosphere-overlay.atmo-town {
+    background: radial-gradient(circle at 50% 18%, rgba(254, 249, 195, 0.16) 0%, transparent 55%),
+                radial-gradient(ellipse at center, transparent 62%, rgba(15, 23, 42, 0.28) 100%);
+    animation: atmoPulse 5s ease-in-out infinite alternate;
+  }
+  .atmosphere-overlay.atmo-area0 {
+    background: linear-gradient(125deg, rgba(254, 240, 138, 0.18) 0%, transparent 45%, rgba(16, 185, 129, 0.08) 100%);
+    animation: atmoPulse 4.5s ease-in-out infinite alternate;
+  }
+  .atmosphere-overlay.atmo-area1 {
+    background: radial-gradient(circle at 50% 30%, rgba(45, 212, 191, 0.15) 0%, rgba(15, 23, 42, 0.36) 95%);
+    animation: atmoPulse 3.8s ease-in-out infinite alternate;
+  }
+  .atmosphere-overlay.atmo-area2 {
+    background: radial-gradient(circle at 50% 70%, rgba(249, 115, 22, 0.22) 0%, rgba(127, 29, 29, 0.28) 65%, rgba(15, 23, 42, 0.42) 100%);
+    animation: heatShimmer 2.4s ease-in-out infinite alternate;
+  }
+  @keyframes atmoPulse {
+    0%   { opacity: 0.72; }
+    100% { opacity: 1; }
+  }
+  @keyframes heatShimmer {
+    0%   { opacity: 0.78; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.015); }
+  }
+
+  .area-badge {
+    position: absolute; top: 10px; left: 10px; z-index: 5;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 41, 59, 0.85));
+    color: #fde047;
+    padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 900;
+    pointer-events: none; border: 1.5px solid rgba(253, 224, 71, 0.55);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .zone-tag {
+    font-size: 9px; padding: 1px 6px; border-radius: 999px; font-weight: 900;
+    background: #059669; color: #ffffff; letter-spacing: 0.4px;
+  }
+  .zone-tag.battle { background: #dc2626; }
+
+  .minimap-wrap {
+    position: absolute; top: 10px; right: 10px; z-index: 6;
+    background: rgba(15, 23, 42, 0.82);
+    border: 2px solid rgba(253, 224, 71, 0.55);
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+  }
+  #minimapCanvas {
+    display: block;
+    width: 78px;
+    height: 78px;
+    border-radius: 8px;
+  }
+  .minimap-label {
+    font-size: 8.5px; font-weight: 900; color: #cbd5e1; text-align: center;
+    margin-top: 2px; letter-spacing: 0.6px;
+  }
+
   .field-controls {
-    position: absolute; top: 8px; right: 8px;
-    display: flex; gap: 5px;
+    position: absolute; top: 110px; right: 10px; z-index: 6;
+    display: flex; flex-direction: column; gap: 5px;
   }
   .mini-pill-btn {
-    border: 1.5px solid rgba(255,255,255,0.45);
+    border: 1.5px solid rgba(255,255,255,0.55);
     border-radius: 999px;
-    padding: 5px 10px;
+    padding: 6px 11px;
     font-size: 10.5px;
     font-weight: 900;
     cursor: pointer;
     color: #fff;
-    background: rgba(15, 23, 42, 0.86);
+    background: rgba(15, 23, 42, 0.88);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.14s ease, filter 0.14s ease;
   }
+  .mini-pill-btn:active { transform: scale(0.94); }
   .mini-pill-btn.active {
     background: linear-gradient(135deg, #f59e0b, #d97706);
     border-color: #fde68a;
+    animation: btnGlowPulse 1.6s ease-in-out infinite alternate;
   }
+  @keyframes btnGlowPulse {
+    0%   { box-shadow: 0 0 6px rgba(245, 158, 11, 0.55); }
+    100% { box-shadow: 0 0 16px rgba(250, 204, 21, 0.95); }
+  }
+
+  .zone-banner-overlay {
+    position: absolute;
+    top: 52px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 8;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.88) 18%, rgba(15,23,42,0.88) 82%, rgba(15,23,42,0) 100%);
+    color: #fef08a;
+    padding: 7px 34px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    border-top: 1px solid rgba(250, 204, 21, 0.5);
+    border-bottom: 1px solid rgba(250, 204, 21, 0.5);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    opacity: 0;
+  }
+  .zone-banner-overlay.show {
+    animation: bannerSlideFade 2.6s ease forwards;
+  }
+  @keyframes bannerSlideFade {
+    0%   { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+    15%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    80%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -6px) scale(0.98); }
+  }
+
+  .toast-overlay {
+    position: absolute;
+    top: 96px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 9;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.95), rgba(245, 158, 11, 0.95));
+    color: #1e293b;
+    padding: 5px 16px;
+    border-radius: 999px;
+    border: 2px solid #ffffff;
+    font-size: 11.5px;
+    font-weight: 900;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.55);
+    opacity: 0;
+  }
+  .toast-overlay.show {
+    animation: toastPop 2.2s ease forwards;
+  }
+  @keyframes toastPop {
+    0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
+    16%  { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+    24%  { transform: translate(-50%, 0) scale(1); }
+    82%  { opacity: 1; transform: translate(-50%, -4px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -14px) scale(0.95); }
+  }
+
+  .interact-prompt {
+    position: absolute;
+    bottom: 12px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 7;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 2px solid #fde68a;
+    background: linear-gradient(135deg, #059669, #047857);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    animation: promptFloat 1.3s ease-in-out infinite alternate;
+    white-space: nowrap;
+  }
+  .interact-prompt.mix { background: linear-gradient(135deg, #d97706, #b45309); }
+  .interact-prompt.storage { background: linear-gradient(135deg, #0284c7, #0369a1); }
+  @keyframes promptFloat {
+    0%   { transform: translate(-50%, 0) scale(1); }
+    100% { transform: translate(-50%, -4px) scale(1.03); }
+  }
+
   .player-hud {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 8px 12px;
@@ -94,7 +249,9 @@
     padding: 8px 4px; border: 1.5px solid #cbd5e1; border-bottom: 3px solid #94a3b8;
     border-radius: 10px; background: #ffffff; color: #475569;
     font-size: 11.5px; font-weight: 900; cursor: pointer;
+    transition: transform 0.12s ease;
   }
+  .tab-btn:active { transform: translateY(1px); }
   .tab-btn.active {
     background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
     color: #ffffff; border-color: #7dd3fc; border-bottom-color: #0369a1;
@@ -112,14 +269,20 @@
   }
   .slot {
     background: #fff; border: 2px solid #cbd5e1; border-radius: 12px;
-    padding: 6px 4px; text-align: center; cursor: pointer; transition: 0.14s;
+    padding: 6px 4px; text-align: center; cursor: pointer; transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
     display: flex; flex-direction: column; align-items: center; gap: 2px;
   }
+  .slot:active { transform: scale(0.97); }
   .slot.party-slot { border-color: #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); }
   .slot.selected {
     border-color: #f59e0b !important;
     background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
     box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+    animation: slotSelectPulse 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes slotSelectPulse {
+    0%   { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35); }
+    100% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.65); }
   }
   .slot.empty { cursor: default; opacity: 0.72; justify-content: center; min-height: 94px; }
   .portrait-canvas { width: 46px; height: 46px; display: block; margin: 0 auto; }
@@ -133,7 +296,10 @@
     padding: 10px 8px; border: none; border-radius: 11px;
     font-size: 12px; font-weight: 900; cursor: pointer; color: #fff;
     border-bottom: 3px solid rgba(0,0,0,0.25);
+    transition: transform 0.12s ease, filter 0.12s ease;
   }
+  .btn:hover:not(:disabled) { filter: brightness(1.06); }
+  .btn:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 1px; }
   .btn-gate { background: linear-gradient(135deg, #10b981, #059669); }
   .btn-mix { background: linear-gradient(135deg, #f59e0b, #d97706); }
   .btn-swap { background: linear-gradient(135deg, #38bdf8, #0284c7); }
@@ -159,13 +325,19 @@
     padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.64);
     display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 999;
+    backdrop-filter: blur(3px);
   }
   .modal-card {
     width: 100%; max-width: 470px; max-height: 88vh; overflow-y: auto;
     background: #ffffff; border-radius: 18px; border: 2px solid #bae6fd;
     padding: 14px; box-shadow: 0 20px 48px rgba(15, 23, 42, 0.35);
+    animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes modalPopIn {
+    0%   { opacity: 0; transform: scale(0.92) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
   }
   .modal-head {
     display: flex; justify-content: space-between; align-items: center;
@@ -181,6 +353,13 @@
     padding: 8px 10px; margin-bottom: 10px; font-size: 11.5px; font-weight: 800;
     color: #92400e; text-align: center;
   }
+  .mix-success-shimmer {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #dcfce7 0%, #fef9c3 100%) !important;
+    border-color: #22c55e !important;
+    color: #166534 !important;
+  }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -189,10 +368,25 @@
 <div class="game-wrapper">
   <div class="canvas-box">
     <canvas id="gameCanvas" width="540" height="660"></canvas>
-    <div class="area-badge" id="areaBanner">🏰 水都エルディア</div>
+    <div class="atmosphere-overlay atmo-town" id="atmoOverlay"></div>
+
+    <div class="area-badge" id="areaBannerWrap">
+      <span class="zone-tag" id="zoneTag">SAFE</span>
+      <span id="areaBanner">🏰 水都エルディア</span>
+    </div>
+
+    <div class="minimap-wrap">
+      <canvas id="minimapCanvas" width="84" height="84"></canvas>
+      <div class="minimap-label" id="minimapLabel">MAP</div>
+    </div>
+
     <div class="field-controls">
       <button class="mini-pill-btn hidden" id="autoHuntBtn">🔄 オート: OFF</button>
     </div>
+
+    <div class="zone-banner-overlay" id="zoneBannerOverlay"></div>
+    <div class="toast-overlay" id="toastOverlay"></div>
+    <button class="interact-prompt hidden" id="interactPrompt" onclick="triggerPromptAction()"></button>
   </div>
 
   <div class="player-hud">
@@ -266,7 +460,6 @@
   </div>
 </div>
 
-<!-- 🧪 ミックス研究所モーダル -->
 <div id="mixModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
@@ -275,14 +468,13 @@
     </div>
     <p style="font-size:11px; color:#475569; margin:0 0 8px;">連れ歩き・預かり所の中から2体を選んで配合します！（レベルも引き継いで強化！）</p>
     <div class="mix-preview" id="mixPreview">2体選ぶと配合結果の予測が表示されます</div>
-    <div id="mixResultBanner" class="mix-preview hidden" style="background:#dcfce7; border-color:#22c55e; color:#166534;"></div>
+    <div id="mixResultBanner" class="mix-preview mix-success-shimmer hidden"></div>
     <div class="panel-title"><span>モンスター一覧（2体選択）</span><span id="mixSelectHint" style="color:#d97706;">0 / 2 選択</span></div>
     <div class="box-grid" id="mixMonsterGrid" style="max-height:240px;"></div>
     <button class="btn btn-mix" id="modalMixExecBtn" style="width:100%;" disabled onclick="executeMixInModal()">✨ 配合を実行する！</button>
   </div>
 </div>
 
-<!-- 📦 モンスター預かり所モーダル -->
 <div id="storageModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
@@ -297,7 +489,6 @@
   </div>
 </div>
 
-<!-- ⛩️ 都市の門（エリア移動）モーダル -->
 <div id="gateModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
@@ -312,8 +503,10 @@
 <script>
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
-const TILE_W = 52, TILE_H = 32;
-const SAVE_KEY = 'eldia_qv_save_v1';
+const miniCanvas = document.getElementById('minimapCanvas');
+const mCtx = miniCanvas.getContext('2d');
+const TILE_W = 54, TILE_H = 32;
+const SAVE_KEY = 'eldia_qv_save_v2';
 
 let twemojiReady = false;
 function initTwemoji() {
@@ -375,9 +568,9 @@ const MONSTER_SPECS = {
 };
 
 const AREAS = [
-  { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1, skyTop: '#0f291e', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'slime', 'goblin', 'bat'] },
-  { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 3, skyTop: '#0b252c', skyBot: '#134e4a', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['goblin', 'bat', 'golem', 'golem', 'kingslime'] },
-  { id: 2, name: '🔥 紅蓮の黒曜火山',       reqLv: 6, skyTop: '#2b0909', skyBot: '#5c1916', tileA: '#57363b', tileB: '#43282d', roadA: '#9a3412', roadB: '#7c2d12', pool: ['golem', 'dragon', 'dragon', 'cerberus', 'chaosdragon'] }
+  { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1, skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'slime', 'goblin', 'bat'] },
+  { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 3, skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['goblin', 'bat', 'golem', 'golem', 'kingslime'] },
+  { id: 2, name: '🔥 紅蓮の黒曜火山',       reqLv: 6, skyTop: '#230707', skyBot: '#5c1916', tileA: '#57363b', tileB: '#43282d', roadA: '#9a3412', roadB: '#7c2d12', pool: ['golem', 'dragon', 'dragon', 'cerberus', 'chaosdragon'] }
 ];
 
 const MIX_TABLE = {
@@ -407,45 +600,36 @@ function getMixResult(typeA, typeB) {
   return 'golem';
 }
 
-// ==========================================
-// 水都エルディア（お堀＆橋付き長方形都市）＆長方形狩場
-// ==========================================
-const TOWN_MAP = { w: 14, h: 20 }; // 0とw-1, 0とh-1周辺はお堀＋橋
+const TOWN_MAP = { w: 14, h: 20 };
 const FIELD_MAP = { w: 12, h: 20 };
 
-// 都市内の水路（お堀の内側の青い水路ブロック）
 function isTownCanalTile(wx, wy) {
   if (wx === 3 && wy >= 3 && wy <= 5) return true;
   if (wx === 9 && wy >= 12 && wy <= 15) return true;
   if (wy === 14 && wx >= 3 && wx <= 4) return true;
   return false;
 }
-
 function isTownBridgeTile(wx, wy) {
-  // 北東の橋（都市の門へ続くメイン橋）と東の小橋
-  if (wy === 0 && (wx === 5 || wx === 6 || wx === 10 || wx === 11)) return true;
-  return false;
+  return wy === 0 && (wx === 5 || wx === 6 || wx === 10 || wx === 11);
 }
-
 function isTownLandTile(wx, wy) {
   if (isTownBridgeTile(wx, wy)) return true;
   return wx >= 1 && wx <= 12 && wy >= 1 && wy <= 18;
 }
 
-const townFountain = { x: 6.5, y: 9.8, r: 1.35 };
-const townGate     = { x: 5.5, y: 0.5, tx: 5.5, ty: 1.3, label: '⛩️ 都市の門' };
-const townMixLab   = { x: 4.0, y: 6.4, tx: 4.9, ty: 7.4, label: '🧪 ミックス研究所' };
-const townStorage  = { x: 9.2, y: 6.4, tx: 8.3, ty: 7.4, label: '📦 預かり所' };
+const townFountain = { x: 6.5, y: 9.8, r: 1.4 };
+const townGate     = { x: 5.5, y: 0.5, tx: 5.5, ty: 1.35, label: '⛩️ 都市の門' };
+const townMixLab   = { x: 3.9, y: 6.4, tx: 4.9, ty: 7.4,  label: '🧪 ミックス研究所' };
+const townStorage  = { x: 9.2, y: 6.4, tx: 8.2, ty: 7.4,  label: '📦 預かり所' };
 
-// 街並み用の装飾民家・商店
 const townHouses = [
-  { x: 2.2, y: 2.3, roof: '#b45309', wall: '#fef3c7' },
-  { x: 8.4, y: 2.6, roof: '#991b1b', wall: '#fde68a' },
-  { x: 11.4, y: 3.4, roof: '#b45309', wall: '#fef3c7' },
-  { x: 2.2, y: 11.2, roof: '#0f766e', wall: '#fef3c7' },
-  { x: 11.2, y: 10.6, roof: '#b45309', wall: '#fde68a' },
-  { x: 5.8, y: 16.2, roof: '#991b1b', wall: '#fef3c7' },
-  { x: 11.0, y: 16.4, roof: '#b45309', wall: '#fde68a' }
+  { x: 2.3,  y: 2.3,  kind: 'house', roof: '#b45309', wall: '#fef3c7', chimney: true },
+  { x: 8.3,  y: 2.4,  kind: 'house', roof: '#991b1b', wall: '#fde68a', chimney: true },
+  { x: 11.4, y: 3.4,  kind: 'house', roof: '#b45309', wall: '#fef3c7', chimney: false },
+  { x: 2.2,  y: 11.2, kind: 'stall', roof: '#0284c7', wall: '#fef3c7', chimney: false },
+  { x: 11.2, y: 10.6, kind: 'house', roof: '#0f766e', wall: '#fde68a', chimney: true },
+  { x: 5.2,  y: 16.2, kind: 'house', roof: '#991b1b', wall: '#fef3c7', chimney: true },
+  { x: 10.8, y: 16.4, kind: 'stall', roof: '#d97706', wall: '#fde68a', chimney: false }
 ];
 const townTrees = [
   { x: 1.8, y: 6.5 }, { x: 1.8, y: 8.6 }, { x: 11.6, y: 7.5 },
@@ -455,24 +639,23 @@ const townLamps = [
   { x: 4.7, y: 11.8 }, { x: 8.3, y: 11.8 }, { x: 4.7, y: 4.4 }, { x: 7.8, y: 4.4 }
 ];
 
-// 狩場エリアの施設・地形データ
-const fieldReturnGate = { x: 6.0, y: 18.6, tx: 6.0, ty: 17.5, label: '⛩️ 都市へ戻る門' };
+const fieldReturnGate = { x: 6.0, y: 18.6, tx: 6.0, ty: 17.5, label: '⛩️ 水都へ戻る門' };
 const FIELD_FEATURES = {
-  0: { // エメラルド草原
+  0: {
     ponds: [{ x: 3.2, y: 8.5, rx: 1.35, ry: 1.1 }, { x: 9.2, y: 12.2, rx: 1.2, ry: 0.95 }],
     rocks: [{ x: 2.2, y: 3.5 }, { x: 9.8, y: 4.8 }, { x: 8.2, y: 7.4 }],
     trees: [{ x: 1.4, y: 1.5 }, { x: 10.4, y: 1.6 }, { x: 1.4, y: 12.5 }, { x: 10.4, y: 15.8 }, { x: 1.6, y: 17.8 }],
     flowers: [{ x: 5.2, y: 5.5 }, { x: 7.4, y: 9.8 }, { x: 4.5, y: 14.2 }, { x: 8.5, y: 16.0 }],
     pillars: []
   },
-  1: { // 翡翠の古代遺跡
+  1: {
     ponds: [{ x: 8.8, y: 9.0, rx: 1.4, ry: 1.1 }],
     rocks: [{ x: 3.0, y: 4.0 }, { x: 8.8, y: 14.2 }],
     trees: [{ x: 1.5, y: 1.6 }, { x: 10.4, y: 2.0 }, { x: 1.5, y: 16.8 }, { x: 10.5, y: 16.8 }],
     flowers: [],
     pillars: [{ x: 3.5, y: 7.5, glow: true }, { x: 8.2, y: 5.5, glow: true }, { x: 3.6, y: 13.0, glow: false }, { x: 8.4, y: 13.0, glow: false }]
   },
-  2: { // 紅蓮の黒曜火山
+  2: {
     ponds: [{ x: 3.4, y: 6.8, rx: 1.45, ry: 1.15 }, { x: 8.8, y: 11.2, rx: 1.4, ry: 1.1 }],
     rocks: [{ x: 2.5, y: 12.6 }, { x: 8.8, y: 4.5 }, { x: 5.5, y: 3.5 }],
     trees: [{ x: 1.5, y: 2.0 }, { x: 10.3, y: 2.0 }, { x: 1.5, y: 17.5 }, { x: 10.4, y: 17.5 }],
@@ -514,6 +697,7 @@ let mixSelectedUids = [];
 let droppedCores = [];
 let projectiles = [];
 let effects = [];
+let ambientParticles = [];
 let wildMonsters = [];
 let killCount = 0, mixCount = 0;
 let currentZone = 'town';
@@ -523,6 +707,43 @@ let currentSubTab = 'main';
 let activeModal = null;
 let pendingFacility = null;
 let insideTriggerId = null;
+let nearbyPromptId = null;
+
+function initAmbientParticles() {
+  ambientParticles = [];
+  for (let i = 0; i < 24; i++) {
+    ambientParticles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 1.5 + Math.random() * 2.5,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: -0.3 - Math.random() * 0.5,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+}
+initAmbientParticles();
+
+function showZoneBanner(text) {
+  const el = document.getElementById('zoneBannerOverlay');
+  el.textContent = text;
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
+}
+
+function showOverlayToast(text) {
+  const el = document.getElementById('toastOverlay');
+  el.textContent = text;
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
+}
+
+function updateAtmosphereOverlay() {
+  const el = document.getElementById('atmoOverlay');
+  el.className = 'atmosphere-overlay ' + (currentZone === 'town' ? 'atmo-town' : ('atmo-area' + currentAreaIdx));
+}
 
 function getMapSize() {
   return currentZone === 'town' ? TOWN_MAP : FIELD_MAP;
@@ -542,10 +763,10 @@ function isBlocked(nx, ny) {
     const tx = Math.floor(nx), ty = Math.floor(ny);
     if (isTownCanalTile(tx, ty)) return true;
     if (Math.hypot(nx - townFountain.x, ny - townFountain.y) < townFountain.r) return true;
-    if (Math.hypot(nx - townMixLab.x, ny - townMixLab.y) < 0.9) return true;
-    if (Math.hypot(nx - townStorage.x, ny - townStorage.y) < 0.9) return true;
+    if (Math.hypot(nx - townMixLab.x, ny - townMixLab.y) < 0.92) return true;
+    if (Math.hypot(nx - townStorage.x, ny - townStorage.y) < 0.92) return true;
     for (let h of townHouses) {
-      if (Math.hypot(nx - h.x, ny - h.y) < 0.85) return true;
+      if (Math.hypot(nx - h.x, ny - h.y) < 0.88) return true;
     }
     return false;
   } else {
@@ -601,7 +822,9 @@ function enterTown(fromField = false) {
   resetPathHistory();
   snapCameraToPlayer();
   updateZoneUI();
+  updateAtmosphereOverlay();
   renderAllUI();
+  showZoneBanner('🏰 水都エルディア（安全地帯）');
   setLog(fromField ? '🏰 水都エルディアに帰還しました！HPが全回復した！' : '🏰 水都エルディアへようこそ！橋の先の「⛩️ 都市の門」から冒険へ出発しよう！');
 }
 
@@ -623,8 +846,10 @@ function enterField(areaIdx) {
   wildMonsters = [];
   for (let i = 0; i < 7; i++) spawnMonster();
   updateZoneUI();
+  updateAtmosphereOverlay();
   saveGame();
   renderAllUI();
+  showZoneBanner(`${AREAS[areaIdx].name}（推奨Lv.${AREAS[areaIdx].reqLv}+）`);
   setLog(`🚪 都市の門をくぐり、${AREAS[areaIdx].name} へ出発した！`);
 }
 
@@ -637,6 +862,10 @@ function returnToTown() {
 function updateZoneUI() {
   const isTown = currentZone === 'town';
   document.getElementById('areaBanner').textContent = isTown ? '🏰 水都エルディア' : AREAS[currentAreaIdx].name;
+  const tag = document.getElementById('zoneTag');
+  tag.textContent = isTown ? 'SAFE' : 'BATTLE';
+  tag.classList.toggle('battle', !isTown);
+  document.getElementById('minimapLabel').textContent = isTown ? 'ELDIA' : `AREA ${currentAreaIdx + 1}`;
   const autoBtn = document.getElementById('autoHuntBtn');
   autoBtn.classList.toggle('hidden', isTown);
   autoBtn.textContent = autoHunt ? '🔄 オート: ON' : '🔄 オート: OFF';
@@ -688,9 +917,7 @@ function resetSaveData() {
   location.reload();
 }
 
-// ==========================================
 // 統一ベクター描画（全スマホ・PCで同一デザイン）
-// ==========================================
 function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
   const spec = MONSTER_SPECS[type];
   const pulse = Math.sin(timer * 4.5) * 2.2;
@@ -900,11 +1127,7 @@ function renderPortraitCanvas(canvasEl, type) {
   const sc = Math.min(1.15, (1.15 / Math.max(0.95, spec.scale * 0.95)));
   drawMonsterArt(c, type, canvasEl.width / 2, canvasEl.height * 0.68, sc, 0.6, false);
 }
-
-// ==========================================
-// UI & 施設モーダル制御
-// ==========================================
-function switchSubTab(tab) {
+ function switchSubTab(tab) {
   currentSubTab = tab;
   ['main', 'zukan', 'data'].forEach(t => {
     document.getElementById('tabBtn_' + t).classList.toggle('active', t === tab);
@@ -928,6 +1151,16 @@ function walkToFacility(which) {
   player.targetX = mapObj.tx;
   player.targetY = mapObj.ty;
   setLog(`${mapObj.label} へ歩いています…`);
+}
+
+function triggerPromptAction() {
+  if (currentZone === 'town') {
+    if (nearbyPromptId === 'gate' || nearbyPromptId === 'mix' || nearbyPromptId === 'storage') {
+      openFacilityModal(nearbyPromptId);
+    }
+  } else if (nearbyPromptId === 'returnGate') {
+    returnToTown();
+  }
 }
 
 function openFacilityModal(which) {
@@ -1031,6 +1264,7 @@ function executeMixInModal() {
   banner.classList.remove('hidden');
   banner.textContent = `🎉 配合大成功！『${resName} (Lv.${newLv})』が誕生しました！`;
   effects.push({ x: player.x, y: player.y, text: `✨配合成功！${resName}`, color: '#fde047', life: 60 });
+  showOverlayToast(`✨ 配合大成功！${resName} Lv.${newLv}`);
   setLog(`🧪 ミックス研究所で『${resName} (Lv.${newLv})』を配合した！`);
   saveGame();
   renderMixModal();
@@ -1227,9 +1461,6 @@ document.getElementById('autoHuntBtn').addEventListener('click', () => {
   setLog(autoHunt ? '🔄 オート狩りをONにしました！' : '⏸️ オート狩りをOFFにしました。');
 });
 
-// ==========================================
-// フィールド操作＆戦闘
-// ==========================================
 let targetMonster = null;
 let clickMarker = null;
 const keys = {};
@@ -1244,13 +1475,13 @@ function handlePointer(clientX, clientY) {
 
   if (currentZone === 'town') {
     const facs = [
-      { id: 'gate', obj: townGate, r: 44 },
-      { id: 'mix', obj: townMixLab, r: 44 },
-      { id: 'storage', obj: townStorage, r: 44 }
+      { id: 'gate', obj: townGate, r: 46 },
+      { id: 'mix', obj: townMixLab, r: 46 },
+      { id: 'storage', obj: townStorage, r: 46 }
     ];
     for (let f of facs) {
       const fp = worldToScreen(f.obj.x, f.obj.y);
-      if (Math.hypot(sx - fp.x, sy - (fp.y - 16)) < f.r) {
+      if (Math.hypot(sx - fp.x, sy - (fp.y - 24)) < f.r) {
         walkToFacility(f.id);
         clickMarker = { x: f.obj.tx, y: f.obj.ty, alpha: 1.0 };
         return;
@@ -1258,7 +1489,7 @@ function handlePointer(clientX, clientY) {
     }
   } else {
     const rp = worldToScreen(fieldReturnGate.x, fieldReturnGate.y);
-    if (Math.hypot(sx - rp.x, sy - (rp.y - 14)) < 44) {
+    if (Math.hypot(sx - rp.x, sy - (rp.y - 20)) < 46) {
       pendingFacility = 'returnGate';
       player.targetX = fieldReturnGate.tx;
       player.targetY = fieldReturnGate.ty;
@@ -1323,6 +1554,7 @@ function awardExp(expAmount) {
     player.atk += 4;
     player.nextExp = Math.floor(player.nextExp * 1.32);
     effects.push({ x: player.x, y: player.y, text: `🆙 魔法使い Lv.${player.lv}!`, color: '#fde047', life: 55 });
+    showOverlayToast(`🆙 レベルアップ！ 魔法使い Lv.${player.lv}`);
   }
   party.forEach(mate => {
     mate.exp += expAmount;
@@ -1383,6 +1615,31 @@ function tryMovePlayer(dx, dy, step) {
   const px2 = player.x + (dy / len) * step * 0.85, py2 = player.y + (-dx / len) * step * 0.85;
   if (!isBlocked(px2, py2)) { player.x = px2; player.y = py2; return true; }
   return false;
+}
+
+function updateInteractPrompt() {
+  const btn = document.getElementById('interactPrompt');
+  let nextId = null, label = '', cls = '';
+  if (currentZone === 'town' && !activeModal) {
+    if (Math.hypot(player.x - townGate.tx, player.y - townGate.ty) <= 1.7) {
+      nextId = 'gate'; label = '⛩️ 都市の門から出発する'; cls = '';
+    } else if (Math.hypot(player.x - townMixLab.tx, player.y - townMixLab.ty) <= 1.6) {
+      nextId = 'mix'; label = '🧪 ミックス研究所に入る'; cls = 'mix';
+    } else if (Math.hypot(player.x - townStorage.tx, player.y - townStorage.ty) <= 1.6) {
+      nextId = 'storage'; label = '📦 預かり所を開く'; cls = 'storage';
+    }
+  } else if (currentZone === 'field' && !activeModal) {
+    if (Math.hypot(player.x - fieldReturnGate.tx, player.y - fieldReturnGate.ty) <= 1.8) {
+      nextId = 'returnGate'; label = '⛩️ 水都エルディアへ戻る'; cls = '';
+    }
+  }
+  nearbyPromptId = nextId;
+  if (nextId) {
+    btn.className = 'interact-prompt ' + cls;
+    if (btn.textContent !== label) btn.textContent = label;
+  } else {
+    btn.className = 'interact-prompt hidden';
+  }
 }
 
 function update() {
@@ -1560,6 +1817,7 @@ function update() {
           party.push(createHench(c.type));
           registerDiscovered(c.type);
           effects.push({ x: player.x, y: player.y, text: `GET! ${spec.name}`, color: '#68d391', life: 45 });
+          showOverlayToast(`✨ 仲間に加入！${spec.name}`);
           setLog(`✨『${spec.name}』を連れ歩きに加えた！`);
           droppedCores.splice(i, 1);
           saveGame(); renderAllUI();
@@ -1567,6 +1825,7 @@ function update() {
           box.push(createHench(c.type));
           registerDiscovered(c.type);
           effects.push({ x: player.x, y: player.y, text: `📦BOX! ${spec.name}`, color: '#38bdf8', life: 45 });
+          showOverlayToast(`📦 ボックスへ収納！${spec.name}`);
           setLog(`📦『${spec.name}』を水都の預かりボックスに送った！`);
           droppedCores.splice(i, 1);
           saveGame(); renderAllUI();
@@ -1600,16 +1859,102 @@ function update() {
     });
   }
 
+  ambientParticles.forEach(pt => {
+    pt.phase += 0.04;
+    pt.x += pt.vx + Math.sin(pt.phase) * 0.25;
+    pt.y += (currentZone === 'field' && currentAreaIdx === 0) ? 0.45 : pt.vy;
+    if (pt.y < -10) { pt.y = canvas.height + 10; pt.x = Math.random() * canvas.width; }
+    if (pt.y > canvas.height + 10) { pt.y = -10; pt.x = Math.random() * canvas.width; }
+    if (pt.x < -10) pt.x = canvas.width + 10;
+    if (pt.x > canvas.width + 10) pt.x = -10;
+  });
+
   if (clickMarker) { clickMarker.alpha -= 0.03; if (clickMarker.alpha <= 0) clickMarker = null; }
   for (let i = effects.length - 1; i >= 0; i--) {
     effects[i].life--;
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
+  updateInteractPrompt();
+       }
+ function drawIsoBox(wx, wy, wSize, dSize, hPx, colTop, colLeft, colRight, outlineCol) {
+  const hw = wSize / 2, hd = dSize / 2;
+  const n = worldToScreen(wx - hw, wy - hd);
+  const e = worldToScreen(wx + hw, wy - hd);
+  const s = worldToScreen(wx + hw, wy + hd);
+  const w = worldToScreen(wx - hw, wy + hd);
+
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = outlineCol || '#1e293b';
+  ctx.lineWidth = 1.4;
+
+  ctx.fillStyle = colLeft;
+  ctx.beginPath();
+  ctx.moveTo(w.x, w.y); ctx.lineTo(s.x, s.y);
+  ctx.lineTo(s.x, s.y - hPx); ctx.lineTo(w.x, w.y - hPx);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = colRight;
+  ctx.beginPath();
+  ctx.moveTo(s.x, s.y); ctx.lineTo(e.x, e.y);
+  ctx.lineTo(e.x, e.y - hPx); ctx.lineTo(s.x, s.y - hPx);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = colTop;
+  ctx.beginPath();
+  ctx.moveTo(n.x, n.y - hPx); ctx.lineTo(e.x, e.y - hPx);
+  ctx.lineTo(s.x, s.y - hPx); ctx.lineTo(w.x, w.y - hPx);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  return { n, e, s, w };
 }
 
-// ==========================================
-// 都市・狩場デザイン描画
-// ==========================================
+function drawIsoPitchedRoof(wx, wy, wSize, dSize, baseH, ridgeH, colSlopeL, colSlopeR, colGable, outlineCol) {
+  const hw = wSize / 2, hd = dSize / 2;
+  const n = worldToScreen(wx - hw, wy - hd);
+  const e = worldToScreen(wx + hw, wy - hd);
+  const s = worldToScreen(wx + hw, wy + hd);
+  const w = worldToScreen(wx - hw, wy + hd);
+
+  const r1 = { x: (n.x + w.x) / 2, y: (n.y + w.y) / 2 - baseH - ridgeH };
+  const r2 = { x: (e.x + s.x) / 2, y: (e.y + s.y) / 2 - baseH - ridgeH };
+
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = outlineCol || '#1e293b';
+  ctx.lineWidth = 1.5;
+
+  ctx.fillStyle = colSlopeR;
+  ctx.beginPath();
+  ctx.moveTo(n.x, n.y - baseH); ctx.lineTo(e.x, e.y - baseH);
+  ctx.lineTo(r2.x, r2.y); ctx.lineTo(r1.x, r1.y);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = colGable;
+  ctx.beginPath();
+  ctx.moveTo(s.x, s.y - baseH); ctx.lineTo(e.x, e.y - baseH);
+  ctx.lineTo(r2.x, r2.y);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = colSlopeL;
+  ctx.beginPath();
+  ctx.moveTo(w.x, w.y - baseH); ctx.lineTo(s.x, s.y - baseH);
+  ctx.lineTo(r2.x, r2.y); ctx.lineTo(r1.x, r1.y);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(0,0,0,0.18)';
+  ctx.lineWidth = 1;
+  for (let k = 1; k <= 2; k++) {
+    const t = k / 3;
+    const mx1 = w.x + (s.x - w.x) * t, my1 = (w.y - baseH) + ((s.y - baseH) - (w.y - baseH)) * t;
+    const mx2 = r1.x + (r2.x - r1.x) * t, my2 = r1.y + (r2.y - r1.y) * t;
+    ctx.beginPath(); ctx.moveTo(mx1, my1); ctx.lineTo(mx2, my2); ctx.stroke();
+  }
+  ctx.restore();
+  return { r1, r2, s, w, e, n };
+}
+
 function drawDiamondTile(wx, wy, fill, stroke) {
   const p = worldToScreen(wx, wy);
   ctx.beginPath();
@@ -1630,22 +1975,21 @@ function drawDiamondTile(wx, wy, fill, stroke) {
 function drawWaterSurfaceAndMoat() {
   const t = Date.now() * 0.0025;
   const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  g.addColorStop(0, '#164e63');
+  g.addColorStop(0, '#134e5e');
   g.addColorStop(0.5, '#0e7490');
   g.addColorStop(1, '#155e75');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // 水面のきらめき波紋
-  ctx.strokeStyle = 'rgba(186, 230, 253, 0.25)';
-  ctx.lineWidth = 1.5;
-  for (let i = 0; i < 14; i++) {
-    const wx = (i * 1.7 + Math.sin(t + i) * 0.3) % 16 - 1;
-    const wy = (i * 2.1 + Math.cos(t * 0.8 + i) * 0.3) % 22 - 1;
+  ctx.strokeStyle = 'rgba(186, 230, 253, 0.28)';
+  ctx.lineWidth = 1.6;
+  for (let i = 0; i < 18; i++) {
+    const wx = ((i * 1.9 + Math.sin(t + i) * 0.35) % 18) - 2;
+    const wy = ((i * 2.3 + Math.cos(t * 0.8 + i) * 0.35) % 24) - 2;
     const sp = worldToScreen(wx, wy);
     ctx.beginPath();
-    ctx.moveTo(sp.x - 10, sp.y);
-    ctx.lineTo(sp.x + 10, sp.y);
+    ctx.moveTo(sp.x - 11, sp.y);
+    ctx.lineTo(sp.x + 11, sp.y);
     ctx.stroke();
   }
 }
@@ -1657,36 +2001,38 @@ function drawMapBase() {
   const t = Date.now() * 0.003;
 
   if (isTown) {
-    // 島の下部石崖（1..13 x 1..19）
     const pL = worldToScreen(1, 19), pB = worldToScreen(13, 19), pR = worldToScreen(13, 1);
     ctx.fillStyle = '#927954';
-    ctx.beginPath(); ctx.moveTo(pL.x, pL.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pB.x, pB.y + 18); ctx.lineTo(pL.x, pL.y + 18); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(pL.x, pL.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pB.x, pB.y + 20); ctx.lineTo(pL.x, pL.y + 20); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#6f5a3d';
-    ctx.beginPath(); ctx.moveTo(pB.x, pB.y); ctx.lineTo(pR.x, pR.y); ctx.lineTo(pR.x, pR.y + 18); ctx.lineTo(pB.x, pB.y + 18); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(pB.x, pB.y); ctx.lineTo(pR.x, pR.y); ctx.lineTo(pR.x, pR.y + 20); ctx.lineTo(pB.x, pB.y + 20); ctx.closePath(); ctx.fill();
 
     for (let wx = 0; wx < ms.w; wx++) {
       for (let wy = 0; wy < ms.h; wy++) {
         if (!isTownLandTile(wx, wy)) continue;
 
         if (isTownBridgeTile(wx, wy)) {
-          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#e6d3a7' : '#d5be8a', 'rgba(120, 88, 42, 0.35)');
+          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#e6d3a7' : '#d5be8a', 'rgba(120, 88, 42, 0.38)');
+          const bp = worldToScreen(wx + 0.5, wy + 0.5);
+          ctx.fillStyle = 'rgba(0,0,0,0.12)';
+          ctx.fillRect(bp.x - 10, bp.y + 12, 20, 4);
           continue;
         }
 
         if (isTownCanalTile(wx, wy)) {
           const wave = Math.sin(t + wx + wy) * 8;
-          drawDiamondTile(wx, wy, `rgb(${24 + wave}, ${135 + wave}, ${175 + wave})`, 'rgba(186,230,253,0.45)');
+          drawDiamondTile(wx, wy, `rgb(${22 + wave}, ${135 + wave}, ${180 + wave})`, 'rgba(186,230,253,0.5)');
           continue;
         }
 
         const isMainRoad = (wx >= 5 && wx <= 7 && wy >= 1 && wy <= 16) || (wy >= 7 && wy <= 11 && wx >= 2 && wx <= 11);
         const isBorderWalk = (wx === 1 || wx === 12 || wy === 1 || wy === 18);
         if (isMainRoad) {
-          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#efe2be' : '#dfcca0', 'rgba(146, 118, 66, 0.16)');
+          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#f3e7c9' : '#e4d2a8', 'rgba(146, 118, 66, 0.16)');
         } else if (isBorderWalk) {
-          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#d8c394' : '#cbb27e', 'rgba(120, 92, 48, 0.22)');
+          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#d8c394' : '#cbb27e', 'rgba(120, 92, 48, 0.24)');
         } else {
-          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#e6d5ab' : '#dcc696', 'rgba(146, 118, 66, 0.12)');
+          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#e8d7ae' : '#dcc696', 'rgba(146, 118, 66, 0.12)');
         }
       }
     }
@@ -1695,13 +2041,13 @@ function drawMapBase() {
     const bottom = worldToScreen(ms.w, ms.h);
     const left = worldToScreen(0, ms.h);
     ctx.fillStyle = currentAreaIdx === 2 ? '#3f1d24' : '#2d3748';
-    ctx.beginPath(); ctx.moveTo(left.x, left.y); ctx.lineTo(bottom.x, bottom.y); ctx.lineTo(bottom.x, bottom.y + 18); ctx.lineTo(left.x, left.y + 18); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(left.x, left.y); ctx.lineTo(bottom.x, bottom.y); ctx.lineTo(bottom.x, bottom.y + 20); ctx.lineTo(left.x, left.y + 20); ctx.closePath(); ctx.fill();
     ctx.fillStyle = currentAreaIdx === 2 ? '#230d12' : '#1a202c';
-    ctx.beginPath(); ctx.moveTo(bottom.x, bottom.y); ctx.lineTo(right.x, right.y); ctx.lineTo(right.x, right.y + 18); ctx.lineTo(bottom.x, bottom.y + 18); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(bottom.x, bottom.y); ctx.lineTo(right.x, right.y); ctx.lineTo(right.x, right.y + 20); ctx.lineTo(bottom.x, bottom.y + 20); ctx.closePath(); ctx.fill();
 
     for (let wx = 0; wx < ms.w; wx++) {
       for (let wy = 0; wy < ms.h; wy++) {
-        const isTrail = (Math.abs(wx - 5.5) <= 0.8 && wy >= 4 && wy <= 18) || (currentAreaIdx === 1 && (wx + wy) % 5 === 0);
+        const isTrail = (Math.abs(wx - 5.5) <= 0.85 && wy >= 3 && wy <= 18) || (currentAreaIdx === 1 && (wx + wy) % 5 === 0);
         const col = isTrail
           ? ((wx + wy) % 2 === 0 ? area.roadA : area.roadB)
           : ((wx + wy) % 2 === 0 ? area.tileA : area.tileB);
@@ -1709,30 +2055,36 @@ function drawMapBase() {
       }
     }
 
-    // 狩場の池・溶岩・花畑
     const feat = FIELD_FEATURES[currentAreaIdx];
     feat.ponds.forEach(pd => {
       const sp = worldToScreen(pd.x, pd.y);
-      const rxPx = pd.rx * TILE_W * 0.52, ryPx = pd.ry * TILE_H * 0.56;
+      const rxPx = pd.rx * TILE_W * 0.54, ryPx = pd.ry * TILE_H * 0.58;
       if (currentAreaIdx === 2) {
+        const pulse = Math.sin(t * 2 + pd.x) * 3;
         const lg = ctx.createRadialGradient(sp.x, sp.y + 10, 4, sp.x, sp.y + 10, rxPx);
         lg.addColorStop(0, '#fef08a');
         lg.addColorStop(0.45, '#f97316');
         lg.addColorStop(1, '#991b1b');
-        ctx.fillStyle = '#451a03'; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 5, ryPx + 4, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = lg; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx, ryPx, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3b0712'; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 6, ryPx + 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = lg; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + pulse * 0.4, ryPx + pulse * 0.2, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef9c3';
+        ctx.beginPath(); ctx.arc(sp.x - 10 + Math.sin(t + pd.x) * 5, sp.y + 10, 2.5, 0, Math.PI * 2); ctx.fill();
       } else {
         const pg = ctx.createRadialGradient(sp.x, sp.y + 10, 4, sp.x, sp.y + 10, rxPx);
-        pg.addColorStop(0, currentAreaIdx === 1 ? '#5eead4' : '#7dd3fc');
+        pg.addColorStop(0, currentAreaIdx === 1 ? '#5eead4' : '#bae6fd');
         pg.addColorStop(1, currentAreaIdx === 1 ? '#0f766e' : '#0284c7');
-        ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 4, ryPx + 3, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 5, ryPx + 4, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx, ryPx, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx * 0.5 + Math.sin(t * 1.5) * 4, ryPx * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
       }
     });
 
     feat.flowers.forEach(fl => {
       const sp = worldToScreen(fl.x, fl.y);
-      [[-8, 6, '#f43f5e'], [4, 12, '#facc15'], [10, 4, '#ffffff'], [-2, 16, '#fb923c']].forEach(([ox, oy, col]) => {
+      [[-9, 6, '#f43f5e'], [5, 13, '#facc15'], [11, 5, '#ffffff'], [-3, 17, '#fb923c'], [-12, 13, '#f472b6']].forEach(([ox, oy, col]) => {
+        ctx.fillStyle = '#15803d';
+        ctx.beginPath(); ctx.arc(sp.x + ox, sp.y + oy + 2, 2.6, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = col;
         ctx.beginPath(); ctx.arc(sp.x + ox, sp.y + oy, 3, 0, Math.PI * 2); ctx.fill();
       });
@@ -1744,22 +2096,18 @@ function drawCityWallSegment(wx1, wy1, wx2, wy2) {
   const p1 = worldToScreen(wx1, wy1), p2 = worldToScreen(wx2, wy2);
   ctx.save();
   ctx.fillStyle = '#c8b07d';
-  ctx.strokeStyle = '#6b5635';
+  ctx.strokeStyle = '#5c492c';
   ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.moveTo(p1.x, p1.y);
-  ctx.lineTo(p2.x, p2.y);
-  ctx.lineTo(p2.x, p2.y - 12);
-  ctx.lineTo(p1.x, p1.y - 12);
-  ctx.closePath();
-  ctx.fill(); ctx.stroke();
+  ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+  ctx.lineTo(p2.x, p2.y - 13); ctx.lineTo(p1.x, p1.y - 13);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#e6d3a7';
-  ctx.beginPath(); ctx.arc(p1.x, p1.y - 12, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(p1.x, p1.y - 13, 3.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.restore();
 }
 
 function drawCityWalls() {
-  // 島の周りを囲む城壁（橋の場所 wx:5..7, 10..12 on wy=1 は開口）
   for (let wx = 1; wx < 13; wx++) {
     if (!(wx >= 5 && wx <= 6) && !(wx >= 10 && wx <= 11)) {
       drawCityWallSegment(wx, 1, wx + 1, 1);
@@ -1773,33 +2121,226 @@ function drawCityWalls() {
 }
 
 function drawTownHouse(h) {
+  const t = Date.now() * 0.004;
   const p = worldToScreen(h.x, h.y);
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 28, 14, 0, 0, Math.PI * 2); ctx.fill();
+
+  if (h.kind === 'stall') {
+    drawIsoBox(h.x, h.y, 1.0, 0.85, 14, '#d97706', '#92400e', '#78350f', '#451a03');
+    drawIsoPitchedRoof(h.x, h.y, 1.15, 0.95, 22, 10, h.roof, '#1e293b', '#fef3c7', '#1e293b');
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(p.x - 4, p.y - 14, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(p.x + 3, p.y - 13, 3, 0, Math.PI * 2); ctx.fill();
+    return;
+  }
+
+  const box = drawIsoBox(h.x, h.y, 1.15, 1.0, 22, '#e2e8f0', h.wall, '#e5cf99', '#334155');
+  const doorBase = { x: (box.w.x + box.s.x) / 2, y: (box.w.y + box.s.y) / 2 };
+  ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.2;
+  ctx.fillRect(doorBase.x - 4, doorBase.y - 12, 8, 12);
+  ctx.strokeRect(doorBase.x - 4, doorBase.y - 12, 8, 12);
+
+  const winBase = { x: (box.s.x + box.e.x) / 2, y: (box.s.y + box.e.y) / 2 };
+  ctx.fillStyle = '#fde047';
+  ctx.fillRect(winBase.x - 4, winBase.y - 15, 7, 7);
+  ctx.strokeRect(winBase.x - 4, winBase.y - 15, 7, 7);
+
+  const roof = drawIsoPitchedRoof(h.x, h.y, 1.32, 1.16, 22, 16, h.roof, '#64748b', h.wall, '#1e293b');
+
+  if (h.chimney) {
+    const cx = roof.r1.x + 8, cy = roof.r1.y + 2;
+    ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.2;
+    ctx.fillRect(cx - 3, cy - 10, 6, 12); ctx.strokeRect(cx - 3, cy - 10, 6, 12);
+    for (let s = 0; s < 3; s++) {
+      const lift = ((t * 6 + s * 6) % 18);
+      ctx.fillStyle = `rgba(255, 255, 255, ${0.55 - lift / 36})`;
+      ctx.beginPath(); ctx.arc(cx + Math.sin(t + s) * 3, cy - 13 - lift, 2.5 + lift * 0.14, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+}
+
+function drawMixBuilding() {
+  const p = worldToScreen(townMixLab.x, townMixLab.y);
+  const matP = worldToScreen(townMixLab.tx, townMixLab.ty);
+  const t = Date.now() * 0.005;
+
   ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 22, 10, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = h.wall; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4;
-  roundRectPath(ctx, p.x - 16, p.y - 16, 32, 22, 3); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#78350f'; ctx.fillRect(p.x - 4, p.y - 6, 8, 12);
-  ctx.fillStyle = h.roof;
-  ctx.beginPath(); ctx.moveTo(p.x - 20, p.y - 15); ctx.lineTo(p.x, p.y - 31); ctx.lineTo(p.x + 20, p.y - 15); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(192, 132, 252, 0.9)'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 20, 11, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(250, 204, 21, 0.8)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 13 + Math.sin(t * 2) * 2, 7 + Math.sin(t * 2), 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 34, 17, 0, 0, Math.PI * 2); ctx.fill();
+
+  const box = drawIsoBox(townMixLab.x, townMixLab.y, 1.35, 1.2, 28, '#ddd6fe', '#fef3c7', '#e5cf99', '#1e1b4b');
+  const doorBase = { x: (box.w.x + box.s.x) / 2, y: (box.w.y + box.s.y) / 2 };
+  ctx.fillStyle = '#7e22ce'; ctx.strokeStyle = '#1e1b4b'; ctx.lineWidth = 1.4;
+  roundRectPath(ctx, doorBase.x - 6, doorBase.y - 16, 12, 16, 4); ctx.fill(); ctx.stroke();
+
+  const winBase = { x: (box.s.x + box.e.x) / 2, y: (box.s.y + box.e.y) / 2 };
+  ctx.fillStyle = '#c084fc';
+  ctx.fillRect(winBase.x - 5, winBase.y - 19, 9, 9);
+  ctx.strokeRect(winBase.x - 5, winBase.y - 19, 9, 9);
+
+  const roof = drawIsoPitchedRoof(townMixLab.x, townMixLab.y, 1.52, 1.36, 28, 22, '#7e22ce', '#581c87', '#fef3c7', '#1e1b4b');
+
+  const cryX = (roof.r1.x + roof.r2.x) / 2, cryY = roof.r1.y - 8 + Math.sin(t) * 2.5;
+  ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.moveTo(cryX, cryY - 9); ctx.lineTo(cryX + 6, cryY); ctx.lineTo(cryX, cryY + 9); ctx.lineTo(cryX - 6, cryY);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  const potX = box.s.x + 4, potY = box.s.y - 3;
+  ctx.fillStyle = '#334155'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(potX, potY, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#a855f7';
+  ctx.beginPath(); ctx.ellipse(potX, potY - 3, 5.5, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fde047';
+  ctx.beginPath(); ctx.arc(potX + Math.sin(t * 3) * 3, potY - 7 - ((t * 5) % 8), 2, 0, Math.PI * 2); ctx.fill();
+
+  drawFacilityIconBadge(cryX, cryY - 22, 'mix');
+  drawLabelPill(cryX, cryY - 42, '🧪 ミックス研究所', 'rgba(147, 51, 234, 0.92)');
+}
+
+function drawStorageBuilding() {
+  const p = worldToScreen(townStorage.x, townStorage.y);
+  const matP = worldToScreen(townStorage.tx, townStorage.ty);
+
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.9)'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 20, 11, 0, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 34, 17, 0, 0, Math.PI * 2); ctx.fill();
+
+  const box = drawIsoBox(townStorage.x, townStorage.y, 1.35, 1.2, 26, '#bae6fd', '#fde68a', '#e5c16c', '#1e293b');
+  const doorBase = { x: (box.w.x + box.s.x) / 2, y: (box.w.y + box.s.y) / 2 };
+  ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.4;
+  roundRectPath(ctx, doorBase.x - 7, doorBase.y - 16, 14, 16, 2); ctx.fill(); ctx.stroke();
+
+  const crateX = box.s.x - 2, crateY = box.s.y + 1;
+  ctx.fillStyle = '#b45309'; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.2;
+  ctx.fillRect(crateX + 4, crateY - 10, 10, 10); ctx.strokeRect(crateX + 4, crateY - 10, 10, 10);
+  ctx.fillStyle = '#facc15';
+  ctx.fillRect(crateX + 7, crateY - 7, 4, 3);
+
+  const roof = drawIsoPitchedRoof(townStorage.x, townStorage.y, 1.52, 1.36, 26, 20, '#0284c7', '#0369a1', '#fde68a', '#0f172a');
+  const topX = (roof.r1.x + roof.r2.x) / 2, topY = roof.r1.y;
+
+  drawFacilityIconBadge(topX, topY - 16, 'storage');
+  drawLabelPill(topX, topY - 36, '📦 預かり所', 'rgba(3, 105, 161, 0.92)');
+}
+
+function drawTownFountain() {
+  const p = worldToScreen(townFountain.x, townFountain.y);
+  const t = Date.now() * 0.004;
+
+  ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 6, 56, 30, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 1, 54, 28, 0, 0, Math.PI * 2); ctx.fill();
+
+  const wg = ctx.createRadialGradient(p.x, p.y + 1, 5, p.x, p.y + 1, 46);
+  wg.addColorStop(0, '#bae6fd'); wg.addColorStop(1, '#0284c7');
+  ctx.fillStyle = wg; ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 46, 22, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 1.5;
+  const wave = (t % 1);
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 12 + wave * 30, 6 + wave * 14, 0, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.3;
+  roundRectPath(ctx, p.x - 7, p.y - 24, 14, 24, 3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#f1f5f9';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 18, 22, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#38bdf8';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 18, 17, 7, 0, 0, Math.PI * 2); ctx.fill();
+
+  for (let i = 0; i < 4; i++) {
+    const ang = t * 2 + (i * Math.PI / 2);
+    const sx = p.x + Math.cos(ang) * 9, sy = p.y - 28 + Math.abs(Math.sin(t * 3 + i)) * 9;
+    ctx.fillStyle = '#e0f2fe';
+    ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fill();
+  }
+
+  drawFacilityIconBadge(p.x, p.y - 52, 'fountain');
+  drawLabelPill(p.x, p.y - 72, '💧 回復の泉', 'rgba(2, 132, 199, 0.90)');
+}
+
+function drawGateObject(gateObj, isReturnGate) {
+  const p = worldToScreen(gateObj.x, gateObj.y);
+  const matP = worldToScreen(gateObj.tx, gateObj.ty);
+  const t = Date.now() * 0.004;
+
+  ctx.strokeStyle = isReturnGate ? 'rgba(56, 189, 248, 0.9)' : 'rgba(52, 211, 153, 0.95)';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 22 + Math.sin(t) * 2, 11 + Math.sin(t) * 1, 0, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.6;
+  roundRectPath(ctx, p.x - 32, p.y - 48, 14, 52, 3); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, p.x + 18, p.y - 48, 14, 52, 3); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = isReturnGate ? '#0369a1' : '#047857';
+  ctx.beginPath(); ctx.moveTo(p.x - 35, p.y - 48); ctx.lineTo(p.x - 25, p.y - 62); ctx.lineTo(p.x - 15, p.y - 48); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(p.x + 15, p.y - 48); ctx.lineTo(p.x + 25, p.y - 62); ctx.lineTo(p.x + 35, p.y - 48); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = isReturnGate ? '#0284c7' : '#059669';
+  roundRectPath(ctx, p.x - 24, p.y - 44, 48, 12, 3); ctx.fill(); ctx.stroke();
+
+  const pg = ctx.createRadialGradient(p.x, p.y - 16, 2, p.x, p.y - 16, 20);
+  pg.addColorStop(0, '#ffffff');
+  pg.addColorStop(0.45, isReturnGate ? '#38bdf8' : '#34d399');
+  pg.addColorStop(1, 'rgba(15, 23, 42, 0)');
+  ctx.fillStyle = pg;
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 16, 15, 20, 0, 0, Math.PI * 2); ctx.fill();
+
+  [p.x - 25, p.x + 25].forEach((fx, i) => {
+    ctx.fillStyle = '#fb923c';
+    ctx.beginPath(); ctx.arc(fx, p.y - 26 + Math.sin(t * 5 + i) * 1.5, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fef08a';
+    ctx.beginPath(); ctx.arc(fx, p.y - 26, 2, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.restore();
+
+  drawFacilityIconBadge(p.x, p.y - 74, 'gate');
+  drawLabelPill(p.x, p.y - 94, isReturnGate ? '⛩️ 都市へ戻る門' : '⛩️ 都市の門（外へ）', isReturnGate ? 'rgba(2, 132, 199, 0.92)' : 'rgba(5, 150, 105, 0.92)');
+}
+
+function drawTree(t) {
+  const p = worldToScreen(t.x, t.y);
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 17, 8.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(p.x - 5, p.y + 7); ctx.lineTo(p.x - 3, p.y - 14); ctx.lineTo(p.x + 3, p.y - 14); ctx.lineTo(p.x + 5, p.y + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  const isVolcano = (currentZone === 'field' && currentAreaIdx === 2);
+  const cDark = isVolcano ? '#9a3412' : '#166534';
+  const cMid  = isVolcano ? '#ea580c' : '#22c55e';
+  const cTop  = isVolcano ? '#fb923c' : '#86efac';
+
+  ctx.strokeStyle = isVolcano ? '#431407' : '#14532d'; ctx.lineWidth = 1.3;
+  [[-7, -15, 11, cDark], [7, -15, 11, cDark], [0, -21, 13, cMid], [0, -28, 10, cTop]].forEach(([ox, oy, r, col]) => {
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(p.x + ox, p.y + oy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  });
   ctx.restore();
 }
 
 function drawFieldRock(rk) {
   const p = worldToScreen(rk.x, rk.y);
   ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 16, 8, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = currentAreaIdx === 2 ? '#451a24' : '#64748b';
-  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(p.x - 14, p.y + 5);
-  ctx.lineTo(p.x - 10, p.y - 12);
-  ctx.lineTo(p.x + 2, p.y - 17);
-  ctx.lineTo(p.x + 14, p.y - 6);
-  ctx.lineTo(p.x + 12, p.y + 6);
-  ctx.closePath(); ctx.fill(); ctx.stroke();
-  if (currentAreaIdx === 2) {
-    ctx.strokeStyle = '#f97316'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(p.x - 4, p.y - 6); ctx.lineTo(p.x + 2, p.y + 1); ctx.stroke();
+  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
+  const isVolc = (currentAreaIdx === 2);
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4;
+  ctx.fillStyle = isVolc ? '#57242c' : '#94a3b8';
+  ctx.beginPath(); ctx.moveTo(p.x - 15, p.y + 5); ctx.lineTo(p.x - 11, p.y - 13); ctx.lineTo(p.x, p.y - 19); ctx.lineTo(p.x + 2, p.y + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = isVolc ? '#361318' : '#64748b';
+  ctx.beginPath(); ctx.moveTo(p.x, p.y - 19); ctx.lineTo(p.x + 15, p.y - 7); ctx.lineTo(p.x + 13, p.y + 6); ctx.lineTo(p.x + 2, p.y + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  if (isVolc) {
+    ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(p.x - 6, p.y - 7); ctx.lineTo(p.x + 3, p.y - 2); ctx.lineTo(p.x + 1, p.y + 4); ctx.stroke();
+  } else {
+    ctx.fillStyle = '#4ade80';
+    ctx.beginPath(); ctx.ellipse(p.x - 5, p.y - 11, 5, 2.5, -0.3, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
 }
@@ -1808,16 +2349,28 @@ function drawFieldPillar(pl) {
   const p = worldToScreen(pl.x, pl.y);
   const t = Date.now() * 0.005;
   ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 15, 7.5, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = currentAreaIdx === 2 ? '#3f1d24' : '#94a3b8';
-  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5;
-  roundRectPath(ctx, p.x - 8, p.y - 34, 16, 40, 3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 17, 8, 0, 0, Math.PI * 2); ctx.fill();
+  const cL = currentAreaIdx === 2 ? '#57242c' : '#cbd5e1';
+  const cR = currentAreaIdx === 2 ? '#3b151b' : '#64748b';
+  drawIsoBox(pl.x, pl.y, 0.6, 0.6, 36, '#e2e8f0', cL, cR, '#1e293b');
   if (pl.glow) {
-    const col = currentAreaIdx === 2 ? '#f97316' : '#2dd4bf';
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(p.x, p.y - 24 + Math.sin(t) * 1.5, 4.5, 0, Math.PI * 2); ctx.fill();
+    const col = currentAreaIdx === 2 ? '#fb923c' : '#2dd4bf';
+    const g = ctx.createRadialGradient(p.x, p.y - 44 + Math.sin(t) * 2, 1, p.x, p.y - 44 + Math.sin(t) * 2, 12);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, col); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(p.x, p.y - 44 + Math.sin(t) * 2, 12, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
+}
+
+function drawLamp(l) {
+  const p = worldToScreen(l.x, l.y);
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(p.x - 2, p.y - 28, 4, 32);
+  ctx.fillStyle = '#475569'; ctx.fillRect(p.x - 4, p.y - 29, 8, 3);
+  const glow = ctx.createRadialGradient(p.x, p.y - 31, 2, p.x, p.y - 31, 22);
+  glow.addColorStop(0, 'rgba(254, 240, 138, 0.95)'); glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y - 31, 22, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(p.x, p.y - 31, 4.5, 0, Math.PI * 2); ctx.fill();
 }
 
 function drawLabelPill(x, y, text, bgColor) {
@@ -1843,28 +2396,24 @@ function drawFacilityIconBadge(x, y, type) {
   ctx.save();
   ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6;
   if (type === 'mix') {
-    // 紫の渦アイコン
     ctx.fillStyle = '#9333ea';
     ctx.beginPath(); ctx.arc(x, fy, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = '#f3e8ff'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(x, fy, 6, t, t + Math.PI * 1.4); ctx.stroke();
     ctx.beginPath(); ctx.arc(x, fy, 2.5, 0, Math.PI * 2); ctx.fillStyle = '#fde047'; ctx.fill();
   } else if (type === 'storage') {
-    // 金の鍵＆箱アイコン
     ctx.fillStyle = '#0284c7';
     roundRectPath(ctx, x - 11, fy - 9, 22, 18, 4); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#facc15';
     ctx.beginPath(); ctx.arc(x - 3, fy, 4, 0, Math.PI * 2); ctx.fill();
     ctx.fillRect(x, fy - 1.5, 7, 3);
   } else if (type === 'fountain') {
-    // 回復の十字紋章
     ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.arc(x, fy, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#ef4444';
     ctx.fillRect(x - 2, fy - 6, 4, 12);
     ctx.fillRect(x - 6, fy - 2, 12, 4);
   } else if (type === 'gate') {
-    // 移動ゲート紋章
     ctx.fillStyle = '#facc15';
     ctx.beginPath();
     ctx.moveTo(x, fy - 10); ctx.lineTo(x + 10, fy + 4); ctx.lineTo(x + 3, fy + 4);
@@ -1872,116 +2421,6 @@ function drawFacilityIconBadge(x, y, type) {
     ctx.lineTo(x - 10, fy + 4); ctx.closePath(); ctx.fill(); ctx.stroke();
   }
   ctx.restore();
-}
-
-function drawTownFountain() {
-  const p = worldToScreen(townFountain.x, townFountain.y);
-  const t = Date.now() * 0.004;
-  ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 4, 54, 28, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#f1f5f9'; ctx.beginPath(); ctx.ellipse(p.x, p.y, 52, 26, 0, 0, Math.PI * 2); ctx.fill();
-  const wg = ctx.createRadialGradient(p.x, p.y, 5, p.x, p.y, 44);
-  wg.addColorStop(0, '#90cdf4'); wg.addColorStop(1, '#2563eb');
-  ctx.fillStyle = wg; ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 43, 20, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 1.5;
-  const wave = (t % 1);
-  ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 11 + wave * 28, 5 + wave * 14, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = '#cbd5e0'; ctx.fillRect(p.x - 5, p.y - 20, 10, 20);
-  ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.arc(p.x, p.y - 22 + Math.sin(t * 3) * 2, 8, 0, Math.PI * 2); ctx.fill();
-  drawFacilityIconBadge(p.x, p.y - 44, 'fountain');
-  drawLabelPill(p.x, p.y - 64, '💧 回復の泉', 'rgba(2, 132, 199, 0.90)');
-}
-
-function drawGateObject(gateObj, isReturnGate) {
-  const p = worldToScreen(gateObj.x, gateObj.y);
-  const matP = worldToScreen(gateObj.tx, gateObj.ty);
-  const t = Date.now() * 0.004;
-
-  ctx.strokeStyle = isReturnGate ? 'rgba(56, 189, 248, 0.85)' : 'rgba(52, 211, 153, 0.95)';
-  ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 21 + Math.sin(t) * 2, 11 + Math.sin(t) * 1, 0, 0, Math.PI * 2); ctx.stroke();
-
-  ctx.save();
-  ctx.lineJoin = 'round';
-  ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
-  roundRectPath(ctx, p.x - 26, p.y - 40, 11, 44, 2); ctx.fill(); ctx.stroke();
-  roundRectPath(ctx, p.x + 15, p.y - 40, 11, 44, 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = isReturnGate ? '#0284c7' : '#059669';
-  roundRectPath(ctx, p.x - 31, p.y - 50, 62, 13, 4); ctx.fill(); ctx.stroke();
-
-  const pg = ctx.createRadialGradient(p.x, p.y - 18, 2, p.x, p.y - 18, 20);
-  pg.addColorStop(0, '#ffffff');
-  pg.addColorStop(0.45, isReturnGate ? '#38bdf8' : '#34d399');
-  pg.addColorStop(1, 'rgba(15, 23, 42, 0)');
-  ctx.fillStyle = pg;
-  ctx.beginPath(); ctx.ellipse(p.x, p.y - 18, 14, 20, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
-
-  drawFacilityIconBadge(p.x, p.y - 68, 'gate');
-  drawLabelPill(p.x, p.y - 88, isReturnGate ? '⛩️ 都市へ戻る門' : '⛩️ 都市の門（外へ）', isReturnGate ? 'rgba(2, 132, 199, 0.92)' : 'rgba(5, 150, 105, 0.92)');
-}
-
-function drawMixBuilding() {
-  const p = worldToScreen(townMixLab.x, townMixLab.y);
-  const matP = worldToScreen(townMixLab.tx, townMixLab.ty);
-  const t = Date.now() * 0.005;
-
-  ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)'; ctx.lineWidth = 2.2;
-  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 18, 10, 0, 0, Math.PI * 2); ctx.stroke();
-
-  ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 28, 13, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
-  roundRectPath(ctx, p.x - 23, p.y - 25, 46, 30, 4); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#92400e';
-  roundRectPath(ctx, p.x - 7, p.y - 11, 14, 16, 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#7e22ce';
-  ctx.beginPath(); ctx.moveTo(p.x - 29, p.y - 23); ctx.lineTo(p.x, p.y - 47); ctx.lineTo(p.x + 29, p.y - 23); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#fde047';
-  ctx.beginPath(); ctx.arc(p.x, p.y - 50 + Math.sin(t) * 2, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.restore();
-
-  drawFacilityIconBadge(p.x, p.y - 68, 'mix');
-  drawLabelPill(p.x, p.y - 88, '🧪 ミックス研究所', 'rgba(180, 83, 9, 0.92)');
-}
-
-function drawStorageBuilding() {
-  const p = worldToScreen(townStorage.x, townStorage.y);
-  const matP = worldToScreen(townStorage.tx, townStorage.ty);
-
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)'; ctx.lineWidth = 2.2;
-  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 18, 10, 0, 0, Math.PI * 2); ctx.stroke();
-
-  ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 28, 13, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fde68a'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
-  roundRectPath(ctx, p.x - 24, p.y - 25, 48, 30, 4); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#78350f';
-  roundRectPath(ctx, p.x - 8, p.y - 12, 16, 17, 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#0284c7';
-  ctx.beginPath(); ctx.moveTo(p.x - 28, p.y - 23); ctx.lineTo(p.x - 14, p.y - 42); ctx.lineTo(p.x + 14, p.y - 42); ctx.lineTo(p.x + 28, p.y - 23); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.restore();
-
-  drawFacilityIconBadge(p.x, p.y - 60, 'storage');
-  drawLabelPill(p.x, p.y - 80, '📦 預かり所', 'rgba(3, 105, 161, 0.92)');
-}
-
-function drawTree(t) {
-  const p = worldToScreen(t.x, t.y);
-  ctx.fillStyle = 'rgba(0,0,0,0.24)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 15, 7.5, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#744210'; ctx.fillRect(p.x - 3.5, p.y - 12, 7, 19);
-  const g = ctx.createRadialGradient(p.x - 4, p.y - 23, 3, p.x, p.y - 19, 18);
-  g.addColorStop(0, (currentZone === 'field' && currentAreaIdx === 2) ? '#fb923c' : '#68d391');
-  g.addColorStop(1, (currentZone === 'field' && currentAreaIdx === 2) ? '#9a3412' : '#276749');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y - 19, 15.5, 0, Math.PI * 2); ctx.fill();
-}
-
-function drawLamp(l) {
-  const p = worldToScreen(l.x, l.y);
-  ctx.fillStyle = '#2d3748'; ctx.fillRect(p.x - 2, p.y - 26, 4, 30);
-  const glow = ctx.createRadialGradient(p.x, p.y - 28, 2, p.x, p.y - 28, 20);
-  glow.addColorStop(0, 'rgba(254, 240, 138, 0.9)'); glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
-  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y - 28, 20, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#faf089'; ctx.beginPath(); ctx.arc(p.x, p.y - 28, 5, 0, Math.PI * 2); ctx.fill();
 }
 
 function drawCore(c) {
@@ -2100,6 +2539,51 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj) {
   }
 }
 
+function drawMinimap() {
+  const isTown = currentZone === 'town';
+  const ms = getMapSize();
+  const w = miniCanvas.width, h = miniCanvas.height;
+  mCtx.clearRect(0, 0, w, h);
+
+  mCtx.fillStyle = isTown ? '#155e75' : '#0f172a';
+  mCtx.fillRect(0, 0, w, h);
+
+  const scale = Math.min((w - 8) / ms.w, (h - 8) / ms.h);
+  const ox = (w - ms.w * scale) / 2;
+  const oy = (h - ms.h * scale) / 2;
+
+  if (isTown) {
+    mCtx.fillStyle = '#dcc696';
+    mCtx.fillRect(ox + 1 * scale, oy + 1 * scale, 12 * scale, 18 * scale);
+    mCtx.fillRect(ox + 5 * scale, oy + 0 * scale, 2 * scale, 1 * scale);
+    mCtx.fillRect(ox + 10 * scale, oy + 0 * scale, 2 * scale, 1 * scale);
+    const drawDot = (wx, wy, col, r) => {
+      mCtx.fillStyle = col;
+      mCtx.beginPath(); mCtx.arc(ox + wx * scale, oy + wy * scale, r, 0, Math.PI * 2); mCtx.fill();
+    };
+    drawDot(townGate.x, townGate.y, '#10b981', 3.5);
+    drawDot(townMixLab.x, townMixLab.y, '#c084fc', 3.5);
+    drawDot(townStorage.x, townStorage.y, '#38bdf8', 3.5);
+    drawDot(townFountain.x, townFountain.y, '#60a5fa', 3.0);
+  } else {
+    const area = AREAS[currentAreaIdx];
+    mCtx.fillStyle = area.tileB;
+    mCtx.fillRect(ox, oy, ms.w * scale, ms.h * scale);
+    mCtx.fillStyle = '#38bdf8';
+    mCtx.beginPath(); mCtx.arc(ox + fieldReturnGate.x * scale, oy + fieldReturnGate.y * scale, 3.2, 0, Math.PI * 2); mCtx.fill();
+    mCtx.fillStyle = '#f87171';
+    wildMonsters.forEach(m => { mCtx.fillRect(ox + m.x * scale - 1.5, oy + m.y * scale - 1.5, 3, 3); });
+    mCtx.fillStyle = '#facc15';
+    droppedCores.forEach(c => { mCtx.fillRect(ox + c.x * scale - 1.5, oy + c.y * scale - 1.5, 3, 3); });
+  }
+
+  const pulse = 2.6 + Math.sin(Date.now() * 0.01) * 0.9;
+  mCtx.fillStyle = '#ffffff';
+  mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse + 1, 0, Math.PI * 2); mCtx.fill();
+  mCtx.fillStyle = '#22c55e';
+  mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
+}
+
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const isTown = currentZone === 'town';
@@ -2167,6 +2651,13 @@ function draw() {
     ctx.beginPath(); ctx.arc(sp.x, sp.y - 14, pr.size * 1.8, 0, Math.PI * 2); ctx.fill();
   });
 
+  ambientParticles.forEach(pt => {
+    ctx.globalAlpha = 0.42 + Math.sin(pt.phase) * 0.2;
+    ctx.fillStyle = isTown ? '#fef08a' : (currentAreaIdx === 0 ? '#fbcfe8' : (currentAreaIdx === 1 ? '#5eead4' : '#fb923c'));
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+
   effects.forEach(ef => {
     const ep = worldToScreen(ef.x, ef.y);
     ctx.font = '900 13px sans-serif';
@@ -2174,6 +2665,8 @@ function draw() {
     ctx.fillStyle = '#0f172a'; ctx.fillText(ef.text, ep.x + 1, ep.y - 32 - (45 - ef.life) * 0.4 + 1);
     ctx.fillStyle = ef.color; ctx.fillText(ef.text, ep.x, ep.y - 32 - (45 - ef.life) * 0.4);
   });
+
+  drawMinimap();
 }
 
 function loop() { update(); draw(); requestAnimationFrame(loop); }
