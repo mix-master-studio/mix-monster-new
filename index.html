@@ -2,21 +2,24 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>水都エルディアの魔法使い｜モンスター配合RPG</title>
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js" crossorigin="anonymous" defer onload="if(typeof initTwemoji==='function') initTwemoji();"></script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
+  html, body {
     margin: 0;
-    background: linear-gradient(160deg, #dbeafe 0%, #f0f4f8 55%, #fefce8 100%);
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #0f172a;
     font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #1e293b;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    padding-bottom: 24px;
+    justify-content: center;
+    align-items: stretch;
+    touch-action: pinch-zoom;
   }
   img.emoji {
     height: 1em;
@@ -30,20 +33,32 @@
   .game-wrapper {
     width: 100%;
     max-width: 540px;
-    background: #ffffff;
-    box-shadow: 0 10px 34px rgba(15, 23, 42, 0.16);
+    height: 100dvh;
+    background: #0f172a;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
-    border-radius: 0 0 18px 18px;
+    position: relative;
+    box-shadow: 0 0 36px rgba(0, 0, 0, 0.45);
   }
   .canvas-box {
     position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
     width: 100%;
-    background: #164e63;
-    touch-action: none;
+    background: #134e5e;
+    touch-action: pinch-zoom;
     overflow: hidden;
   }
-  #gameCanvas { display: block; width: 100%; height: auto; cursor: pointer; }
+  #gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    touch-action: pinch-zoom;
+  }
 
+  /* ===== HTMLオーバーレイ＆CSSアニメーション ===== */
   .atmosphere-overlay {
     position: absolute;
     inset: 0;
@@ -52,21 +67,29 @@
     transition: background 0.6s ease, opacity 0.6s ease;
   }
   .atmosphere-overlay.atmo-town {
-    background: radial-gradient(circle at 50% 18%, rgba(254, 249, 195, 0.16) 0%, transparent 55%),
-                radial-gradient(ellipse at center, transparent 62%, rgba(15, 23, 42, 0.28) 100%);
+    background: radial-gradient(circle at 50% 18%, rgba(254, 249, 195, 0.14) 0%, transparent 55%),
+                radial-gradient(ellipse at center, transparent 62%, rgba(15, 23, 42, 0.25) 100%);
     animation: atmoPulse 5s ease-in-out infinite alternate;
   }
   .atmosphere-overlay.atmo-area0 {
-    background: linear-gradient(125deg, rgba(254, 240, 138, 0.18) 0%, transparent 45%, rgba(16, 185, 129, 0.08) 100%);
+    background: linear-gradient(125deg, rgba(254, 240, 138, 0.16) 0%, transparent 45%, rgba(16, 185, 129, 0.08) 100%);
     animation: atmoPulse 4.5s ease-in-out infinite alternate;
   }
   .atmosphere-overlay.atmo-area1 {
-    background: radial-gradient(circle at 50% 30%, rgba(45, 212, 191, 0.15) 0%, rgba(15, 23, 42, 0.36) 95%);
+    background: radial-gradient(circle at 50% 30%, rgba(45, 212, 191, 0.14) 0%, rgba(15, 23, 42, 0.34) 95%);
     animation: atmoPulse 3.8s ease-in-out infinite alternate;
   }
   .atmosphere-overlay.atmo-area2 {
-    background: radial-gradient(circle at 50% 70%, rgba(249, 115, 22, 0.22) 0%, rgba(127, 29, 29, 0.28) 65%, rgba(15, 23, 42, 0.42) 100%);
+    background: radial-gradient(circle at 50% 25%, rgba(186, 230, 253, 0.16) 0%, rgba(30, 58, 138, 0.28) 95%);
+    animation: atmoPulse 4.2s ease-in-out infinite alternate;
+  }
+  .atmosphere-overlay.atmo-area3 {
+    background: radial-gradient(circle at 50% 70%, rgba(249, 115, 22, 0.20) 0%, rgba(127, 29, 29, 0.26) 65%, rgba(15, 23, 42, 0.40) 100%);
     animation: heatShimmer 2.4s ease-in-out infinite alternate;
+  }
+  .atmosphere-overlay.atmo-area4 {
+    background: radial-gradient(circle at 50% 20%, rgba(216, 180, 254, 0.18) 0%, rgba(49, 46, 129, 0.32) 75%, rgba(15, 23, 42, 0.44) 100%);
+    animation: atmoPulse 3.2s ease-in-out infinite alternate;
   }
   @keyframes atmoPulse {
     0%   { opacity: 0.72; }
@@ -78,59 +101,81 @@
   }
 
   .area-badge {
-    position: absolute; top: 10px; left: 10px; z-index: 5;
+    position: absolute; top: 8px; left: 8px; z-index: 5;
     background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 41, 59, 0.85));
     color: #fde047;
-    padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 900;
+    padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 900;
     pointer-events: none; border: 1.5px solid rgba(253, 224, 71, 0.55);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
     backdrop-filter: blur(4px);
     display: flex; align-items: center; gap: 5px;
+    max-width: calc(100% - 106px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .zone-tag {
-    font-size: 9px; padding: 1px 6px; border-radius: 999px; font-weight: 900;
-    background: #059669; color: #ffffff; letter-spacing: 0.4px;
+    font-size: 8.5px; padding: 1px 5px; border-radius: 999px; font-weight: 900;
+    background: #059669; color: #ffffff; letter-spacing: 0.4px; flex-shrink: 0;
   }
   .zone-tag.battle { background: #dc2626; }
 
+  .log-pill-overlay {
+    position: absolute; top: 38px; left: 8px; z-index: 5;
+    max-width: calc(100% - 110px);
+    background: rgba(15, 23, 42, 0.74);
+    color: #e0f2fe;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    border-radius: 10px;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.3;
+    pointer-events: none;
+    backdrop-filter: blur(3px);
+  }
+
   .minimap-wrap {
-    position: absolute; top: 10px; right: 10px; z-index: 6;
-    background: rgba(15, 23, 42, 0.82);
+    position: absolute; top: 8px; right: 8px; z-index: 6;
+    background: rgba(15, 23, 42, 0.84);
     border: 2px solid rgba(253, 224, 71, 0.55);
-    border-radius: 12px;
-    padding: 4px;
+    border-radius: 11px;
+    padding: 3px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
     backdrop-filter: blur(4px);
     pointer-events: none;
   }
   #minimapCanvas {
     display: block;
-    width: 78px;
-    height: 78px;
-    border-radius: 8px;
+    width: 72px;
+    height: 72px;
+    border-radius: 7px;
   }
   .minimap-label {
-    font-size: 8.5px; font-weight: 900; color: #cbd5e1; text-align: center;
-    margin-top: 2px; letter-spacing: 0.6px;
+    font-size: 8px; font-weight: 900; color: #cbd5e1; text-align: center;
+    margin-top: 2px; letter-spacing: 0.5px;
   }
 
   .field-controls {
-    position: absolute; top: 110px; right: 10px; z-index: 6;
-    display: flex; flex-direction: column; gap: 5px;
+    position: absolute; top: 102px; right: 8px; z-index: 6;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+  }
+  .zoom-row {
+    display: flex; gap: 4px;
   }
   .mini-pill-btn {
     border: 1.5px solid rgba(255,255,255,0.55);
     border-radius: 999px;
-    padding: 6px 11px;
-    font-size: 10.5px;
+    padding: 5px 9px;
+    font-size: 10px;
     font-weight: 900;
     cursor: pointer;
     color: #fff;
-    background: rgba(15, 23, 42, 0.88);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    transition: transform 0.14s ease, filter 0.14s ease;
+    background: rgba(15, 23, 42, 0.86);
+    box-shadow: 0 3px 9px rgba(0,0,0,0.3);
+    transition: transform 0.12s ease;
   }
-  .mini-pill-btn:active { transform: scale(0.94); }
+  .mini-pill-btn:active { transform: scale(0.93); }
   .mini-pill-btn.active {
     background: linear-gradient(135deg, #f59e0b, #d97706);
     border-color: #fde68a;
@@ -143,16 +188,16 @@
 
   .zone-banner-overlay {
     position: absolute;
-    top: 52px; left: 50%;
+    top: 76px; left: 50%;
     transform: translateX(-50%);
     z-index: 8;
     pointer-events: none;
     background: linear-gradient(90deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.88) 18%, rgba(15,23,42,0.88) 82%, rgba(15,23,42,0) 100%);
     color: #fef08a;
-    padding: 7px 34px;
-    font-size: 13px;
+    padding: 6px 30px;
+    font-size: 12.5px;
     font-weight: 900;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.6px;
     white-space: nowrap;
     border-top: 1px solid rgba(250, 204, 21, 0.5);
     border-bottom: 1px solid rgba(250, 204, 21, 0.5);
@@ -160,7 +205,7 @@
     opacity: 0;
   }
   .zone-banner-overlay.show {
-    animation: bannerSlideFade 2.6s ease forwards;
+    animation: bannerSlideFade 2.4s ease forwards;
   }
   @keyframes bannerSlideFade {
     0%   { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
@@ -171,16 +216,16 @@
 
   .toast-overlay {
     position: absolute;
-    top: 96px; left: 50%;
+    top: 112px; left: 50%;
     transform: translateX(-50%);
     z-index: 9;
     pointer-events: none;
-    background: linear-gradient(135deg, rgba(250, 204, 21, 0.95), rgba(245, 158, 11, 0.95));
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.96), rgba(245, 158, 11, 0.96));
     color: #1e293b;
-    padding: 5px 16px;
+    padding: 5px 14px;
     border-radius: 999px;
     border: 2px solid #ffffff;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 900;
     white-space: nowrap;
     box-shadow: 0 6px 18px rgba(245, 158, 11, 0.55);
@@ -199,15 +244,15 @@
 
   .interact-prompt {
     position: absolute;
-    bottom: 12px; left: 50%;
+    bottom: 10px; left: 50%;
     transform: translateX(-50%);
     z-index: 7;
-    padding: 9px 18px;
+    padding: 8px 16px;
     border-radius: 999px;
     border: 2px solid #fde68a;
     background: linear-gradient(135deg, #059669, #047857);
     color: #ffffff;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 900;
     cursor: pointer;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
@@ -221,118 +266,80 @@
     100% { transform: translate(-50%, -4px) scale(1.03); }
   }
 
-  .player-hud {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 8px 12px;
+  /* ===== 画面下部固定HUD＆タブバー（縦スクロールなし） ===== */
+  .bottom-dock {
+    flex: 0 0 auto;
     background: #0f172a;
-    color: #f8fafc;
-    font-size: 11px;
-    font-weight: 800;
+    border-top: 2px solid #334155;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    z-index: 20;
   }
-  .hud-bar-wrap { flex: 1; }
+  .player-hud-compact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f8fafc;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .hud-bar-wrap { flex: 1; min-width: 0; }
+  .hud-bar-label { display: flex; justify-content: space-between; font-size: 9.5px; }
   .hud-bar-bg {
-    width: 100%; height: 8px; background: #334155; border-radius: 999px; overflow: hidden; margin-top: 3px;
+    width: 100%; height: 6px; background: #334155; border-radius: 999px; overflow: hidden; margin-top: 2px;
   }
   .hud-hp-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.2s; }
   .hud-exp-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); transition: width 0.2s; }
-  .status-bar {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    padding: 8px 6px; border-bottom: 1.5px solid #e2e8f0; text-align: center; background: #ffffff;
+  .hud-stat-chip {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 3px 6px;
+    font-size: 9.5px;
+    white-space: nowrap;
+    color: #e2e8f0;
   }
-  .status-item .label { font-size: 10px; color: #64748b; font-weight: 800; }
-  .status-item .value { font-size: 13.5px; font-weight: 900; color: #0f172a; }
-  .tab-bar {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-    padding: 10px 12px 0; background: #f8fafc;
+
+  .dock-tab-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
   }
-  .tab-btn {
-    padding: 8px 4px; border: 1.5px solid #cbd5e1; border-bottom: 3px solid #94a3b8;
-    border-radius: 10px; background: #ffffff; color: #475569;
-    font-size: 11.5px; font-weight: 900; cursor: pointer;
-    transition: transform 0.12s ease;
-  }
-  .tab-btn:active { transform: translateY(1px); }
-  .tab-btn.active {
-    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-    color: #ffffff; border-color: #7dd3fc; border-bottom-color: #0369a1;
-  }
-  .mix-panel { padding: 12px 14px 20px; background: #f8fafc; }
-  .panel-title {
-    font-size: 12px; font-weight: 900; color: #334155;
-    margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
-  }
-  .party-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
-  .box-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
-    max-height: 210px; overflow-y: auto; padding: 4px;
-    background: #eef2f7; border: 1.5px solid #cbd5e1; border-radius: 12px; margin-bottom: 10px;
-  }
-  .slot {
-    background: #fff; border: 2px solid #cbd5e1; border-radius: 12px;
-    padding: 6px 4px; text-align: center; cursor: pointer; transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-  }
-  .slot:active { transform: scale(0.97); }
-  .slot.party-slot { border-color: #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); }
-  .slot.selected {
-    border-color: #f59e0b !important;
-    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
-    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
-    animation: slotSelectPulse 1.5s ease-in-out infinite alternate;
-  }
-  @keyframes slotSelectPulse {
-    0%   { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35); }
-    100% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.65); }
-  }
-  .slot.empty { cursor: default; opacity: 0.72; justify-content: center; min-height: 94px; }
-  .portrait-canvas { width: 46px; height: 46px; display: block; margin: 0 auto; }
-  .slot .name { font-size: 10px; font-weight: 900; color: #1e293b; line-height: 1.2; word-break: keep-all; }
-  .slot .lv { font-size: 9.5px; color: #0284c7; font-weight: 800; }
-  .slot .meta { font-size: 8.5px; color: #64748b; font-weight: 700; }
-  .quick-nav-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px;
-  }
-  .btn {
-    padding: 10px 8px; border: none; border-radius: 11px;
-    font-size: 12px; font-weight: 900; cursor: pointer; color: #fff;
-    border-bottom: 3px solid rgba(0,0,0,0.25);
+  .dock-btn {
+    padding: 7px 2px;
+    border: 1.5px solid #475569;
+    border-bottom: 3px solid #1e293b;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+    color: #f8fafc;
+    font-size: clamp(8.5px, 2.3vw, 10px);
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+    text-align: center;
+    line-height: 1.2;
     transition: transform 0.12s ease, filter 0.12s ease;
   }
-  .btn:hover:not(:disabled) { filter: brightness(1.06); }
-  .btn:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 1px; }
-  .btn-gate { background: linear-gradient(135deg, #10b981, #059669); }
-  .btn-mix { background: linear-gradient(135deg, #f59e0b, #d97706); }
-  .btn-swap { background: linear-gradient(135deg, #38bdf8, #0284c7); }
-  .btn-heal { background: linear-gradient(135deg, #6366f1, #4f46e5); }
-  .btn-release { background: linear-gradient(135deg, #94a3b8, #64748b); }
-  .btn:disabled { background: #cbd5e1 !important; color: #94a3b8; border-bottom-color: #94a3b8; cursor: not-allowed; }
-  .log-box {
-    margin-top: 10px; font-size: 11.5px; font-weight: 800; color: #0369a1;
-    background: #e0f2fe; border: 1px solid #bae6fd; padding: 8px 10px; border-radius: 10px; text-align: center;
+  .dock-btn:active { transform: translateY(1px); }
+  .dock-btn.active {
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+    border-color: #7dd3fc;
+    border-bottom-color: #0369a1;
   }
-  .zukan-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-    max-height: 350px; overflow-y: auto; padding: 2px;
-  }
-  .zukan-card {
-    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px;
-    padding: 8px; text-align: center;
-  }
-  .zukan-card.found { border-color: #7dd3fc; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); }
-  .zukan-card.unknown { background: #f1f5f9; opacity: 0.78; }
-  .area-card {
-    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px;
-    padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  }
+  .dock-btn.gate-btn { background: linear-gradient(180deg, #10b981 0%, #059669 100%); border-color: #6ee7b7; border-bottom-color: #047857; }
+  .dock-btn.mix-btn  { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); border-color: #fde68a; border-bottom-color: #b45309; }
+  .dock-btn.stor-btn { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); border-color: #7dd3fc; border-bottom-color: #0369a1; }
+
+  /* ===== モーダル＆カード ===== */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.64);
-    display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 999;
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68);
+    display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 999;
     backdrop-filter: blur(3px);
   }
   .modal-card {
-    width: 100%; max-width: 470px; max-height: 88vh; overflow-y: auto;
+    width: 100%; max-width: 480px; max-height: 86dvh; overflow-y: auto;
     background: #ffffff; border-radius: 18px; border: 2px solid #bae6fd;
-    padding: 14px; box-shadow: 0 20px 48px rgba(15, 23, 42, 0.35);
+    padding: 14px; box-shadow: 0 20px 48px rgba(15, 23, 42, 0.42);
     animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
   @keyframes modalPopIn {
@@ -343,22 +350,81 @@
     display: flex; justify-content: space-between; align-items: center;
     padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1.5px solid #e2e8f0;
   }
-  .modal-title { font-size: 15px; font-weight: 900; color: #1e293b; }
+  .modal-title { font-size: 14.5px; font-weight: 900; color: #1e293b; }
   .modal-close {
     border: none; background: #e2e8f0; color: #334155; font-weight: 900;
     border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 12px;
   }
+  .panel-title {
+    font-size: 11.5px; font-weight: 900; color: #334155;
+    margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .party-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .box-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    max-height: 220px; overflow-y: auto; padding: 4px;
+    background: #eef2f7; border: 1.5px solid #cbd5e1; border-radius: 12px; margin-bottom: 10px;
+  }
+  .slot {
+    background: #fff; border: 2px solid #cbd5e1; border-radius: 11px;
+    padding: 6px 4px; text-align: center; cursor: pointer; transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .slot:active { transform: scale(0.97); }
+  .slot.party-slot { border-color: #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); }
+  .slot.selected {
+    border-color: #f59e0b !important;
+    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+    animation: slotSelectPulse 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes slotSelectPulse {
+    0%   { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35); }
+    100% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.65); }
+  }
+  .slot.empty { cursor: default; opacity: 0.72; justify-content: center; min-height: 92px; }
+  .portrait-canvas { width: 46px; height: 46px; display: block; margin: 0 auto; }
+  .slot .name { font-size: 9.5px; font-weight: 900; color: #1e293b; line-height: 1.2; word-break: keep-all; }
+  .slot .lv { font-size: 9.5px; color: #0284c7; font-weight: 800; }
+  .slot .meta { font-size: 8.5px; color: #64748b; font-weight: 700; }
+  .btn {
+    padding: 10px 8px; border: none; border-radius: 11px;
+    font-size: 12px; font-weight: 900; cursor: pointer; color: #fff;
+    border-bottom: 3px solid rgba(0,0,0,0.25);
+  }
+  .btn:disabled { background: #cbd5e1 !important; color: #94a3b8; border-bottom-color: #94a3b8; cursor: not-allowed; }
+  .btn-gate { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-mix { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .btn-swap { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+  .btn-heal { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+  .btn-release { background: linear-gradient(135deg, #94a3b8, #64748b); }
   .mix-preview {
     background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px;
-    padding: 8px 10px; margin-bottom: 10px; font-size: 11.5px; font-weight: 800;
-    color: #92400e; text-align: center;
+    padding: 8px 10px; margin-bottom: 9px; font-size: 11px; font-weight: 800;
+    color: #92400e; text-align: center; line-height: 1.45;
   }
   .mix-success-shimmer {
-    position: relative;
-    overflow: hidden;
     background: linear-gradient(135deg, #dcfce7 0%, #fef9c3 100%) !important;
     border-color: #22c55e !important;
     color: #166534 !important;
+  }
+  .mix-fail-banner {
+    background: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    color: #991b1b !important;
+  }
+  .zukan-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+    max-height: 55dvh; overflow-y: auto; padding: 2px;
+  }
+  .zukan-card {
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 8px 6px; text-align: center;
+  }
+  .zukan-card.found { border-color: #7dd3fc; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); }
+  .zukan-card.unknown { background: #f1f5f9; opacity: 0.82; }
+  .area-card {
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 9px 10px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
   .hidden { display: none !important; }
 </style>
@@ -366,8 +432,8 @@
 <body>
 
 <div class="game-wrapper">
-  <div class="canvas-box">
-    <canvas id="gameCanvas" width="540" height="660"></canvas>
+  <div class="canvas-box" id="canvasBox">
+    <canvas id="gameCanvas" width="540" height="580"></canvas>
     <div class="atmosphere-overlay atmo-town" id="atmoOverlay"></div>
 
     <div class="area-badge" id="areaBannerWrap">
@@ -375,12 +441,18 @@
       <span id="areaBanner">🏰 水都エルディア</span>
     </div>
 
+    <div class="log-pill-overlay" id="logBox">水都エルディアへようこそ！門から冒険へ出発しよう！</div>
+
     <div class="minimap-wrap">
       <canvas id="minimapCanvas" width="84" height="84"></canvas>
-      <div class="minimap-label" id="minimapLabel">MAP</div>
+      <div class="minimap-label" id="minimapLabel">ELDIA</div>
     </div>
 
     <div class="field-controls">
+      <div class="zoom-row">
+        <button class="mini-pill-btn" onclick="adjustZoom(-0.15)" title="縮小">🔍-</button>
+        <button class="mini-pill-btn" onclick="adjustZoom(0.15)" title="拡大">🔍+</button>
+      </div>
       <button class="mini-pill-btn hidden" id="autoHuntBtn">🔄 オート: OFF</button>
     </div>
 
@@ -389,106 +461,82 @@
     <button class="interact-prompt hidden" id="interactPrompt" onclick="triggerPromptAction()"></button>
   </div>
 
-  <div class="player-hud">
-    <div style="min-width:74px;">🧙 Lv.<span id="pLvText">1</span></div>
-    <div class="hud-bar-wrap">
-      <div>HP <span id="pHpText">100/100</span></div>
-      <div class="hud-bar-bg"><div class="hud-hp-fill" id="pHpBar" style="width:100%;"></div></div>
-    </div>
-    <div class="hud-bar-wrap">
-      <div>EXP <span id="pExpText">0/30</span></div>
-      <div class="hud-bar-bg"><div class="hud-exp-fill" id="pExpBar" style="width:0%;"></div></div>
-    </div>
-  </div>
-
-  <div class="status-bar">
-    <div class="status-item"><div class="label">連れ歩き</div><div class="value" id="partyCountText">1 / 3</div></div>
-    <div class="status-item"><div class="label">預かり</div><div class="value" id="boxCountText">0 / 24</div></div>
-    <div class="status-item"><div class="label">図鑑</div><div class="value" id="zukanCountText">1 / 10</div></div>
-    <div class="status-item"><div class="label">討伐 / MIX</div><div class="value" id="killMixText">0 / 0</div></div>
-  </div>
-
-  <div class="tab-bar">
-    <button class="tab-btn active" id="tabBtn_main" onclick="switchSubTab('main')">🏰 都市・パーティ</button>
-    <button class="tab-btn" id="tabBtn_zukan" onclick="switchSubTab('zukan')">📖 図鑑・配合表</button>
-    <button class="tab-btn" id="tabBtn_data" onclick="switchSubTab('data')">⚙️ セーブ管理</button>
-  </div>
-
-  <div class="mix-panel">
-    <div id="tabPanel_main">
-      <div class="panel-title">
-        <span>⚔️ 連れ歩きメイト（最大3体・狩場で共闘）</span>
+  <div class="bottom-dock">
+    <div class="player-hud-compact">
+      <div style="white-space:nowrap;">🧙 Lv.<span id="pLvText">1</span></div>
+      <div class="hud-bar-wrap">
+        <div class="hud-bar-label"><span>HP</span><span id="pHpText">100/100</span></div>
+        <div class="hud-bar-bg"><div class="hud-hp-fill" id="pHpBar" style="width:100%;"></div></div>
       </div>
-      <div class="party-slots" id="partySlots"></div>
-
-      <div id="townQuickNav">
-        <div class="panel-title"><span>🏰 水都エルディアの施設（タップで歩いて移動）</span></div>
-        <div class="quick-nav-grid">
-          <button class="btn btn-gate" onclick="walkToFacility('gate')">⛩️ 都市の門（橋の先へ）</button>
-          <button class="btn btn-mix" onclick="walkToFacility('mix')">🧪 ミックス研究所</button>
-          <button class="btn btn-swap" onclick="walkToFacility('storage')">📦 預かり所</button>
-          <button class="btn btn-heal" onclick="walkToFacility('fountain')">💧 回復の泉</button>
-        </div>
+      <div class="hud-bar-wrap">
+        <div class="hud-bar-label"><span>EXP</span><span id="pExpText">0/30</span></div>
+        <div class="hud-bar-bg"><div class="hud-exp-fill" id="pExpBar" style="width:0%;"></div></div>
       </div>
-
-      <div id="fieldQuickNav" class="hidden">
-        <div class="panel-title"><span>🌿 狩場アクション</span></div>
-        <div class="quick-nav-grid">
-          <button class="btn btn-gate" style="grid-column: span 2;" onclick="returnToTown()">⛩️ 水都エルディアへ戻る</button>
-        </div>
-      </div>
+      <div class="hud-stat-chip">⚔️<span id="partyCountText">1/3</span> 📖<span id="zukanCountText">1/30</span></div>
     </div>
 
-    <div id="tabPanel_zukan" class="hidden">
-      <div class="panel-title">
-        <span>📖 モンスター図鑑＆配合表</span>
-        <span id="zukanHeaderCount" style="color:#0284c7;">1 / 10種</span>
-      </div>
-      <div class="zukan-grid" id="zukanGrid"></div>
+    <div class="dock-tab-grid">
+      <button class="dock-btn" onclick="openPartyModal()">⚔️<br>連れ歩き</button>
+      <button class="dock-btn mix-btn" onclick="onDockMixClick()">🧪<br>ミックス</button>
+      <button class="dock-btn stor-btn" onclick="onDockStorageClick()">📦<br>預かり</button>
+      <button class="dock-btn gate-btn" id="dockGateBtn" onclick="onDockGateClick()">⛩️<br>都市の門</button>
+      <button class="dock-btn" onclick="openZukanModal()">📖<br>図鑑</button>
+      <button class="dock-btn" onclick="openDataModal()">⚙️<br>設定</button>
     </div>
-
-    <div id="tabPanel_data" class="hidden">
-      <div class="panel-title"><span>⚙️ セーブデータ管理（自動保存）</span></div>
-      <p style="font-size:11px; color:#475569; margin:0 0 10px; line-height:1.5;">
-        ゲーム進行・レベル・連れ歩き・預かり所・図鑑はこの端末のブラウザ内に自動保存されます。<br>
-        配合合成やモンスターの出し入れは、水都エルディアの「🧪 ミックス研究所」「📦 預かり所」で行えます。
-      </p>
-      <button class="btn btn-release" style="width:100%;" onclick="resetSaveData()">🗑️ セーブデータを初期化する</button>
-    </div>
-
-    <div class="log-box" id="logBox">水都エルディアへようこそ！橋の先の「⛩️ 都市の門」から冒険へ出発しよう！</div>
   </div>
 </div>
 
+<!-- ⚔️ 連れ歩きパーティ確認モーダル -->
+<div id="partyModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">⚔️ 連れ歩きメイト（共闘メンバー）</div>
+      <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
+    </div>
+    <p style="font-size:11px; color:#475569; margin:0 0 8px;">連れ歩いているモンスターは狩場で自動的に魔法使いと一緒に戦います！<br>入れ替えやミックスは水都の施設で行えます。</p>
+    <div class="party-slots" id="partyModalSlots"></div>
+    <div style="display:flex; gap:6px;">
+      <button class="btn btn-heal" style="flex:1;" id="partyWalkFountainBtn" onclick="closeFacilityModal(); walkToFacility('fountain');">💧 回復の泉へ歩く</button>
+      <button class="btn btn-gate" style="flex:1;" id="partyReturnBtn" onclick="closeFacilityModal(); returnToTown();">🏰 水都へ戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🧪 ミックス研究所モーダル -->
 <div id="mixModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
       <div class="modal-title">🧪 ミックス研究所（配合施設）</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 8px;">連れ歩き・預かり所の中から2体を選んで配合します！（レベルも引き継いで強化！）</p>
-    <div class="mix-preview" id="mixPreview">2体選ぶと配合結果の予測が表示されます</div>
+    <p style="font-size:10.5px; color:#475569; margin:0 0 8px; line-height:1.45;">
+      2体を選んで配合します！<b>誕生モンスターのNo.が高いほど配合成功率が下がります。</b><br>
+      ※失敗すると選んだ2体は消滅します（失敗時は配合熟練ボーナス+1%・最大+15%／最低1体残すため合計3体以上必要）
+    </p>
+    <div class="mix-preview" id="mixPreview">2体選ぶと配合結果・成功率の予測が表示されます</div>
     <div id="mixResultBanner" class="mix-preview mix-success-shimmer hidden"></div>
     <div class="panel-title"><span>モンスター一覧（2体選択）</span><span id="mixSelectHint" style="color:#d97706;">0 / 2 選択</span></div>
-    <div class="box-grid" id="mixMonsterGrid" style="max-height:240px;"></div>
+    <div class="box-grid" id="mixMonsterGrid"></div>
     <button class="btn btn-mix" id="modalMixExecBtn" style="width:100%;" disabled onclick="executeMixInModal()">✨ 配合を実行する！</button>
   </div>
 </div>
 
+<!-- 📦 モンスター預かり所モーダル -->
 <div id="storageModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
       <div class="modal-title">📦 モンスター預かり所</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 8px;">連れ歩き（最大3体）と預かりボックス（最大24体）を入れ替えたり、逃がしたりできます。</p>
+    <p style="font-size:11px; color:#475569; margin:0 0 8px;">連れ歩き（最大3体）と預かりボックス（最大36体）を入れ替えたり、逃がしたりできます。</p>
     <div class="panel-title"><span>⚔️ 現在の連れ歩き</span><span id="modalPartyCount">0 / 3</span></div>
     <div class="party-slots" id="modalPartyGrid"></div>
-    <div class="panel-title"><span>📦 預かりボックス</span><span id="modalBoxCount">0 / 24</span></div>
-    <div class="box-grid" id="modalBoxGrid" style="max-height:210px;"></div>
+    <div class="panel-title"><span>📦 預かりボックス</span><span id="modalBoxCount">0 / 36</span></div>
+    <div class="box-grid" id="modalBoxGrid"></div>
   </div>
 </div>
 
+<!-- ⛩️ 都市の門（エリア移動）モーダル -->
 <div id="gateModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
@@ -500,15 +548,111 @@
   </div>
 </div>
 
+<!-- 📖 図鑑＆配合表モーダル -->
+<div id="zukanModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">📖 モンスター図鑑＆配合表 <span id="zukanHeaderCount" style="color:#0284c7; font-size:12px;">1/30種</span></div>
+      <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
+    </div>
+    <p style="font-size:10.5px; color:#475569; margin:0 0 8px;">全30種のモンスター図鑑です。No.が高いほど野生コア率も配合成功率も難しくなります！</p>
+    <div class="zukan-grid" id="zukanGrid"></div>
+  </div>
+</div>
+
+<!-- ⚙️ 設定＆セーブ管理モーダル -->
+<div id="dataModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">⚙️ 設定・ゲーム情報</div>
+      <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
+    </div>
+    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:10px; font-size:11px; color:#334155; line-height:1.6; margin-bottom:10px;">
+      <b>📊 冒険レコード</b><br>
+      ・討伐数：<b id="statKillVal">0</b>体 ／ 配合回数：<b id="statMixVal">0</b>回<br>
+      ・配合熟練ボーナス：<b id="statMixBonusVal">+0%</b>（失敗時の経験で上昇・最大+15%）<br>
+      ・預かりボックス：<b id="statBoxVal">0/36</b>体 ／ 図鑑：<b id="statZukanVal">1/30</b>種
+    </div>
+    <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:10px; font-size:10.5px; color:#1e40af; line-height:1.55; margin-bottom:10px;">
+      <b>📌 操作のヒント</b><br>
+      ・2本指のピンチアウト／ピンチインや右上の「🔍+ / 🔍-」で拡大縮小できます。<br>
+      ・絵文字画像：Twemoji (CC-BY 4.0) を使用し、全スマホ・PCで同一デザインを表示しています。
+    </div>
+    <button class="btn btn-release" style="width:100%; background:linear-gradient(135deg,#ef4444,#dc2626);" onclick="resetSaveData()">🗑️ セーブデータを初期化する</button>
+  </div>
+</div>
+
 <script>
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const miniCanvas = document.getElementById('minimapCanvas');
 const mCtx = miniCanvas.getContext('2d');
 const TILE_W = 54, TILE_H = 32;
-const SAVE_KEY = 'eldia_qv_save_v2';
+const SAVE_KEY = 'eldia_qv_save_v3';
 
+function resizeGameCanvas() {
+  const boxEl = document.getElementById('canvasBox');
+  if (!boxEl) return;
+  const w = Math.max(300, Math.floor(boxEl.clientWidth));
+  const h = Math.max(260, Math.floor(boxEl.clientHeight));
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+}
+window.addEventListener('resize', resizeGameCanvas);
+
+// ==========================================
+// Twemoji (CC-BY 4.0) 統一描画＆画像キャッシュ
+// ==========================================
 let twemojiReady = false;
+const EMOJI_IMG_CACHE = {};
+
+function getTwemojiUrl(emojiStr) {
+  if (!emojiStr) return '';
+  try {
+    if (typeof twemoji !== 'undefined') {
+      const tmp = document.createElement('span');
+      tmp.textContent = emojiStr;
+      twemoji.parse(tmp, { folder: 'svg', ext: '.svg' });
+      const img = tmp.querySelector('img.emoji');
+      if (img && img.src) return img.src;
+    }
+  } catch (e) {}
+  const cps = [];
+  for (const ch of emojiStr) {
+    const cp = ch.codePointAt(0);
+    if (cp) cps.push(cp.toString(16));
+  }
+  const hasZwj = cps.includes('200d');
+  const filtered = hasZwj ? cps : cps.filter(c => c !== 'fe0f');
+  return `https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/${filtered.join('-')}.svg`;
+}
+
+function getTwemojiImage(emojiStr) {
+  if (!emojiStr) return null;
+  if (EMOJI_IMG_CACHE[emojiStr]) return EMOJI_IMG_CACHE[emojiStr];
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.loaded = false;
+  img.onload = () => {
+    img.loaded = true;
+    clearTimeout(window.__portraitRefreshTimer);
+    window.__portraitRefreshTimer = setTimeout(() => {
+      try {
+        if (activeModal === 'zukan') renderZukanModal();
+        if (activeModal === 'mix') renderMixModal();
+        if (activeModal === 'storage') renderStorageModal();
+        if (activeModal === 'party') renderPartyModal();
+      } catch (e) {}
+    }, 80);
+  };
+  img.onerror = () => { img.failed = true; };
+  img.src = getTwemojiUrl(emojiStr);
+  EMOJI_IMG_CACHE[emojiStr] = img;
+  return img;
+}
+
 function initTwemoji() {
   if (typeof twemoji === 'undefined' || twemojiReady) return;
   twemojiReady = true;
@@ -520,6 +664,12 @@ function initTwemoji() {
     muts.forEach(m => { if (m.target) parseEl(m.target); });
   });
   obs.observe(document.body, { childList: true, subtree: true });
+  Object.values(MONSTER_SPECS).forEach(sp => {
+    getTwemojiImage(sp.emoji);
+    if (sp.part) getTwemojiImage(sp.part);
+  });
+  getTwemojiImage('🧙');
+  getTwemojiImage('✨');
 }
 
 function roundRectPath(c, x, y, w, h, r) {
@@ -537,7 +687,11 @@ function roundRectPath(c, x, y, w, h, r) {
   c.closePath();
 }
 
-let camX = 0, camY = 0;
+let camX = 0, camY = 0, camZoom = 1.0;
+function adjustZoom(delta) {
+  camZoom = Math.max(0.65, Math.min(1.85, Math.round((camZoom + delta) * 100) / 100));
+  showOverlayToast(`🔍 ズーム: ${Math.round(camZoom * 100)}%`);
+}
 function worldToScreenRaw(wx, wy) {
   return { x: (wx - wy) * (TILE_W / 2), y: (wx + wy) * (TILE_H / 2) };
 }
@@ -546,121 +700,224 @@ function worldToScreen(wx, wy) {
   return { x: raw.x - camX + canvas.width / 2, y: raw.y - camY + canvas.height / 2 };
 }
 function screenToWorld(sx, sy) {
-  const dx = sx - canvas.width / 2 + camX;
-  const dy = sy - canvas.height / 2 + camY;
+  const csx = (sx - canvas.width / 2) / camZoom + canvas.width / 2;
+  const csy = (sy - canvas.height / 2) / camZoom + canvas.height / 2;
+  const dx = csx - canvas.width / 2 + camX;
+  const dy = csy - canvas.height / 2 + camY;
   return {
     x: (dx / (TILE_W / 2) + dy / (TILE_H / 2)) / 2,
     y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2
   };
 }
 
+// ==========================================
+// 全30種モンスター図鑑データ（No.1〜No.30）
+// ==========================================
 const MONSTER_SPECS = {
-  slime:       { id: 1,  name: 'ぷるぷるスライム',   race: '水系',   hp: 36,  atk: 7,  exp: 10, baseLv: 1,  color: '#38bdf8', dark: '#0369a1', scale: 0.95, recipe: 'エメラルド草原で出現' },
-  goblin:      { id: 2,  name: '森のゴブリン',       race: '自然系', hp: 55,  atk: 11, exp: 16, baseLv: 2,  color: '#4ade80', dark: '#166534', scale: 1.0,  recipe: 'エメラルド草原・翡翠の古代遺跡で出現' },
-  bat:         { id: 3,  name: 'シャドウバット',     race: '悪魔系', hp: 62,  atk: 13, exp: 19, baseLv: 2,  color: '#9f7aea', dark: '#44337a', scale: 1.0,  recipe: 'エメラルド草原・翡翠の古代遺跡で出現' },
-  golem:       { id: 4,  name: 'ロックゴーレム',     race: '鉄系',   hp: 115, atk: 18, exp: 32, baseLv: 4,  color: '#94a3b8', dark: '#334155', scale: 1.15, recipe: 'スライム×ゴブリン（または遺跡・火山）' },
-  kingslime:   { id: 5,  name: 'キングスライム',     race: '水系',   hp: 140, atk: 22, exp: 42, baseLv: 5,  color: '#3b82f6', dark: '#1e3a8a', scale: 1.25, recipe: 'スライム × スライム' },
-  orc:         { id: 6,  name: 'ゴブリンロード',     race: '自然系', hp: 165, atk: 27, exp: 52, baseLv: 6,  color: '#16a34a', dark: '#14532d', scale: 1.22, recipe: 'ゴブリン × ゴブリン' },
-  dragon:      { id: 7,  name: 'レッドドラゴン',     race: '火系',   hp: 210, atk: 34, exp: 75, baseLv: 7,  color: '#ef4444', dark: '#991b1b', scale: 1.22, recipe: 'バット×(スライムorゴブリン)／黒曜火山' },
-  cerberus:    { id: 8,  name: 'ケルベロス',         race: '獣系',   hp: 275, atk: 44, exp: 105,baseLv: 9,  color: '#ea580c', dark: '#7c2d12', scale: 1.28, recipe: 'バット×バット / ゴーレム×ロード' },
-  chaosdragon: { id: 9,  name: 'カオスドラゴン',     race: '混沌系', hp: 400, atk: 62, exp: 170,baseLv: 12, color: '#9333ea', dark: '#3b0764', scale: 1.38, recipe: 'ドラゴン×(キングスライム/ロード/ドラゴン/ケルベロス)' },
-  seraph:      { id: 10, name: 'セラフィムドラゴン', race: '神聖系', hp: 620, atk: 90, exp: 260,baseLv: 16, color: '#facc15', dark: '#b45309', scale: 1.45, recipe: 'カオスドラゴン×(キングスライム/ケルベロス/カオス)' }
+  slime:       { no: 1,  name: 'ぷるぷるスライム',   race: '水系',   emoji: '💧', part: '',   hp: 34,   atk: 7,   exp: 10,  baseLv: 1,  color: '#38bdf8', dark: '#0369a1', scale: 0.92, recipe: 'エメラルド草原で出現' },
+  rabbit:      { no: 2,  name: 'ツノウサギ',         race: '獣系',   emoji: '🐇', part: '🗡️', hp: 40,   atk: 9,   exp: 13,  baseLv: 1,  color: '#f9a8d4', dark: '#be185d', scale: 0.95, recipe: 'エメラルド草原で出現' },
+  goblin:      { no: 3,  name: '森のゴブリン',       race: '自然系', emoji: '👺', part: '🌿', hp: 52,   atk: 11,  exp: 16,  baseLv: 2,  color: '#4ade80', dark: '#166534', scale: 0.98, recipe: 'エメラルド草原で出現' },
+  bat:         { no: 4,  name: 'シャドウバット',     race: '悪魔系', emoji: '🦇', part: '🔮', hp: 58,   atk: 13,  exp: 18,  baseLv: 2,  color: '#a78bfa', dark: '#5b21b6', scale: 0.98, recipe: 'エメラルド草原・遺跡で出現' },
+  frog:        { no: 5,  name: 'ポイズンフロッグ',   race: '水系',   emoji: '🐸', part: '☠️', hp: 66,   atk: 14,  exp: 21,  baseLv: 3,  color: '#34d399', dark: '#065f46', scale: 1.00, recipe: 'エメラルド草原で出現' },
+  bee:         { no: 6,  name: 'キラービー',         race: '虫系',   emoji: '🐝', part: '⚡', hp: 64,   atk: 17,  exp: 24,  baseLv: 3,  color: '#facc15', dark: '#a16207', scale: 1.00, recipe: 'エメラルド草原で出現' },
+  spider:      { no: 7,  name: 'ヴェノムスパイダー', race: '虫系',   emoji: '🕷️', part: '☠️', hp: 84,   atk: 19,  exp: 28,  baseLv: 4,  color: '#818cf8', dark: '#312e81', scale: 1.02, recipe: '翡翠の古代遺跡で出現 / No.5×No.6' },
+  crab:        { no: 8,  name: 'アイアンクラブ',     race: '水系',   emoji: '🦀', part: '🛡️', hp: 105,  atk: 18,  exp: 32,  baseLv: 4,  color: '#fb7185', dark: '#9f1239', scale: 1.05, recipe: '翡翠の古代遺跡で出現 / No.1×No.5' },
+  fox:         { no: 9,  name: 'ファイアフォックス', race: '獣系',   emoji: '🦊', part: '🔥', hp: 96,   atk: 23,  exp: 36,  baseLv: 5,  color: '#fb923c', dark: '#9a3412', scale: 1.05, recipe: '翡翠の古代遺跡で出現 / No.2×No.3' },
+  golem:       { no: 10, name: 'ロックゴーレム',     race: '鉄系',   emoji: '🗿', part: '💎', hp: 135,  atk: 22,  exp: 42,  baseLv: 5,  color: '#94a3b8', dark: '#334155', scale: 1.12, recipe: '翡翠の古代遺跡で出現 / No.1×No.3' },
+  kingslime:   { no: 11, name: 'キングスライム',     race: '水系',   emoji: '🫧', part: '👑', hp: 155,  atk: 25,  exp: 48,  baseLv: 6,  color: '#3b82f6', dark: '#1e3a8a', scale: 1.18, recipe: '配合：No.1×No.1' },
+  orc:         { no: 12, name: 'ゴブリンロード',     race: '自然系', emoji: '👹', part: '⚔️', hp: 175,  atk: 29,  exp: 56,  baseLv: 6,  color: '#16a34a', dark: '#14532d', scale: 1.18, recipe: '配合：No.3×No.3' },
+  scorpion:    { no: 13, name: 'デススコーピオン',   race: '虫系',   emoji: '🦂', part: '☠️', hp: 195,  atk: 34,  exp: 66,  baseLv: 7,  color: '#c084fc', dark: '#581c87', scale: 1.15, recipe: '蒼氷の雪原で出現 / No.6×No.7' },
+  penguin:     { no: 14, name: 'フロストペンギン',   race: '鳥系',   emoji: '🐧', part: '❄️', hp: 215,  atk: 32,  exp: 72,  baseLv: 8,  color: '#38bdf8', dark: '#075985', scale: 1.12, recipe: '蒼氷のクリスタル雪原で出現' },
+  wolf:        { no: 15, name: 'シルバーウルフ',     race: '獣系',   emoji: '🐺', part: '❄️', hp: 230,  atk: 39,  exp: 82,  baseLv: 8,  color: '#cbd5e1', dark: '#475569', scale: 1.18, recipe: '蒼氷の雪原で出現 / No.4×No.9' },
+  kraken:      { no: 16, name: '深海クラーケン',     race: '水系',   emoji: '🐙', part: '🌊', hp: 265,  atk: 38,  exp: 92,  baseLv: 9,  color: '#06b6d4', dark: '#155e75', scale: 1.22, recipe: '蒼氷の雪原で出現 / No.8×No.11' },
+  polarbear:   { no: 17, name: 'アイスグリズリー',   race: '獣系',   emoji: '🐻‍❄️', part: '❄️', hp: 310,  atk: 42,  exp: 105, baseLv: 10, color: '#7dd3fc', dark: '#0369a1', scale: 1.24, recipe: '配合：No.10×No.14' },
+  ghost:       { no: 18, name: 'ファントムロード',   race: '謎系',   emoji: '👻', part: '🔮', hp: 290,  atk: 48,  exp: 115, baseLv: 10, color: '#a855f7', dark: '#4c1d95', scale: 1.20, recipe: '配合：No.4×No.13' },
+  tiger:       { no: 19, name: 'ブレイズタイガー',   race: '獣系',   emoji: '🐯', part: '🔥', hp: 340,  atk: 54,  exp: 132, baseLv: 11, color: '#f97316', dark: '#9a3412', scale: 1.22, recipe: '紅蓮の黒曜火山で出現 / No.9×No.15' },
+  trex:        { no: 20, name: 'ティラノレックス',   race: '竜系',   emoji: '🦖', part: '💥', hp: 410,  atk: 58,  exp: 150, baseLv: 12, color: '#22c55e', dark: '#14532d', scale: 1.26, recipe: '紅蓮の黒曜火山で出現 / No.10×No.12' },
+  knight:      { no: 21, name: 'フレイムナイト',     race: '鉄系',   emoji: '🤺', part: '🔥', hp: 430,  atk: 64,  exp: 168, baseLv: 13, color: '#ef4444', dark: '#7f1d1d', scale: 1.22, recipe: '紅蓮の黒曜火山で出現 / No.12×No.17' },
+  dragon:      { no: 22, name: 'レッドドラゴン',     race: '竜系',   emoji: '🐉', part: '🔥', hp: 490,  atk: 72,  exp: 190, baseLv: 14, color: '#dc2626', dark: '#7f1d1d', scale: 1.28, recipe: '紅蓮の黒曜火山で出現 / No.19×No.20' },
+  cerberus:    { no: 23, name: 'ヘルケルベロス',     race: '悪魔系', emoji: '🐕', part: '🔥', hp: 540,  atk: 80,  exp: 220, baseLv: 15, color: '#ea580c', dark: '#7c2d12', scale: 1.28, recipe: '配合：No.15×No.19' },
+  phoenix:     { no: 24, name: '不死鳥フェニックス', race: '鳥系',   emoji: '🐦‍🔥', part: '✨', hp: 580,  atk: 86,  exp: 250, baseLv: 16, color: '#f59e0b', dark: '#92400e', scale: 1.30, recipe: '配合：No.18×No.22' },
+  medusa:      { no: 25, name: 'サンダーメデューサ', race: '謎系',   emoji: '🐍', part: '⚡', hp: 640,  atk: 94,  exp: 290, baseLv: 17, color: '#a855f7', dark: '#581c87', scale: 1.26, recipe: '星屑の天空神殿で出現 / No.13×No.18' },
+  unicorn:     { no: 26, name: '聖獣ユニコーン',     race: '獣系',   emoji: '🦄', part: '✨', hp: 700,  atk: 102, exp: 330, baseLv: 18, color: '#f472b6', dark: '#9d174d', scale: 1.28, recipe: '星屑の天空神殿で出現 / No.14×No.21' },
+  vampire:     { no: 27, name: '真祖ヴァンパイア',   race: '悪魔系', emoji: '🧛', part: '🦇', hp: 760,  atk: 112, exp: 380, baseLv: 19, color: '#be123c', dark: '#4c0519', scale: 1.28, recipe: '星屑の天空神殿で出現 / No.18×No.23' },
+  devil:       { no: 28, name: 'カオスデビル',       race: '悪魔系', emoji: '👿', part: '⚡', hp: 880,  atk: 126, exp: 450, baseLv: 21, color: '#7e22ce', dark: '#3b0764', scale: 1.34, recipe: '配合：No.23×No.27' },
+  chaosdragon: { no: 29, name: 'カオスドラゴン',     race: '竜系',   emoji: '🐲', part: '🔮', hp: 1050, atk: 145, exp: 540, baseLv: 23, color: '#9333ea', dark: '#1e1b4b', scale: 1.38, recipe: '配合：No.22×No.28' },
+  seraph:      { no: 30, name: 'セラフィムスター',   race: '神聖系', emoji: '🌟', part: '🪽', hp: 1350, atk: 180, exp: 700, baseLv: 26, color: '#facc15', dark: '#b45309', scale: 1.42, recipe: '配合：No.24×No.29 または No.26×No.29' }
 };
-
-const AREAS = [
-  { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1, skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'slime', 'goblin', 'bat'] },
-  { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 3, skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['goblin', 'bat', 'golem', 'golem', 'kingslime'] },
-  { id: 2, name: '🔥 紅蓮の黒曜火山',       reqLv: 6, skyTop: '#230707', skyBot: '#5c1916', tileA: '#57363b', tileB: '#43282d', roadA: '#9a3412', roadB: '#7c2d12', pool: ['golem', 'dragon', 'dragon', 'cerberus', 'chaosdragon'] }
+ const AREAS = [
+  { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,  skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee'] },
+  { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 4,  skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['bat', 'spider', 'crab', 'fox', 'golem'] },
+  { id: 2, name: '❄️ 蒼氷の雪原',           reqLv: 8,  skyTop: '#0c2340', skyBot: '#1e3a8a', tileA: '#7dd3fc', tileB: '#38bdf8', roadA: '#f0f9ff', roadB: '#e0f2fe', pool: ['scorpion', 'penguin', 'wolf', 'kraken'] },
+  { id: 3, name: '🔥 紅蓮の黒曜火山',       reqLv: 12, skyTop: '#230707', skyBot: '#5c1916', tileA: '#57363b', tileB: '#43282d', roadA: '#9a3412', roadB: '#7c2d12', pool: ['tiger', 'trex', 'knight', 'dragon'] },
+  { id: 4, name: '🌌 星屑の天空神殿',       reqLv: 17, skyTop: '#1e1b4b', skyBot: '#312e81', tileA: '#4338ca', tileB: '#3730a3', roadA: '#ddd6fe', roadB: '#c4b5fd', pool: ['medusa', 'unicorn', 'vampire'] }
 ];
 
 const MIX_TABLE = {
   'slime+slime': 'kingslime',
   'goblin+goblin': 'orc',
-  'goblin+slime': 'golem',
-  'bat+slime': 'dragon',
-  'bat+goblin': 'dragon',
-  'bat+bat': 'cerberus',
-  'golem+orc': 'cerberus',
-  'dragon+kingslime': 'chaosdragon',
-  'dragon+orc': 'chaosdragon',
-  'dragon+dragon': 'chaosdragon',
-  'cerberus+dragon': 'chaosdragon',
-  'chaosdragon+kingslime': 'seraph',
-  'cerberus+chaosdragon': 'seraph',
-  'chaosdragon+chaosdragon': 'seraph'
+  'frog+bee': 'spider',
+  'slime+frog': 'crab',
+  'rabbit+goblin': 'fox',
+  'slime+goblin': 'golem',
+  'bee+spider': 'scorpion',
+  'bat+fox': 'wolf',
+  'crab+kingslime': 'kraken',
+  'golem+penguin': 'polarbear',
+  'bat+scorpion': 'ghost',
+  'fox+wolf': 'tiger',
+  'golem+orc': 'trex',
+  'orc+polarbear': 'knight',
+  'tiger+trex': 'dragon',
+  'wolf+tiger': 'cerberus',
+  'ghost+dragon': 'phoenix',
+  'scorpion+ghost': 'medusa',
+  'penguin+knight': 'unicorn',
+  'ghost+cerberus': 'vampire',
+  'cerberus+vampire': 'devil',
+  'dragon+devil': 'chaosdragon',
+  'phoenix+chaosdragon': 'seraph',
+  'unicorn+chaosdragon': 'seraph'
 };
 
 function getMixResult(typeA, typeB) {
   const pair = [typeA, typeB].sort().join('+');
   if (MIX_TABLE[pair]) return MIX_TABLE[pair];
-  const avgId = Math.round((MONSTER_SPECS[typeA].id + MONSTER_SPECS[typeB].id) / 2);
-  if (avgId >= 8) return 'chaosdragon';
-  if (avgId >= 6) return 'dragon';
-  if (avgId >= 4) return 'orc';
-  return 'golem';
+  const noA = MONSTER_SPECS[typeA].no;
+  const noB = MONSTER_SPECS[typeB].no;
+  const maxNo = Math.max(noA, noB);
+  const minNo = Math.min(noA, noB);
+  let targetNo = Math.min(30, Math.max(1, Math.floor((maxNo + minNo) / 2) + 2));
+  if (targetNo === noA || targetNo === noB) {
+    targetNo = Math.min(30, targetNo + 1);
+  }
+  const found = Object.keys(MONSTER_SPECS).find(k => MONSTER_SPECS[k].no === targetNo);
+  return found || 'golem';
 }
 
-const TOWN_MAP = { w: 14, h: 20 };
-const FIELD_MAP = { w: 12, h: 20 };
+function getMixSuccessRate(resultType, bonusPct = 0) {
+  const no = MONSTER_SPECS[resultType].no;
+  let baseRate = 96 - (no - 1) * 2.9;
+  baseRate = Math.max(18, Math.min(95, Math.round(baseRate + bonusPct)));
+  return baseRate;
+}
+
+function getCoreDropRate(type) {
+  const no = MONSTER_SPECS[type].no;
+  let rate = 0.88 - (no - 1) * 0.026;
+  return Math.max(0.12, Math.min(0.90, rate));
+}
+
+// 広大な正方形マップ（都市：22×22、狩場：22×22）
+const TOWN_MAP = { w: 22, h: 22 };
+const FIELD_MAP = { w: 22, h: 22 };
 
 function isTownCanalTile(wx, wy) {
-  if (wx === 3 && wy >= 3 && wy <= 5) return true;
-  if (wx === 9 && wy >= 12 && wy <= 15) return true;
-  if (wy === 14 && wx >= 3 && wx <= 4) return true;
+  if (wx === 5 && wy >= 5 && wy <= 8) return true;
+  if (wx === 16 && wy >= 14 && wy <= 17) return true;
+  if (wy === 17 && wx >= 5 && wx <= 8) return true;
   return false;
 }
+
 function isTownBridgeTile(wx, wy) {
-  return wy === 0 && (wx === 5 || wx === 6 || wx === 10 || wx === 11);
+  if (wy === 0 && (wx >= 9 && wx <= 12)) return true;
+  if (wy === 1 && (wx >= 9 && wx <= 12)) return true;
+  return false;
 }
+
 function isTownLandTile(wx, wy) {
   if (isTownBridgeTile(wx, wy)) return true;
-  return wx >= 1 && wx <= 12 && wy >= 1 && wy <= 18;
+  return wx >= 2 && wx <= 19 && wy >= 2 && wy <= 19;
 }
 
-const townFountain = { x: 6.5, y: 9.8, r: 1.4 };
-const townGate     = { x: 5.5, y: 0.5, tx: 5.5, ty: 1.35, label: '⛩️ 都市の門' };
-const townMixLab   = { x: 3.9, y: 6.4, tx: 4.9, ty: 7.4,  label: '🧪 ミックス研究所' };
-const townStorage  = { x: 9.2, y: 6.4, tx: 8.2, ty: 7.4,  label: '📦 預かり所' };
+const townFountain = { x: 11.0, y: 11.5, r: 1.8 };
+const townGate     = { x: 10.5, y: 0.8,  tx: 10.5, ty: 2.2, label: '⛩️ 都市の門' };
+const townMixLab   = { x: 6.5,  y: 7.5,  tx: 8.0,  ty: 8.6, label: '🧪 ミックス研究所' };
+const townStorage  = { x: 15.5, y: 7.5,  tx: 14.0, ty: 8.6, label: '📦 預かり所' };
 
 const townHouses = [
-  { x: 2.3,  y: 2.3,  kind: 'house', roof: '#b45309', wall: '#fef3c7', chimney: true },
-  { x: 8.3,  y: 2.4,  kind: 'house', roof: '#991b1b', wall: '#fde68a', chimney: true },
-  { x: 11.4, y: 3.4,  kind: 'house', roof: '#b45309', wall: '#fef3c7', chimney: false },
-  { x: 2.2,  y: 11.2, kind: 'stall', roof: '#0284c7', wall: '#fef3c7', chimney: false },
-  { x: 11.2, y: 10.6, kind: 'house', roof: '#0f766e', wall: '#fde68a', chimney: true },
-  { x: 5.2,  y: 16.2, kind: 'house', roof: '#991b1b', wall: '#fef3c7', chimney: true },
-  { x: 10.8, y: 16.4, kind: 'stall', roof: '#d97706', wall: '#fde68a', chimney: false }
-];
-const townTrees = [
-  { x: 1.8, y: 6.5 }, { x: 1.8, y: 8.6 }, { x: 11.6, y: 7.5 },
-  { x: 2.2, y: 16.5 }, { x: 7.6, y: 16.5 }, { x: 4.2, y: 1.8 }
-];
-const townLamps = [
-  { x: 4.7, y: 11.8 }, { x: 8.3, y: 11.8 }, { x: 4.7, y: 4.4 }, { x: 7.8, y: 4.4 }
+  { x: 4.0,  y: 4.2,  kind: 'house', roof: '#b45309', wall: '#fef3c7', chimney: true },
+  { x: 14.5, y: 4.2,  kind: 'house', roof: '#991b1b', wall: '#fde68a', chimney: true },
+  { x: 17.5, y: 4.8,  kind: 'house', roof: '#b45309', wall: '#fef3c7', chimney: false },
+  { x: 4.2,  y: 13.5, kind: 'stall', roof: '#0284c7', wall: '#fef3c7', chimney: false },
+  { x: 17.2, y: 13.0, kind: 'house', roof: '#0f766e', wall: '#fde68a', chimney: true },
+  { x: 8.5,  y: 17.5, kind: 'house', roof: '#991b1b', wall: '#fef3c7', chimney: true },
+  { x: 14.5, y: 17.5, kind: 'stall', roof: '#d97706', wall: '#fde68a', chimney: false }
 ];
 
-const fieldReturnGate = { x: 6.0, y: 18.6, tx: 6.0, ty: 17.5, label: '⛩️ 水都へ戻る門' };
+const townTrees = [
+  { x: 3.5, y: 8.5 }, { x: 3.5, y: 10.5 }, { x: 18.0, y: 9.5 },
+  { x: 3.8, y: 17.5 }, { x: 11.0, y: 17.5 }, { x: 6.2, y: 3.5 },
+  { x: 18.0, y: 17.0 }, { x: 6.5, y: 14.5 }, { x: 15.5, y: 14.5 }
+];
+
+const townLamps = [
+  { x: 8.5,  y: 13.8 }, { x: 13.5, y: 13.8 },
+  { x: 8.5,  y: 5.8 },  { x: 13.5, y: 5.8 }
+];
+
+const fieldReturnGate = { x: 10.5, y: 20.2, tx: 10.5, ty: 19.0, label: '⛩️ 水都へ戻る門' };
+
 const FIELD_FEATURES = {
   0: {
-    ponds: [{ x: 3.2, y: 8.5, rx: 1.35, ry: 1.1 }, { x: 9.2, y: 12.2, rx: 1.2, ry: 0.95 }],
-    rocks: [{ x: 2.2, y: 3.5 }, { x: 9.8, y: 4.8 }, { x: 8.2, y: 7.4 }],
-    trees: [{ x: 1.4, y: 1.5 }, { x: 10.4, y: 1.6 }, { x: 1.4, y: 12.5 }, { x: 10.4, y: 15.8 }, { x: 1.6, y: 17.8 }],
-    flowers: [{ x: 5.2, y: 5.5 }, { x: 7.4, y: 9.8 }, { x: 4.5, y: 14.2 }, { x: 8.5, y: 16.0 }],
+    ponds: [{ x: 5.5, y: 10.0, rx: 1.8, ry: 1.3 }, { x: 16.0, y: 14.5, rx: 1.7, ry: 1.2 }],
+    rocks: [{ x: 4.0, y: 5.0 }, { x: 17.5, y: 6.5 }, { x: 14.5, y: 10.5 }, { x: 7.5, y: 16.5 }],
+    trees: [
+      { x: 2.5, y: 2.5 }, { x: 19.0, y: 2.5 }, { x: 2.5, y: 12.0 },
+      { x: 19.0, y: 14.0 }, { x: 3.0, y: 19.5 }, { x: 18.5, y: 19.5 },
+      { x: 9.0, y: 5.5 }, { x: 13.0, y: 17.0 }
+    ],
+    flowers: [
+      { x: 7.0, y: 7.5 }, { x: 13.5, y: 8.5 }, { x: 6.5, y: 14.5 },
+      { x: 15.5, y: 17.0 }, { x: 11.0, y: 12.0 }
+    ],
     pillars: []
   },
   1: {
-    ponds: [{ x: 8.8, y: 9.0, rx: 1.4, ry: 1.1 }],
-    rocks: [{ x: 3.0, y: 4.0 }, { x: 8.8, y: 14.2 }],
-    trees: [{ x: 1.5, y: 1.6 }, { x: 10.4, y: 2.0 }, { x: 1.5, y: 16.8 }, { x: 10.5, y: 16.8 }],
+    ponds: [{ x: 15.0, y: 10.5, rx: 1.8, ry: 1.3 }],
+    rocks: [{ x: 5.0, y: 5.0 }, { x: 16.5, y: 16.5 }, { x: 6.5, y: 15.5 }],
+    trees: [
+      { x: 2.5, y: 2.5 }, { x: 19.0, y: 3.0 }, { x: 2.5, y: 18.0 }, { x: 19.0, y: 18.5 }
+    ],
     flowers: [],
-    pillars: [{ x: 3.5, y: 7.5, glow: true }, { x: 8.2, y: 5.5, glow: true }, { x: 3.6, y: 13.0, glow: false }, { x: 8.4, y: 13.0, glow: false }]
+    pillars: [
+      { x: 6.0, y: 8.0, glow: true }, { x: 15.0, y: 6.5, glow: true },
+      { x: 6.0, y: 14.0, glow: false }, { x: 15.0, y: 14.0, glow: false }
+    ]
   },
   2: {
-    ponds: [{ x: 3.4, y: 6.8, rx: 1.45, ry: 1.15 }, { x: 8.8, y: 11.2, rx: 1.4, ry: 1.1 }],
-    rocks: [{ x: 2.5, y: 12.6 }, { x: 8.8, y: 4.5 }, { x: 5.5, y: 3.5 }],
-    trees: [{ x: 1.5, y: 2.0 }, { x: 10.3, y: 2.0 }, { x: 1.5, y: 17.5 }, { x: 10.4, y: 17.5 }],
+    ponds: [{ x: 6.0, y: 7.5, rx: 1.8, ry: 1.3 }, { x: 16.0, y: 13.5, rx: 1.6, ry: 1.2 }],
+    rocks: [{ x: 4.5, y: 14.5 }, { x: 16.5, y: 6.0 }, { x: 9.0, y: 4.5 }],
+    trees: [
+      { x: 2.5, y: 2.5 }, { x: 19.0, y: 3.0 }, { x: 2.5, y: 18.5 }, { x: 19.0, y: 18.5 }
+    ],
     flowers: [],
-    pillars: [{ x: 3.2, y: 10.5, glow: true }, { x: 8.6, y: 7.8, glow: true }]
+    pillars: [
+      { x: 5.5, y: 11.5, glow: true }, { x: 15.5, y: 8.5, glow: true }
+    ]
+  },
+  3: {
+    ponds: [{ x: 5.5, y: 8.0, rx: 1.9, ry: 1.35 }, { x: 15.5, y: 13.5, rx: 1.8, ry: 1.3 }],
+    rocks: [{ x: 4.0, y: 15.0 }, { x: 16.5, y: 6.0 }, { x: 9.5, y: 4.0 }],
+    trees: [
+      { x: 2.5, y: 2.5 }, { x: 19.0, y: 3.0 }, { x: 2.5, y: 18.5 }, { x: 19.0, y: 18.5 }
+    ],
+    flowers: [],
+    pillars: [
+      { x: 5.0, y: 12.0, glow: true }, { x: 15.5, y: 8.5, glow: true }
+    ]
+  },
+  4: {
+    ponds: [{ x: 11.0, y: 10.0, rx: 2.1, ry: 1.5 }],
+    rocks: [{ x: 5.0, y: 5.5 }, { x: 16.5, y: 5.5 }, { x: 5.0, y: 16.5 }, { x: 16.5, y: 16.5 }],
+    trees: [
+      { x: 2.5, y: 2.5 }, { x: 19.0, y: 3.0 }, { x: 2.5, y: 18.5 }, { x: 19.0, y: 18.5 }
+    ],
+    flowers: [],
+    pillars: [
+      { x: 7.0, y: 7.0, glow: true }, { x: 14.5, y: 7.0, glow: true },
+      { x: 7.0, y: 14.5, glow: true }, { x: 14.5, y: 14.5, glow: true }
+    ]
   }
 };
 
@@ -668,21 +925,22 @@ let nextUid = 1;
 function createHench(type, lvOverride = null, isMixBorn = false) {
   const spec = MONSTER_SPECS[type];
   const lv = lvOverride || spec.baseLv;
-  const mult = 1 + (lv - spec.baseLv) * 0.22 + (isMixBorn ? 0.25 : 0);
+  const mult = 1 + (lv - spec.baseLv) * 0.18 + (isMixBorn ? 0.22 : 0);
   const maxHp = Math.max(20, Math.round(spec.hp * mult));
   return {
     uid: nextUid++,
-    type, lv, exp: 0, nextExp: lv * 22, hp: maxHp, maxHp,
+    type, lv, exp: 0, nextExp: lv * 24, hp: maxHp, maxHp,
     atk: Math.max(4, Math.round(spec.atk * mult)),
     isMixBorn: Boolean(isMixBorn), bobOffset: Math.random() * 6, atkCd: 0
   };
 }
 
 const player = {
-  x: 6.5, y: 12.8, targetX: 6.5, targetY: 12.8,
+  x: 11.0, y: 14.0, targetX: 11.0, targetY: 14.0,
   dir: 4, walkFrame: 0, attackTimer: 0,
   lv: 1, exp: 0, nextExp: 30, hp: 100, maxHp: 100, atk: 16
 };
+
 const pathHistory = [];
 function resetPathHistory() {
   pathHistory.length = 0;
@@ -699,11 +957,10 @@ let projectiles = [];
 let effects = [];
 let ambientParticles = [];
 let wildMonsters = [];
-let killCount = 0, mixCount = 0;
+let killCount = 0, mixCount = 0, mixBonus = 0;
 let currentZone = 'town';
 let currentAreaIdx = 0;
 let autoHunt = false;
-let currentSubTab = 'main';
 let activeModal = null;
 let pendingFacility = null;
 let insideTriggerId = null;
@@ -711,10 +968,10 @@ let nearbyPromptId = null;
 
 function initAmbientParticles() {
   ambientParticles = [];
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0; i < 28; i++) {
     ambientParticles.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
+      x: Math.random() * 600,
+      y: Math.random() * 600,
       r: 1.5 + Math.random() * 2.5,
       vx: (Math.random() - 0.5) * 0.4,
       vy: -0.3 - Math.random() * 0.5,
@@ -726,6 +983,7 @@ initAmbientParticles();
 
 function showZoneBanner(text) {
   const el = document.getElementById('zoneBannerOverlay');
+  if (!el) return;
   el.textContent = text;
   el.classList.remove('show');
   void el.offsetWidth;
@@ -734,6 +992,7 @@ function showZoneBanner(text) {
 
 function showOverlayToast(text) {
   const el = document.getElementById('toastOverlay');
+  if (!el) return;
   el.textContent = text;
   el.classList.remove('show');
   void el.offsetWidth;
@@ -742,6 +1001,7 @@ function showOverlayToast(text) {
 
 function updateAtmosphereOverlay() {
   const el = document.getElementById('atmoOverlay');
+  if (!el) return;
   el.className = 'atmosphere-overlay ' + (currentZone === 'town' ? 'atmo-town' : ('atmo-area' + currentAreaIdx));
 }
 
@@ -758,28 +1018,30 @@ function snapCameraToPlayer() {
 function isBlocked(nx, ny) {
   const ms = getMapSize();
   if (currentZone === 'town') {
-    const onBridge = (ny >= 0.3 && ny <= 1.5 && ((nx >= 5.1 && nx <= 6.9) || (nx >= 10.1 && nx <= 11.9)));
-    if (!onBridge && (nx < 1.35 || nx > ms.w - 1.35 || ny < 1.35 || ny > ms.h - 1.35)) return true;
+    const onBridge = (ny >= 0.2 && ny <= 1.9 && (nx >= 8.6 && nx <= 12.4));
+    if (!onBridge && (nx < 2.2 || nx > ms.w - 2.2 || ny < 2.2 || ny > ms.h - 2.2)) return true;
     const tx = Math.floor(nx), ty = Math.floor(ny);
     if (isTownCanalTile(tx, ty)) return true;
     if (Math.hypot(nx - townFountain.x, ny - townFountain.y) < townFountain.r) return true;
-    if (Math.hypot(nx - townMixLab.x, ny - townMixLab.y) < 0.92) return true;
-    if (Math.hypot(nx - townStorage.x, ny - townStorage.y) < 0.92) return true;
+    if (Math.hypot(nx - townMixLab.x, ny - townMixLab.y) < 1.1) return true;
+    if (Math.hypot(nx - townStorage.x, ny - townStorage.y) < 1.1) return true;
     for (let h of townHouses) {
-      if (Math.hypot(nx - h.x, ny - h.y) < 0.88) return true;
+      if (Math.hypot(nx - h.x, ny - h.y) < 1.0) return true;
     }
     return false;
   } else {
-    if (nx < 0.6 || nx > ms.w - 0.6 || ny < 0.6 || ny > ms.h - 0.6) return true;
+    if (nx < 0.8 || nx > ms.w - 0.8 || ny < 0.8 || ny > ms.h - 0.8) return true;
     const feat = FIELD_FEATURES[currentAreaIdx];
-    for (let pd of feat.ponds) {
-      if (Math.hypot((nx - pd.x) / pd.rx, (ny - pd.y) / pd.ry) < 0.95) return true;
-    }
-    for (let rk of feat.rocks) {
-      if (Math.hypot(nx - rk.x, ny - rk.y) < 0.72) return true;
-    }
-    for (let pl of feat.pillars) {
-      if (Math.hypot(nx - pl.x, ny - pl.y) < 0.68) return true;
+    if (feat) {
+      for (let pd of feat.ponds) {
+        if (Math.hypot((nx - pd.x) / pd.rx, (ny - pd.y) / pd.ry) < 0.95) return true;
+      }
+      for (let rk of feat.rocks) {
+        if (Math.hypot(nx - rk.x, ny - rk.y) < 0.85) return true;
+      }
+      for (let pl of feat.pillars) {
+        if (Math.hypot(nx - pl.x, ny - pl.y) < 0.75) return true;
+      }
     }
     return false;
   }
@@ -792,10 +1054,10 @@ function spawnMonster(typeOverride = null) {
   const ms = getMapSize();
   let x, y, tries = 0;
   do {
-    x = 1.2 + Math.random() * (ms.w - 2.4);
-    y = 1.2 + Math.random() * (ms.h - 2.4);
+    x = 1.4 + Math.random() * (ms.w - 2.8);
+    y = 1.4 + Math.random() * (ms.h - 2.8);
     tries++;
-  } while (tries < 30 && (isBlocked(x, y) || Math.hypot(x - fieldReturnGate.x, y - fieldReturnGate.y) < 3.8));
+  } while (tries < 35 && (isBlocked(x, y) || Math.hypot(x - fieldReturnGate.x, y - fieldReturnGate.y) < 4.2));
   const spec = MONSTER_SPECS[type];
   wildMonsters.push({
     type, x, y, sx: x, sy: y,
@@ -812,8 +1074,8 @@ function enterTown(fromField = false) {
   droppedCores = [];
   projectiles = [];
   pendingFacility = null;
-  player.x = fromField ? 5.5 : 6.5;
-  player.y = fromField ? 2.2 : 12.8;
+  player.x = fromField ? 10.5 : 11.0;
+  player.y = fromField ? 3.0 : 14.0;
   player.targetX = player.x;
   player.targetY = player.y;
   player.hp = player.maxHp;
@@ -825,7 +1087,7 @@ function enterTown(fromField = false) {
   updateAtmosphereOverlay();
   renderAllUI();
   showZoneBanner('🏰 水都エルディア（安全地帯）');
-  setLog(fromField ? '🏰 水都エルディアに帰還しました！HPが全回復した！' : '🏰 水都エルディアへようこそ！橋の先の「⛩️ 都市の門」から冒険へ出発しよう！');
+  setLog(fromField ? '🏰 水都エルディアに帰還しました！HP全回復！' : '🏰 水都エルディアへようこそ！北の門から冒険へ出発しよう！');
 }
 
 function enterField(areaIdx) {
@@ -836,15 +1098,15 @@ function enterField(areaIdx) {
   projectiles = [];
   pendingFacility = null;
   closeFacilityModal();
-  player.x = 6.0;
-  player.y = 16.5;
+  player.x = 10.5;
+  player.y = 18.0;
   player.targetX = player.x;
   player.targetY = player.y;
   insideTriggerId = 'returnGate';
   resetPathHistory();
   snapCameraToPlayer();
   wildMonsters = [];
-  for (let i = 0; i < 7; i++) spawnMonster();
+  for (let i = 0; i < 8; i++) spawnMonster();
   updateZoneUI();
   updateAtmosphereOverlay();
   saveGame();
@@ -861,28 +1123,46 @@ function returnToTown() {
 
 function updateZoneUI() {
   const isTown = currentZone === 'town';
-  document.getElementById('areaBanner').textContent = isTown ? '🏰 水都エルディア' : AREAS[currentAreaIdx].name;
+  const bannerEl = document.getElementById('areaBanner');
+  if (bannerEl) {
+    bannerEl.textContent = isTown ? '🏰 水都エルディア' : AREAS[currentAreaIdx].name;
+  }
   const tag = document.getElementById('zoneTag');
-  tag.textContent = isTown ? 'SAFE' : 'BATTLE';
-  tag.classList.toggle('battle', !isTown);
-  document.getElementById('minimapLabel').textContent = isTown ? 'ELDIA' : `AREA ${currentAreaIdx + 1}`;
+  if (tag) {
+    tag.textContent = isTown ? 'SAFE' : 'BATTLE';
+    tag.classList.toggle('battle', !isTown);
+  }
+  const mLabel = document.getElementById('minimapLabel');
+  if (mLabel) {
+    mLabel.textContent = isTown ? 'ELDIA' : `AREA ${currentAreaIdx + 1}`;
+  }
   const autoBtn = document.getElementById('autoHuntBtn');
-  autoBtn.classList.toggle('hidden', isTown);
-  autoBtn.textContent = autoHunt ? '🔄 オート: ON' : '🔄 オート: OFF';
-  autoBtn.classList.toggle('active', autoHunt);
-  document.getElementById('townQuickNav').classList.toggle('hidden', !isTown);
-  document.getElementById('fieldQuickNav').classList.toggle('hidden', isTown);
+  if (autoBtn) {
+    autoBtn.classList.toggle('hidden', isTown);
+    autoBtn.textContent = autoHunt ? '🔄 オート: ON' : '🔄 オート: OFF';
+    autoBtn.classList.toggle('active', autoHunt);
+  }
+  const dockGate = document.getElementById('dockGateBtn');
+  if (dockGate) {
+    dockGate.innerHTML = isTown ? '⛩️<br>都市の門' : '🏰<br>水都帰還';
+  }
 }
 
-function setLog(msg) { document.getElementById('logBox').textContent = msg; }
-function registerDiscovered(type) { if (!discovered.includes(type)) discovered.push(type); }
+function setLog(msg) {
+  const el = document.getElementById('logBox');
+  if (el) el.textContent = msg;
+}
+
+function registerDiscovered(type) {
+  if (!discovered.includes(type)) discovered.push(type);
+}
 
 function saveGame() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       nextUid, playerLv: player.lv, playerExp: player.exp, playerNextExp: player.nextExp,
       playerHp: player.hp, playerMaxHp: player.maxHp, playerAtk: player.atk,
-      party, box, discovered, killCount, mixCount, currentAreaIdx
+      party, box, discovered, killCount, mixCount, mixBonus, currentAreaIdx
     }));
   } catch (e) {}
 }
@@ -900,10 +1180,11 @@ function loadGame() {
     if (typeof d.playerHp === 'number') player.hp = Math.min(player.maxHp, Math.max(10, d.playerHp));
     if (typeof d.playerAtk === 'number') player.atk = d.playerAtk;
     if (Array.isArray(d.party)) party = d.party.filter(m => m && MONSTER_SPECS[m.type]).slice(0, 3);
-    if (Array.isArray(d.box)) box = d.box.filter(m => m && MONSTER_SPECS[m.type]).slice(0, 24);
+    if (Array.isArray(d.box)) box = d.box.filter(m => m && MONSTER_SPECS[m.type]).slice(0, 36);
     if (Array.isArray(d.discovered)) discovered = Array.from(new Set(d.discovered.filter(k => MONSTER_SPECS[k])));
     if (typeof d.killCount === 'number') killCount = d.killCount;
     if (typeof d.mixCount === 'number') mixCount = d.mixCount;
+    if (typeof d.mixBonus === 'number') mixBonus = Math.max(0, Math.min(15, d.mixBonus));
     if (typeof d.currentAreaIdx === 'number' && AREAS[d.currentAreaIdx]) currentAreaIdx = d.currentAreaIdx;
     if (party.length === 0 && box.length === 0) party = [createHench('slime', 1, false)];
     party.forEach(m => registerDiscovered(m.type));
@@ -917,205 +1198,101 @@ function resetSaveData() {
   location.reload();
 }
 
-// 統一ベクター描画（全スマホ・PCで同一デザイン）
+// ==========================================
+// TwemojiとCanvasパーツを組み合わせた統一モンスター描画
+// ==========================================
 function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
   const spec = MONSTER_SPECS[type];
-  const pulse = Math.sin(timer * 4.5) * 2.2;
+  const pulse = Math.sin(timer * 4.5) * 2.4;
   c.save();
   c.translate(cx, cy);
   c.scale(sc, sc);
   c.lineJoin = 'round';
   c.lineCap = 'round';
+
   const outline = flashWhite ? '#ffffff' : '#1e293b';
 
-  if (type === 'slime' || type === 'kingslime') {
-    const isKing = type === 'kingslime';
-    const sq = Math.sin(timer * 5) * 1.4;
-    if (isKing) {
-      [-15, 15, 0].forEach((ox, idx) => {
-        const oy = idx === 2 ? -18 : 2;
-        const bob = Math.sin(timer * 6 + idx) * 2;
-        c.fillStyle = flashWhite ? '#ffffff' : '#60a5fa';
-        c.strokeStyle = outline; c.lineWidth = 1.4;
-        c.beginPath(); c.ellipse(ox, oy + bob, 5, 4, 0, Math.PI, 0);
-        c.quadraticCurveTo(ox + 5, oy + 2 + bob, ox, oy + 2 + bob);
-        c.quadraticCurveTo(ox - 5, oy + 2 + bob, ox - 5, oy + bob);
-        c.fill(); c.stroke();
-      });
-    }
-    const g = c.createRadialGradient(-4, -6, 2, 0, -2, 16);
-    g.addColorStop(0, flashWhite ? '#ffffff' : '#e0f2fe');
-    g.addColorStop(0.45, flashWhite ? '#ffffff' : spec.color);
-    g.addColorStop(1, flashWhite ? '#fef08a' : spec.dark);
-    c.fillStyle = g;
-    c.strokeStyle = outline; c.lineWidth = 1.8;
+  // 1. 背後オーラ・翼・エフェクト
+  if (spec.race === '神聖系' || spec.no >= 26) {
+    const t = Date.now() * 0.005;
+    c.strokeStyle = 'rgba(250, 204, 21, 0.75)'; c.lineWidth = 2.2;
+    c.beginPath(); c.ellipse(0, -22 + pulse * 0.6, 13, 4, 0, 0, Math.PI * 2); c.stroke();
+  } else if (spec.race === '悪魔系' || spec.race === '混沌系') {
+    const t = Date.now() * 0.005;
+    c.fillStyle = 'rgba(147, 51, 234, 0.35)';
+    c.beginPath(); c.arc(0, -6 + pulse * 0.5, 15 + Math.sin(t * 3) * 2, 0, Math.PI * 2); c.fill();
+  }
+
+  // 2. モンスターベース身体（Canvas幾何立体）
+  c.strokeStyle = outline; c.lineWidth = 1.7;
+  const bgGrad = c.createRadialGradient(-3, -7 + pulse * 0.5, 2, 0, -2 + pulse * 0.5, 17);
+  bgGrad.addColorStop(0, flashWhite ? '#ffffff' : '#ffffff');
+  bgGrad.addColorStop(0.4, flashWhite ? '#ffffff' : spec.color);
+  bgGrad.addColorStop(1, flashWhite ? '#fef08a' : spec.dark);
+  c.fillStyle = bgGrad;
+
+  if (spec.race === '水系') {
+    const sq = Math.sin(timer * 5.2) * 1.5;
     c.beginPath();
     c.moveTo(-13 - sq * 0.5, 4);
-    c.bezierCurveTo(-14, -10 + sq, -6, -15 + sq, 0, -15 + sq);
-    c.bezierCurveTo(6, -15 + sq, 14, -10 + sq, 13 + sq * 0.5, 4);
+    c.bezierCurveTo(-14, -10 + sq, -6, -16 + sq, 0, -16 + sq);
+    c.bezierCurveTo(6, -16 + sq, 14, -10 + sq, 13 + sq * 0.5, 4);
     c.quadraticCurveTo(0, 7, -13 - sq * 0.5, 4);
-    c.closePath();
-    c.fill(); c.stroke();
-
-    c.fillStyle = 'rgba(255,255,255,0.75)';
-    c.beginPath(); c.ellipse(-5, -8 + sq * 0.5, 3, 1.6, -0.5, 0, Math.PI * 2); c.fill();
-
-    c.fillStyle = '#0f172a';
-    c.beginPath(); c.arc(-4.2, -3 + sq * 0.4, 1.9, 0, Math.PI * 2); c.arc(4.2, -3 + sq * 0.4, 1.9, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#ffffff';
-    c.beginPath(); c.arc(-4.7, -3.6 + sq * 0.4, 0.7, 0, Math.PI * 2); c.arc(3.7, -3.6 + sq * 0.4, 0.7, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = '#0f172a'; c.lineWidth = 1.2;
-    c.beginPath(); c.arc(0, -1 + sq * 0.4, 3.2, 0.15, Math.PI - 0.15); c.stroke();
-    c.fillStyle = '#ffffff';
-    c.beginPath(); c.moveTo(-2.5, 0 + sq * 0.4); c.lineTo(-1.5, 2.5 + sq * 0.4); c.lineTo(-0.5, 0 + sq * 0.4); c.fill();
-    c.beginPath(); c.moveTo(0.5, 0 + sq * 0.4); c.lineTo(1.5, 2.5 + sq * 0.4); c.lineTo(2.5, 0 + sq * 0.4); c.fill();
-
-    if (isKing) {
-      c.fillStyle = '#facc15'; c.strokeStyle = '#92400e'; c.lineWidth = 1.3;
-      c.beginPath();
-      c.moveTo(-6, -13 + sq); c.lineTo(-7, -21 + sq); c.lineTo(-2.5, -17 + sq);
-      c.lineTo(0, -23 + sq); c.lineTo(2.5, -17 + sq); c.lineTo(7, -21 + sq); c.lineTo(6, -13 + sq);
-      c.closePath(); c.fill(); c.stroke();
-      c.fillStyle = '#ef4444'; c.beginPath(); c.arc(0, -16.5 + sq, 1.6, 0, Math.PI * 2); c.fill();
-    }
-  } else if (type === 'goblin' || type === 'orc') {
-    const isLord = type === 'orc';
-    const by = pulse * 0.4;
-    c.fillStyle = flashWhite ? '#ffffff' : (isLord ? '#475569' : '#78350f');
-    c.strokeStyle = outline; c.lineWidth = 1.6;
-    roundRectPath(c, -8, -2 + by, 16, 10, 3); c.fill(); c.stroke();
-    if (isLord) {
-      c.fillStyle = '#94a3b8';
-      c.beginPath(); c.arc(-9, 0 + by, 5, Math.PI * 0.8, Math.PI * 2.1); c.fill(); c.stroke();
-      c.beginPath(); c.arc(9, 0 + by, 5, -0.1, Math.PI * 0.2, true); c.fill(); c.stroke();
-    }
+    c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,0.72)';
+    c.beginPath(); c.ellipse(-4.5, -9 + sq * 0.5, 3.2, 1.8, -0.4, 0, Math.PI * 2); c.fill();
+  } else if (spec.race === '竜系') {
+    const flap = Math.sin(timer * 6.5) * 5.5;
+    const fy = -14 + pulse * 0.9;
     c.fillStyle = flashWhite ? '#ffffff' : spec.dark;
-    c.beginPath(); c.moveTo(-8, -9 + by); c.lineTo(-18, -14 + by); c.lineTo(-8, -5 + by); c.closePath(); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(8, -9 + by); c.lineTo(18, -14 + by); c.lineTo(8, -5 + by); c.closePath(); c.fill(); c.stroke();
-
-    const hg = c.createRadialGradient(-3, -12 + by, 2, 0, -9 + by, 11);
-    hg.addColorStop(0, flashWhite ? '#ffffff' : '#86efac');
-    hg.addColorStop(1, flashWhite ? '#ffffff' : spec.color);
-    c.fillStyle = hg;
-    c.beginPath(); c.arc(0, -9 + by, 9.5, 0, Math.PI * 2); c.fill(); c.stroke();
-    c.fillStyle = '#fde047';
-    c.beginPath(); c.arc(-3.5, -10 + by, 2.1, 0, Math.PI * 2); c.arc(3.5, -10 + by, 2.1, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#991b1b';
-    c.beginPath(); c.arc(-3.5, -10 + by, 0.9, 0, Math.PI * 2); c.arc(3.5, -10 + by, 0.9, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = '#0f172a'; c.lineWidth = 1.6;
-    c.beginPath(); c.moveTo(-6.5, -13 + by); c.lineTo(-1.5, -11 + by); c.moveTo(6.5, -13 + by); c.lineTo(1.5, -11 + by); c.stroke();
-
-    c.fillStyle = '#1e293b';
-    c.beginPath(); c.arc(0, -5 + by, 4, 0, Math.PI); c.fill();
-    c.fillStyle = '#ffffff';
-    c.beginPath(); c.moveTo(-3.2, -5 + by); c.lineTo(-2.2, -7.8 + by); c.lineTo(-1.2, -5 + by); c.fill();
-    c.beginPath(); c.moveTo(1.2, -5 + by); c.lineTo(2.2, -7.8 + by); c.lineTo(3.2, -5 + by); c.fill();
-    if (isLord) {
-      c.fillStyle = '#64748b'; c.strokeStyle = outline; c.lineWidth = 1.4;
-      c.beginPath(); c.arc(0, -12 + by, 9.8, Math.PI, 0); c.fill(); c.stroke();
-      c.fillStyle = '#fef08a';
-      c.beginPath(); c.moveTo(-7, -15 + by); c.lineTo(-13, -24 + by); c.lineTo(-3, -18 + by); c.closePath(); c.fill(); c.stroke();
-      c.beginPath(); c.moveTo(7, -15 + by); c.lineTo(13, -24 + by); c.lineTo(3, -18 + by); c.closePath(); c.fill(); c.stroke();
-      c.fillStyle = '#78350f'; c.fillRect(10, -12 + by, 3, 18);
-      c.fillStyle = '#cbd5e1'; c.beginPath(); c.moveTo(12, -13 + by); c.lineTo(21, -18 + by); c.lineTo(19, -5 + by); c.closePath(); c.fill(); c.stroke();
-    } else {
-      c.fillStyle = '#92400e'; c.strokeStyle = outline; c.lineWidth = 1.3;
-      c.beginPath(); c.moveTo(9, 2 + by); c.lineTo(15, -11 + by); c.lineTo(18, -9 + by); c.lineTo(11, 4 + by); c.closePath(); c.fill(); c.stroke();
-    }
-  } else if (type === 'bat') {
-    const flap = Math.sin(timer * 10) * 6;
-    const fy = -11 + pulse * 0.7;
-    c.fillStyle = flashWhite ? '#ffffff' : spec.dark;
-    c.strokeStyle = outline; c.lineWidth = 1.6;
-    c.beginPath(); c.moveTo(-4, fy); c.lineTo(-22, fy - 10 + flap); c.lineTo(-16, fy + 3 + flap * 0.5); c.lineTo(-11, fy + 1); c.lineTo(-7, fy + 6); c.closePath(); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(4, fy); c.lineTo(22, fy - 10 + flap); c.lineTo(16, fy + 3 + flap * 0.5); c.lineTo(11, fy + 1); c.lineTo(7, fy + 6); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = flashWhite ? '#ffffff' : spec.color;
-    c.beginPath(); c.moveTo(-6, fy - 5); c.lineTo(-9, fy - 16); c.lineTo(-2, fy - 8); c.closePath(); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(6, fy - 5); c.lineTo(9, fy - 16); c.lineTo(2, fy - 8); c.closePath(); c.fill(); c.stroke();
-    c.beginPath(); c.arc(0, fy, 9, 0, Math.PI * 2); c.fill(); c.stroke();
-    c.fillStyle = '#f43f5e';
-    c.beginPath(); c.arc(-3.5, fy - 1, 2, 0, Math.PI * 2); c.arc(3.5, fy - 1, 2, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#ffffff';
-    c.beginPath(); c.moveTo(-3.5, fy + 3); c.lineTo(-2.5, fy + 6.5); c.lineTo(-1.5, fy + 3); c.fill();
-    c.beginPath(); c.moveTo(1.5, fy + 3); c.lineTo(2.5, fy + 6.5); c.lineTo(3.5, fy + 3); c.fill();
-  } else if (type === 'golem') {
-    const by = pulse * 0.3;
-    c.strokeStyle = outline; c.lineWidth = 1.8;
-    c.fillStyle = flashWhite ? '#ffffff' : spec.dark;
-    roundRectPath(c, -18, -8 + by, 7, 15, 2.5); c.fill(); c.stroke();
-    roundRectPath(c, 11, -8 + by, 7, 15, 2.5); c.fill(); c.stroke();
-    c.fillStyle = flashWhite ? '#ffffff' : spec.color;
-    roundRectPath(c, -11, -13 + by, 22, 20, 4); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(-4, fy); c.lineTo(-24, fy - 12 + flap); c.lineTo(-17, fy + 3 + flap * 0.4); c.lineTo(-9, fy + 5); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(4, fy); c.lineTo(24, fy - 12 + flap); c.lineTo(17, fy + 3 + flap * 0.4); c.lineTo(9, fy + 5); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = bgGrad;
+    c.beginPath(); c.ellipse(0, fy + 3, 11, 11, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+  } else if (spec.race === '鉄系') {
+    roundRectPath(c, -12, -14 + pulse * 0.4, 24, 20, 4); c.fill(); c.stroke();
     c.fillStyle = '#f59e0b';
-    c.beginPath(); c.moveTo(0, -5 + by); c.lineTo(4, -1 + by); c.lineTo(0, 3 + by); c.lineTo(-4, -1 + by); c.closePath(); c.fill();
-    roundRectPath(c, -7, -21 + by, 14, 10, 3); c.fillStyle = flashWhite ? '#ffffff' : '#cbd5e1'; c.fill(); c.stroke();
-    c.fillStyle = '#f59e0b';
-    c.fillRect(-4.5, -17 + by, 3, 2.5); c.fillRect(1.5, -17 + by, 3, 2.5);
-  } else if (type === 'cerberus') {
-    const by = pulse * 0.4;
-    c.strokeStyle = outline; c.lineWidth = 1.6;
-    c.fillStyle = flashWhite ? '#ffffff' : '#f97316';
-    c.beginPath(); c.arc(0, -6 + by, 13, 0, Math.PI * 2); c.fill(); c.stroke();
-    [[-10, -10], [10, -10], [0, -15]].forEach(([hx, hy]) => {
-      c.fillStyle = flashWhite ? '#ffffff' : spec.dark;
-      c.beginPath(); c.moveTo(hx - 4, hy - 3 + by); c.lineTo(hx - 6, hy - 10 + by); c.lineTo(hx - 1, hy - 5 + by); c.fill(); c.stroke();
-      c.beginPath(); c.moveTo(hx + 4, hy - 3 + by); c.lineTo(hx + 6, hy - 10 + by); c.lineTo(hx + 1, hy - 5 + by); c.fill(); c.stroke();
-      c.fillStyle = flashWhite ? '#ffffff' : spec.color;
-      c.beginPath(); c.arc(hx, hy + by, 6.2, 0, Math.PI * 2); c.fill(); c.stroke();
-      c.fillStyle = '#fef08a';
-      c.beginPath(); c.arc(hx - 2, hy - 1 + by, 1.3, 0, Math.PI * 2); c.arc(hx + 2, hy - 1 + by, 1.3, 0, Math.PI * 2); c.fill();
-      c.fillStyle = '#ffffff';
-      c.beginPath(); c.moveTo(hx - 2.2, hy + 2.5 + by); c.lineTo(hx - 1.4, hy + 4.8 + by); c.lineTo(hx - 0.6, hy + 2.5 + by); c.fill();
-      c.beginPath(); c.moveTo(hx + 0.6, hy + 2.5 + by); c.lineTo(hx + 1.4, hy + 4.8 + by); c.lineTo(hx + 2.2, hy + 2.5 + by); c.fill();
-    });
-    c.fillStyle = '#1e293b'; roundRectPath(c, -8, -3 + by, 16, 4, 2); c.fill();
-    c.fillStyle = '#e2e8f0';
-    c.beginPath(); c.arc(-4, -1 + by, 1.2, 0, Math.PI * 2); c.arc(0, -1 + by, 1.2, 0, Math.PI * 2); c.arc(4, -1 + by, 1.2, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(0, -4 + pulse * 0.4, 4, 0, Math.PI * 2); c.fill();
   } else {
-    const isChaos = type === 'chaosdragon';
-    const isSeraph = type === 'seraph';
-    const fy = -14 + pulse * 1.1;
-    const flap = Math.sin(timer * 6.5) * 5;
-    c.strokeStyle = flashWhite ? '#ffffff' : spec.dark; c.lineWidth = 4;
-    c.beginPath(); c.moveTo(0, fy + 8); c.quadraticCurveTo(14, fy + 16, 18, fy + 6); c.stroke();
-    c.strokeStyle = outline; c.lineWidth = 1.6;
+    // 獣・自然・鳥・虫・謎系
+    c.beginPath(); c.arc(0, -6 + pulse * 0.5, 12, 0, Math.PI * 2); c.fill(); c.stroke();
+  }
 
-    c.fillStyle = flashWhite ? '#ffffff' : (isSeraph ? '#e0f2fe' : spec.dark);
-    c.beginPath(); c.moveTo(-4, fy); c.lineTo(-26, fy - 14 + flap); c.lineTo(-19, fy + 3 + flap * 0.4); c.lineTo(-11, fy + 6); c.closePath(); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(4, fy); c.lineTo(26, fy - 14 + flap); c.lineTo(19, fy + 3 + flap * 0.4); c.lineTo(11, fy + 6); c.closePath(); c.fill(); c.stroke();
+  // 3. Twemojiパーツ合成描画（絵文字SVG画像を描画）
+  const mainEmojiImg = getTwemojiImage(spec.emoji);
+  if (mainEmojiImg && mainEmojiImg.loaded && !flashWhite) {
+    try {
+      c.drawImage(mainEmojiImg, -14, -20 + pulse * 0.5, 28, 28);
+    } catch (e) {}
+  } else if (!flashWhite) {
+    c.font = '22px sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(spec.emoji, 0, -6 + pulse * 0.5);
+  }
 
-    if (isSeraph) {
-      c.strokeStyle = '#fde047'; c.lineWidth = 2.2;
-      c.beginPath(); c.ellipse(0, fy - 22, 11, 3.5, 0, 0, Math.PI * 2); c.stroke();
-    } else if (isChaos) {
-      c.fillStyle = '#c084fc';
-      c.beginPath(); c.moveTo(-16, fy - 14); c.lineTo(-13, fy - 9); c.lineTo(-16, fy - 4); c.lineTo(-19, fy - 9); c.closePath(); c.fill();
-      c.beginPath(); c.moveTo(16, fy - 14); c.lineTo(19, fy - 9); c.lineTo(16, fy - 4); c.lineTo(13, fy - 9); c.closePath(); c.fill();
+  // 4. 追加装飾パーツ絵文字（王冠・炎・角など）
+  if (spec.part && !flashWhite) {
+    const partImg = getTwemojiImage(spec.part);
+    if (partImg && partImg.loaded) {
+      try {
+        c.drawImage(partImg, 4, -24 + pulse * 0.6, 16, 16);
+      } catch (e) {}
+    } else {
+      c.font = '14px sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(spec.part, 11, -16 + pulse * 0.6);
     }
+  }
 
-    c.strokeStyle = outline; c.lineWidth = 1.7;
-    const dg = c.createRadialGradient(-3, fy - 4, 2, 0, fy + 2, 16);
-    dg.addColorStop(0, flashWhite ? '#ffffff' : (isSeraph ? '#fef9c3' : '#fca5a5'));
-    dg.addColorStop(0.5, flashWhite ? '#ffffff' : spec.color);
-    dg.addColorStop(1, flashWhite ? '#ffffff' : spec.dark);
-    c.fillStyle = dg;
-    c.beginPath(); c.ellipse(0, fy + 4, 11, 11, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-    c.fillStyle = isSeraph ? '#ffffff' : '#fef3c7';
-    c.beginPath(); c.ellipse(0, fy + 6, 6, 7, 0, 0, Math.PI * 2); c.fill();
-
-    c.fillStyle = isChaos ? '#facc15' : (isSeraph ? '#38bdf8' : '#fef3c7');
-    c.beginPath(); c.moveTo(-6, fy - 8); c.lineTo(-12, fy - 21); c.lineTo(-2, fy - 11); c.closePath(); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(6, fy - 8); c.lineTo(12, fy - 21); c.lineTo(2, fy - 11); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = dg;
-    c.beginPath(); c.arc(0, fy - 4, 9.5, 0, Math.PI * 2); c.fill(); c.stroke();
-
-    c.fillStyle = isChaos ? '#f43f5e' : (isSeraph ? '#0284c7' : '#facc15');
-    c.beginPath(); c.arc(-3.6, fy - 5, 2.1, 0, Math.PI * 2); c.arc(3.6, fy - 5, 2.1, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#0f172a';
-    c.beginPath(); c.arc(-3.6, fy - 5, 0.8, 0, Math.PI * 2); c.arc(3.6, fy - 5, 0.8, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#ffffff';
-    c.beginPath(); c.moveTo(-4, fy); c.lineTo(-2.8, fy + 3.2); c.lineTo(-1.6, fy); c.fill();
-    c.beginPath(); c.moveTo(1.6, fy); c.lineTo(2.8, fy + 3.2); c.lineTo(4, fy); c.fill();
+  // 5. 凶暴なモンスターの目＆牙
+  if (spec.no >= 10 || spec.race === '悪魔系' || spec.race === '竜系') {
+    c.fillStyle = '#dc2626';
+    c.beginPath();
+    c.arc(-4, -5 + pulse * 0.4, 1.6, 0, Math.PI * 2);
+    c.arc(4, -5 + pulse * 0.4, 1.6, 0, Math.PI * 2);
+    c.fill();
   }
   c.restore();
 }
@@ -1126,22 +1303,66 @@ function renderPortraitCanvas(canvasEl, type) {
   const spec = MONSTER_SPECS[type];
   const sc = Math.min(1.15, (1.15 / Math.max(0.95, spec.scale * 0.95)));
   drawMonsterArt(c, type, canvasEl.width / 2, canvasEl.height * 0.68, sc, 0.6, false);
+   }
+ // ==========================================
+// UI & 施設モーダル制御（ドック連携・全画面収容）
+// ==========================================
+function openPartyModal() {
+  activeModal = 'party';
+  pendingFacility = null;
+  renderPartyModal();
+  const modal = document.getElementById('partyModal');
+  if (modal) modal.classList.remove('hidden');
 }
- function switchSubTab(tab) {
-  currentSubTab = tab;
-  ['main', 'zukan', 'data'].forEach(t => {
-    document.getElementById('tabBtn_' + t).classList.toggle('active', t === tab);
-    document.getElementById('tabPanel_' + t).classList.toggle('hidden', t !== tab);
-  });
-  if (tab === 'zukan') renderZukanUI();
+
+function onDockMixClick() {
+  if (currentZone === 'town') {
+    openFacilityModal('mix');
+  } else {
+    showOverlayToast('⚠️ 配合は水都の「🧪 ミックス研究所」で行えます！');
+    setLog('⚠️ 配合を行うには、水都エルディアへ帰還して「🧪 ミックス研究所」へ向かいましょう！');
+  }
+}
+
+function onDockStorageClick() {
+  if (currentZone === 'town') {
+    openFacilityModal('storage');
+  } else {
+    showOverlayToast('⚠️ 預かり所は水都エルディアにあります！');
+    setLog('⚠️ 預かりボックスの出し入れは、水都の「📦 預かり所」で行えます！');
+  }
+}
+
+function onDockGateClick() {
+  if (currentZone === 'town') {
+    openFacilityModal('gate');
+  } else {
+    returnToTown();
+  }
+}
+
+function openZukanModal() {
+  activeModal = 'zukan';
+  pendingFacility = null;
+  renderZukanModal();
+  const modal = document.getElementById('zukanModal');
+  if (modal) modal.classList.remove('hidden');
+}
+
+function openDataModal() {
+  activeModal = 'data';
+  pendingFacility = null;
+  renderDataModal();
+  const modal = document.getElementById('dataModal');
+  if (modal) modal.classList.remove('hidden');
 }
 
 function walkToFacility(which) {
   if (currentZone !== 'town') return;
   if (which === 'fountain') {
     pendingFacility = null;
-    player.targetX = 6.5;
-    player.targetY = 11.4;
+    player.targetX = 11.0;
+    player.targetY = 13.0;
     setLog('💧 回復の泉へ向かっています…');
     return;
   }
@@ -1168,23 +1389,31 @@ function openFacilityModal(which) {
   pendingFacility = null;
   if (which === 'mix') {
     mixSelectedUids = [];
-    document.getElementById('mixResultBanner').classList.add('hidden');
+    const b = document.getElementById('mixResultBanner');
+    if (b) {
+      b.className = 'mix-preview mix-success-shimmer hidden';
+      b.textContent = '';
+    }
     renderMixModal();
-    document.getElementById('mixModal').classList.remove('hidden');
+    const modal = document.getElementById('mixModal');
+    if (modal) modal.classList.remove('hidden');
   } else if (which === 'storage') {
     renderStorageModal();
-    document.getElementById('storageModal').classList.remove('hidden');
+    const modal = document.getElementById('storageModal');
+    if (modal) modal.classList.remove('hidden');
   } else if (which === 'gate') {
     renderGateModal();
-    document.getElementById('gateModal').classList.remove('hidden');
+    const modal = document.getElementById('gateModal');
+    if (modal) modal.classList.remove('hidden');
   }
 }
 
 function closeFacilityModal() {
   activeModal = null;
-  document.getElementById('mixModal').classList.add('hidden');
-  document.getElementById('storageModal').classList.add('hidden');
-  document.getElementById('gateModal').classList.add('hidden');
+  ['partyModal', 'mixModal', 'storageModal', 'gateModal', 'zukanModal', 'dataModal'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  });
 }
 
 function findHenchLoc(uid) {
@@ -1195,8 +1424,40 @@ function findHenchLoc(uid) {
   return null;
 }
 
+function renderPartyModal() {
+  const pGrid = document.getElementById('partyModalSlots');
+  if (!pGrid) return;
+  pGrid.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const m = party[i];
+    if (m) {
+      const spec = MONSTER_SPECS[m.type];
+      const div = document.createElement('div');
+      div.className = 'slot party-slot';
+      const pCanvas = document.createElement('canvas');
+      pCanvas.width = 64; pCanvas.height = 64; pCanvas.className = 'portrait-canvas';
+      renderPortraitCanvas(pCanvas, m.type);
+      div.appendChild(pCanvas);
+      const info = document.createElement('div');
+      info.innerHTML = `<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div><div class="meta">HP:${m.hp}/${m.maxHp} 攻:${m.atk}</div>`;
+      div.appendChild(info);
+      pGrid.appendChild(div);
+    } else {
+      const empty = document.createElement('div');
+      empty.className = 'slot empty';
+      empty.innerHTML = `<div class="name" style="color:#94a3b8;">空き枠</div><div class="meta">預かり所で編成</div>`;
+      pGrid.appendChild(empty);
+    }
+  }
+  const fBtn = document.getElementById('partyWalkFountainBtn');
+  const rBtn = document.getElementById('partyReturnBtn');
+  if (fBtn) fBtn.classList.toggle('hidden', currentZone !== 'town');
+  if (rBtn) rBtn.classList.toggle('hidden', currentZone === 'town');
+}
+
 function renderMixModal() {
   const grid = document.getElementById('mixMonsterGrid');
+  if (!grid) return;
   grid.innerHTML = '';
   const all = [...party.map(m => ({ m, p: true })), ...box.map(m => ({ m, p: false }))];
 
@@ -1211,11 +1472,12 @@ function renderMixModal() {
     div.appendChild(pCanvas);
     const info = document.createElement('div');
     const tag = p ? '[連]' : '[箱]';
-    info.innerHTML = `<div class="name">${tag}${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div><div class="meta">HP:${m.maxHp} 攻:${m.atk}</div>`;
+    info.innerHTML = `<div class="name">${tag}No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div><div class="meta">HP:${m.maxHp} 攻:${m.atk}</div>`;
     div.appendChild(info);
     div.onclick = () => {
-      if (mixSelectedUids.includes(m.uid)) mixSelectedUids = mixSelectedUids.filter(id => id !== m.uid);
-      else {
+      if (mixSelectedUids.includes(m.uid)) {
+        mixSelectedUids = mixSelectedUids.filter(id => id !== m.uid);
+      } else {
         if (mixSelectedUids.length >= 2) mixSelectedUids.shift();
         mixSelectedUids.push(m.uid);
       }
@@ -1224,48 +1486,86 @@ function renderMixModal() {
     grid.appendChild(div);
   });
 
-  document.getElementById('mixSelectHint').textContent = `${mixSelectedUids.length} / 2 選択`;
+  const hintEl = document.getElementById('mixSelectHint');
+  if (hintEl) hintEl.textContent = `${mixSelectedUids.length} / 2 選択`;
+
   const preview = document.getElementById('mixPreview');
+  const execBtn = document.getElementById('modalMixExecBtn');
+
   if (mixSelectedUids.length === 2) {
     const a = findHenchLoc(mixSelectedUids[0]);
     const b = findHenchLoc(mixSelectedUids[1]);
     if (a && b) {
       const resType = getMixResult(a.mon.type, b.mon.type);
       const resSpec = MONSTER_SPECS[resType];
+      const rate = getMixSuccessRate(resType, mixBonus);
       const resLv = Math.min(99, Math.floor((a.mon.lv + b.mon.lv) * 0.65) + 1);
       const known = discovered.includes(resType);
-      preview.innerHTML = `🧬 <b>${MONSTER_SPECS[a.mon.type].name}</b> × <b>${MONSTER_SPECS[b.mon.type].name}</b> ➡️ <b style="color:#d97706;">${known ? resSpec.name : '？？？'} (Lv.${resLv})</b>`;
+      const rateColor = rate >= 70 ? '#16a34a' : (rate >= 40 ? '#d97706' : '#dc2626');
+      if (preview) {
+        preview.innerHTML = `🧬 <b>No.${MONSTER_SPECS[a.mon.type].no} ${MONSTER_SPECS[a.mon.type].name}</b> × <b>No.${MONSTER_SPECS[b.mon.type].no} ${MONSTER_SPECS[b.mon.type].name}</b><br>` +
+          `➡️ 誕生予測：<b style="color:#d97706;">No.${resSpec.no} ${known ? resSpec.name : '？？？'} (Lv.${resLv})</b><br>` +
+          `✨ 配合成功率：<b style="color:${rateColor}; font-size:13px;">${rate}%</b>（熟練ボーナス+${mixBonus}%込）`;
+      }
+      if (execBtn) execBtn.disabled = false;
     }
   } else {
-    preview.textContent = '2体選ぶと配合結果の予測が表示されます';
+    if (preview) preview.innerHTML = '配合したいモンスターを2体選んでください。<br><b>No.が高いほど配合成功率が下がります！</b>';
+    if (execBtn) execBtn.disabled = true;
   }
-  document.getElementById('modalMixExecBtn').disabled = (mixSelectedUids.length !== 2);
 }
 
 function executeMixInModal() {
   if (mixSelectedUids.length !== 2) return;
+  if ((party.length + box.length) < 3) {
+    showOverlayToast('⚠️ 最低1体手元に残すため、合計3体以上必要です！');
+    return;
+  }
   const a = findHenchLoc(mixSelectedUids[0]);
   const b = findHenchLoc(mixSelectedUids[1]);
   if (!a || !b) return;
+
   const resType = getMixResult(a.mon.type, b.mon.type);
+  const resSpec = MONSTER_SPECS[resType];
+  const rate = getMixSuccessRate(resType, mixBonus);
   const newLv = Math.min(99, Math.floor((a.mon.lv + b.mon.lv) * 0.65) + 1);
-  const newMon = createHench(resType, newLv, true);
+  const roll = Math.random() * 100;
+  const isSuccess = (roll < rate);
 
   party = party.filter(m => m.uid !== a.mon.uid && m.uid !== b.mon.uid);
   box = box.filter(m => m.uid !== a.mon.uid && m.uid !== b.mon.uid);
-  if (party.length < 3) party.push(newMon);
-  else box.push(newMon);
 
-  registerDiscovered(resType);
-  mixSelectedUids = [];
-  mixCount++;
-  const resName = MONSTER_SPECS[resType].name;
   const banner = document.getElementById('mixResultBanner');
-  banner.classList.remove('hidden');
-  banner.textContent = `🎉 配合大成功！『${resName} (Lv.${newLv})』が誕生しました！`;
-  effects.push({ x: player.x, y: player.y, text: `✨配合成功！${resName}`, color: '#fde047', life: 60 });
-  showOverlayToast(`✨ 配合大成功！${resName} Lv.${newLv}`);
-  setLog(`🧪 ミックス研究所で『${resName} (Lv.${newLv})』を配合した！`);
+  mixCount++;
+
+  if (isSuccess) {
+    const newMon = createHench(resType, newLv, true);
+    if (party.length < 3) party.push(newMon);
+    else box.push(newMon);
+    registerDiscovered(resType);
+    mixSelectedUids = [];
+
+    if (banner) {
+      banner.className = 'mix-preview mix-success-shimmer';
+      banner.classList.remove('hidden');
+      banner.innerHTML = `🎉 配合大成功！！<br><b style="font-size:13px;">No.${resSpec.no} ${resSpec.name} (Lv.${newLv})</b> が誕生しました！`;
+    }
+    effects.push({ x: player.x, y: player.y, text: `✨配合成功！No.${resSpec.no} ${resSpec.name}`, color: '#fde047', life: 60 });
+    showOverlayToast(`✨ 配合大成功！No.${resSpec.no} ${resSpec.name} Lv.${newLv}`);
+    setLog(`🧪 ミックス研究所で No.${resSpec.no}『${resSpec.name} (Lv.${newLv})』の配合に成功した！`);
+  } else {
+    mixBonus = Math.min(15, mixBonus + 1);
+    mixSelectedUids = [];
+    if (banner) {
+      banner.className = 'mix-preview mix-fail-banner';
+      banner.classList.remove('hidden');
+      banner.innerHTML = `💥 配合失敗…！材料の2体は消滅しました。<br><span style="font-size:10px;">経験により配合熟練ボーナスが <b>+${mixBonus}%</b> に上がった！</span>`;
+    }
+    effects.push({ x: player.x, y: player.y, text: `💥 配合失敗…`, color: '#ef4444', life: 55 });
+    showOverlayToast(`💥 配合失敗… 材料は消滅しました`);
+    setLog(`💥 配合に失敗した…（成功率${rate}%）熟練ボーナスが+${mixBonus}%に上昇！`);
+  }
+
   saveGame();
   renderMixModal();
   renderAllUI();
@@ -1274,10 +1574,11 @@ function executeMixInModal() {
 function renderStorageModal() {
   const pGrid = document.getElementById('modalPartyGrid');
   const bGrid = document.getElementById('modalBoxGrid');
+  if (!pGrid || !bGrid) return;
   pGrid.innerHTML = '';
   bGrid.innerHTML = '';
   document.getElementById('modalPartyCount').textContent = `${party.length} / 3`;
-  document.getElementById('modalBoxCount').textContent = `${box.length} / 24`;
+  document.getElementById('modalBoxCount').textContent = `${box.length} / 36`;
 
   for (let i = 0; i < 3; i++) {
     const m = party[i];
@@ -1290,18 +1591,18 @@ function renderStorageModal() {
       renderPortraitCanvas(pCanvas, m.type);
       div.appendChild(pCanvas);
       const info = document.createElement('div');
-      info.innerHTML = `<div class="name">${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div>`;
+      info.innerHTML = `<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div>`;
       div.appendChild(info);
       const btn = document.createElement('button');
       btn.className = 'btn btn-swap';
       btn.style.cssText = 'padding:4px 6px; font-size:9.5px; width:100%; margin-top:3px;';
       btn.textContent = '📦 預ける';
-      btn.disabled = (box.length >= 24);
+      btn.disabled = (box.length >= 36);
       btn.onclick = () => {
-        if (box.length >= 24) return;
+        if (box.length >= 36) return;
         party.splice(i, 1);
         box.push(m);
-        setLog(`📦 ${spec.name} を預かり所へ預けました。`);
+        setLog(`📦 No.${spec.no} ${spec.name} を預かり所へ預けました。`);
         saveGame(); renderStorageModal(); renderAllUI();
       };
       div.appendChild(btn);
@@ -1326,7 +1627,7 @@ function renderStorageModal() {
       renderPortraitCanvas(pCanvas, m.type);
       div.appendChild(pCanvas);
       const info = document.createElement('div');
-      info.innerHTML = `<div class="name">${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div>`;
+      info.innerHTML = `<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div>`;
       div.appendChild(info);
 
       const row = document.createElement('div');
@@ -1340,7 +1641,7 @@ function renderStorageModal() {
         if (party.length >= 3) return;
         box.splice(idx, 1);
         party.push(m);
-        setLog(`⚔️ ${spec.name} を連れ歩きに加えました！`);
+        setLog(`⚔️ No.${spec.no} ${spec.name} を連れ歩きに加えました！`);
         saveGame(); renderStorageModal(); renderAllUI();
       };
       const b2 = document.createElement('button');
@@ -1351,7 +1652,7 @@ function renderStorageModal() {
       b2.onclick = () => {
         if (party.length + box.length <= 1) return;
         box.splice(idx, 1);
-        setLog(`🍃 ${spec.name} を野生に逃がしました。`);
+        setLog(`🍃 No.${spec.no} ${spec.name} を野生に逃がしました。`);
         saveGame(); renderStorageModal(); renderAllUI();
       };
       row.appendChild(b1); row.appendChild(b2);
@@ -1363,15 +1664,16 @@ function renderStorageModal() {
 
 function renderGateModal() {
   const list = document.getElementById('gateAreaList');
+  if (!list) return;
   list.innerHTML = '';
   AREAS.forEach((ar, idx) => {
     const unlocked = player.lv >= ar.reqLv;
     const card = document.createElement('div');
     card.className = 'area-card';
-    const poolNames = Array.from(new Set(ar.pool)).map(k => MONSTER_SPECS[k].name).join('・');
+    const poolNames = Array.from(new Set(ar.pool)).map(k => `No.${MONSTER_SPECS[k].no} ${MONSTER_SPECS[k].name}`).join('・');
     card.innerHTML = `<div style="text-align:left;">` +
-      `<div style="font-size:13px; font-weight:900; color:#1e293b;">${ar.name}</div>` +
-      `<div style="font-size:10.5px; color:#475569; font-weight:700;">推奨Lv.${ar.reqLv}+ ／ 出現：${poolNames}</div>` +
+      `<div style="font-size:12.5px; font-weight:900; color:#1e293b;">${ar.name}</div>` +
+      `<div style="font-size:10px; color:#475569; font-weight:700;">推奨Lv.${ar.reqLv}+ ／ 出現：${poolNames}</div>` +
       `</div>`;
     const btn = document.createElement('button');
     btn.className = 'btn btn-gate';
@@ -1384,49 +1686,13 @@ function renderGateModal() {
   });
 }
 
-function renderAllUI() {
-  document.getElementById('pLvText').textContent = player.lv;
-  document.getElementById('pHpText').textContent = `${Math.ceil(player.hp)}/${player.maxHp}`;
-  document.getElementById('pHpBar').style.width = `${Math.max(0, Math.min(100, (player.hp / player.maxHp) * 100))}%`;
-  document.getElementById('pExpText').textContent = `${player.exp}/${player.nextExp}`;
-  document.getElementById('pExpBar').style.width = `${Math.max(0, Math.min(100, (player.exp / player.nextExp) * 100))}%`;
-
-  const pSlots = document.getElementById('partySlots');
-  pSlots.innerHTML = '';
-  for (let i = 0; i < 3; i++) {
-    const m = party[i];
-    if (m) {
-      const spec = MONSTER_SPECS[m.type];
-      const div = document.createElement('div');
-      div.className = 'slot party-slot';
-      const pCanvas = document.createElement('canvas');
-      pCanvas.width = 64; pCanvas.height = 64; pCanvas.className = 'portrait-canvas';
-      renderPortraitCanvas(pCanvas, m.type);
-      div.appendChild(pCanvas);
-      const info = document.createElement('div');
-      info.innerHTML = `<div class="name">${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div><div class="meta">HP:${m.hp}/${m.maxHp} 攻:${m.atk}</div>`;
-      div.appendChild(info);
-      pSlots.appendChild(div);
-    } else {
-      const empty = document.createElement('div');
-      empty.className = 'slot empty';
-      empty.innerHTML = `<div class="name" style="color:#94a3b8;">空き枠</div><div class="meta">預かり所で編成</div>`;
-      pSlots.appendChild(empty);
-    }
-  }
-
-  document.getElementById('partyCountText').textContent = `${party.length} / 3`;
-  document.getElementById('boxCountText').textContent = `${box.length} / 24`;
-  document.getElementById('zukanCountText').textContent = `${discovered.length} / ${Object.keys(MONSTER_SPECS).length}`;
-  document.getElementById('killMixText').textContent = `${killCount} / ${mixCount}`;
-  if (currentSubTab === 'zukan') renderZukanUI();
-}
-
-function renderZukanUI() {
+function renderZukanModal() {
   const zGrid = document.getElementById('zukanGrid');
+  if (!zGrid) return;
   zGrid.innerHTML = '';
-  const allKeys = Object.keys(MONSTER_SPECS);
-  document.getElementById('zukanHeaderCount').textContent = `${discovered.length} / ${allKeys.length}種`;
+  const allKeys = Object.keys(MONSTER_SPECS).sort((a, b) => MONSTER_SPECS[a].no - MONSTER_SPECS[b].no);
+  const hCount = document.getElementById('zukanHeaderCount');
+  if (hCount) hCount.textContent = `${discovered.length} / ${allKeys.length}種`;
 
   allKeys.forEach(key => {
     const spec = MONSTER_SPECS[key];
@@ -1438,34 +1704,135 @@ function renderZukanUI() {
       pCanvas.width = 64; pCanvas.height = 64; pCanvas.className = 'portrait-canvas';
       renderPortraitCanvas(pCanvas, key);
       card.appendChild(pCanvas);
+      const dropRatePct = Math.round(getCoreDropRate(key) * 100);
+      const mixRatePct = getMixSuccessRate(key, mixBonus);
       const txt = document.createElement('div');
-      txt.innerHTML = `<div style="font-size:11px; font-weight:900; color:#1e293b;">No.${spec.id} ${spec.name}</div>` +
+      txt.innerHTML = `<div style="font-size:11px; font-weight:900; color:#1e293b;">No.${spec.no} ${spec.name}</div>` +
         `<div style="font-size:9.5px; color:#0284c7; font-weight:800;">[${spec.race}] 基本Lv.${spec.baseLv}</div>` +
-        `<div style="font-size:9px; color:#475569; margin-top:3px;">📖 ${spec.recipe}</div>`;
+        `<div style="font-size:9px; color:#059669; font-weight:800;">コア率:${dropRatePct}% / 配合率:${mixRatePct}%</div>` +
+        `<div style="font-size:8.5px; color:#475569; margin-top:3px; line-height:1.35;">📖 ${spec.recipe}</div>`;
       card.appendChild(txt);
     } else {
       card.innerHTML = `<div style="font-size:24px; padding:10px 0;">❓</div>` +
-        `<div style="font-size:11px; font-weight:900; color:#64748b;">No.${spec.id} ？？？</div>` +
+        `<div style="font-size:11px; font-weight:900; color:#64748b;">No.${spec.no} ？？？</div>` +
         `<div style="font-size:9px; color:#64748b; margin-top:3px;">💡 ${spec.recipe}</div>`;
     }
     zGrid.appendChild(card);
   });
 }
 
-document.getElementById('autoHuntBtn').addEventListener('click', () => {
-  if (currentZone !== 'field') return;
-  autoHunt = !autoHunt;
-  const btn = document.getElementById('autoHuntBtn');
-  btn.textContent = autoHunt ? '🔄 オート: ON' : '🔄 オート: OFF';
-  btn.classList.toggle('active', autoHunt);
-  setLog(autoHunt ? '🔄 オート狩りをONにしました！' : '⏸️ オート狩りをOFFにしました。');
-});
+function renderDataModal() {
+  const kVal = document.getElementById('statKillVal');
+  const mVal = document.getElementById('statMixVal');
+  const bVal = document.getElementById('statMixBonusVal');
+  const boxVal = document.getElementById('statBoxVal');
+  const zVal = document.getElementById('statZukanVal');
+  if (kVal) kVal.textContent = killCount;
+  if (mVal) mVal.textContent = mixCount;
+  if (bVal) bVal.textContent = `+${mixBonus}%`;
+  if (boxVal) boxVal.textContent = `${box.length}/36`;
+  if (zVal) zVal.textContent = `${discovered.length}/${Object.keys(MONSTER_SPECS).length}`;
+}
 
+function renderAllUI() {
+  const pLv = document.getElementById('pLvText');
+  const pHp = document.getElementById('pHpText');
+  const pHpB = document.getElementById('pHpBar');
+  const pExp = document.getElementById('pExpText');
+  const pExpB = document.getElementById('pExpBar');
+  if (pLv) pLv.textContent = player.lv;
+  if (pHp) pHp.textContent = `${Math.ceil(player.hp)}/${player.maxHp}`;
+  if (pHpB) pHpB.style.width = `${Math.max(0, Math.min(100, (player.hp / player.maxHp) * 100))}%`;
+  if (pExp) pExp.textContent = `${player.exp}/${player.nextExp}`;
+  if (pExpB) pExpB.style.width = `${Math.max(0, Math.min(100, (player.exp / player.nextExp) * 100))}%`;
+
+  const pCount = document.getElementById('partyCountText');
+  const zCount = document.getElementById('zukanCountText');
+  if (pCount) pCount.textContent = `${party.length}/3`;
+  if (zCount) zCount.textContent = `${discovered.length}/${Object.keys(MONSTER_SPECS).length}`;
+
+  const pSlots = document.getElementById('partySlots');
+  if (pSlots) {
+    pSlots.innerHTML = '';
+    for (let i = 0; i < 3; i++) {
+      const m = party[i];
+      if (m) {
+        const spec = MONSTER_SPECS[m.type];
+        const div = document.createElement('div');
+        div.className = 'slot party-slot';
+        const pCanvas = document.createElement('canvas');
+        pCanvas.width = 64; pCanvas.height = 64; pCanvas.className = 'portrait-canvas';
+        renderPortraitCanvas(pCanvas, m.type);
+        div.appendChild(pCanvas);
+        const info = document.createElement('div');
+        info.innerHTML = `<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div><div class="meta">HP:${m.hp}/${m.maxHp} 攻:${m.atk}</div>`;
+        div.appendChild(info);
+        pSlots.appendChild(div);
+      } else {
+        const empty = document.createElement('div');
+        empty.className = 'slot empty';
+        empty.innerHTML = `<div class="name" style="color:#94a3b8;">空き枠</div><div class="meta">預かり所で編成</div>`;
+        pSlots.appendChild(empty);
+      }
+    }
+  }
+
+  if (activeModal === 'party') renderPartyModal();
+  if (activeModal === 'mix') renderMixModal();
+  if (activeModal === 'storage') renderStorageModal();
+  if (activeModal === 'zukan') renderZukanModal();
+  if (activeModal === 'data') renderDataModal();
+}
+
+// ==========================================
+// タッチ・ピンチズーム・クリック操作
+// ==========================================
 let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
 window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+
+let touchDistanceStart = 0;
+let touchZoomStart = 1.0;
+let isPinching = false;
+
+canvas.addEventListener('touchstart', e => {
+  if (e.touches.length === 2) {
+    isPinching = true;
+    touchDistanceStart = Math.hypot(
+      e.touches[0].clientX - e.touches[1].clientX,
+      e.touches[0].clientY - e.touches[1].clientY
+    );
+    touchZoomStart = camZoom;
+  } else if (e.touches.length === 1 && !isPinching) {
+    handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+  }
+}, { passive: true });
+
+canvas.addEventListener('touchmove', e => {
+  if (e.touches.length === 2 && isPinching && touchDistanceStart > 0) {
+    const dist = Math.hypot(
+      e.touches[0].clientX - e.touches[1].clientX,
+      e.touches[0].clientY - e.touches[1].clientY
+    );
+    const factor = dist / touchDistanceStart;
+    camZoom = Math.max(0.65, Math.min(1.85, Math.round(touchZoomStart * factor * 100) / 100));
+  }
+}, { passive: true });
+
+canvas.addEventListener('touchend', e => {
+  if (e.touches.length < 2) {
+    isPinching = false;
+    touchDistanceStart = 0;
+  }
+}, { passive: true });
+
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const delta = e.deltaY < 0 ? 0.12 : -0.12;
+  adjustZoom(delta);
+}, { passive: false });
 
 function handlePointer(clientX, clientY) {
   if (activeModal) return;
@@ -1475,8 +1842,8 @@ function handlePointer(clientX, clientY) {
 
   if (currentZone === 'town') {
     const facs = [
-      { id: 'gate', obj: townGate, r: 46 },
-      { id: 'mix', obj: townMixLab, r: 46 },
+      { id: 'gate',    obj: townGate,    r: 46 },
+      { id: 'mix',     obj: townMixLab,  r: 46 },
       { id: 'storage', obj: townStorage, r: 46 }
     ];
     for (let f of facs) {
@@ -1510,14 +1877,14 @@ function handlePointer(clientX, clientY) {
       targetMonster = clickedMon;
       clickMarker = null;
       pendingFacility = null;
-      setLog(`🎯 ${MONSTER_SPECS[clickedMon.type].name} を魔法ターゲット！`);
+      setLog(`🎯 No.${MONSTER_SPECS[clickedMon.type].no} ${MONSTER_SPECS[clickedMon.type].name} を魔法ターゲット！`);
       return;
     }
   }
 
   const wPos = screenToWorld(sx, sy);
   const ms = getMapSize();
-  if (wPos.x >= 0.3 && wPos.x <= ms.w - 0.3 && wPos.y >= 0.3 && wPos.y <= ms.h - 0.3) {
+  if (wPos.x >= 0.4 && wPos.x <= ms.w - 0.4 && wPos.y >= 0.4 && wPos.y <= ms.h - 0.4) {
     targetMonster = null;
     pendingFacility = null;
     player.targetX = wPos.x;
@@ -1526,11 +1893,9 @@ function handlePointer(clientX, clientY) {
   }
 }
 
-canvas.addEventListener('mousedown', e => handlePointer(e.clientX, e.clientY));
-canvas.addEventListener('touchstart', e => {
-  e.preventDefault();
-  if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX, e.touches[0].clientY);
-}, { passive: false });
+canvas.addEventListener('mousedown', e => {
+  if (e.button === 0) handlePointer(e.clientX, e.clientY);
+});
 
 function getDirection8(dx, dy) {
   const angle = Math.atan2((dx + dy) * 0.5, dx - dy) * 180 / Math.PI;
@@ -1552,7 +1917,7 @@ function awardExp(expAmount) {
     player.maxHp += 18;
     player.hp = player.maxHp;
     player.atk += 4;
-    player.nextExp = Math.floor(player.nextExp * 1.32);
+    player.nextExp = Math.floor(player.nextExp * 1.30);
     effects.push({ x: player.x, y: player.y, text: `🆙 魔法使い Lv.${player.lv}!`, color: '#fde047', life: 55 });
     showOverlayToast(`🆙 レベルアップ！ 魔法使い Lv.${player.lv}`);
   }
@@ -1582,11 +1947,12 @@ function damageWildMonster(mon, dmg, color) {
     killCount++;
     awardExp(mon.exp);
 
-    if (Math.random() < 0.85) {
+    const dropChance = getCoreDropRate(mon.type);
+    if (Math.random() < dropChance) {
       droppedCores.push({ type: mon.type, x: mon.x, y: mon.y, phase: 0 });
-      setLog(`✨ ${MONSTER_SPECS[mon.type].name}のコアが出現！(+${mon.exp}EXP)`);
+      setLog(`✨ No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name}のコアが出現！(+${mon.exp}EXP)`);
     } else {
-      setLog(`💥 ${MONSTER_SPECS[mon.type].name}を討伐！(+${mon.exp}EXP)`);
+      setLog(`💥 No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name}を討伐！(+${mon.exp}EXP)`);
     }
     saveGame();
     renderAllUI();
@@ -1619,17 +1985,18 @@ function tryMovePlayer(dx, dy, step) {
 
 function updateInteractPrompt() {
   const btn = document.getElementById('interactPrompt');
+  if (!btn) return;
   let nextId = null, label = '', cls = '';
   if (currentZone === 'town' && !activeModal) {
-    if (Math.hypot(player.x - townGate.tx, player.y - townGate.ty) <= 1.7) {
+    if (Math.hypot(player.x - townGate.tx, player.y - townGate.ty) <= 1.8) {
       nextId = 'gate'; label = '⛩️ 都市の門から出発する'; cls = '';
-    } else if (Math.hypot(player.x - townMixLab.tx, player.y - townMixLab.ty) <= 1.6) {
+    } else if (Math.hypot(player.x - townMixLab.tx, player.y - townMixLab.ty) <= 1.7) {
       nextId = 'mix'; label = '🧪 ミックス研究所に入る'; cls = 'mix';
-    } else if (Math.hypot(player.x - townStorage.tx, player.y - townStorage.ty) <= 1.6) {
+    } else if (Math.hypot(player.x - townStorage.tx, player.y - townStorage.ty) <= 1.7) {
       nextId = 'storage'; label = '📦 預かり所を開く'; cls = 'storage';
     }
   } else if (currentZone === 'field' && !activeModal) {
-    if (Math.hypot(player.x - fieldReturnGate.tx, player.y - fieldReturnGate.ty) <= 1.8) {
+    if (Math.hypot(player.x - fieldReturnGate.tx, player.y - fieldReturnGate.ty) <= 1.9) {
       nextId = 'returnGate'; label = '⛩️ 水都エルディアへ戻る'; cls = '';
     }
   }
@@ -1640,9 +2007,8 @@ function updateInteractPrompt() {
   } else {
     btn.className = 'interact-prompt hidden';
   }
-}
-
-function update() {
+     }
+ function update() {
   if (activeModal) return;
 
   const ms = getMapSize();
@@ -1650,7 +2016,7 @@ function update() {
   if (keys['arrowup'] || keys['w']) { kx -= 1; ky -= 1; }
   if (keys['arrowdown'] || keys['s']) { kx += 1; ky += 1; }
   if (keys['arrowleft'] || keys['a']) { kx -= 1; ky += 1; }
-  if (keys['arrowright'] || keys['d']) { kx += 1; ky -= 1; }
+  if (keys['arrowright'] || keys['d']) { kx += 1; ky += 1; }
 
   if (kx !== 0 || ky !== 0) {
     targetMonster = null;
@@ -1660,7 +2026,7 @@ function update() {
     player.targetY = Math.max(0.4, Math.min(ms.h - 0.4, player.y + (ky / len) * 0.6));
     clickMarker = null;
   } else if (currentZone === 'field' && autoHunt && !targetMonster && !pendingFacility) {
-    if (droppedCores.length > 0 && (party.length < 3 || box.length < 24)) {
+    if (droppedCores.length > 0 && (party.length < 3 || box.length < 36)) {
       let nearCore = droppedCores[0];
       let minD = Math.hypot(nearCore.x - player.x, nearCore.y - player.y);
       droppedCores.forEach(c => {
@@ -1816,17 +2182,17 @@ function update() {
         if (party.length < 3) {
           party.push(createHench(c.type));
           registerDiscovered(c.type);
-          effects.push({ x: player.x, y: player.y, text: `GET! ${spec.name}`, color: '#68d391', life: 45 });
-          showOverlayToast(`✨ 仲間に加入！${spec.name}`);
-          setLog(`✨『${spec.name}』を連れ歩きに加えた！`);
+          effects.push({ x: player.x, y: player.y, text: `GET! No.${spec.no} ${spec.name}`, color: '#68d391', life: 45 });
+          showOverlayToast(`✨ 仲間に加入！No.${spec.no} ${spec.name}`);
+          setLog(`✨『No.${spec.no} ${spec.name}』を連れ歩きに加えた！`);
           droppedCores.splice(i, 1);
           saveGame(); renderAllUI();
-        } else if (box.length < 24) {
+        } else if (box.length < 36) {
           box.push(createHench(c.type));
           registerDiscovered(c.type);
-          effects.push({ x: player.x, y: player.y, text: `📦BOX! ${spec.name}`, color: '#38bdf8', life: 45 });
-          showOverlayToast(`📦 ボックスへ収納！${spec.name}`);
-          setLog(`📦『${spec.name}』を水都の預かりボックスに送った！`);
+          effects.push({ x: player.x, y: player.y, text: `📦BOX! No.${spec.no} ${spec.name}`, color: '#38bdf8', life: 45 });
+          showOverlayToast(`📦 ボックスへ収納！No.${spec.no} ${spec.name}`);
+          setLog(`📦『No.${spec.no} ${spec.name}』を水都の預かりボックスに送った！`);
           droppedCores.splice(i, 1);
           saveGame(); renderAllUI();
         } else {
@@ -1839,7 +2205,7 @@ function update() {
       m.timer += 0.024;
       if (m.hurtTimer > 0) m.hurtTimer--;
       if (m.atkCd > 0) m.atkCd--;
-      const range = MONSTER_SPECS[m.type].id >= 7 ? 0.9 : 0.6;
+      const range = MONSTER_SPECS[m.type].no >= 18 ? 0.95 : 0.65;
       const nx = Math.max(0.7, Math.min(ms.w - 0.7, m.sx + Math.cos(m.timer) * range));
       const ny = Math.max(0.7, Math.min(ms.h - 0.7, m.sy + Math.sin(m.timer * 1.2) * range));
       if (!isBlocked(nx, ny)) { m.x = nx; m.y = ny; }
@@ -1875,8 +2241,12 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-       }
- function drawIsoBox(wx, wy, wSize, dSize, hPx, colTop, colLeft, colRight, outlineCol) {
+}
+
+// ==========================================
+// 2.5D立体アイソメトリック建築＆オブジェクト描画
+// ==========================================
+function drawIsoBox(wx, wy, wSize, dSize, hPx, colTop, colLeft, colRight, outlineCol) {
   const hw = wSize / 2, hd = dSize / 2;
   const n = worldToScreen(wx - hw, wy - hd);
   const e = worldToScreen(wx + hw, wy - hd);
@@ -1983,13 +2353,13 @@ function drawWaterSurfaceAndMoat() {
 
   ctx.strokeStyle = 'rgba(186, 230, 253, 0.28)';
   ctx.lineWidth = 1.6;
-  for (let i = 0; i < 18; i++) {
-    const wx = ((i * 1.9 + Math.sin(t + i) * 0.35) % 18) - 2;
-    const wy = ((i * 2.3 + Math.cos(t * 0.8 + i) * 0.35) % 24) - 2;
+  for (let i = 0; i < 22; i++) {
+    const wx = ((i * 1.9 + Math.sin(t + i) * 0.35) % 26) - 2;
+    const wy = ((i * 2.3 + Math.cos(t * 0.8 + i) * 0.35) % 26) - 2;
     const sp = worldToScreen(wx, wy);
     ctx.beginPath();
-    ctx.moveTo(sp.x - 11, sp.y);
-    ctx.lineTo(sp.x + 11, sp.y);
+    ctx.moveTo(sp.x - 12, sp.y);
+    ctx.lineTo(sp.x + 12, sp.y);
     ctx.stroke();
   }
 }
@@ -2001,7 +2371,7 @@ function drawMapBase() {
   const t = Date.now() * 0.003;
 
   if (isTown) {
-    const pL = worldToScreen(1, 19), pB = worldToScreen(13, 19), pR = worldToScreen(13, 1);
+    const pL = worldToScreen(2, ms.h - 2), pB = worldToScreen(ms.w - 2, ms.h - 2), pR = worldToScreen(ms.w - 2, 2);
     ctx.fillStyle = '#927954';
     ctx.beginPath(); ctx.moveTo(pL.x, pL.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pB.x, pB.y + 20); ctx.lineTo(pL.x, pL.y + 20); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#6f5a3d';
@@ -2013,9 +2383,6 @@ function drawMapBase() {
 
         if (isTownBridgeTile(wx, wy)) {
           drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#e6d3a7' : '#d5be8a', 'rgba(120, 88, 42, 0.38)');
-          const bp = worldToScreen(wx + 0.5, wy + 0.5);
-          ctx.fillStyle = 'rgba(0,0,0,0.12)';
-          ctx.fillRect(bp.x - 10, bp.y + 12, 20, 4);
           continue;
         }
 
@@ -2025,8 +2392,8 @@ function drawMapBase() {
           continue;
         }
 
-        const isMainRoad = (wx >= 5 && wx <= 7 && wy >= 1 && wy <= 16) || (wy >= 7 && wy <= 11 && wx >= 2 && wx <= 11);
-        const isBorderWalk = (wx === 1 || wx === 12 || wy === 1 || wy === 18);
+        const isMainRoad = (wx >= 9 && wx <= 12 && wy >= 2 && wy <= 18) || (wy >= 10 && wy <= 13 && wx >= 3 && wx <= 18);
+        const isBorderWalk = (wx === 2 || wx === ms.w - 3 || wy === 2 || wy === ms.h - 3);
         if (isMainRoad) {
           drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#f3e7c9' : '#e4d2a8', 'rgba(146, 118, 66, 0.16)');
         } else if (isBorderWalk) {
@@ -2040,14 +2407,14 @@ function drawMapBase() {
     const right = worldToScreen(ms.w, 0);
     const bottom = worldToScreen(ms.w, ms.h);
     const left = worldToScreen(0, ms.h);
-    ctx.fillStyle = currentAreaIdx === 2 ? '#3f1d24' : '#2d3748';
+    ctx.fillStyle = currentAreaIdx === 3 ? '#3f1d24' : '#2d3748';
     ctx.beginPath(); ctx.moveTo(left.x, left.y); ctx.lineTo(bottom.x, bottom.y); ctx.lineTo(bottom.x, bottom.y + 20); ctx.lineTo(left.x, left.y + 20); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = currentAreaIdx === 2 ? '#230d12' : '#1a202c';
+    ctx.fillStyle = currentAreaIdx === 3 ? '#230d12' : '#1a202c';
     ctx.beginPath(); ctx.moveTo(bottom.x, bottom.y); ctx.lineTo(right.x, right.y); ctx.lineTo(right.x, right.y + 20); ctx.lineTo(bottom.x, bottom.y + 20); ctx.closePath(); ctx.fill();
 
     for (let wx = 0; wx < ms.w; wx++) {
       for (let wy = 0; wy < ms.h; wy++) {
-        const isTrail = (Math.abs(wx - 5.5) <= 0.85 && wy >= 3 && wy <= 18) || (currentAreaIdx === 1 && (wx + wy) % 5 === 0);
+        const isTrail = (Math.abs(wx - 10.5) <= 1.0 && wy >= 4 && wy <= 20) || ((wx + wy) % 6 === 0);
         const col = isTrail
           ? ((wx + wy) % 2 === 0 ? area.roadA : area.roadB)
           : ((wx + wy) % 2 === 0 ? area.tileA : area.tileB);
@@ -2056,39 +2423,41 @@ function drawMapBase() {
     }
 
     const feat = FIELD_FEATURES[currentAreaIdx];
-    feat.ponds.forEach(pd => {
-      const sp = worldToScreen(pd.x, pd.y);
-      const rxPx = pd.rx * TILE_W * 0.54, ryPx = pd.ry * TILE_H * 0.58;
-      if (currentAreaIdx === 2) {
-        const pulse = Math.sin(t * 2 + pd.x) * 3;
-        const lg = ctx.createRadialGradient(sp.x, sp.y + 10, 4, sp.x, sp.y + 10, rxPx);
-        lg.addColorStop(0, '#fef08a');
-        lg.addColorStop(0.45, '#f97316');
-        lg.addColorStop(1, '#991b1b');
-        ctx.fillStyle = '#3b0712'; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 6, ryPx + 5, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = lg; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + pulse * 0.4, ryPx + pulse * 0.2, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fef9c3';
-        ctx.beginPath(); ctx.arc(sp.x - 10 + Math.sin(t + pd.x) * 5, sp.y + 10, 2.5, 0, Math.PI * 2); ctx.fill();
-      } else {
-        const pg = ctx.createRadialGradient(sp.x, sp.y + 10, 4, sp.x, sp.y + 10, rxPx);
-        pg.addColorStop(0, currentAreaIdx === 1 ? '#5eead4' : '#bae6fd');
-        pg.addColorStop(1, currentAreaIdx === 1 ? '#0f766e' : '#0284c7');
-        ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 5, ryPx + 4, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx, ryPx, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx * 0.5 + Math.sin(t * 1.5) * 4, ryPx * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
-      }
-    });
-
-    feat.flowers.forEach(fl => {
-      const sp = worldToScreen(fl.x, fl.y);
-      [[-9, 6, '#f43f5e'], [5, 13, '#facc15'], [11, 5, '#ffffff'], [-3, 17, '#fb923c'], [-12, 13, '#f472b6']].forEach(([ox, oy, col]) => {
-        ctx.fillStyle = '#15803d';
-        ctx.beginPath(); ctx.arc(sp.x + ox, sp.y + oy + 2, 2.6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = col;
-        ctx.beginPath(); ctx.arc(sp.x + ox, sp.y + oy, 3, 0, Math.PI * 2); ctx.fill();
+    if (feat) {
+      feat.ponds.forEach(pd => {
+        const sp = worldToScreen(pd.x, pd.y);
+        const rxPx = pd.rx * TILE_W * 0.54, ryPx = pd.ry * TILE_H * 0.58;
+        if (currentAreaIdx === 3) {
+          const pulse = Math.sin(t * 2 + pd.x) * 3;
+          const lg = ctx.createRadialGradient(sp.x, sp.y + 10, 4, sp.x, sp.y + 10, rxPx);
+          lg.addColorStop(0, '#fef08a');
+          lg.addColorStop(0.45, '#f97316');
+          lg.addColorStop(1, '#991b1b');
+          ctx.fillStyle = '#3b0712'; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 6, ryPx + 5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = lg; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + pulse * 0.4, ryPx + pulse * 0.2, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fef9c3';
+          ctx.beginPath(); ctx.arc(sp.x - 10 + Math.sin(t + pd.x) * 5, sp.y + 10, 2.5, 0, Math.PI * 2); ctx.fill();
+        } else {
+          const pg = ctx.createRadialGradient(sp.x, sp.y + 10, 4, sp.x, sp.y + 10, rxPx);
+          pg.addColorStop(0, currentAreaIdx === 1 ? '#5eead4' : (currentAreaIdx === 2 ? '#e0f2fe' : (currentAreaIdx === 4 ? '#e9d5ff' : '#bae6fd')));
+          pg.addColorStop(1, currentAreaIdx === 1 ? '#0f766e' : (currentAreaIdx === 2 ? '#0284c7' : (currentAreaIdx === 4 ? '#4c1d95' : '#0284c7')));
+          ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 5, ryPx + 4, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx, ryPx, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx * 0.5 + Math.sin(t * 1.5) * 4, ryPx * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
+        }
       });
-    });
+
+      feat.flowers.forEach(fl => {
+        const sp = worldToScreen(fl.x, fl.y);
+        [[-9, 6, '#f43f5e'], [5, 13, '#facc15'], [11, 5, '#ffffff'], [-3, 17, '#fb923c'], [-12, 13, '#f472b6']].forEach(([ox, oy, col]) => {
+          ctx.fillStyle = '#15803d';
+          ctx.beginPath(); ctx.arc(sp.x + ox, sp.y + oy + 2, 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.arc(sp.x + ox, sp.y + oy, 3, 0, Math.PI * 2); ctx.fill();
+        });
+      });
+    }
   }
 }
 
@@ -2108,15 +2477,16 @@ function drawCityWallSegment(wx1, wy1, wx2, wy2) {
 }
 
 function drawCityWalls() {
-  for (let wx = 1; wx < 13; wx++) {
-    if (!(wx >= 5 && wx <= 6) && !(wx >= 10 && wx <= 11)) {
-      drawCityWallSegment(wx, 1, wx + 1, 1);
+  const ms = getMapSize();
+  for (let wx = 2; wx < ms.w - 2; wx++) {
+    if (!(wx >= 9 && wx <= 12)) {
+      drawCityWallSegment(wx, 2, wx + 1, 2);
     }
-    drawCityWallSegment(wx, 19, wx + 1, 19);
+    drawCityWallSegment(wx, ms.h - 2, wx + 1, ms.h - 2);
   }
-  for (let wy = 1; wy < 19; wy++) {
-    drawCityWallSegment(1, wy, 1, wy + 1);
-    drawCityWallSegment(13, wy, 13, wy + 1);
+  for (let wy = 2; wy < ms.h - 2; wy++) {
+    drawCityWallSegment(2, wy, 2, wy + 1);
+    drawCityWallSegment(ms.w - 2, wy, ms.w - 2, wy + 1);
   }
 }
 
@@ -2134,7 +2504,7 @@ function drawTownHouse(h) {
     return;
   }
 
-  const box = drawIsoBox(h.x, h.y, 1.15, 1.0, 22, '#e2e8f0', h.wall, '#e5cf99', '#334155');
+  const box = drawIsoBox(h.x, h.y, 1.25, 1.1, 23, '#e2e8f0', h.wall, '#e5cf99', '#334155');
   const doorBase = { x: (box.w.x + box.s.x) / 2, y: (box.w.y + box.s.y) / 2 };
   ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.2;
   ctx.fillRect(doorBase.x - 4, doorBase.y - 12, 8, 12);
@@ -2145,7 +2515,7 @@ function drawTownHouse(h) {
   ctx.fillRect(winBase.x - 4, winBase.y - 15, 7, 7);
   ctx.strokeRect(winBase.x - 4, winBase.y - 15, 7, 7);
 
-  const roof = drawIsoPitchedRoof(h.x, h.y, 1.32, 1.16, 22, 16, h.roof, '#64748b', h.wall, '#1e293b');
+  const roof = drawIsoPitchedRoof(h.x, h.y, 1.45, 1.25, 23, 17, h.roof, '#64748b', h.wall, '#1e293b');
 
   if (h.chimney) {
     const cx = roof.r1.x + 8, cy = roof.r1.y + 2;
@@ -2173,7 +2543,7 @@ function drawMixBuilding() {
 
   ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 34, 17, 0, 0, Math.PI * 2); ctx.fill();
 
-  const box = drawIsoBox(townMixLab.x, townMixLab.y, 1.35, 1.2, 28, '#ddd6fe', '#fef3c7', '#e5cf99', '#1e1b4b');
+  const box = drawIsoBox(townMixLab.x, townMixLab.y, 1.45, 1.3, 30, '#ddd6fe', '#fef3c7', '#e5cf99', '#1e1b4b');
   const doorBase = { x: (box.w.x + box.s.x) / 2, y: (box.w.y + box.s.y) / 2 };
   ctx.fillStyle = '#7e22ce'; ctx.strokeStyle = '#1e1b4b'; ctx.lineWidth = 1.4;
   roundRectPath(ctx, doorBase.x - 6, doorBase.y - 16, 12, 16, 4); ctx.fill(); ctx.stroke();
@@ -2183,7 +2553,7 @@ function drawMixBuilding() {
   ctx.fillRect(winBase.x - 5, winBase.y - 19, 9, 9);
   ctx.strokeRect(winBase.x - 5, winBase.y - 19, 9, 9);
 
-  const roof = drawIsoPitchedRoof(townMixLab.x, townMixLab.y, 1.52, 1.36, 28, 22, '#7e22ce', '#581c87', '#fef3c7', '#1e1b4b');
+  const roof = drawIsoPitchedRoof(townMixLab.x, townMixLab.y, 1.65, 1.45, 30, 24, '#7e22ce', '#581c87', '#fef3c7', '#1e1b4b');
 
   const cryX = (roof.r1.x + roof.r2.x) / 2, cryY = roof.r1.y - 8 + Math.sin(t) * 2.5;
   ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.3;
@@ -2212,7 +2582,7 @@ function drawStorageBuilding() {
 
   ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 34, 17, 0, 0, Math.PI * 2); ctx.fill();
 
-  const box = drawIsoBox(townStorage.x, townStorage.y, 1.35, 1.2, 26, '#bae6fd', '#fde68a', '#e5c16c', '#1e293b');
+  const box = drawIsoBox(townStorage.x, townStorage.y, 1.45, 1.3, 28, '#bae6fd', '#fde68a', '#e5c16c', '#1e293b');
   const doorBase = { x: (box.w.x + box.s.x) / 2, y: (box.w.y + box.s.y) / 2 };
   ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.4;
   roundRectPath(ctx, doorBase.x - 7, doorBase.y - 16, 14, 16, 2); ctx.fill(); ctx.stroke();
@@ -2223,7 +2593,7 @@ function drawStorageBuilding() {
   ctx.fillStyle = '#facc15';
   ctx.fillRect(crateX + 7, crateY - 7, 4, 3);
 
-  const roof = drawIsoPitchedRoof(townStorage.x, townStorage.y, 1.52, 1.36, 26, 20, '#0284c7', '#0369a1', '#fde68a', '#0f172a');
+  const roof = drawIsoPitchedRoof(townStorage.x, townStorage.y, 1.65, 1.45, 28, 22, '#0284c7', '#0369a1', '#fde68a', '#0f172a');
   const topX = (roof.r1.x + roof.r2.x) / 2, topY = roof.r1.y;
 
   drawFacilityIconBadge(topX, topY - 16, 'storage');
@@ -2234,33 +2604,33 @@ function drawTownFountain() {
   const p = worldToScreen(townFountain.x, townFountain.y);
   const t = Date.now() * 0.004;
 
-  ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 6, 56, 30, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 1, 54, 28, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 6, 64, 34, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 1, 62, 32, 0, 0, Math.PI * 2); ctx.fill();
 
-  const wg = ctx.createRadialGradient(p.x, p.y + 1, 5, p.x, p.y + 1, 46);
+  const wg = ctx.createRadialGradient(p.x, p.y + 1, 5, p.x, p.y + 1, 52);
   wg.addColorStop(0, '#bae6fd'); wg.addColorStop(1, '#0284c7');
-  ctx.fillStyle = wg; ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 46, 22, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = wg; ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 52, 25, 0, 0, Math.PI * 2); ctx.fill();
 
   ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 1.5;
   const wave = (t % 1);
-  ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 12 + wave * 30, 6 + wave * 14, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 14 + wave * 32, 7 + wave * 16, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.3;
-  roundRectPath(ctx, p.x - 7, p.y - 24, 14, 24, 3); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, p.x - 8, p.y - 26, 16, 26, 3); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#f1f5f9';
-  ctx.beginPath(); ctx.ellipse(p.x, p.y - 18, 22, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 20, 24, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#38bdf8';
-  ctx.beginPath(); ctx.ellipse(p.x, p.y - 18, 17, 7, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 20, 19, 8, 0, 0, Math.PI * 2); ctx.fill();
 
   for (let i = 0; i < 4; i++) {
     const ang = t * 2 + (i * Math.PI / 2);
-    const sx = p.x + Math.cos(ang) * 9, sy = p.y - 28 + Math.abs(Math.sin(t * 3 + i)) * 9;
+    const sx = p.x + Math.cos(ang) * 10, sy = p.y - 30 + Math.abs(Math.sin(t * 3 + i)) * 10;
     ctx.fillStyle = '#e0f2fe';
-    ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(sx, sy, 3.4, 0, Math.PI * 2); ctx.fill();
   }
 
-  drawFacilityIconBadge(p.x, p.y - 52, 'fountain');
-  drawLabelPill(p.x, p.y - 72, '💧 回復の泉', 'rgba(2, 132, 199, 0.90)');
+  drawFacilityIconBadge(p.x, p.y - 56, 'fountain');
+  drawLabelPill(p.x, p.y - 76, '💧 回復の泉', 'rgba(2, 132, 199, 0.90)');
 }
 
 function drawGateObject(gateObj, isReturnGate) {
@@ -2270,38 +2640,38 @@ function drawGateObject(gateObj, isReturnGate) {
 
   ctx.strokeStyle = isReturnGate ? 'rgba(56, 189, 248, 0.9)' : 'rgba(52, 211, 153, 0.95)';
   ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 22 + Math.sin(t) * 2, 11 + Math.sin(t) * 1, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 24 + Math.sin(t) * 2, 12 + Math.sin(t) * 1, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.save();
   ctx.lineJoin = 'round';
   ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.6;
-  roundRectPath(ctx, p.x - 32, p.y - 48, 14, 52, 3); ctx.fill(); ctx.stroke();
-  roundRectPath(ctx, p.x + 18, p.y - 48, 14, 52, 3); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, p.x - 34, p.y - 52, 15, 56, 3); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, p.x + 19, p.y - 52, 15, 56, 3); ctx.fill(); ctx.stroke();
 
   ctx.fillStyle = isReturnGate ? '#0369a1' : '#047857';
-  ctx.beginPath(); ctx.moveTo(p.x - 35, p.y - 48); ctx.lineTo(p.x - 25, p.y - 62); ctx.lineTo(p.x - 15, p.y - 48); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(p.x + 15, p.y - 48); ctx.lineTo(p.x + 25, p.y - 62); ctx.lineTo(p.x + 35, p.y - 48); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(p.x - 37, p.y - 52); ctx.lineTo(p.x - 26, p.y - 68); ctx.lineTo(p.x - 15, p.y - 52); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(p.x + 16, p.y - 52); ctx.lineTo(p.x + 27, p.y - 68); ctx.lineTo(p.x + 38, p.y - 52); ctx.closePath(); ctx.fill(); ctx.stroke();
 
   ctx.fillStyle = isReturnGate ? '#0284c7' : '#059669';
-  roundRectPath(ctx, p.x - 24, p.y - 44, 48, 12, 3); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, p.x - 26, p.y - 48, 52, 14, 3); ctx.fill(); ctx.stroke();
 
-  const pg = ctx.createRadialGradient(p.x, p.y - 16, 2, p.x, p.y - 16, 20);
+  const pg = ctx.createRadialGradient(p.x, p.y - 18, 2, p.x, p.y - 18, 22);
   pg.addColorStop(0, '#ffffff');
   pg.addColorStop(0.45, isReturnGate ? '#38bdf8' : '#34d399');
   pg.addColorStop(1, 'rgba(15, 23, 42, 0)');
   ctx.fillStyle = pg;
-  ctx.beginPath(); ctx.ellipse(p.x, p.y - 16, 15, 20, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 18, 16, 22, 0, 0, Math.PI * 2); ctx.fill();
 
-  [p.x - 25, p.x + 25].forEach((fx, i) => {
+  [p.x - 27, p.x + 27].forEach((fx, i) => {
     ctx.fillStyle = '#fb923c';
-    ctx.beginPath(); ctx.arc(fx, p.y - 26 + Math.sin(t * 5 + i) * 1.5, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(fx, p.y - 30 + Math.sin(t * 5 + i) * 1.5, 4, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fef08a';
-    ctx.beginPath(); ctx.arc(fx, p.y - 26, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(fx, p.y - 30, 2, 0, Math.PI * 2); ctx.fill();
   });
   ctx.restore();
 
-  drawFacilityIconBadge(p.x, p.y - 74, 'gate');
-  drawLabelPill(p.x, p.y - 94, isReturnGate ? '⛩️ 都市へ戻る門' : '⛩️ 都市の門（外へ）', isReturnGate ? 'rgba(2, 132, 199, 0.92)' : 'rgba(5, 150, 105, 0.92)');
+  drawFacilityIconBadge(p.x, p.y - 80, 'gate');
+  drawLabelPill(p.x, p.y - 100, isReturnGate ? '⛩️ 水都エルディアへ' : '⛩️ 都市の門（外へ）', isReturnGate ? 'rgba(2, 132, 199, 0.92)' : 'rgba(5, 150, 105, 0.92)');
 }
 
 function drawTree(t) {
@@ -2311,7 +2681,7 @@ function drawTree(t) {
   ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.2;
   ctx.beginPath(); ctx.moveTo(p.x - 5, p.y + 7); ctx.lineTo(p.x - 3, p.y - 14); ctx.lineTo(p.x + 3, p.y - 14); ctx.lineTo(p.x + 5, p.y + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
 
-  const isVolcano = (currentZone === 'field' && currentAreaIdx === 2);
+  const isVolcano = (currentZone === 'field' && currentAreaIdx === 3);
   const cDark = isVolcano ? '#9a3412' : '#166534';
   const cMid  = isVolcano ? '#ea580c' : '#22c55e';
   const cTop  = isVolcano ? '#fb923c' : '#86efac';
@@ -2328,7 +2698,7 @@ function drawFieldRock(rk) {
   const p = worldToScreen(rk.x, rk.y);
   ctx.save();
   ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
-  const isVolc = (currentAreaIdx === 2);
+  const isVolc = (currentAreaIdx === 3);
   ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4;
   ctx.fillStyle = isVolc ? '#57242c' : '#94a3b8';
   ctx.beginPath(); ctx.moveTo(p.x - 15, p.y + 5); ctx.lineTo(p.x - 11, p.y - 13); ctx.lineTo(p.x, p.y - 19); ctx.lineTo(p.x + 2, p.y + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -2350,15 +2720,15 @@ function drawFieldPillar(pl) {
   const t = Date.now() * 0.005;
   ctx.save();
   ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 17, 8, 0, 0, Math.PI * 2); ctx.fill();
-  const cL = currentAreaIdx === 2 ? '#57242c' : '#cbd5e1';
-  const cR = currentAreaIdx === 2 ? '#3b151b' : '#64748b';
-  drawIsoBox(pl.x, pl.y, 0.6, 0.6, 36, '#e2e8f0', cL, cR, '#1e293b');
+  const cL = currentAreaIdx === 3 ? '#57242c' : '#cbd5e1';
+  const cR = currentAreaIdx === 3 ? '#3b151b' : '#64748b';
+  drawIsoBox(pl.x, pl.y, 0.65, 0.65, 38, '#e2e8f0', cL, cR, '#1e293b');
   if (pl.glow) {
-    const col = currentAreaIdx === 2 ? '#fb923c' : '#2dd4bf';
-    const g = ctx.createRadialGradient(p.x, p.y - 44 + Math.sin(t) * 2, 1, p.x, p.y - 44 + Math.sin(t) * 2, 12);
+    const col = currentAreaIdx === 3 ? '#fb923c' : (currentAreaIdx === 4 ? '#c084fc' : '#2dd4bf');
+    const g = ctx.createRadialGradient(p.x, p.y - 46 + Math.sin(t) * 2, 1, p.x, p.y - 46 + Math.sin(t) * 2, 13);
     g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, col); g.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(p.x, p.y - 44 + Math.sin(t) * 2, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x, p.y - 46 + Math.sin(t) * 2, 13, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
 }
@@ -2371,56 +2741,6 @@ function drawLamp(l) {
   glow.addColorStop(0, 'rgba(254, 240, 138, 0.95)'); glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
   ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y - 31, 22, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(p.x, p.y - 31, 4.5, 0, Math.PI * 2); ctx.fill();
-}
-
-function drawLabelPill(x, y, text, bgColor) {
-  ctx.save();
-  ctx.font = '900 10.5px sans-serif';
-  const tw = ctx.measureText(text).width;
-  const bw = tw + 14, bh = 18;
-  ctx.fillStyle = bgColor || 'rgba(15, 23, 42, 0.85)';
-  ctx.strokeStyle = '#ffffff';
-  ctx.lineWidth = 1.3;
-  roundRectPath(ctx, x - bw / 2, y - bh / 2, bw, bh, 9);
-  ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#ffffff';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(text, x, y + 0.5);
-  ctx.restore();
-}
-
-function drawFacilityIconBadge(x, y, type) {
-  const t = Date.now() * 0.004;
-  const fy = y + Math.sin(t) * 2.5;
-  ctx.save();
-  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6;
-  if (type === 'mix') {
-    ctx.fillStyle = '#9333ea';
-    ctx.beginPath(); ctx.arc(x, fy, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#f3e8ff'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(x, fy, 6, t, t + Math.PI * 1.4); ctx.stroke();
-    ctx.beginPath(); ctx.arc(x, fy, 2.5, 0, Math.PI * 2); ctx.fillStyle = '#fde047'; ctx.fill();
-  } else if (type === 'storage') {
-    ctx.fillStyle = '#0284c7';
-    roundRectPath(ctx, x - 11, fy - 9, 22, 18, 4); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#facc15';
-    ctx.beginPath(); ctx.arc(x - 3, fy, 4, 0, Math.PI * 2); ctx.fill();
-    ctx.fillRect(x, fy - 1.5, 7, 3);
-  } else if (type === 'fountain') {
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.arc(x, fy, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#ef4444';
-    ctx.fillRect(x - 2, fy - 6, 4, 12);
-    ctx.fillRect(x - 6, fy - 2, 12, 4);
-  } else if (type === 'gate') {
-    ctx.fillStyle = '#facc15';
-    ctx.beginPath();
-    ctx.moveTo(x, fy - 10); ctx.lineTo(x + 10, fy + 4); ctx.lineTo(x + 3, fy + 4);
-    ctx.lineTo(x + 3, fy + 10); ctx.lineTo(x - 3, fy + 10); ctx.lineTo(x - 3, fy + 4);
-    ctx.lineTo(x - 10, fy + 4); ctx.closePath(); ctx.fill(); ctx.stroke();
-  }
-  ctx.restore();
 }
 
 function drawCore(c) {
@@ -2528,9 +2848,9 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj) {
   drawMonsterArt(ctx, type, p.x, p.y, sc, timer, flash);
 
   if (isWild && mObj) {
-    const barW = 30;
-    const barY = p.y - 34 * sc;
-    ctx.fillStyle = 'rgba(15,23,42,0.75)'; ctx.fillRect(p.x - barW / 2, barY, barW, 4.5);
+    const barW = 32;
+    const barY = p.y - 36 * sc;
+    ctx.fillStyle = 'rgba(15,23,42,0.8)'; ctx.fillRect(p.x - barW / 2, barY, barW, 4.5);
     ctx.fillStyle = '#4ade80'; ctx.fillRect(p.x - barW / 2, barY, barW * Math.max(0, mObj.hp / mObj.maxHp), 4.5);
     if (targetMonster === mObj) {
       ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.2;
@@ -2554,9 +2874,9 @@ function drawMinimap() {
 
   if (isTown) {
     mCtx.fillStyle = '#dcc696';
-    mCtx.fillRect(ox + 1 * scale, oy + 1 * scale, 12 * scale, 18 * scale);
-    mCtx.fillRect(ox + 5 * scale, oy + 0 * scale, 2 * scale, 1 * scale);
-    mCtx.fillRect(ox + 10 * scale, oy + 0 * scale, 2 * scale, 1 * scale);
+    mCtx.fillRect(ox + 2 * scale, oy + 2 * scale, (ms.w - 4) * scale, (ms.h - 4) * scale);
+    mCtx.fillRect(ox + 9 * scale, oy + 0 * scale, 4 * scale, 2 * scale);
+
     const drawDot = (wx, wy, col, r) => {
       mCtx.fillStyle = col;
       mCtx.beginPath(); mCtx.arc(ox + wx * scale, oy + wy * scale, r, 0, Math.PI * 2); mCtx.fill();
@@ -2569,8 +2889,10 @@ function drawMinimap() {
     const area = AREAS[currentAreaIdx];
     mCtx.fillStyle = area.tileB;
     mCtx.fillRect(ox, oy, ms.w * scale, ms.h * scale);
+
     mCtx.fillStyle = '#38bdf8';
     mCtx.beginPath(); mCtx.arc(ox + fieldReturnGate.x * scale, oy + fieldReturnGate.y * scale, 3.2, 0, Math.PI * 2); mCtx.fill();
+
     mCtx.fillStyle = '#f87171';
     wildMonsters.forEach(m => { mCtx.fillRect(ox + m.x * scale - 1.5, oy + m.y * scale - 1.5, 3, 3); });
     mCtx.fillStyle = '#facc15';
@@ -2588,6 +2910,11 @@ function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const isTown = currentZone === 'town';
   const area = AREAS[currentAreaIdx] || AREAS[0];
+
+  ctx.save();
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.scale(camZoom, camZoom);
+  ctx.translate(-canvas.width / 2, -canvas.height / 2);
 
   if (isTown) {
     drawWaterSurfaceAndMoat();
@@ -2621,9 +2948,11 @@ function draw() {
   } else {
     const feat = FIELD_FEATURES[currentAreaIdx];
     renderList.push({ depth: fieldReturnGate.x + fieldReturnGate.y, fn: () => drawGateObject(fieldReturnGate, true) });
-    feat.rocks.forEach(rk => renderList.push({ depth: rk.x + rk.y, fn: () => drawFieldRock(rk) }));
-    feat.pillars.forEach(pl => renderList.push({ depth: pl.x + pl.y, fn: () => drawFieldPillar(pl) }));
-    feat.trees.forEach(t => renderList.push({ depth: t.x + t.y, fn: () => drawTree(t) }));
+    if (feat) {
+      feat.rocks.forEach(rk => renderList.push({ depth: rk.x + rk.y, fn: () => drawFieldRock(rk) }));
+      feat.pillars.forEach(pl => renderList.push({ depth: pl.x + pl.y, fn: () => drawFieldPillar(pl) }));
+      feat.trees.forEach(t => renderList.push({ depth: t.x + t.y, fn: () => drawTree(t) }));
+    }
     droppedCores.forEach(c => renderList.push({ depth: c.x + c.y, fn: () => drawCore(c) }));
     wildMonsters.forEach(m => renderList.push({ depth: m.x + m.y, fn: () => drawMonsterSprite(m.type, m.x, m.y, m.timer, true, m) }));
   }
@@ -2653,7 +2982,7 @@ function draw() {
 
   ambientParticles.forEach(pt => {
     ctx.globalAlpha = 0.42 + Math.sin(pt.phase) * 0.2;
-    ctx.fillStyle = isTown ? '#fef08a' : (currentAreaIdx === 0 ? '#fbcfe8' : (currentAreaIdx === 1 ? '#5eead4' : '#fb923c'));
+    ctx.fillStyle = isTown ? '#fef08a' : (currentAreaIdx === 0 ? '#fbcfe8' : (currentAreaIdx === 1 ? '#5eead4' : (currentAreaIdx === 2 ? '#bae6fd' : (currentAreaIdx === 3 ? '#fb923c' : '#e9d5ff'))));
     ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
   });
   ctx.globalAlpha = 1;
@@ -2666,11 +2995,18 @@ function draw() {
     ctx.fillStyle = ef.color; ctx.fillText(ef.text, ep.x, ep.y - 32 - (45 - ef.life) * 0.4);
   });
 
+  ctx.restore();
+
   drawMinimap();
 }
 
-function loop() { update(); draw(); requestAnimationFrame(loop); }
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
 
+resizeGameCanvas();
 loadGame();
 enterTown(false);
 initTwemoji();
