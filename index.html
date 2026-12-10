@@ -296,6 +296,8 @@
   .interact-prompt.storage { background: linear-gradient(135deg, #0284c7, #0369a1); }
   .interact-prompt.library { background: linear-gradient(135deg, #4f46e5, #3730a3); }
   .interact-prompt.board { background: linear-gradient(135deg, #b45309, #78350f); }
+  .interact-prompt.revive { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); }
+  .interact-prompt.guide { background: linear-gradient(135deg, #16a34a, #15803d); }
   @keyframes promptFloat {
     0%   { transform: translate(-50%, 0) scale(1); }
     100% { transform: translate(-50%, -4px) scale(1.03); }
@@ -313,14 +315,14 @@
   .player-hud-compact {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     color: #f8fafc;
     font-size: 10px;
     font-weight: 800;
     margin-bottom: 5px;
   }
   .hud-bar-wrap { flex: 1; min-width: 0; }
-  .hud-bar-label { display: flex; justify-content: space-between; font-size: 9px; }
+  .hud-bar-label { display: flex; justify-content: space-between; font-size: 8.5px; }
   .hud-bar-bg {
     width: 100%; height: 6px; background: #334155; border-radius: 999px; overflow: hidden; margin-top: 1px;
   }
@@ -331,9 +333,19 @@
     border: 1px solid #475569;
     border-radius: 8px;
     padding: 3px 6px;
-    font-size: 9.5px;
+    font-size: 9px;
     white-space: nowrap;
     color: #e2e8f0;
+  }
+  .hud-gold-chip {
+    background: linear-gradient(135deg, #422006, #78350f);
+    border: 1px solid #facc15;
+    border-radius: 8px;
+    padding: 3px 6px;
+    font-size: 9px;
+    font-weight: 900;
+    white-space: nowrap;
+    color: #fef08a;
   }
 
   /* 味方モンスター常時表示HP・経験値バー */
@@ -353,6 +365,11 @@
     padding: 3px 5px;
     min-width: 0;
     cursor: pointer;
+  }
+  .mate-hud-card.shiny-card {
+    border-color: #f472b6;
+    background: linear-gradient(135deg, rgba(49, 46, 129, 0.85), rgba(88, 28, 135, 0.85));
+    box-shadow: 0 0 8px rgba(244, 114, 182, 0.4);
   }
   .mate-hud-card.dead {
     opacity: 0.55;
@@ -401,37 +418,29 @@
 
   .dock-tab-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 4px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
   }
   .dock-btn {
-    padding: 6px 2px;
+    padding: 7px 6px;
     border: 1.5px solid #475569;
     border-bottom: 3px solid #0f172a;
     border-radius: 10px;
     background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
     color: #f8fafc;
-    font-size: clamp(8px, 2.2vw, 10px);
+    font-size: 11px;
     font-weight: 900;
     cursor: pointer;
     white-space: nowrap;
     text-align: center;
-    line-height: 1.2;
+    line-height: 1.25;
     overflow: hidden;
     transition: transform 0.12s ease, filter 0.12s ease;
     touch-action: manipulation;
   }
   .dock-btn:active { transform: translateY(1px); }
-  .dock-btn.active {
-    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-    border-color: #7dd3fc;
-    border-bottom-color: #0369a1;
-  }
-  .dock-btn.gate-btn { background: linear-gradient(180deg, #10b981 0%, #059669 100%); border-color: #6ee7b7; border-bottom-color: #047857; }
-  .dock-btn.mix-btn  { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); border-color: #fde68a; border-bottom-color: #b45309; }
-  .dock-btn.stor-btn { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); border-color: #7dd3fc; border-bottom-color: #0369a1; }
 
-  /* ===== モーダル＆カード ===== */
+  /* ===== モーダル＆カード＆ソートバー ===== */
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
     display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 999;
@@ -462,6 +471,40 @@
     font-size: 11.5px; font-weight: 900; color: #334155;
     margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center;
   }
+  .sort-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .sort-btn {
+    padding: 5px 4px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 900;
+    cursor: pointer;
+    text-align: center;
+    touch-action: manipulation;
+  }
+  .sort-btn.active {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .gold-bar-pill {
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(135deg, #fefce8, #fef3c7);
+    border: 1.5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: 900;
+    color: #92400e;
+  }
   .party-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
   .box-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
@@ -472,14 +515,31 @@
     background: #fff; border: 2px solid #cbd5e1; border-radius: 11px;
     padding: 6px 4px; text-align: center; cursor: pointer; transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
     display: flex; flex-direction: column; align-items: center; gap: 2px;
+    position: relative;
     touch-action: manipulation;
   }
   .slot:active { transform: scale(0.97); }
   .slot.party-slot { border-color: #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); }
+  .slot.shiny-slot {
+    border-color: #e879f9 !important;
+    background: linear-gradient(135deg, #fdf4ff 0%, #fef9c3 50%, #ecfeff 100%) !important;
+    box-shadow: 0 0 10px rgba(232, 121, 249, 0.38);
+  }
   .slot.selected {
     border-color: #f59e0b !important;
     background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
     animation: slotSelectPulse 1.5s ease-in-out infinite alternate;
+  }
+  .shiny-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, #ec4899, #eab308, #22c55e, #3b82f6, #a855f7);
+    color: #ffffff;
+    font-size: 8px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 999px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+    margin-bottom: 1px;
   }
   @keyframes slotSelectPulse {
     0%   { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35); }
@@ -602,7 +662,35 @@
     100% { transform: scale(1) rotate(0); opacity: 1; }
   }
 
-  /* ===== ランキング掲示板モーダル用UI ===== */
+  /* ===== 復活所・初心者ガイド・掲示板用UI ===== */
+  .revive-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+  }
+  .guide-section {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    line-height: 1.55;
+    color: #334155;
+  }
+  .guide-section b { color: #0f172a; }
+  .guide-title {
+    font-size: 12px;
+    font-weight: 900;
+    color: #0369a1;
+    margin-bottom: 4px;
+  }
   .board-notice-banner {
     background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
     border: 1.5px solid #f59e0b;
@@ -704,36 +792,6 @@
     color: #b91c1c;
   }
 
-  .gen-preview-box {
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 10px;
-    margin-bottom: 10px;
-    text-align: center;
-  }
-  #genPreviewCanvas {
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-  }
-  .gen-ctrl-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 5px;
-    margin-top: 8px;
-    text-align: left;
-  }
-  .gen-ctrl-grid select {
-    width: 100%;
-    padding: 4px 6px;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    font-size: 10.5px;
-    font-weight: 800;
-    color: #1e293b;
-    background: #ffffff;
-  }
-
   .zukan-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
     max-height: 55dvh; overflow-y: auto; padding: 2px;
@@ -794,18 +852,15 @@
         <div class="hud-bar-label"><span>EXP</span><span id="pExpText">0/25</span></div>
         <div class="hud-bar-bg"><div class="hud-exp-fill" id="pExpBar" style="width:0%;"></div></div>
       </div>
+      <div class="hud-gold-chip">🪙<span id="pGoldText">0</span>G</div>
       <div class="hud-stat-chip">🐾<span id="partyCountText">1/3</span> 📖<span id="zukanCountText">1/100</span></div>
     </div>
 
     <div class="mate-hud-strip" id="mateHudStrip"></div>
 
     <div class="dock-tab-grid">
-      <button class="dock-btn" onclick="openPartyModal()">⚔️<br>連れ歩き</button>
-      <button class="dock-btn mix-btn" onclick="onDockMixClick()">🧪<br>ミックス</button>
-      <button class="dock-btn stor-btn" onclick="onDockStorageClick()">📦<br>預かり</button>
-      <button class="dock-btn gate-btn" id="dockGateBtn" onclick="onDockGateClick()">⛩️<br>都市の門</button>
-      <button class="dock-btn" onclick="openZukanModal()">📖<br>図鑑</button>
-      <button class="dock-btn" onclick="openDataModal()">⚙️<br>設定</button>
+      <button class="dock-btn" onclick="openPartyModal()">⚔️ 連れ歩き</button>
+      <button class="dock-btn" onclick="openDataModal()">⚙️ 設定</button>
     </div>
   </div>
 </div>
@@ -819,7 +874,7 @@
       <div class="modal-title">⚔️ 連れ歩きメイト（共闘メンバー）</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 8px;">No.1〜50は近距離、No.51〜75は中距離、No.76〜100は遠距離攻撃！<br>※倒れると経験値が半分になります。</p>
+    <p style="font-size:11px; color:#475569; margin:0 0 8px;">No.1〜50は近距離、No.51〜75は中距離、No.76〜100は遠距離攻撃！<br>※倒れると経験値が半分になり、復活には都市の「⛪ 魂の神殿」でお金が必要です。</p>
     <div class="party-slots" id="partyModalSlots"></div>
     <div style="display:flex; gap:6px;">
       <button class="btn btn-heal" style="flex:1;" id="partyWalkFountainBtn" onclick="closeFacilityModal(); walkToFacility('fountain');">💧 回復の泉へ歩く</button>
@@ -835,9 +890,13 @@
       <div class="modal-title">🧪 ミックス研究所（配合施設）</div>
       <button class="modal-close" id="mixCloseBtn" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
+    <div class="gold-bar-pill">
+      <span>💰 所持ゴールド：<b id="mixGoldText">0 G</b></span>
+      <span style="font-size:10px;">✨ 0.5%で色違い誕生！</span>
+    </div>
     <p style="font-size:10.5px; color:#475569; margin:0 0 8px; line-height:1.45;">
-      2体を選んで配合します！<b>誕生モンスターのNo.が高いほど配合成功率が下がります。</b><br>
-      ※失敗すると選んだ2体は消滅します。
+      2体とお金を使って配合します！<b>誕生モンスターのNo.が高いほど配合費用が上がり、成功率が下がります。</b><br>
+      ※失敗すると選んだ2体と費用は失われます。
     </p>
     <div id="mixCountWarn" class="mix-preview mix-fail-banner hidden">⚠️ 最低1体手元に残すため、配合には合計3体以上のモンスターが必要です！</div>
     <div id="mixSuspenseStage" class="mix-suspense-stage hidden">
@@ -850,9 +909,10 @@
       <div class="mix-tension-bar-bg"><div class="mix-tension-bar-fill" id="mixTensionFill"></div></div>
       <div class="mix-stage-msg" id="mixStageMsg">⚗️ 魔力を練り上げています…</div>
     </div>
-    <div class="mix-preview" id="mixPreview">2体選ぶと配合結果・成功率の予測が表示されます</div>
+    <div class="mix-preview" id="mixPreview">2体選ぶと配合結果・費用・成功率の予測が表示されます</div>
     <div id="mixResultBanner" class="mix-preview mix-success-shimmer hidden"></div>
     <div class="panel-title"><span>モンスター一覧（2体選択）</span><span id="mixSelectHint" style="color:#d97706;">0 / 2 選択</span></div>
+    <div class="sort-bar" id="mixSortBar"></div>
     <div class="box-grid" id="mixMonsterGrid"></div>
     <button class="btn btn-mix" id="modalMixExecBtn" style="width:100%;" disabled onclick="executeMixInModal()">✨ 配合を実行する！</button>
   </div>
@@ -869,7 +929,55 @@
     <div class="panel-title"><span>⚔️ 現在の連れ歩き</span><span id="modalPartyCount">0 / 3</span></div>
     <div class="party-slots" id="modalPartyGrid"></div>
     <div class="panel-title"><span>📦 預かりボックス</span><span id="modalBoxCount">0 / 36</span></div>
+    <div class="sort-bar" id="storageSortBar"></div>
     <div class="box-grid" id="modalBoxGrid"></div>
+  </div>
+</div>
+
+<!-- ⛪ 魂の神殿（モンスター復活施設）モーダル -->
+<div id="reviveModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">⛪ 魂の神殿（モンスター復活所）</div>
+      <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
+    </div>
+    <div class="gold-bar-pill">
+      <span>💰 所持ゴールド：<b id="reviveGoldText">0 G</b></span>
+      <span style="font-size:10px;">Lvが高いほど復活費用が上昇</span>
+    </div>
+    <p style="font-size:11px; color:#475569; margin:0 0 9px;">回復の泉では戦闘不能のモンスターは復活しません。聖なる祈りとお金で仲間の魂を呼び戻します！</p>
+    <div id="reviveList"></div>
+    <button class="btn btn-heal" id="reviveAllBtn" style="width:100%; margin-top:4px;" onclick="reviveAllMonsters()">✨ 全員をまとめて復活させる</button>
+  </div>
+</div>
+
+<!-- 🪧 初心者案内所（ガイド）モーダル -->
+<div id="guideModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">🪧 初心者案内所 — 冒険ガイド</div>
+      <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
+    </div>
+    <div class="guide-section">
+      <div class="guide-title">🚶 1. 移動と施設の使い方</div>
+      画面をタップ（またはWASD/矢印キー）で移動します。都市の建物や光るサークルに近づくと施設に入れます。施設はすべてこの水都エルディア内にあります！
+    </div>
+    <div class="guide-section">
+      <div class="guide-title">⚔️ 2. 冒険とモンスター・お金ドロップ</div>
+      北の「<b>⛩️ 都市の門</b>」から全10ステージへ出発できます。敵をタップすると主人公と連れ歩きメイトが自動攻撃！<br>
+      ・<b>No.1〜50</b>：近距離 ／ <b>No.51〜75</b>：中距離 ／ <b>No.76〜100</b>：遠距離<br>
+      敵を倒すと<b>お金（G）</b>やモンスターが確率でドロップします。
+    </div>
+    <div class="guide-section">
+      <div class="guide-title">💧 3. 回復と復活の違い</div>
+      ・中央の「<b>💧 回復の泉</b>」：主人公と生存中の仲間のHPを回復します（<b>戦闘不能は復活しません</b>）。<br>
+      ・倒れた仲間は「<b>⛪ 魂の神殿</b>」でお金を払うことで復活できます（レベルが高いほど費用が上がります）。
+    </div>
+    <div class="guide-section">
+      <div class="guide-title">🧪 4. ミックス配合と ✨色違い</div>
+      「<b>🧪 ミックス研究所</b>」では2体のモンスターとお金を消費して新しいモンスターを誕生させます。<br>
+      さらに、野生出現＆ミックス誕生のどちらでも <b>0.5%の超低確率で「🌈色違い（足元に魔方陣＋虹色の輝き）」</b>が出現します！
+    </div>
   </div>
 </div>
 
@@ -880,19 +988,19 @@
       <div class="modal-title">⛩️ 都市の門 — 全10ステージ選択</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 10px;">広大な橋の先にある10のモンスター生息エリアを選んで出発しよう！</p>
+    <p style="font-size:11px; color:#475569; margin:0 0 10px;">それぞれ異なる地形を持つ10のモンスター生息エリアを選んで出発しよう！</p>
     <div id="gateAreaList"></div>
   </div>
 </div>
 
-<!-- 📖 王立図書館（図鑑＆配合表）モーダル -->
+<!-- 📚 王立図書館（図鑑＆配合表）モーダル -->
 <div id="zukanModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
       <div class="modal-title">📚 王立図書館 — 図鑑 <span id="zukanHeaderCount" style="color:#0284c7; font-size:12px;">1/100種</span></div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:10.5px; color:#475569; margin:0 0 8px;">全100種のモンスター図鑑です。No.が高いほど攻撃速度が速くなり、ドロップ率は低くなります！</p>
+    <p style="font-size:10.5px; color:#475569; margin:0 0 8px;">全100種のモンスター図鑑です。色違いを仲間にすると図鑑にも🌈マークが記録されます！</p>
     <div class="zukan-grid" id="zukanGrid"></div>
   </div>
 </div>
@@ -914,11 +1022,11 @@
   </div>
 </div>
 
-<!-- ⚙️ 設定＆セーブ管理＆自動生成プレビューモーダル -->
+<!-- ⚙️ 設定＆セーブ管理モーダル -->
 <div id="dataModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
-      <div class="modal-title">⚙️ 設定・サウンド・自動生成スタジオ</div>
+      <div class="modal-title">⚙️ 設定・サウンド・冒険レコード</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
     <div class="audio-ctrl-box">
@@ -939,48 +1047,12 @@
         <button class="vol-mini-btn" id="seMuteBtn" onclick="toggleSeMute()">ON</button>
       </div>
     </div>
-    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:10px; font-size:11px; color:#334155; line-height:1.6; margin-bottom:10px;">
+    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:10px; font-size:11px; color:#334155; line-height:1.65; margin-bottom:10px;">
       <b>📊 ミックスモンスター 冒険レコード</b><br>
-      ・主人公Lv：<b id="statLvVal">1</b> / 999 ／ 討伐数：<b id="statKillVal">0</b>体<br>
-      ・配合回数：<b id="statMixVal">0</b>回 ／ 預かりボックス：<b id="statBoxVal">0/36</b>体<br>
-      ・モンスター図鑑：<b id="statZukanVal">1/100</b>種
-    </div>
-    <div class="gen-preview-box">
-      <div style="font-size:11.5px; font-weight:900; color:#1e293b; margin-bottom:6px;">🎨 ドット絵モンスター自動生成プレビュー</div>
-      <canvas id="genPreviewCanvas" width="84" height="84" style="width:84px; height:84px; display:block; margin:0 auto; background:#e2e8f0; border-radius:12px; border:1.5px solid #94a3b8;"></canvas>
-      <div class="gen-ctrl-grid">
-        <select id="genBodySel" onchange="renderGeneratorPreview()">
-          <option value="circle">体：丸</option>
-          <option value="slime">体：スライム型</option>
-          <option value="square">体：四角</option>
-          <option value="diamond">体：ひし形</option>
-          <option value="cloud">体：雲型</option>
-        </select>
-        <select id="genFaceSel" onchange="renderGeneratorPreview()">
-          <option value="googly">顔：キョロキョロ目</option>
-          <option value="jitome">顔：ジト目</option>
-          <option value="cyclops">顔：一つ目</option>
-          <option value="fangs">顔：キバ</option>
-          <option value="smile">顔：笑顔</option>
-        </select>
-        <select id="genDecoSel" onchange="renderGeneratorPreview()">
-          <option value="batWings">装飾：コウモリの羽</option>
-          <option value="angelWings">装飾：天使の羽</option>
-          <option value="oneHorn">装飾：1本ツノ</option>
-          <option value="twoHorns">装飾：2本ツノ</option>
-          <option value="witchHat">装飾：魔女の帽子</option>
-          <option value="crown">装飾：王冠</option>
-          <option value="cape">装飾：マント</option>
-        </select>
-        <select id="genPaletteSel" onchange="renderGeneratorPreview()">
-          <option value="fire">色：火（赤系）</option>
-          <option value="water">色：水（青系）</option>
-          <option value="grass">色：草（緑系）</option>
-          <option value="light">色：光（黄系）</option>
-          <option value="dark">色：闇（紫系）</option>
-        </select>
-      </div>
-      <button class="btn btn-swap" style="width:100%; margin-top:8px; padding:7px;" onclick="randomizeGeneratorPreview()">🎲 ランダムに組み合わせる！</button>
+      ・主人公Lv：<b id="statLvVal">1</b> / 999 ／ 所持金：<b id="statGoldVal">0 G</b><br>
+      ・討伐数：<b id="statKillVal">0</b>体 ／ 配合回数：<b id="statMixVal">0</b>回<br>
+      ・預かりボックス：<b id="statBoxVal">0/36</b>体 ／ 図鑑：<b id="statZukanVal">1/100</b>種<br>
+      ・🌈 色違い発見数：<b id="statShinyVal">0/100</b>種
     </div>
     <button class="btn btn-release" style="width:100%; background:linear-gradient(135deg,#ef4444,#dc2626);" onclick="resetSaveData()">🗑️ セーブデータを初期化する</button>
   </div>
@@ -991,9 +1063,10 @@ const ctx = canvas.getContext('2d');
 const miniCanvas = document.getElementById('minimapCanvas');
 const mCtx = miniCanvas.getContext('2d');
 const TILE_W = 54, TILE_H = 32;
-const SAVE_KEY = 'eldia_qv_save_v3';
+const SAVE_KEY = 'eldia_qv_save_v4';
 const PLAYER_MAX_LV = 999;
 const MONSTER_MAX_LV = 100;
+const SHINY_RATE = 0.005;
 
 let viewW = 540, viewH = 580, canvasDpr = 1;
 
@@ -1096,7 +1169,7 @@ function initTwemoji() {
     muts.forEach(m => { if (m.target) parseEl(m.target); });
   });
   obs.observe(document.body, { childList: true, subtree: true });
-  ['🧪', '📦', '💧', '⛩️', '📚', '🏆'].forEach(getTwemojiImage);
+  ['🧪', '📦', '💧', '⛩️', '📚', '🏆', '⛪', '🪧', '🪙'].forEach(getTwemojiImage);
 }
 
 function roundRectPath(c, x, y, w, h, r) {
@@ -1137,8 +1210,9 @@ function screenToWorld(sx, sy) {
     y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2
   };
 }
- // ==========================================
-// Web Audio API ステージ別BGM & SE シンセエンジン（全10ステージ対応）
+
+// ==========================================
+// Web Audio API ステージ別長尺BGM & SE シンセエンジン（全10ステージ対応）
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v1';
 const audioState = {
@@ -1341,72 +1415,205 @@ function playNoiseBurst(dur, filterFreq, vol, targetGain, delay = 0) {
   src.stop(t0 + dur + 0.02);
 }
 
+// 3パート構成（Aメロ+Bメロ+サビ = 96ステップ）の拡張長尺BGMデータ
 const BGM_TRACKS = {
   town: {
-    stepMs: 255, leadType: 'triangle', arpType: 'sine', bassType: 'sine', perc: false,
-    melody: [72, 0, 76, 79, 84, 0, 79, 76, 74, 0, 77, 81, 79, 0, 0, 0, 76, 0, 79, 83, 84, 0, 81, 79, 77, 76, 74, 72, 74, 0, 0, 0],
-    arp:    [60, 64, 67, 64, 60, 64, 67, 64, 62, 65, 69, 65, 59, 62, 67, 62, 64, 67, 71, 67, 57, 60, 64, 60, 65, 69, 67, 71, 60, 64, 67, 0],
-    bass:   [48, 0, 55, 0, 48, 0, 55, 0, 50, 0, 57, 0, 43, 0, 55, 0, 52, 0, 59, 0, 45, 0, 52, 0, 53, 0, 55, 0, 48, 0, 0, 0]
+    stepMs: 250, leadType: 'triangle', arpType: 'sine', bassType: 'sine', perc: false,
+    melody: [
+      72, 0, 76, 79, 84, 0, 79, 76, 74, 0, 77, 81, 79, 0, 0, 0, 76, 0, 79, 83, 84, 0, 81, 79, 77, 76, 74, 72, 74, 0, 0, 0,
+      79, 0, 81, 83, 84, 0, 86, 84, 83, 0, 81, 79, 76, 0, 0, 0, 77, 0, 79, 81, 83, 0, 84, 83, 81, 79, 77, 76, 74, 0, 0, 0,
+      84, 0, 83, 81, 79, 0, 76, 74, 72, 0, 74, 76, 79, 0, 81, 0, 84, 0, 86, 88, 86, 0, 84, 81, 79, 77, 76, 74, 72, 0, 0, 0
+    ],
+    arp: [
+      60, 64, 67, 64, 60, 64, 67, 64, 62, 65, 69, 65, 59, 62, 67, 62, 64, 67, 71, 67, 57, 60, 64, 60, 65, 69, 67, 71, 60, 64, 67, 0,
+      67, 71, 74, 71, 64, 67, 72, 67, 65, 69, 72, 69, 60, 64, 67, 64, 62, 65, 69, 65, 64, 67, 71, 67, 65, 69, 67, 71, 62, 67, 71, 0,
+      60, 64, 67, 72, 64, 67, 71, 67, 57, 60, 64, 69, 60, 64, 67, 64, 65, 69, 72, 69, 64, 67, 72, 67, 62, 65, 67, 71, 60, 64, 67, 0
+    ],
+    bass: [
+      48, 0, 55, 0, 48, 0, 55, 0, 50, 0, 57, 0, 43, 0, 55, 0, 52, 0, 59, 0, 45, 0, 52, 0, 53, 0, 55, 0, 48, 0, 0, 0,
+      55, 0, 62, 0, 52, 0, 59, 0, 53, 0, 60, 0, 48, 0, 55, 0, 50, 0, 57, 0, 52, 0, 59, 0, 53, 0, 55, 0, 55, 0, 0, 0,
+      48, 0, 55, 0, 52, 0, 59, 0, 45, 0, 52, 0, 48, 0, 55, 0, 53, 0, 60, 0, 52, 0, 59, 0, 50, 0, 55, 0, 48, 0, 0, 0
+    ]
   },
   area0: {
     stepMs: 175, leadType: 'square', arpType: 'triangle', bassType: 'triangle', perc: true,
-    melody: [79, 0, 76, 79, 84, 0, 83, 81, 79, 0, 76, 74, 72, 0, 74, 0, 76, 0, 79, 81, 83, 0, 84, 86, 84, 81, 79, 76, 74, 0, 72, 0],
-    arp:    [67, 72, 67, 72, 64, 67, 64, 67, 65, 69, 65, 69, 60, 64, 62, 67, 64, 67, 64, 67, 67, 71, 67, 71, 65, 69, 64, 67, 62, 67, 60, 64],
-    bass:   [48, 60, 48, 60, 45, 57, 45, 57, 41, 53, 41, 53, 48, 52, 43, 55, 48, 60, 48, 60, 43, 55, 43, 55, 41, 53, 48, 52, 43, 55, 48, 0]
+    melody: [
+      79, 0, 76, 79, 84, 0, 83, 81, 79, 0, 76, 74, 72, 0, 74, 0, 76, 0, 79, 81, 83, 0, 84, 86, 84, 81, 79, 76, 74, 0, 72, 0,
+      81, 0, 84, 86, 88, 0, 86, 84, 83, 0, 79, 81, 83, 0, 0, 0, 84, 0, 81, 79, 77, 0, 79, 81, 83, 84, 86, 83, 84, 0, 0, 0,
+      88, 0, 86, 84, 83, 0, 81, 79, 76, 0, 79, 81, 84, 0, 86, 0, 88, 86, 84, 83, 81, 79, 77, 76, 74, 76, 79, 83, 84, 0, 0, 0
+    ],
+    arp: [
+      67, 72, 67, 72, 64, 67, 64, 67, 65, 69, 65, 69, 60, 64, 62, 67, 64, 67, 64, 67, 67, 71, 67, 71, 65, 69, 64, 67, 62, 67, 60, 64,
+      69, 72, 69, 72, 67, 72, 67, 72, 67, 71, 67, 71, 64, 67, 64, 67, 65, 69, 65, 69, 65, 69, 67, 71, 67, 71, 64, 67, 60, 64, 67, 0,
+      72, 76, 72, 76, 71, 74, 71, 74, 69, 72, 69, 72, 67, 72, 67, 72, 65, 69, 64, 67, 62, 65, 60, 64, 62, 67, 67, 71, 60, 64, 67, 0
+    ],
+    bass: [
+      48, 60, 48, 60, 45, 57, 45, 57, 41, 53, 41, 53, 48, 52, 43, 55, 48, 60, 48, 60, 43, 55, 43, 55, 41, 53, 48, 52, 43, 55, 48, 0,
+      45, 57, 45, 57, 48, 60, 48, 60, 43, 55, 43, 55, 48, 52, 48, 52, 41, 53, 41, 53, 43, 55, 43, 55, 48, 60, 43, 55, 48, 60, 48, 0,
+      48, 60, 48, 60, 43, 55, 43, 55, 45, 57, 45, 57, 48, 60, 43, 55, 41, 53, 48, 52, 50, 57, 45, 57, 43, 55, 43, 55, 48, 60, 48, 0
+    ]
   },
   area1: {
-    stepMs: 210, leadType: 'triangle', arpType: 'sine', bassType: 'triangle', perc: false,
-    melody: [74, 0, 77, 81, 79, 0, 77, 76, 74, 0, 72, 74, 76, 0, 0, 0, 81, 0, 84, 83, 81, 0, 79, 77, 76, 74, 72, 71, 74, 0, 0, 0],
-    arp:    [62, 65, 69, 74, 62, 65, 69, 74, 60, 64, 67, 72, 62, 65, 69, 74, 69, 72, 76, 81, 67, 71, 74, 79, 65, 69, 72, 64, 62, 69, 74, 0],
-    bass:   [50, 0, 57, 0, 50, 0, 57, 0, 48, 0, 55, 0, 50, 0, 57, 0, 45, 0, 52, 0, 43, 0, 50, 0, 41, 0, 40, 0, 50, 0, 0, 0]
+    stepMs: 205, leadType: 'triangle', arpType: 'sine', bassType: 'triangle', perc: false,
+    melody: [
+      74, 0, 77, 81, 79, 0, 77, 76, 74, 0, 72, 74, 76, 0, 0, 0, 81, 0, 84, 83, 81, 0, 79, 77, 76, 74, 72, 71, 74, 0, 0, 0,
+      77, 0, 81, 84, 83, 0, 81, 79, 77, 0, 76, 74, 72, 0, 74, 0, 79, 0, 83, 86, 84, 0, 83, 81, 79, 77, 76, 74, 76, 0, 0, 0,
+      86, 0, 84, 81, 79, 0, 77, 74, 76, 0, 79, 81, 84, 0, 83, 0, 81, 0, 79, 77, 76, 0, 74, 72, 71, 72, 74, 76, 74, 0, 0, 0
+    ],
+    arp: [
+      62, 65, 69, 74, 62, 65, 69, 74, 60, 64, 67, 72, 62, 65, 69, 74, 69, 72, 76, 81, 67, 71, 74, 79, 65, 69, 72, 64, 62, 69, 74, 0,
+      65, 69, 72, 77, 67, 71, 74, 79, 65, 69, 72, 77, 60, 64, 67, 72, 67, 71, 74, 79, 69, 72, 76, 81, 65, 69, 72, 64, 62, 69, 74, 0,
+      62, 65, 69, 74, 67, 71, 74, 79, 64, 67, 71, 76, 65, 69, 72, 77, 69, 72, 76, 81, 67, 71, 74, 79, 64, 67, 69, 73, 62, 69, 74, 0
+    ],
+    bass: [
+      50, 0, 57, 0, 50, 0, 57, 0, 48, 0, 55, 0, 50, 0, 57, 0, 45, 0, 52, 0, 43, 0, 50, 0, 41, 0, 40, 0, 50, 0, 0, 0,
+      53, 0, 60, 0, 55, 0, 62, 0, 53, 0, 60, 0, 48, 0, 55, 0, 43, 0, 50, 0, 45, 0, 52, 0, 41, 0, 40, 0, 50, 0, 0, 0,
+      50, 0, 57, 0, 43, 0, 50, 0, 40, 0, 47, 0, 41, 0, 48, 0, 45, 0, 52, 0, 43, 0, 50, 0, 45, 0, 49, 0, 50, 0, 0, 0
+    ]
   },
   area2: {
-    stepMs: 200, leadType: 'sine', arpType: 'sine', bassType: 'triangle', perc: false,
-    melody: [88, 0, 83, 84, 88, 0, 91, 88, 86, 0, 83, 81, 79, 0, 0, 0, 84, 0, 86, 88, 91, 0, 89, 88, 86, 84, 83, 81, 83, 0, 0, 0],
-    arp:    [76, 79, 83, 79, 76, 79, 83, 79, 74, 79, 83, 79, 71, 76, 79, 76, 72, 76, 79, 76, 74, 77, 81, 77, 71, 74, 79, 74, 76, 79, 83, 0],
-    bass:   [52, 0, 59, 0, 52, 0, 59, 0, 55, 0, 62, 0, 47, 0, 55, 0, 48, 0, 55, 0, 50, 0, 57, 0, 47, 0, 55, 0, 52, 0, 0, 0]
+    stepMs: 195, leadType: 'sine', arpType: 'sine', bassType: 'triangle', perc: false,
+    melody: [
+      88, 0, 83, 84, 88, 0, 91, 88, 86, 0, 83, 81, 79, 0, 0, 0, 84, 0, 86, 88, 91, 0, 89, 88, 86, 84, 83, 81, 83, 0, 0, 0,
+      91, 0, 88, 86, 84, 0, 83, 81, 79, 0, 81, 83, 84, 0, 86, 0, 88, 0, 91, 93, 95, 0, 91, 88, 86, 84, 83, 81, 79, 0, 0, 0,
+      84, 0, 88, 91, 95, 0, 93, 91, 88, 0, 86, 84, 83, 0, 81, 0, 79, 0, 83, 84, 86, 0, 88, 91, 89, 88, 86, 84, 88, 0, 0, 0
+    ],
+    arp: [
+      76, 79, 83, 79, 76, 79, 83, 79, 74, 79, 83, 79, 71, 76, 79, 76, 72, 76, 79, 76, 74, 77, 81, 77, 71, 74, 79, 74, 76, 79, 83, 0,
+      79, 83, 86, 83, 76, 79, 84, 79, 74, 79, 83, 79, 72, 76, 79, 76, 76, 79, 83, 79, 74, 77, 81, 77, 71, 74, 79, 74, 71, 74, 79, 0,
+      72, 76, 79, 84, 79, 83, 86, 83, 76, 79, 83, 79, 74, 77, 81, 77, 71, 76, 79, 76, 74, 79, 83, 79, 72, 76, 79, 74, 76, 79, 83, 0
+    ],
+    bass: [
+      52, 0, 59, 0, 52, 0, 59, 0, 55, 0, 62, 0, 47, 0, 55, 0, 48, 0, 55, 0, 50, 0, 57, 0, 47, 0, 55, 0, 52, 0, 0, 0,
+      55, 0, 62, 0, 48, 0, 55, 0, 47, 0, 55, 0, 48, 0, 55, 0, 52, 0, 59, 0, 50, 0, 57, 0, 47, 0, 55, 0, 47, 0, 0, 0,
+      48, 0, 55, 0, 55, 0, 62, 0, 52, 0, 59, 0, 50, 0, 57, 0, 47, 0, 55, 0, 55, 0, 62, 0, 48, 0, 50, 0, 52, 0, 0, 0
+    ]
   },
   area3: {
     stepMs: 145, leadType: 'sawtooth', arpType: 'square', bassType: 'sawtooth', perc: true,
-    melody: [69, 69, 72, 74, 76, 0, 74, 72, 69, 0, 67, 69, 72, 0, 74, 0, 76, 76, 79, 81, 80, 0, 76, 74, 72, 74, 76, 79, 81, 0, 0, 0],
-    arp:    [57, 64, 57, 64, 57, 64, 57, 64, 55, 62, 55, 62, 57, 64, 55, 62, 53, 60, 53, 60, 52, 59, 52, 59, 55, 62, 57, 64, 57, 64, 57, 0],
-    bass:   [45, 45, 45, 57, 45, 45, 45, 57, 43, 43, 43, 55, 45, 45, 43, 43, 41, 41, 41, 53, 40, 40, 40, 52, 43, 43, 45, 45, 45, 57, 45, 0]
+    melody: [
+      69, 69, 72, 74, 76, 0, 74, 72, 69, 0, 67, 69, 72, 0, 74, 0, 76, 76, 79, 81, 80, 0, 76, 74, 72, 74, 76, 79, 81, 0, 0, 0,
+      81, 0, 83, 84, 83, 0, 81, 79, 77, 0, 79, 81, 79, 0, 76, 0, 74, 74, 76, 77, 76, 0, 74, 72, 71, 72, 74, 76, 76, 0, 0, 0,
+      81, 81, 84, 86, 88, 0, 86, 84, 83, 0, 81, 79, 77, 0, 76, 0, 74, 76, 77, 79, 81, 0, 83, 84, 83, 81, 79, 76, 81, 0, 0, 0
+    ],
+    arp: [
+      57, 64, 57, 64, 57, 64, 57, 64, 55, 62, 55, 62, 57, 64, 55, 62, 53, 60, 53, 60, 52, 59, 52, 59, 55, 62, 57, 64, 57, 64, 57, 0,
+      60, 64, 60, 64, 59, 62, 59, 62, 57, 60, 57, 60, 55, 59, 55, 59, 53, 57, 53, 57, 52, 57, 52, 57, 52, 56, 59, 64, 52, 56, 59, 0,
+      57, 64, 57, 64, 55, 62, 55, 62, 53, 60, 53, 60, 52, 59, 52, 59, 50, 57, 52, 59, 53, 60, 55, 62, 52, 56, 59, 64, 57, 64, 57, 0
+    ],
+    bass: [
+      45, 45, 45, 57, 45, 45, 45, 57, 43, 43, 43, 55, 45, 45, 43, 43, 41, 41, 41, 53, 40, 40, 40, 52, 43, 43, 45, 45, 45, 57, 45, 0,
+      48, 48, 48, 60, 47, 47, 47, 59, 45, 45, 45, 57, 43, 43, 43, 55, 41, 41, 41, 53, 40, 40, 40, 52, 40, 40, 40, 52, 40, 40, 40, 0,
+      45, 45, 57, 45, 43, 43, 55, 43, 41, 41, 53, 41, 40, 40, 52, 40, 38, 38, 40, 40, 41, 41, 43, 43, 40, 40, 52, 40, 45, 57, 45, 0
+    ]
   },
   area4: {
     stepMs: 160, leadType: 'sawtooth', arpType: 'sine', bassType: 'triangle', perc: true,
-    melody: [76, 0, 80, 83, 88, 0, 87, 83, 85, 0, 83, 81, 80, 0, 78, 0, 81, 0, 83, 85, 88, 0, 90, 88, 87, 85, 83, 80, 88, 0, 0, 0],
-    arp:    [64, 68, 71, 76, 64, 68, 71, 76, 61, 64, 69, 73, 63, 68, 71, 75, 69, 73, 76, 81, 66, 69, 73, 78, 63, 68, 71, 75, 64, 68, 71, 76],
-    bass:   [52, 52, 59, 52, 52, 52, 59, 52, 49, 49, 56, 49, 47, 47, 54, 47, 45, 45, 52, 45, 42, 42, 49, 42, 47, 47, 54, 47, 52, 59, 64, 0]
+    melody: [
+      76, 0, 80, 83, 88, 0, 87, 83, 85, 0, 83, 81, 80, 0, 78, 0, 81, 0, 83, 85, 88, 0, 90, 88, 87, 85, 83, 80, 88, 0, 0, 0,
+      85, 0, 88, 90, 92, 0, 90, 88, 87, 0, 85, 83, 81, 0, 80, 0, 83, 0, 85, 87, 88, 0, 85, 83, 81, 80, 78, 76, 78, 0, 0, 0,
+      88, 0, 92, 95, 93, 0, 92, 90, 88, 0, 87, 85, 83, 0, 81, 0, 80, 83, 85, 88, 90, 0, 92, 90, 88, 87, 85, 83, 88, 0, 0, 0
+    ],
+    arp: [
+      64, 68, 71, 76, 64, 68, 71, 76, 61, 64, 69, 73, 63, 68, 71, 75, 69, 73, 76, 81, 66, 69, 73, 78, 63, 68, 71, 75, 64, 68, 71, 76,
+      61, 64, 69, 73, 64, 68, 71, 76, 63, 68, 71, 75, 61, 64, 68, 73, 66, 69, 73, 78, 64, 68, 71, 76, 63, 68, 71, 75, 63, 66, 71, 0,
+      64, 68, 71, 76, 69, 73, 76, 81, 68, 71, 76, 80, 66, 69, 73, 78, 64, 68, 71, 76, 61, 64, 69, 73, 63, 68, 71, 75, 64, 68, 71, 0
+    ],
+    bass: [
+      52, 52, 59, 52, 52, 52, 59, 52, 49, 49, 56, 49, 47, 47, 54, 47, 45, 45, 52, 45, 42, 42, 49, 42, 47, 47, 54, 47, 52, 59, 64, 0,
+      49, 49, 56, 49, 52, 52, 59, 52, 47, 47, 54, 47, 49, 49, 56, 49, 42, 42, 49, 42, 52, 52, 59, 52, 47, 47, 54, 47, 47, 54, 59, 0,
+      52, 52, 59, 52, 45, 45, 52, 45, 44, 44, 51, 44, 42, 42, 49, 42, 40, 40, 47, 40, 45, 45, 52, 45, 47, 47, 54, 47, 52, 59, 52, 0
+    ]
   },
   area5: {
     stepMs: 190, leadType: 'triangle', arpType: 'sine', bassType: 'sine', perc: false,
-    melody: [73, 0, 76, 80, 81, 0, 79, 76, 75, 0, 76, 78, 76, 0, 0, 0, 80, 0, 83, 85, 84, 0, 80, 78, 76, 75, 73, 71, 73, 0, 0, 0],
-    arp:    [61, 64, 68, 73, 61, 64, 68, 73, 59, 63, 66, 71, 61, 64, 68, 73, 68, 71, 75, 80, 66, 69, 73, 78, 64, 68, 71, 63, 61, 68, 73, 0],
-    bass:   [49, 0, 56, 0, 49, 0, 56, 0, 47, 0, 54, 0, 49, 0, 56, 0, 44, 0, 51, 0, 42, 0, 49, 0, 40, 0, 39, 0, 49, 0, 0, 0]
+    melody: [
+      73, 0, 76, 80, 81, 0, 79, 76, 75, 0, 76, 78, 76, 0, 0, 0, 80, 0, 83, 85, 84, 0, 80, 78, 76, 75, 73, 71, 73, 0, 0, 0,
+      76, 0, 80, 83, 85, 0, 83, 80, 78, 0, 76, 75, 73, 0, 0, 0, 81, 0, 85, 88, 87, 0, 85, 83, 80, 78, 76, 75, 76, 0, 0, 0,
+      85, 0, 83, 80, 78, 0, 76, 73, 75, 0, 78, 80, 83, 0, 81, 0, 80, 0, 78, 76, 75, 0, 73, 71, 73, 75, 76, 80, 73, 0, 0, 0
+    ],
+    arp: [
+      61, 64, 68, 73, 61, 64, 68, 73, 59, 63, 66, 71, 61, 64, 68, 73, 68, 71, 75, 80, 66, 69, 73, 78, 64, 68, 71, 63, 61, 68, 73, 0,
+      64, 68, 71, 76, 66, 69, 73, 78, 63, 66, 71, 75, 61, 64, 68, 73, 69, 73, 76, 81, 68, 71, 75, 80, 66, 69, 73, 63, 64, 68, 71, 0,
+      61, 64, 68, 73, 66, 69, 73, 78, 59, 63, 66, 71, 64, 68, 71, 76, 68, 71, 75, 80, 66, 69, 73, 78, 63, 66, 68, 72, 61, 68, 73, 0
+    ],
+    bass: [
+      49, 0, 56, 0, 49, 0, 56, 0, 47, 0, 54, 0, 49, 0, 56, 0, 44, 0, 51, 0, 42, 0, 49, 0, 40, 0, 39, 0, 49, 0, 0, 0,
+      52, 0, 59, 0, 54, 0, 61, 0, 47, 0, 54, 0, 49, 0, 56, 0, 45, 0, 52, 0, 44, 0, 51, 0, 42, 0, 47, 0, 52, 0, 0, 0,
+      49, 0, 56, 0, 42, 0, 49, 0, 47, 0, 54, 0, 40, 0, 47, 0, 44, 0, 51, 0, 42, 0, 49, 0, 47, 0, 51, 0, 49, 0, 0, 0
+    ]
   },
   area6: {
     stepMs: 140, leadType: 'square', arpType: 'triangle', bassType: 'sawtooth', perc: true,
-    melody: [78, 0, 81, 83, 85, 0, 83, 81, 80, 0, 81, 83, 85, 0, 0, 0, 88, 0, 86, 85, 83, 0, 81, 80, 78, 80, 81, 83, 85, 0, 0, 0],
-    arp:    [66, 73, 66, 73, 66, 73, 66, 73, 64, 71, 64, 71, 66, 73, 66, 73, 62, 69, 62, 69, 64, 71, 64, 71, 66, 73, 68, 75, 66, 73, 66, 0],
-    bass:   [54, 54, 61, 54, 54, 54, 61, 54, 52, 52, 59, 52, 54, 54, 61, 54, 50, 50, 57, 50, 52, 52, 59, 52, 54, 54, 56, 56, 54, 61, 54, 0]
+    melody: [
+      78, 0, 81, 83, 85, 0, 83, 81, 80, 0, 81, 83, 85, 0, 0, 0, 88, 0, 86, 85, 83, 0, 81, 80, 78, 80, 81, 83, 85, 0, 0, 0,
+      86, 0, 88, 90, 92, 0, 90, 88, 86, 0, 85, 83, 81, 0, 83, 0, 85, 0, 86, 88, 90, 0, 88, 86, 85, 83, 81, 80, 78, 0, 0, 0,
+      90, 0, 88, 86, 85, 0, 83, 81, 80, 0, 81, 83, 85, 0, 88, 0, 90, 88, 86, 85, 83, 81, 80, 78, 76, 78, 80, 83, 85, 0, 0, 0
+    ],
+    arp: [
+      66, 73, 66, 73, 66, 73, 66, 73, 64, 71, 64, 71, 66, 73, 66, 73, 62, 69, 62, 69, 64, 71, 64, 71, 66, 73, 68, 75, 66, 73, 66, 0,
+      62, 69, 62, 69, 64, 71, 64, 71, 66, 73, 66, 73, 61, 68, 61, 68, 62, 69, 62, 69, 64, 71, 64, 71, 66, 73, 64, 71, 66, 73, 66, 0,
+      66, 73, 66, 73, 64, 71, 64, 71, 62, 69, 62, 69, 61, 68, 61, 68, 62, 69, 64, 71, 66, 73, 64, 71, 64, 71, 68, 75, 66, 73, 66, 0
+    ],
+    bass: [
+      54, 54, 61, 54, 54, 54, 61, 54, 52, 52, 59, 52, 54, 54, 61, 54, 50, 50, 57, 50, 52, 52, 59, 52, 54, 54, 56, 56, 54, 61, 54, 0,
+      50, 50, 57, 50, 52, 52, 59, 52, 54, 54, 61, 54, 49, 49, 56, 49, 50, 50, 57, 50, 52, 52, 59, 52, 54, 54, 52, 52, 54, 61, 54, 0,
+      54, 54, 61, 54, 52, 52, 59, 52, 50, 50, 57, 50, 49, 49, 56, 49, 50, 50, 52, 52, 54, 54, 52, 52, 52, 52, 56, 56, 54, 61, 54, 0
+    ]
   },
   area7: {
     stepMs: 205, leadType: 'sine', arpType: 'triangle', bassType: 'sine', perc: false,
-    melody: [71, 0, 74, 78, 83, 0, 81, 78, 76, 0, 74, 73, 71, 0, 0, 0, 78, 0, 81, 85, 86, 0, 83, 81, 79, 78, 76, 74, 78, 0, 0, 0],
-    arp:    [59, 62, 66, 71, 59, 62, 66, 71, 57, 61, 64, 69, 59, 62, 66, 71, 66, 69, 73, 78, 64, 67, 71, 76, 62, 66, 69, 61, 59, 66, 71, 0],
-    bass:   [47, 0, 54, 0, 47, 0, 54, 0, 45, 0, 52, 0, 47, 0, 54, 0, 42, 0, 49, 0, 40, 0, 47, 0, 43, 0, 45, 0, 47, 0, 0, 0]
+    melody: [
+      71, 0, 74, 78, 83, 0, 81, 78, 76, 0, 74, 73, 71, 0, 0, 0, 78, 0, 81, 85, 86, 0, 83, 81, 79, 78, 76, 74, 78, 0, 0, 0,
+      83, 0, 86, 88, 90, 0, 88, 86, 85, 0, 83, 81, 78, 0, 0, 0, 79, 0, 83, 86, 85, 0, 83, 81, 78, 76, 74, 73, 71, 0, 0, 0,
+      86, 0, 85, 83, 81, 0, 78, 76, 74, 0, 78, 81, 83, 0, 86, 0, 88, 0, 86, 83, 81, 0, 79, 78, 76, 74, 73, 74, 71, 0, 0, 0
+    ],
+    arp: [
+      59, 62, 66, 71, 59, 62, 66, 71, 57, 61, 64, 69, 59, 62, 66, 71, 66, 69, 73, 78, 64, 67, 71, 76, 62, 66, 69, 61, 59, 66, 71, 0,
+      66, 69, 73, 78, 67, 71, 74, 79, 64, 67, 71, 76, 66, 69, 73, 78, 67, 71, 74, 79, 64, 67, 71, 76, 62, 66, 69, 61, 59, 66, 71, 0,
+      62, 66, 69, 74, 64, 67, 71, 76, 66, 69, 73, 78, 67, 71, 74, 79, 64, 67, 71, 76, 62, 66, 69, 74, 61, 64, 66, 70, 59, 66, 71, 0
+    ],
+    bass: [
+      47, 0, 54, 0, 47, 0, 54, 0, 45, 0, 52, 0, 47, 0, 54, 0, 42, 0, 49, 0, 40, 0, 47, 0, 43, 0, 45, 0, 47, 0, 0, 0,
+      42, 0, 49, 0, 43, 0, 50, 0, 40, 0, 47, 0, 42, 0, 49, 0, 43, 0, 50, 0, 40, 0, 47, 0, 43, 0, 45, 0, 47, 0, 0, 0,
+      50, 0, 57, 0, 40, 0, 47, 0, 42, 0, 49, 0, 43, 0, 50, 0, 40, 0, 47, 0, 50, 0, 57, 0, 45, 0, 49, 0, 47, 0, 0, 0
+    ]
   },
   area8: {
     stepMs: 138, leadType: 'sawtooth', arpType: 'square', bassType: 'sawtooth', perc: true,
-    melody: [70, 70, 73, 75, 77, 0, 75, 73, 70, 0, 68, 70, 73, 0, 75, 0, 77, 77, 80, 82, 81, 0, 77, 75, 73, 75, 77, 80, 82, 0, 0, 0],
-    arp:    [58, 65, 58, 65, 58, 65, 58, 65, 56, 63, 56, 63, 58, 65, 56, 63, 54, 61, 54, 61, 53, 60, 53, 60, 56, 63, 58, 65, 58, 65, 58, 0],
-    bass:   [46, 46, 46, 58, 46, 46, 46, 58, 44, 44, 44, 56, 46, 46, 44, 44, 42, 42, 42, 54, 41, 41, 41, 53, 44, 44, 46, 46, 46, 58, 46, 0]
+    melody: [
+      70, 70, 73, 75, 77, 0, 75, 73, 70, 0, 68, 70, 73, 0, 75, 0, 77, 77, 80, 82, 81, 0, 77, 75, 73, 75, 77, 80, 82, 0, 0, 0,
+      82, 0, 84, 85, 84, 0, 82, 80, 78, 0, 80, 82, 80, 0, 77, 0, 75, 75, 77, 78, 77, 0, 75, 73, 72, 73, 75, 77, 77, 0, 0, 0,
+      82, 82, 85, 87, 89, 0, 87, 85, 84, 0, 82, 80, 78, 0, 77, 0, 75, 77, 78, 80, 82, 0, 84, 85, 84, 82, 80, 77, 82, 0, 0, 0
+    ],
+    arp: [
+      58, 65, 58, 65, 58, 65, 58, 65, 56, 63, 56, 63, 58, 65, 56, 63, 54, 61, 54, 61, 53, 60, 53, 60, 56, 63, 58, 65, 58, 65, 58, 0,
+      61, 65, 61, 65, 60, 63, 60, 63, 58, 61, 58, 61, 56, 60, 56, 60, 54, 58, 54, 58, 53, 58, 53, 58, 53, 57, 60, 65, 53, 57, 60, 0,
+      58, 65, 58, 65, 56, 63, 56, 63, 54, 61, 54, 61, 53, 60, 53, 60, 51, 58, 53, 60, 54, 61, 56, 63, 53, 57, 60, 65, 58, 65, 58, 0
+    ],
+    bass: [
+      46, 46, 46, 58, 46, 46, 46, 58, 44, 44, 44, 56, 46, 46, 44, 44, 42, 42, 42, 54, 41, 41, 41, 53, 44, 44, 46, 46, 46, 58, 46, 0,
+      49, 49, 49, 61, 48, 48, 48, 60, 46, 46, 46, 58, 44, 44, 44, 56, 42, 42, 42, 54, 41, 41, 41, 53, 41, 41, 41, 53, 41, 41, 41, 0,
+      46, 46, 58, 46, 44, 44, 56, 44, 42, 42, 54, 42, 41, 41, 53, 41, 39, 39, 41, 41, 42, 42, 44, 44, 41, 41, 53, 41, 46, 58, 46, 0
+    ]
   },
   area9: {
     stepMs: 150, leadType: 'triangle', arpType: 'sine', bassType: 'triangle', perc: true,
-    melody: [79, 0, 83, 86, 91, 0, 88, 86, 84, 0, 86, 88, 91, 0, 0, 0, 88, 0, 91, 93, 95, 0, 91, 88, 86, 84, 83, 81, 86, 0, 0, 0],
-    arp:    [67, 71, 74, 79, 67, 71, 74, 79, 64, 67, 72, 76, 67, 71, 74, 79, 72, 76, 79, 84, 71, 74, 79, 83, 69, 72, 76, 71, 67, 74, 79, 0],
-    bass:   [55, 55, 62, 55, 55, 55, 62, 55, 52, 52, 60, 52, 55, 55, 62, 55, 48, 48, 55, 48, 47, 47, 55, 47, 45, 45, 50, 50, 55, 62, 67, 0]
+    melody: [
+      79, 0, 83, 86, 91, 0, 88, 86, 84, 0, 86, 88, 91, 0, 0, 0, 88, 0, 91, 93, 95, 0, 91, 88, 86, 84, 83, 81, 86, 0, 0, 0,
+      91, 0, 93, 95, 98, 0, 95, 93, 91, 0, 88, 86, 84, 0, 86, 0, 88, 0, 91, 93, 95, 0, 91, 88, 86, 84, 83, 81, 83, 0, 0, 0,
+      95, 0, 93, 91, 88, 0, 86, 84, 83, 0, 86, 88, 91, 0, 95, 0, 98, 0, 95, 93, 91, 0, 88, 86, 84, 86, 88, 91, 91, 0, 0, 0
+    ],
+    arp: [
+      67, 71, 74, 79, 67, 71, 74, 79, 64, 67, 72, 76, 67, 71, 74, 79, 72, 76, 79, 84, 71, 74, 79, 83, 69, 72, 76, 71, 67, 74, 79, 0,
+      74, 79, 83, 86, 72, 76, 79, 84, 71, 74, 79, 83, 69, 72, 76, 81, 72, 76, 79, 84, 71, 74, 79, 83, 69, 72, 76, 74, 71, 74, 79, 0,
+      71, 74, 79, 83, 72, 76, 79, 84, 67, 71, 74, 79, 69, 72, 76, 81, 74, 79, 83, 86, 72, 76, 79, 84, 71, 74, 79, 83, 67, 71, 74, 0
+    ],
+    bass: [
+      55, 55, 62, 55, 55, 55, 62, 55, 52, 52, 60, 52, 55, 55, 62, 55, 48, 48, 55, 48, 47, 47, 55, 47, 45, 45, 50, 50, 55, 62, 67, 0,
+      59, 59, 66, 59, 48, 48, 55, 48, 47, 47, 54, 47, 45, 45, 52, 45, 48, 48, 55, 48, 47, 47, 54, 47, 45, 45, 50, 50, 55, 62, 55, 0,
+      55, 55, 62, 55, 48, 48, 55, 48, 52, 52, 59, 52, 45, 45, 52, 45, 50, 50, 57, 50, 48, 48, 55, 48, 47, 47, 50, 50, 55, 62, 55, 0
+    ]
   }
 };
 
@@ -1492,6 +1699,15 @@ function playSe(type) {
       playSynthTone(320, 0.09, 'triangle', 0.35, g, 0, 540);
       playSynthTone(540, 0.14, 'sine', 0.32, g, 0.06, 860);
       break;
+    case 'coin':
+      playSynthTone(1318, 0.06, 'sine', 0.34, g, 0);
+      playSynthTone(1760, 0.14, 'sine', 0.34, g, 0.055);
+      break;
+    case 'revive':
+      [523, 659, 784, 1046, 1318].forEach((f, i) => {
+        playSynthTone(f, 0.24, 'sine', 0.32, g, i * 0.075);
+      });
+      break;
     case 'drop':
       playSynthTone(1046, 0.09, 'sine', 0.32, g, 0);
       playSynthTone(1318, 0.11, 'sine', 0.30, g, 0.07);
@@ -1547,20 +1763,6 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { once: true, pa
 window.addEventListener('keydown', unlockAudioOnFirstInput, { once: true, passive: true });
 
 loadAudioSettings();
-
-// ==========================================
-// ドット絵モンスター自動生成パーツ定義（5×5×7×5）
-// ==========================================
-const MONSTER_BODIES = ['circle', 'slime', 'square', 'diamond', 'cloud'];
-const MONSTER_FACES  = ['googly', 'jitome', 'cyclops', 'fangs', 'smile'];
-const MONSTER_DECOS  = ['batWings', 'angelWings', 'oneHorn', 'twoHorns', 'witchHat', 'crown', 'cape'];
-const MONSTER_PALETTES = {
-  fire:  { name: '火', main: '#ef4444', light: '#fca5a5', dark: '#991b1b', outline: '#450a0a', accent: '#fde047', wing: '#7f1d1d', eye: '#fde047' },
-  water: { name: '水', main: '#38bdf8', light: '#bae6fd', dark: '#0284c7', outline: '#082f49', accent: '#e0f2fe', wing: '#0369a1', eye: '#fef08a' },
-  grass: { name: '草', main: '#4ade80', light: '#bbf7d0', dark: '#15803d', outline: '#052e16', accent: '#fef08a', wing: '#166534', eye: '#fef08a' },
-  light: { name: '光', main: '#facc15', light: '#fef9c3', dark: '#d97706', outline: '#451a03', accent: '#ffffff', wing: '#fde047', eye: '#0284c7' },
-  dark:  { name: '闇', main: '#8b5cf6', light: '#ddd6fe', dark: '#4c1d95', outline: '#1e1b4b', accent: '#f43f5e', wing: '#3b0764', eye: '#f43f5e' }
-};
 
 // ==========================================
 // 全100種モンスター図鑑データ（No.1〜No.100）
@@ -1687,10 +1889,6 @@ function getAttackRangeLabel(type) {
   return '✨遠距離';
 }
 
-function isMonsterRanged(type) {
-  return getAttackRangeType(type) !== 'melee';
-}
-
 function getMonsterAtkCooldown(type, isMelee) {
   const spec = MONSTER_SPECS[type];
   const no = spec ? spec.no : 1;
@@ -1715,6 +1913,25 @@ function getMonsterNextExp(lv) {
   return Math.max(18, Math.floor((10 * Math.pow(lv, 1.85) + lv * 10) * tierMult));
 }
 
+function getMonsterGoldDrop(type) {
+  const spec = MONSTER_SPECS[type];
+  const no = spec ? spec.no : 1;
+  return Math.max(8, Math.round(8 + no * 11 + Math.pow(no, 1.32) * 1.4));
+}
+
+function getMixCost(resultType) {
+  const spec = MONSTER_SPECS[resultType];
+  const no = spec ? spec.no : 1;
+  return Math.max(50, Math.round(30 + Math.pow(no, 1.42) * 12));
+}
+
+function getReviveCost(mon) {
+  if (!mon) return 0;
+  const spec = MONSTER_SPECS[mon.type];
+  const no = spec ? spec.no : 1;
+  return Math.max(25, Math.round(mon.lv * 32 + Math.pow(mon.lv, 1.32) * 6 + no * 8));
+}
+
 const AREAS = [
   { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,   skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee', 'treant'] },
   { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 6,   skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['bat', 'spider', 'crab', 'fox', 'golem', 'mimic'] },
@@ -1727,6 +1944,128 @@ const AREAS = [
   { id: 8, name: '🩸 魔界の紅月城塞',       reqLv: 180, skyTop: '#1c040d', skyBot: '#4c0519', tileA: '#881337', tileB: '#4c0519', roadA: '#fda4af', roadB: '#fb7185', pool: ['gargoyle', 'succubus', 'dullahan', 'baphomet', 'deathknight', 'belial'] },
   { id: 9, name: '✨ 創世の光の聖域',       reqLv: 250, skyTop: '#2e2405', skyBot: '#713f12', tileA: '#eab308', tileB: '#ca8a04', roadA: '#fefce8', roadB: '#fef08a', pool: ['angel', 'sunslime', 'archmage', 'golddragon', 'kirin', 'meteor'] }
 ];
+
+// 各ステージに合わせた固有の地形シルエット（非四角形マップ判定）
+function isFieldLandTile(areaIdx, wx, wy) {
+  if (wx < 2 || wx > 41 || wy < 2 || wy > 41) return false;
+  const cx = 21.5, cy = 21.5;
+  const dx = wx - cx, dy = wy - cy;
+  const adx = Math.abs(dx), ady = Math.abs(dy);
+
+  switch (areaIdx) {
+    case 0: {
+      // エメラルド草原：ひょうたん＆花びら型の自然な大草原
+      const lobeN = Math.hypot(wx - 21.5, wy - 14.5) <= 13.8;
+      const lobeS = Math.hypot(wx - 21.5, wy - 28.5) <= 12.2;
+      const lobeW = Math.hypot(wx - 12.5, wy - 21.5) <= 8.5;
+      const lobeE = Math.hypot(wx - 30.5, wy - 21.5) <= 8.5;
+      return lobeN || lobeS || lobeW || lobeE;
+    }
+    case 1: {
+      // 翡翠の古代遺跡：階段ピラミッドと十字神殿の石造りシルエット
+      const core = adx <= 11.5 && ady <= 11.5;
+      const crossV = adx <= 5.8 && wy >= 4 && wy <= 40.5;
+      const crossH = ady <= 5.8 && wx >= 4 && wx <= 39;
+      const diagWing = (adx + ady) <= 16.5;
+      return core || crossV || crossH || diagWing;
+    }
+    case 2: {
+      // 蒼氷の雪原：大小の氷河ドームが連なる結晶型地形
+      const iceN = Math.hypot(wx - 21.5, wy - 13.0) <= 12.0;
+      const iceS = Math.hypot(wx - 21.5, wy - 31.0) <= 10.0;
+      const hexCenter = (adx * 0.9 + ady * 0.65) <= 13.0;
+      const sideSpike = ady <= 3.5 && adx <= 17.5;
+      return iceN || iceS || hexCenter || sideSpike;
+    }
+    case 3: {
+      // 紅蓮の黒曜火山：中央に巨大な火口穴が空いたカルデラ環状地形
+      const outer = Math.hypot(dx / 17.5, dy / 17.0) <= 1.0;
+      const southPath = adx <= 5.2 && wy >= 25 && wy <= 40.5;
+      const craterHole = Math.hypot(wx - 21.5, wy - 19.5) < 5.0;
+      return (outer || southPath) && !craterHole;
+    }
+    case 4: {
+      // 星屑の天空神殿：八角形神殿＋光の架け橋＋4つの衛星テラス
+      const oct = adx <= 10.5 && ady <= 10.5 && (adx + ady) <= 15.5;
+      const southBridge = adx <= 4.2 && wy >= 20 && wy <= 40.5;
+      const satNW = Math.hypot(wx - 9.5, wy - 9.5) <= 4.6;
+      const satNE = Math.hypot(wx - 33.5, wy - 9.5) <= 4.6;
+      const satSW = Math.hypot(wx - 9.5, wy - 33.5) <= 4.6;
+      const satSE = Math.hypot(wx - 33.5, wy - 33.5) <= 4.6;
+      const diagBridge = Math.abs(adx - ady) <= 2.3 && Math.hypot(dx, dy) <= 17.5;
+      return oct || southBridge || satNW || satNE || satSW || satSE || diagBridge;
+    }
+    case 5: {
+      // 紫霧の幻惑樹海：巨大な茸と蓮の葉が連なる有機的な迷宮樹海
+      const centerPool = Math.hypot(dx, dy) <= 9.5;
+      const leafNW = Math.hypot(wx - 11.5, wy - 14.5) <= 8.5;
+      const leafNE = Math.hypot(wx - 31.5, wy - 14.5) <= 8.5;
+      const leafN  = Math.hypot(wx - 21.5, wy - 8.5) <= 7.0;
+      const leafS  = Math.hypot(wx - 21.5, wy - 33.0) <= 8.2;
+      return centerPool || leafNW || leafNE || leafN || leafS;
+    }
+    case 6: {
+      // 雷鳴の浮遊大陸：5つの浮島が十字の雲の架け橋で結ばれた浮島群
+      const islC = Math.hypot(dx, dy) <= 8.2;
+      const islN = Math.hypot(wx - 21.5, wy - 8.5) <= 6.2;
+      const islS = Math.hypot(wx - 21.5, wy - 34.5) <= 6.5;
+      const islW = Math.hypot(wx - 8.5, wy - 21.5) <= 6.2;
+      const islE = Math.hypot(wx - 34.5, wy - 21.5) <= 6.2;
+      const bridgeV = adx <= 2.6 && wy >= 6 && wy <= 40.5;
+      const bridgeH = ady <= 2.6 && wx >= 6 && wx <= 37;
+      return islC || islN || islS || islW || islE || bridgeV || bridgeH;
+    }
+    case 7: {
+      // 深淵の海底神殿：トライデント（三叉戟）型の神殿回廊と中央ドーム
+      const dome = Math.hypot(wx - 21.5, wy - 23.0) <= 9.5;
+      const prongW = wx >= 7 && wx <= 12.5 && wy >= 6 && wy <= 25;
+      const prongE = wx >= 30.5 && wx <= 36 && wy >= 6 && wy <= 25;
+      const shaft  = adx <= 3.8 && wy >= 4 && wy <= 40.5;
+      const crossBar = wx >= 7 && wx <= 36 && wy >= 19.5 && wy <= 24.5;
+      return dome || prongW || prongE || shaft || crossBar;
+    }
+    case 8: {
+      // 魔界の紅月城塞：星形要塞（稜堡と城壁が突き出た悪魔の城塞）
+      const diamond = (adx + ady) <= 18.5;
+      const bastion = adx <= 12.8 && ady <= 12.8;
+      const southKeep = adx <= 4.8 && wy >= 24 && wy <= 40.5;
+      const gateKeep = Math.hypot(wx - 21.5, wy - 35.5) <= 5.5;
+      return diamond || bastion || southKeep || gateKeep;
+    }
+    case 9: {
+      // 創世の光の聖域：太陽と左右の大翼を象った光輪聖域
+      const sunCore = Math.hypot(dx, dy) <= 10.5;
+      const wingW = Math.hypot((wx - 9.5) / 6.5, (wy - 18.0) / 8.5) <= 1.0;
+      const wingE = Math.hypot((wx - 33.5) / 6.5, (wy - 18.0) / 8.5) <= 1.0;
+      const bridgeWings = ady <= 3.2 && wx >= 7 && wx <= 36;
+      const altarN = Math.hypot(wx - 21.5, wy - 8.5) <= 5.8;
+      const southAisle = adx <= 4.4 && wy >= 21 && wy <= 40.5;
+      return sunCore || wingW || wingE || bridgeWings || altarN || southAisle;
+    }
+    default:
+      return true;
+  }
+}
+
+function isFieldRoadTile(areaIdx, wx, wy) {
+  const adx = Math.abs(wx - 21.5);
+  const ady = Math.abs(wy - 21.5);
+  if (areaIdx === 3) {
+    // 火山は火口外周に沿って道が巡る
+    const ringDist = Math.hypot(wx - 21.5, wy - 19.5);
+    if (ringDist >= 7.8 && ringDist <= 10.4) return true;
+    return adx <= 1.6 && wy >= 27 && wy <= 40;
+  }
+  if (areaIdx === 6) {
+    return (adx <= 1.5 && wy >= 6 && wy <= 40) || (ady <= 1.5 && wx >= 6 && wx <= 37);
+  }
+  if (areaIdx === 7) {
+    return (adx <= 1.6 && wy >= 5 && wy <= 40) || (wy >= 21 && wy <= 23 && wx >= 8 && wx <= 35);
+  }
+  const curveX = 21.5 + Math.sin(wy * 0.25) * 1.8;
+  const curveY = 21.5 + Math.cos(wx * 0.22) * 1.8;
+  return (Math.abs(wx - curveX) <= 1.2 && wy >= 6 && wy <= 40) || (Math.abs(wy - curveY) <= 1.1 && wx >= 7 && wx <= 36);
+}
 
 const MIX_TABLE = {
   'slime+slime': 'kingslime',
@@ -1879,6 +2218,8 @@ const townGate     = { x: 21.5, y: 1.4,  tx: 21.5, ty: 3.6,  label: '⛩️ 都�
 const townMixLab   = { x: 13.5, y: 14.5, tx: 15.5, ty: 16.0, label: '🧪 ミックス研究所' };
 const townStorage  = { x: 30.5, y: 14.5, tx: 28.5, ty: 16.0, label: '📦 預かり所' };
 const townLibrary  = { x: 13.5, y: 28.5, tx: 15.5, ty: 29.8, label: '📚 王立図書館' };
+const townRevive   = { x: 30.5, y: 28.5, tx: 28.5, ty: 29.8, label: '⛪ 魂の神殿（復活所）' };
+const townGuide    = { x: 17.5, y: 25.8, tx: 18.8, ty: 27.0, label: '🪧 初心者案内所' };
 const townBoard    = { x: 26.8, y: 18.2, tx: 25.5, ty: 19.6, label: '🏆 ランキング掲示板' };
 
 const townHouses = [
@@ -1892,7 +2233,6 @@ const townHouses = [
   { x: 37.0, y: 15.0, kind: 'stall', roof: '#059669', wall: '#fef3c7', chimney: false },
   { x: 6.5,  y: 27.5, kind: 'house', roof: '#0f766e', wall: '#fde68a', chimney: true },
   { x: 6.5,  y: 34.5, kind: 'stall', roof: '#d97706', wall: '#fef3c7', chimney: false },
-  { x: 30.5, y: 27.5, kind: 'house', roof: '#991b1b', wall: '#fef3c7', chimney: true },
   { x: 37.0, y: 27.5, kind: 'house', roof: '#b45309', wall: '#fde68a', chimney: false },
   { x: 37.0, y: 34.5, kind: 'house', roof: '#0f766e', wall: '#fef3c7', chimney: true },
   { x: 16.5, y: 34.0, kind: 'stall', roof: '#0284c7', wall: '#fde68a', chimney: false },
@@ -1905,7 +2245,7 @@ const townTrees = [
   { x: 26.5, y: 13.0 }, { x: 38.0, y: 11.5 }, { x: 38.0, y: 21.5 },
   { x: 38.0, y: 31.5 }, { x: 11.5, y: 24.5 }, { x: 32.5, y: 24.5 },
   { x: 11.5, y: 38.0 }, { x: 21.5, y: 38.0 }, { x: 32.5, y: 38.0 },
-  { x: 17.5, y: 26.5 }, { x: 26.5, y: 26.5 }
+  { x: 15.0, y: 22.8 }, { x: 26.5, y: 26.5 }
 ];
 
 const townLamps = [
@@ -1923,7 +2263,7 @@ const townBenches = [
 
 const townPlanters = [
   { x: 18.0, y: 19.2 }, { x: 26.0, y: 24.8 },
-  { x: 18.0, y: 24.8 }, { x: 20.2, y: 25.5 }, { x: 23.8, y: 25.5 }
+  { x: 16.2, y: 23.8 }, { x: 20.2, y: 25.5 }, { x: 23.8, y: 25.5 }
 ];
 
 const townFlags = [
@@ -1932,92 +2272,93 @@ const townFlags = [
   { x: 16.8, y: 22.0, col: '#8b5cf6' }, { x: 27.2, y: 22.0, col: '#06b6d4' }
 ];
 
+// 名前なし・住民らしい会話を話す都市の住民たち
 const townNpcs = [
-  { name: '剣士レオン',   guild: '蒼穹旅団',   col: '#38bdf8', hair: '#92400e', sx: 20.2, sy: 25.2, x: 20.2, y: 25.2, vx: 0.012, vy: 0.008, chat: 'ステージ5のPT募集中！', t: 0.5 },
-  { name: '魔導師ルナ',   guild: '星屑の杖',   col: '#c084fc', hair: '#facc15', sx: 16.8, sy: 17.6, x: 16.8, y: 17.6, vx: 0.009, vy: 0.011, chat: 'ミックス配合熱いね✨', t: 1.8 },
-  { name: '配合師ミント', guild: '研究所',     col: '#4ade80', hair: '#047857', sx: 14.8, sy: 18.2, x: 14.8, y: 18.2, vx: 0.006, vy: 0.006, chat: 'No.100いつか作りたい！', t: 3.1 },
-  { name: '聖職者セラ',   guild: 'エルディア', col: '#facc15', hair: '#fef08a', sx: 24.4, sy: 21.8, x: 24.4, y: 21.8, vx: 0.007, vy: 0.010, chat: '回復の泉で全快しよう💧', t: 4.4 },
-  { name: '狩人カイト',   guild: '紅蓮の翼',   col: '#f43f5e', hair: '#1e293b', sx: 21.6, sy: 8.6,  x: 21.6, y: 8.6,  vx: 0.011, vy: 0.007, chat: 'これから狩り行く人〜？', t: 2.3 },
-  { name: '商人マルコ',   guild: '露店組合',   col: '#fb923c', hair: '#78350f', sx: 27.5, sy: 12.2, x: 27.5, y: 12.2, vx: 0.005, vy: 0.005, chat: '図鑑コンプ目指そう📖', t: 5.2 }
+  { col: '#38bdf8', hair: '#92400e', sx: 20.4, sy: 25.2, x: 20.4, y: 25.2, chat: '中央の泉は旅人の傷を癒やす聖水ですよ。', t: 0.5 },
+  { col: '#c084fc', hair: '#facc15', sx: 16.8, sy: 17.6, x: 16.8, y: 17.6, chat: '研究所の配合には手数料がかかるわね。', t: 1.8 },
+  { col: '#4ade80', hair: '#047857', sx: 14.8, sy: 18.2, x: 14.8, y: 18.2, chat: '図書館の書物には魔物の生態がぎっしり！', t: 3.1 },
+  { col: '#facc15', hair: '#fef08a', sx: 24.4, sy: 21.8, x: 24.4, y: 21.8, chat: '魂の神殿では倒れた魔物を蘇らせられるわ。', t: 4.4 },
+  { col: '#f43f5e', hair: '#1e293b', sx: 21.6, sy: 8.6,  x: 21.6, y: 8.6,  chat: '北の門の橋を渡ると広大な自然が広がるぞ。', t: 2.3 },
+  { col: '#fb923c', hair: '#78350f', sx: 27.5, sy: 12.2, x: 27.5, y: 12.2, chat: '虹色に輝く珍しい魔物の噂を聞いたかい？', t: 5.2 }
 ];
 
-const fieldReturnGate = { x: 21.5, y: 41.2, tx: 21.5, ty: 39.4, label: '⛩️ 水都へ戻る門' };
+const fieldReturnGate = { x: 21.5, y: 39.2, tx: 21.5, ty: 37.3, label: '⛩️ 水都へ戻る門' };
 
 const FIELD_FEATURES = {
   0: {
-    ponds: [{ x: 10.5, y: 15.0, rx: 2.3, ry: 1.7 }, { x: 32.0, y: 28.0, rx: 2.2, ry: 1.6 }, { x: 12.0, y: 33.5, rx: 1.9, ry: 1.4 }, { x: 33.0, y: 11.5, rx: 2.0, ry: 1.5 }],
-    rocks: [{ x: 7.5, y: 8.5 }, { x: 35.5, y: 8.5 }, { x: 27.5, y: 19.5 }, { x: 15.5, y: 27.5 }, { x: 8.5, y: 37.0 }, { x: 36.0, y: 36.5 }],
-    trees: [{ x: 4.5, y: 4.5 }, { x: 39.0, y: 4.5 }, { x: 5.0, y: 22.0 }, { x: 38.5, y: 22.0 }, { x: 5.0, y: 39.0 }, { x: 38.5, y: 39.0 }, { x: 16.5, y: 10.5 }, { x: 26.5, y: 11.5 }, { x: 17.5, y: 32.5 }, { x: 27.5, y: 33.5 }, { x: 22.0, y: 7.5 }, { x: 13.5, y: 21.5 }],
-    flowers: [{ x: 14.0, y: 14.5 }, { x: 28.0, y: 16.5 }, { x: 13.0, y: 28.5 }, { x: 30.0, y: 33.0 }, { x: 21.5, y: 22.5 }, { x: 24.5, y: 27.5 }, { x: 18.5, y: 17.5 }, { x: 9.5, y: 25.0 }],
+    ponds: [{ x: 12.5, y: 16.0, rx: 2.1, ry: 1.5 }, { x: 30.5, y: 25.5, rx: 2.0, ry: 1.5 }, { x: 14.5, y: 30.0, rx: 1.8, ry: 1.3 }],
+    rocks: [{ x: 11.0, y: 9.5 }, { x: 31.5, y: 10.5 }, { x: 27.5, y: 19.5 }, { x: 15.5, y: 27.0 }, { x: 32.0, y: 32.0 }],
+    trees: [{ x: 8.5, y: 19.0 }, { x: 34.5, y: 19.5 }, { x: 16.5, y: 8.5 }, { x: 26.5, y: 9.0 }, { x: 13.0, y: 34.5 }, { x: 30.0, y: 34.5 }, { x: 22.0, y: 6.5 }, { x: 9.5, y: 23.5 }],
+    flowers: [{ x: 15.0, y: 14.0 }, { x: 28.0, y: 16.5 }, { x: 14.0, y: 25.5 }, { x: 28.5, y: 31.5 }, { x: 21.5, y: 22.0 }, { x: 24.5, y: 27.0 }, { x: 18.5, y: 17.5 }],
     pillars: []
   },
   1: {
-    ponds: [{ x: 30.0, y: 19.0, rx: 2.3, ry: 1.7 }, { x: 12.5, y: 29.0, rx: 2.1, ry: 1.5 }],
-    rocks: [{ x: 8.5, y: 9.0 }, { x: 34.5, y: 33.5 }, { x: 11.5, y: 35.5 }, { x: 34.0, y: 9.0 }, { x: 26.5, y: 25.5 }],
-    trees: [{ x: 4.5, y: 5.0 }, { x: 38.5, y: 5.5 }, { x: 5.0, y: 37.5 }, { x: 38.5, y: 38.0 }, { x: 8.0, y: 22.0 }, { x: 36.0, y: 23.0 }],
+    ponds: [{ x: 28.5, y: 18.5, rx: 2.1, ry: 1.5 }, { x: 14.5, y: 26.5, rx: 1.9, ry: 1.4 }],
+    rocks: [{ x: 12.5, y: 12.5 }, { x: 30.5, y: 30.5 }, { x: 8.0, y: 22.0 }, { x: 35.0, y: 21.5 }],
+    trees: [{ x: 18.0, y: 7.5 }, { x: 25.0, y: 7.5 }, { x: 7.0, y: 18.5 }, { x: 36.0, y: 18.5 }],
     flowers: [],
-    pillars: [{ x: 14.0, y: 13.0, glow: true }, { x: 29.0, y: 13.0, glow: true }, { x: 14.0, y: 24.0, glow: false }, { x: 29.0, y: 26.0, glow: true }, { x: 18.0, y: 34.0, glow: false }, { x: 25.0, y: 34.0, glow: true }, { x: 21.5, y: 18.0, glow: true }]
+    pillars: [{ x: 14.0, y: 14.0, glow: true }, { x: 29.0, y: 14.0, glow: true }, { x: 14.0, y: 29.0, glow: true }, { x: 29.0, y: 29.0, glow: true }, { x: 21.5, y: 11.5, glow: true }, { x: 21.5, y: 21.5, glow: true }]
   },
   2: {
-    ponds: [{ x: 12.0, y: 14.0, rx: 2.4, ry: 1.7 }, { x: 32.0, y: 26.0, rx: 2.2, ry: 1.6 }, { x: 14.0, y: 32.0, rx: 2.0, ry: 1.4 }],
-    rocks: [{ x: 9.0, y: 26.0 }, { x: 34.0, y: 12.0 }, { x: 18.0, y: 8.5 }, { x: 27.5, y: 35.0 }, { x: 7.5, y: 8.5 }],
-    trees: [{ x: 4.5, y: 5.0 }, { x: 38.5, y: 5.5 }, { x: 5.0, y: 38.0 }, { x: 38.5, y: 38.0 }, { x: 6.5, y: 20.0 }, { x: 37.5, y: 19.5 }],
+    ponds: [{ x: 14.5, y: 15.0, rx: 2.2, ry: 1.6 }, { x: 28.5, y: 28.0, rx: 2.0, ry: 1.5 }],
+    rocks: [{ x: 10.5, y: 21.5 }, { x: 32.5, y: 21.5 }, { x: 17.5, y: 8.5 }, { x: 26.5, y: 34.0 }],
+    trees: [{ x: 13.0, y: 10.5 }, { x: 30.0, y: 10.5 }, { x: 6.5, y: 21.5 }, { x: 36.5, y: 21.5 }],
     flowers: [],
-    pillars: [{ x: 15.0, y: 21.0, glow: true }, { x: 28.0, y: 16.0, glow: true }, { x: 22.0, y: 29.0, glow: true }, { x: 22.0, y: 12.0, glow: true }]
+    pillars: [{ x: 16.0, y: 19.5, glow: true }, { x: 27.0, y: 15.5, glow: true }, { x: 21.5, y: 28.5, glow: true }, { x: 21.5, y: 11.5, glow: true }]
   },
   3: {
-    ponds: [{ x: 11.0, y: 15.5, rx: 2.5, ry: 1.8 }, { x: 31.5, y: 25.5, rx: 2.4, ry: 1.7 }, { x: 14.0, y: 32.0, rx: 2.1, ry: 1.5 }],
-    rocks: [{ x: 8.5, y: 28.5 }, { x: 34.5, y: 12.5 }, { x: 19.0, y: 8.0 }, { x: 27.5, y: 34.0 }, { x: 35.0, y: 35.0 }, { x: 8.0, y: 8.0 }],
-    trees: [{ x: 4.5, y: 5.0 }, { x: 38.5, y: 5.5 }, { x: 5.0, y: 38.0 }, { x: 38.5, y: 38.0 }],
+    ponds: [{ x: 10.0, y: 18.5, rx: 2.1, ry: 1.5 }, { x: 33.0, y: 20.5, rx: 2.1, ry: 1.5 }],
+    rocks: [{ x: 12.5, y: 10.5 }, { x: 30.5, y: 10.5 }, { x: 13.0, y: 30.5 }, { x: 30.5, y: 30.5 }, { x: 21.5, y: 8.0 }],
+    trees: [{ x: 8.0, y: 24.5 }, { x: 35.0, y: 24.5 }],
     flowers: [],
-    pillars: [{ x: 14.5, y: 22.5, glow: true }, { x: 29.0, y: 16.5, glow: true }, { x: 22.0, y: 13.0, glow: true }, { x: 23.0, y: 30.0, glow: true }]
+    pillars: [{ x: 14.0, y: 22.0, glow: true }, { x: 29.0, y: 17.0, glow: true }, { x: 21.5, y: 11.0, glow: true }, { x: 22.5, y: 29.0, glow: true }]
   },
   4: {
-    ponds: [{ x: 21.5, y: 20.0, rx: 2.8, ry: 2.0 }, { x: 10.5, y: 12.0, rx: 1.8, ry: 1.3 }, { x: 32.5, y: 12.0, rx: 1.8, ry: 1.3 }],
-    rocks: [{ x: 9.0, y: 9.0 }, { x: 34.0, y: 9.0 }, { x: 9.0, y: 34.0 }, { x: 34.0, y: 34.0 }],
-    trees: [{ x: 4.5, y: 4.5 }, { x: 39.0, y: 4.5 }, { x: 4.5, y: 39.0 }, { x: 39.0, y: 39.0 }],
-    flowers: [],
-    pillars: [{ x: 14.5, y: 14.5, glow: true }, { x: 28.5, y: 14.5, glow: true }, { x: 14.5, y: 28.5, glow: true }, { x: 28.5, y: 28.5, glow: true }, { x: 21.5, y: 9.5, glow: true }, { x: 21.5, y: 31.5, glow: true }]
+    ponds: [{ x: 21.5, y: 19.5, rx: 2.4, ry: 1.7 }],
+    rocks: [{ x: 9.5, y: 9.5 }, { x: 33.5, y: 9.5 }, { x: 9.5, y: 33.5 }, { x: 33.5, y: 33.5 }],
+    trees: [],
+    flowers: [{ x: 17.0, y: 17.0 }, { x: 26.0, y: 17.0 }, { x: 17.0, y: 26.0 }, { x: 26.0, y: 26.0 }],
+    pillars: [{ x: 14.5, y: 14.5, glow: true }, { x: 28.5, y: 14.5, glow: true }, { x: 14.5, y: 28.5, glow: true }, { x: 28.5, y: 28.5, glow: true }, { x: 9.5, y: 7.0, glow: true }, { x: 33.5, y: 7.0, glow: true }]
   },
   5: {
-    ponds: [{ x: 13.5, y: 16.0, rx: 2.2, ry: 1.6 }, { x: 30.0, y: 29.0, rx: 2.4, ry: 1.7 }],
-    rocks: [{ x: 9.0, y: 10.0 }, { x: 34.0, y: 11.0 }, { x: 11.0, y: 34.0 }, { x: 33.5, y: 34.5 }],
-    trees: [{ x: 6.0, y: 6.0 }, { x: 37.5, y: 6.5 }, { x: 7.5, y: 22.0 }, { x: 36.0, y: 22.5 }, { x: 16.0, y: 11.0 }, { x: 27.0, y: 12.5 }, { x: 15.0, y: 30.5 }, { x: 28.0, y: 33.0 }, { x: 6.0, y: 38.0 }, { x: 38.0, y: 38.0 }],
-    flowers: [{ x: 18.0, y: 18.0 }, { x: 26.0, y: 26.0 }, { x: 12.0, y: 24.0 }, { x: 31.0, y: 18.0 }],
-    pillars: [{ x: 21.5, y: 14.0, glow: true }, { x: 21.5, y: 29.0, glow: true }]
+    ponds: [{ x: 13.5, y: 16.5, rx: 2.0, ry: 1.4 }, { x: 29.5, y: 16.5, rx: 2.0, ry: 1.4 }],
+    rocks: [{ x: 8.5, y: 11.5 }, { x: 34.5, y: 11.5 }, { x: 16.0, y: 33.0 }, { x: 27.0, y: 33.0 }],
+    trees: [{ x: 6.5, y: 16.0 }, { x: 36.5, y: 16.0 }, { x: 21.5, y: 5.5 }, { x: 16.0, y: 11.5 }, { x: 27.0, y: 11.5 }, { x: 16.5, y: 28.0 }, { x: 26.5, y: 28.0 }],
+    flowers: [{ x: 18.5, y: 19.5 }, { x: 24.5, y: 24.5 }, { x: 11.5, y: 19.0 }, { x: 31.5, y: 19.0 }],
+    pillars: [{ x: 21.5, y: 15.0, glow: true }, { x: 21.5, y: 29.0, glow: true }]
   },
   6: {
-    ponds: [{ x: 11.5, y: 21.5, rx: 2.0, ry: 1.5 }, { x: 31.5, y: 21.5, rx: 2.0, ry: 1.5 }],
-    rocks: [{ x: 8.5, y: 9.5 }, { x: 34.5, y: 9.5 }, { x: 8.5, y: 33.5 }, { x: 34.5, y: 33.5 }, { x: 21.5, y: 11.5 }],
-    trees: [{ x: 5.0, y: 5.5 }, { x: 38.0, y: 5.5 }, { x: 5.0, y: 38.0 }, { x: 38.0, y: 38.0 }],
-    flowers: [],
-    pillars: [{ x: 15.0, y: 14.0, glow: true }, { x: 28.0, y: 14.0, glow: true }, { x: 15.0, y: 29.0, glow: true }, { x: 28.0, y: 29.0, glow: true }, { x: 21.5, y: 21.5, glow: true }]
-  },
-  7: {
-    ponds: [{ x: 13.0, y: 14.0, rx: 2.6, ry: 1.8 }, { x: 30.0, y: 28.0, rx: 2.6, ry: 1.8 }, { x: 13.0, y: 31.0, rx: 2.0, ry: 1.4 }],
-    rocks: [{ x: 9.0, y: 23.0 }, { x: 34.0, y: 14.0 }, { x: 27.0, y: 35.0 }],
+    ponds: [{ x: 21.5, y: 18.0, rx: 1.9, ry: 1.4 }],
+    rocks: [{ x: 8.5, y: 18.5 }, { x: 34.5, y: 18.5 }, { x: 21.5, y: 6.5 }, { x: 17.5, y: 34.5 }],
     trees: [],
     flowers: [],
-    pillars: [{ x: 16.5, y: 19.5, glow: true }, { x: 26.5, y: 19.5, glow: true }, { x: 16.5, y: 26.5, glow: true }, { x: 26.5, y: 26.5, glow: true }, { x: 21.5, y: 11.0, glow: true }]
+    pillars: [{ x: 16.5, y: 17.5, glow: true }, { x: 26.5, y: 17.5, glow: true }, { x: 16.5, y: 25.5, glow: true }, { x: 26.5, y: 25.5, glow: true }, { x: 8.5, y: 24.5, glow: true }, { x: 34.5, y: 24.5, glow: true }]
+  },
+  7: {
+    ponds: [{ x: 17.5, y: 26.5, rx: 1.8, ry: 1.3 }, { x: 25.5, y: 26.5, rx: 1.8, ry: 1.3 }],
+    rocks: [{ x: 9.5, y: 9.5 }, { x: 33.5, y: 9.5 }, { x: 9.5, y: 23.0 }, { x: 33.5, y: 23.0 }],
+    trees: [],
+    flowers: [],
+    pillars: [{ x: 9.5, y: 14.5, glow: true }, { x: 33.5, y: 14.5, glow: true }, { x: 16.5, y: 19.5, glow: true }, { x: 26.5, y: 19.5, glow: true }, { x: 21.5, y: 8.5, glow: true }]
   },
   8: {
-    ponds: [{ x: 10.5, y: 16.0, rx: 2.4, ry: 1.7 }, { x: 32.5, y: 26.0, rx: 2.4, ry: 1.7 }],
-    rocks: [{ x: 8.0, y: 8.5 }, { x: 35.0, y: 8.5 }, { x: 8.0, y: 35.5 }, { x: 35.0, y: 35.5 }],
-    trees: [{ x: 5.0, y: 22.0 }, { x: 38.0, y: 22.0 }],
+    ponds: [{ x: 12.5, y: 17.5, rx: 2.0, ry: 1.4 }, { x: 30.5, y: 24.5, rx: 2.0, ry: 1.4 }],
+    rocks: [{ x: 10.5, y: 10.5 }, { x: 32.5, y: 10.5 }, { x: 10.5, y: 32.5 }, { x: 32.5, y: 32.5 }],
+    trees: [{ x: 6.5, y: 21.5 }, { x: 36.5, y: 21.5 }],
     flowers: [],
-    pillars: [{ x: 14.5, y: 13.5, glow: true }, { x: 28.5, y: 13.5, glow: true }, { x: 14.5, y: 29.5, glow: true }, { x: 28.5, y: 29.5, glow: true }, { x: 21.5, y: 19.0, glow: true }, { x: 21.5, y: 33.0, glow: true }]
+    pillars: [{ x: 15.0, y: 14.0, glow: true }, { x: 28.0, y: 14.0, glow: true }, { x: 15.0, y: 29.0, glow: true }, { x: 28.0, y: 29.0, glow: true }, { x: 21.5, y: 8.5, glow: true }]
   },
   9: {
-    ponds: [{ x: 21.5, y: 20.5, rx: 2.9, ry: 2.0 }, { x: 10.0, y: 11.5, rx: 1.9, ry: 1.4 }, { x: 33.0, y: 11.5, rx: 1.9, ry: 1.4 }],
-    rocks: [{ x: 8.5, y: 28.0 }, { x: 34.5, y: 28.0 }],
-    trees: [{ x: 5.0, y: 5.0 }, { x: 38.5, y: 5.0 }, { x: 5.0, y: 38.5 }, { x: 38.5, y: 38.5 }],
-    flowers: [{ x: 17.5, y: 17.0 }, { x: 25.5, y: 17.0 }, { x: 17.5, y: 25.0 }, { x: 25.5, y: 25.0 }],
-    pillars: [{ x: 14.0, y: 14.0, glow: true }, { x: 29.0, y: 14.0, glow: true }, { x: 14.0, y: 29.0, glow: true }, { x: 29.0, y: 29.0, glow: true }, { x: 21.5, y: 9.0, glow: true }, { x: 21.5, y: 33.0, glow: true }]
+    ponds: [{ x: 21.5, y: 19.5, rx: 2.4, ry: 1.7 }],
+    rocks: [{ x: 9.5, y: 13.5 }, { x: 33.5, y: 13.5 }, { x: 9.5, y: 22.5 }, { x: 33.5, y: 22.5 }],
+    trees: [{ x: 16.5, y: 7.5 }, { x: 26.5, y: 7.5 }],
+    flowers: [{ x: 17.0, y: 17.0 }, { x: 26.0, y: 17.0 }, { x: 17.0, y: 25.0 }, { x: 26.0, y: 25.0 }],
+    pillars: [{ x: 15.0, y: 15.0, glow: true }, { x: 28.0, y: 15.0, glow: true }, { x: 15.0, y: 27.5, glow: true }, { x: 28.0, y: 27.5, glow: true }, { x: 21.5, y: 6.5, glow: true }, { x: 9.5, y: 18.0, glow: true }, { x: 33.5, y: 18.0, glow: true }]
   }
 };
 
 let nextUid = 1;
-function createHench(type, lvOverride = null, isMixBorn = false) {
+function createHench(type, lvOverride = null, isMixBorn = false, isShiny = false) {
   const spec = MONSTER_SPECS[type];
   const lv = Math.min(MONSTER_MAX_LV, Math.max(1, lvOverride || spec.baseLv));
   const mult = 1 + (lv - spec.baseLv) * 0.16 + (isMixBorn ? 0.22 : 0);
@@ -2026,7 +2367,9 @@ function createHench(type, lvOverride = null, isMixBorn = false) {
     uid: nextUid++,
     type, lv, exp: 0, nextExp: getMonsterNextExp(lv), hp: maxHp, maxHp,
     atk: Math.max(4, Math.round(spec.atk * Math.max(0.55, mult))),
-    isMixBorn: Boolean(isMixBorn), bobOffset: Math.random() * 6, atkCd: 0,
+    isMixBorn: Boolean(isMixBorn),
+    isShiny: Boolean(isShiny),
+    bobOffset: Math.random() * 6, atkCd: 0,
     wx: player ? player.x : 22.0,
     wy: player ? player.y : 27.5,
     lungeTimer: 0,
@@ -2047,11 +2390,16 @@ function resetPathHistory() {
 }
 resetPathHistory();
 
-let party = [createHench('slime', 1, false)];
+let gold = 0;
+let party = [createHench('slime', 1, false, false)];
 let box = [];
 let discovered = ['slime'];
+let shinyDiscovered = [];
 let mixSelectedUids = [];
+let mixSort = { key: 'uid', dir: 'asc' };
+let storageSort = { key: 'uid', dir: 'asc' };
 let droppedItems = [];
+let droppedCoins = [];
 let projectiles = [];
 let slashEffects = [];
 let effects = [];
@@ -2067,7 +2415,9 @@ let pendingFacility = null;
 let insideTriggerId = null;
 let nearbyPromptId = null;
 let isMixingAnim = false;
- function initAmbientParticles() {
+let fieldSessionId = 0;
+
+function initAmbientParticles() {
   ambientParticles = [];
   for (let i = 0; i < 36; i++) {
     ambientParticles.push({
@@ -2140,6 +2490,8 @@ function isBlocked(nx, ny) {
     if (Math.hypot(nx - townMixLab.x, ny - townMixLab.y) < 1.2) return true;
     if (Math.hypot(nx - townStorage.x, ny - townStorage.y) < 1.2) return true;
     if (Math.hypot(nx - townLibrary.x, ny - townLibrary.y) < 1.25) return true;
+    if (Math.hypot(nx - townRevive.x, ny - townRevive.y) < 1.25) return true;
+    if (Math.hypot(nx - townGuide.x, ny - townGuide.y) < 1.05) return true;
     if (Math.hypot(nx - townBoard.x, ny - townBoard.y) < 0.85) return true;
     for (let h of townHouses) {
       if (Math.hypot(nx - h.x, ny - h.y) < 1.05) return true;
@@ -2152,7 +2504,7 @@ function isBlocked(nx, ny) {
     }
     return false;
   } else {
-    if (nx < 1.0 || nx > ms.w - 1.0 || ny < 1.0 || ny > ms.h - 1.0) return true;
+    if (!isFieldLandTile(currentAreaIdx, nx, ny)) return true;
     const feat = FIELD_FEATURES[currentAreaIdx];
     if (feat) {
       for (let pd of feat.ponds) {
@@ -2176,27 +2528,39 @@ function spawnMonster(typeOverride = null) {
   const ms = getMapSize();
   let x, y, tries = 0;
   do {
-    x = 2.0 + Math.random() * (ms.w - 4.0);
-    y = 2.0 + Math.random() * (ms.h - 4.0);
+    x = 3.0 + Math.random() * (ms.w - 6.0);
+    y = 3.0 + Math.random() * (ms.h - 6.0);
     tries++;
-  } while (tries < 40 && (isBlocked(x, y) || Math.hypot(x - fieldReturnGate.x, y - fieldReturnGate.y) < 5.5));
+  } while (tries < 90 && (isBlocked(x, y) || Math.hypot(x - fieldReturnGate.x, y - fieldReturnGate.y) < 5.5));
+  if (isBlocked(x, y)) {
+    x = 21.5 + (Math.random() - 0.5) * 4;
+    y = 22.0 + (Math.random() - 0.5) * 4;
+  }
   const spec = MONSTER_SPECS[type];
+  const isShiny = Math.random() < SHINY_RATE;
   wildMonsters.push({
     type, x, y, sx: x, sy: y,
     hp: spec.hp, maxHp: spec.hp, atk: spec.atk, exp: spec.exp,
+    isShiny,
     timer: Math.random() * 6, hurtTimer: 0,
     atkCd: Math.max(24, 78 - Math.floor(spec.no * 0.5)),
     isAggro: false,
     firstAttackerUid: null
   });
+  if (isShiny) {
+    showOverlayToast(`🌈✨ 激レア色違い「${spec.name}」が出現した！！`);
+    setLog(`🌈✨ 超希少な虹色に輝く色違い『${spec.name}』がエリアに出現！`);
+  }
 }
 
 function enterTown(fromField = false, customMsg = null) {
   currentZone = 'town';
+  fieldSessionId++;
   autoHunt = false;
   targetMonster = null;
   wildMonsters = [];
   droppedItems = [];
+  droppedCoins = [];
   projectiles = [];
   slashEffects = [];
   stepParticles = [];
@@ -2206,9 +2570,11 @@ function enterTown(fromField = false, customMsg = null) {
   player.targetX = player.x;
   player.targetY = player.y;
   player.hp = player.maxHp;
+  // 帰還時も死亡したモンスターは自動復活させない（魂の神殿でお金を使って復活する仕様）
   party.forEach(m => {
-    m.dead = false;
-    m.hp = m.maxHp;
+    if (!m.dead && m.hp > 0) {
+      m.hp = m.maxHp;
+    }
     m.wx = player.x;
     m.wy = player.y;
     m.lungeTimer = 0;
@@ -2225,22 +2591,24 @@ function enterTown(fromField = false, customMsg = null) {
   if (customMsg) {
     setLog(customMsg);
   } else {
-    setLog(fromField ? '🏰 水都エルディアに帰還！主人公＆仲間モンスターが全回復！' : '🏰 ミックスモンスターへようこそ！賑やかな水都の門から冒険へ！');
+    setLog(fromField ? '🏰 水都エルディアに帰還！倒れた仲間は「⛪ 魂の神殿」で復活させよう！' : '🏰 ミックスモンスターへようこそ！案内所や門を見てみよう！');
   }
 }
 
 function enterField(areaIdx) {
   currentAreaIdx = areaIdx;
   currentZone = 'field';
+  fieldSessionId++;
   targetMonster = null;
   droppedItems = [];
+  droppedCoins = [];
   projectiles = [];
   slashEffects = [];
   stepParticles = [];
   pendingFacility = null;
   closeFacilityModal();
   player.x = 21.5;
-  player.y = 38.0;
+  player.y = 35.8;
   player.targetX = player.x;
   player.targetY = player.y;
   party.forEach(m => {
@@ -2261,9 +2629,8 @@ function enterField(areaIdx) {
   playSe('gate');
   showZoneBanner(`Stage ${areaIdx + 1}: ${AREAS[areaIdx].name}（推奨Lv.${AREAS[areaIdx].reqLv}+）`);
   setLog(`🚪 都市の門をくぐり、Stage ${areaIdx + 1}『${AREAS[areaIdx].name}』へ出発した！`);
-}
-
-function returnToTown() {
+                               }
+ function returnToTown() {
   if (currentZone === 'town') return;
   enterTown(true);
   saveGame();
@@ -2290,10 +2657,6 @@ function updateZoneUI() {
     autoBtn.textContent = autoHunt ? '🔄 オート: ON' : '🔄 オート: OFF';
     autoBtn.classList.toggle('active', autoHunt);
   }
-  const dockGate = document.getElementById('dockGateBtn');
-  if (dockGate) {
-    dockGate.innerHTML = isTown ? '⛩️<br>都市の門' : '🏰<br>水都帰還';
-  }
 }
 
 function toggleAutoHunt() {
@@ -2309,16 +2672,18 @@ function setLog(msg) {
   if (el) el.textContent = msg;
 }
 
-function registerDiscovered(type) {
+function registerDiscovered(type, isShiny = false) {
   if (!discovered.includes(type)) discovered.push(type);
+  if (isShiny && !shinyDiscovered.includes(type)) shinyDiscovered.push(type);
 }
 
 function saveGame() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
-      nextUid, playerLv: player.lv, playerExp: player.exp, playerNextExp: player.nextExp,
+      nextUid, gold,
+      playerLv: player.lv, playerExp: player.exp, playerNextExp: player.nextExp,
       playerHp: player.hp, playerMaxHp: player.maxHp, playerAtk: player.atk,
-      party, box, discovered, killCount, mixCount, currentAreaIdx
+      party, box, discovered, shinyDiscovered, killCount, mixCount, currentAreaIdx
     }));
   } catch (e) {}
 }
@@ -2329,6 +2694,7 @@ function loadGame() {
     if (!raw) return;
     const d = JSON.parse(raw);
     if (typeof d.nextUid === 'number') nextUid = d.nextUid;
+    if (typeof d.gold === 'number') gold = Math.max(0, Math.floor(d.gold));
     if (typeof d.playerLv === 'number') player.lv = Math.min(PLAYER_MAX_LV, Math.max(1, d.playerLv));
     player.nextExp = getPlayerNextExp(player.lv);
     if (typeof d.playerExp === 'number') {
@@ -2340,12 +2706,14 @@ function loadGame() {
     if (Array.isArray(d.party)) party = d.party.filter(m => m && MONSTER_SPECS[m.type]).slice(0, 3);
     if (Array.isArray(d.box)) box = d.box.filter(m => m && MONSTER_SPECS[m.type]).slice(0, 36);
     if (Array.isArray(d.discovered)) discovered = Array.from(new Set(d.discovered.filter(k => MONSTER_SPECS[k])));
+    if (Array.isArray(d.shinyDiscovered)) shinyDiscovered = Array.from(new Set(d.shinyDiscovered.filter(k => MONSTER_SPECS[k])));
     if (typeof d.killCount === 'number') killCount = d.killCount;
     if (typeof d.mixCount === 'number') mixCount = d.mixCount;
     if (typeof d.currentAreaIdx === 'number' && AREAS[d.currentAreaIdx]) currentAreaIdx = d.currentAreaIdx;
-    if (party.length === 0 && box.length === 0) party = [createHench('slime', 1, false)];
+    if (party.length === 0 && box.length === 0) party = [createHench('slime', 1, false, false)];
     party.forEach(m => {
-      registerDiscovered(m.type);
+      m.isShiny = Boolean(m.isShiny);
+      registerDiscovered(m.type, m.isShiny);
       m.lv = Math.min(MONSTER_MAX_LV, Math.max(1, m.lv || 1));
       m.nextExp = getMonsterNextExp(m.lv);
       m.exp = m.lv >= MONSTER_MAX_LV ? 0 : Math.min(Math.max(0, m.exp || 0), Math.max(0, m.nextExp - 1));
@@ -2356,12 +2724,13 @@ function loadGame() {
       if (typeof m.lungeTimer !== 'number') m.lungeTimer = 0;
     });
     box.forEach(m => {
-      registerDiscovered(m.type);
+      m.isShiny = Boolean(m.isShiny);
+      registerDiscovered(m.type, m.isShiny);
       m.lv = Math.min(MONSTER_MAX_LV, Math.max(1, m.lv || 1));
       m.nextExp = getMonsterNextExp(m.lv);
       m.exp = m.lv >= MONSTER_MAX_LV ? 0 : Math.min(Math.max(0, m.exp || 0), Math.max(0, m.nextExp - 1));
-      m.dead = false;
-      m.hp = m.maxHp;
+      m.dead = Boolean(m.dead) && m.hp <= 0;
+      if (!m.dead && m.hp <= 0) m.hp = m.maxHp;
     });
   } catch (e) {}
 }
@@ -2373,7 +2742,7 @@ function resetSaveData() {
 }
 
 // ==========================================
-// HD-2D ピクセルアートエンジン（多階調・1px輪郭線・オフスクリーンキャッシュ）
+// HD-2D ピクセルアートエンジン（多階調・1px輪郭線・虹色色違い対応）
 // ==========================================
 const PX_SPRITE_CACHE = new Map();
 const PX_RGBA_CACHE = new Map();
@@ -2403,6 +2772,25 @@ function hexToRgbaTuple(hex) {
   const tup = [r, g, b, a];
   PX_RGBA_CACHE.set(hex, tup);
   return tup;
+}
+
+function hslToRgbTuple(h, s, l) {
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const hp = (h % 360) / 60;
+  const x = c * (1 - Math.abs((hp % 2) - 1));
+  let r1 = 0, g1 = 0, b1 = 0;
+  if (hp < 1) { r1 = c; g1 = x; }
+  else if (hp < 2) { r1 = x; g1 = c; }
+  else if (hp < 3) { g1 = c; b1 = x; }
+  else if (hp < 4) { g1 = x; b1 = c; }
+  else if (hp < 5) { r1 = x; b1 = c; }
+  else { r1 = c; b1 = x; }
+  const m = l - c / 2;
+  return [
+    Math.max(0, Math.min(255, Math.round((r1 + m) * 255))),
+    Math.max(0, Math.min(255, Math.round((g1 + m) * 255))),
+    Math.max(0, Math.min(255, Math.round((b1 + m) * 255)))
+  ];
 }
 
 class PixelCanvas {
@@ -2585,6 +2973,24 @@ class PixelCanvas {
       }
     }
   }
+  applyRainbowShimmer(phase) {
+    const w = this.w, h = this.h;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const idx = (y * w + x) * 4;
+        if (this.data[idx + 3] <= 20) continue;
+        const r = this.data[idx], g = this.data[idx + 1], b = this.data[idx + 2];
+        const lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+        if (lum > 0.94 || lum < 0.14) continue;
+        const hue = ((x * 11 + y * 13 + phase * 60) % 360 + 360) % 360;
+        const targetL = Math.max(0.32, Math.min(0.84, lum * 0.72 + 0.22));
+        const [rr, rg, rb] = hslToRgbTuple(hue, 0.94, targetL);
+        this.data[idx] = Math.round(r * 0.22 + rr * 0.78);
+        this.data[idx + 1] = Math.round(g * 0.22 + rg * 0.78);
+        this.data[idx + 2] = Math.round(b * 0.22 + rb * 0.78);
+      }
+    }
+  }
   toWhiteSilhouette() {
     for (let i = 0; i < this.data.length; i += 4) {
       if (this.data[i + 3] > 20) {
@@ -2735,8 +3141,9 @@ function getHeroPixelSprite(dir, frame, swinging) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-       }
- function buildMonsterPixels(p, type, frame) {
+}
+
+function buildMonsterPixels(p, type, frame) {
   const f = frame ? 1 : 0;
   const cx = 16;
   const by = 27;
@@ -2891,7 +3298,6 @@ function getHeroPixelSprite(dir, frame, swinging) {
     case 'fox': {
       outlineCol = '#431407';
       const wag = f === 1 ? -2 : 0;
-      // 炎尾
       p.ell(cx - 8, by - 6 + wag, 5, 4, '#ef4444');
       p.ell(cx - 10, by - 9 + wag, 3, 3, '#fde047');
       pxFeet(p, cx, by, 3, '#ea580c', '#9a3412', f);
@@ -3250,8 +3656,7 @@ function getHeroPixelSprite(dir, frame, swinging) {
       p.shadeEll(cx, cy - 6, 5, 4, '#ffffff', '#fef3c7', '#fde68a', false);
       p.eyePair(cx, cy - 6, 2, '#38bdf8', '#0369a1', '#fda4af', 1);
       break;
-    }
-
+        }
     case 'treant': {
       outlineCol = '#052e16';
       pxFeet(p, cx, by, 4, '#b45309', '#78350f', f);
@@ -3323,7 +3728,8 @@ function getHeroPixelSprite(dir, frame, swinging) {
       p.dot(cx - 2, by - 16 + bob, '#fde047');
       p.dot(cx + 3, by - 16 + bob, '#fde047');
       break;
-   }
+    }
+
     case 'basilisk': {
       outlineCol = '#1a2e05';
       p.tri(cx - 4, by - 4, cx - 14, by - 5 + f, cx - 4, by - 1, '#4d7c0f');
@@ -3533,7 +3939,6 @@ function getHeroPixelSprite(dir, frame, swinging) {
       outlineCol = '#3b0764';
       pxFeet(p, cx, by, 3, '#fde68a', '#d97706', f);
       p.shadeEll(cx, by - 6 + bob, 5, 5, '#fffbeb', '#fde68a', '#d97706', false);
-      // 毒キノコの大きな傘
       p.shadeEll(cx, by - 13 + bob, 10, 6, '#e879f9', '#a855f7', '#6b21a8', true);
       p.ell(cx - 5, by - 15 + bob, 2, 2, '#fef08a');
       p.ell(cx + 5, by - 14 + bob, 2, 2, '#fef08a');
@@ -3546,7 +3951,6 @@ function getHeroPixelSprite(dir, frame, swinging) {
     case 'mantis': {
       outlineCol = '#052e16';
       pxFeet(p, cx, by, 4, '#22c55e', '#15803d', f);
-      // 大鎌アーム
       const sl = f === 1 ? 2 : 0;
       p.line(cx - 4, by - 8, cx - 10, by - 15 + sl, '#4ade80');
       p.tri(cx - 10, by - 15 + sl, cx - 13, by - 8 + sl, cx - 7, by - 11 + sl, '#dcfce7');
@@ -3597,7 +4001,6 @@ function getHeroPixelSprite(dir, frame, swinging) {
       p.shadeEll(cx, by - 4 + bob, 8, 4, '#4ade80', '#16a34a', '#14532d', true);
       p.line(cx - 7, by - 5, cx - 11, by - 11 + f, '#22c55e');
       p.line(cx + 7, by - 5, cx + 11, by - 11 - f, '#22c55e');
-      // 大きなピンクの花びら
       p.ell(cx - 6, by - 14 + bob, 4, 4, '#f472b6');
       p.ell(cx + 6, by - 14 + bob, 4, 4, '#f472b6');
       p.ell(cx, by - 18 + bob, 4, 4, '#fbcfe8');
@@ -3648,7 +4051,6 @@ function getHeroPixelSprite(dir, frame, swinging) {
     case 'raijin': {
       outlineCol = '#422006';
       const cy = 16 + bob;
-      // 背後の雷鼓リング
       [[-9, -6], [9, -6], [-11, 2], [11, 2], [0, -12]].forEach(([dx, dy]) => {
         p.ell(cx + dx, cy + dy, 2, 2, '#fde047');
         p.dot(cx + dx, cy + dy, '#ef4444');
@@ -3804,7 +4206,6 @@ function getHeroPixelSprite(dir, frame, swinging) {
       p.tri(cx, by - 12 + bob, cx - 8, by, cx + 8, by, '#312e81');
       pxFeet(p, cx, by, 3, '#6366f1', '#1e1b4b', f);
       p.shadeRect(cx - 5, by - 12 + bob, 11, 11, '#818cf8', '#4338ca', '#1e1b4b');
-      // 斬首の騎士：右手に大剣、左手に自身の頭！
       p.line(cx + 8, by - 4, cx + 10, by - 18 + bob - f, '#cbd5e1');
       p.shadeEll(cx - 9, by - 8 + bob, 4, 4, '#e0e7ff', '#a5b4fc', '#4338ca', false);
       p.dot(cx - 10, by - 8 + bob, '#38bdf8');
@@ -3864,6 +4265,7 @@ function getHeroPixelSprite(dir, frame, swinging) {
       p.fiercePair(cx, by - 15 + bob, 2, '#fde047', '#4c0519');
       break;
     }
+
     case 'angel': {
       outlineCol = '#92400e';
       const cy = 15 + bob;
@@ -3881,7 +4283,6 @@ function getHeroPixelSprite(dir, frame, swinging) {
       outlineCol = '#92400e';
       const w = f === 1 ? 10 : 9;
       const h = f === 1 ? 7 : 8;
-      // 太陽の光芒
       [[-9, -12], [9, -12], [0, -19], [-11, -5], [11, -5]].forEach(([dx, dy]) => {
         p.dot(cx + dx, by + dy + f, '#fde047');
       });
@@ -3900,7 +4301,6 @@ function getHeroPixelSprite(dir, frame, swinging) {
       p.tri(cx, by - 12 + bob, cx - 7, by, cx + 7, by, '#1d4ed8');
       p.shadeRect(cx - 4, by - 11 + bob, 9, 10, '#60a5fa', '#2563eb', '#1e3a8a');
       p.shadeEll(cx, by - 14 + bob, 4, 4, '#fef3c7', '#fde68a', '#d97706', false);
-      // 魔導帽
       p.rect(cx - 8, by - 17 + bob, 17, 2, '#1e3a8a');
       p.tri(cx - 5, by - 17 + bob, cx + 2, by - 25 + bob, cx + 5, by - 17 + bob, '#2563eb');
       p.dot(cx + 1, by - 21 + bob, '#fde047');
@@ -3954,7 +4354,6 @@ function getHeroPixelSprite(dir, frame, swinging) {
       const cy = 15 + bob;
       p.line(cx - 5, cy - 11, cx + 5, cy - 11, '#7dd3fc');
       pxFeatherWings(p, cx, cy - 1, 13, flap, '#e0f2fe', '#7dd3fc', '#0284c7');
-      // 銀の角笛
       p.line(cx + 5, cy - 4, cx + 12, cy - 6, '#e2e8f0');
       p.rect(cx + 11, cy - 7, 2, 3, '#fde047');
       p.tri(cx, cy - 4, cx - 6, cy + 10, cx + 6, cy + 10, '#38bdf8');
@@ -4005,11 +4404,9 @@ function getHeroPixelSprite(dir, frame, swinging) {
       p.dot(cx - 2, by - 16 + bob, '#fde047');
       p.dot(cx + 3, by - 16 + bob, '#fde047');
       break;
-    }
-
+                  }
     case 'celestialfox': {
       outlineCol = '#92400e';
-      // 扇状に広がる黄金の九尾
       for (let i = -3; i <= 3; i++) {
         p.line(cx - 3, by - 4, cx - 10 + i, by - 12 - Math.abs(i) + f, '#fde047');
         p.dot(cx - 10 + i, by - 12 - Math.abs(i) + f, '#ffffff');
@@ -4146,7 +4543,6 @@ function getHeroPixelSprite(dir, frame, swinging) {
 
     case 'amaterasu': {
       outlineCol = '#92400e';
-      // 太陽神鏡の光背
       p.ell(cx, by - 14 + bob, 11, 11, '#fde047');
       p.ell(cx, by - 14 + bob, 9, 9, '#f97316');
       p.ell(cx, by - 14 + bob, 7, 7, '#fef9c3');
@@ -4197,7 +4593,6 @@ function getHeroPixelSprite(dir, frame, swinging) {
     case 'genesis': {
       outlineCol = '#78350f';
       const cy = 15 + bob;
-      // 創世の二重聖輪＆6枚光翼
       p.ell(cx, cy - 2, 12, 12, '#fde047');
       p.ell(cx, cy - 2, 10, 10, '#38bdf8');
       p.ell(cx, cy - 2, 8, 8, '#ffffff');
@@ -4225,23 +4620,102 @@ function getHeroPixelSprite(dir, frame, swinging) {
   return outlineCol;
 }
 
-function getMonsterPixelSprite(type, frame, flashWhite) {
+function getMonsterPixelSprite(type, frame, flashWhite, shinyPhase = -1) {
   const f = frame ? 1 : 0;
   const fl = flashWhite ? 1 : 0;
-  const key = `mon_${type}_${f}_${fl}`;
+  const sp = (!fl && shinyPhase >= 0) ? (shinyPhase % 6) : -1;
+  const key = `mon_${type}_${f}_${fl}_${sp}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
 
   const p = new PixelCanvas(32, 32);
   const outlineCol = buildMonsterPixels(p, type, f);
   p.applyOutline(outlineCol);
-  if (fl) p.toWhiteSilhouette();
+  if (fl) {
+    p.toWhiteSilhouette();
+  } else if (sp >= 0) {
+    p.applyRainbowShimmer(sp);
+  }
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
 }
 
-function drawMonsterAura(c, spec, timer, flashWhite) {
-  if (flashWhite || !spec || spec.no < 18) return;
+function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
+  const r = 17 * Math.max(0.85, sc || 1.0) * radiusScale;
+  const ry = r * 0.54;
+  const rot = timer * 1.4;
+  const hue = (timer * 90) % 360;
+
+  c.save();
+  c.translate(0, cyOffset);
+
+  const grad = c.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.25);
+  grad.addColorStop(0, `hsla(${hue}, 95%, 70%, 0.42)`);
+  grad.addColorStop(0.65, `hsla(${(hue + 120) % 360}, 95%, 65%, 0.25)`);
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = grad;
+  c.beginPath(); c.ellipse(0, 0, r * 1.25, ry * 1.25, 0, 0, Math.PI * 2); c.fill();
+
+  c.strokeStyle = `hsl(${hue}, 95%, 70%)`;
+  c.lineWidth = 2.0;
+  c.beginPath(); c.ellipse(0, 0, r, ry, 0, 0, Math.PI * 2); c.stroke();
+
+  c.strokeStyle = `hsl(${(hue + 140) % 360}, 95%, 78%)`;
+  c.lineWidth = 1.2;
+  c.beginPath(); c.ellipse(0, 0, r * 0.72, ry * 0.72, 0, 0, Math.PI * 2); c.stroke();
+
+  for (let tri = 0; tri < 2; tri++) {
+    c.strokeStyle = tri === 0 ? `hsla(${(hue + 60) % 360}, 95%, 76%, 0.9)` : `hsla(${(hue + 220) % 360}, 95%, 76%, 0.9)`;
+    c.lineWidth = 1.2;
+    c.beginPath();
+    for (let i = 0; i <= 3; i++) {
+      const a = rot + (tri * Math.PI / 3) + (i * Math.PI * 2 / 3);
+      const px = Math.cos(a) * r * 0.88;
+      const py = Math.sin(a) * ry * 0.88;
+      if (i === 0) c.moveTo(px, py);
+      else c.lineTo(px, py);
+    }
+    c.stroke();
+  }
+
+  for (let i = 0; i < 6; i++) {
+    const a = -rot * 1.3 + (i * Math.PI / 3);
+    const px = Math.cos(a) * r * 0.98;
+    const py = Math.sin(a) * ry * 0.98;
+    c.fillStyle = `hsl(${(hue + i * 60) % 360}, 100%, 78%)`;
+    c.fillRect(Math.round(px - 1.5), Math.round(py - 1.5), 3, 3);
+  }
+  c.restore();
+}
+
+function drawMonsterAura(c, spec, timer, flashWhite, isShiny) {
+  if (flashWhite) return;
+  if (isShiny) {
+    const pulse = 1 + Math.sin(timer * 6) * 0.14;
+    const hue = (timer * 110) % 360;
+    c.save();
+    c.globalAlpha = 0.45;
+    const g = c.createRadialGradient(0, -14, 3, 0, -14, 26 * pulse);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.35, `hsl(${hue}, 95%, 68%)`);
+    g.addColorStop(0.7, `hsl(${(hue + 140) % 360}, 95%, 65%)`);
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = g;
+    c.beginPath(); c.arc(0, -14, 26 * pulse, 0, Math.PI * 2); c.fill();
+    c.globalAlpha = 0.95;
+    for (let i = 0; i < 5; i++) {
+      const a = timer * 3.0 + i * 1.25;
+      const px = Math.round(Math.cos(a) * 18);
+      const py = Math.round(-16 + Math.sin(a * 1.5) * 12);
+      c.fillStyle = `hsl(${(hue + i * 72) % 360}, 100%, 78%)`;
+      c.fillRect(px - 1, py - 1, 3, 3);
+      c.fillStyle = '#ffffff';
+      c.fillRect(px, py, 1, 1);
+    }
+    c.restore();
+    return;
+  }
+  if (!spec || spec.no < 18) return;
   const pulse = 1 + Math.sin(timer * 5) * 0.12;
   c.save();
   c.globalAlpha = 0.36;
@@ -4262,149 +4736,25 @@ function drawMonsterAura(c, spec, timer, flashWhite) {
   c.restore();
 }
 
-function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
+function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false) {
   const spec = MONSTER_SPECS[type];
   const frame = Math.floor(timer * 1.6) % 2;
-  const sprite = getMonsterPixelSprite(type, frame, flashWhite);
+  const shinyPhase = isShiny ? (Math.floor(timer * 5.0) % 6) : -1;
+  const sprite = getMonsterPixelSprite(type, frame, flashWhite, shinyPhase);
   const pixelScale = 1.65 * Math.pow(Math.max(0.9, sc || 1.0), 0.92);
 
   c.save();
   c.translate(cx, cy);
-  drawMonsterAura(c, spec, timer, flashWhite);
+  if (isShiny) {
+    drawShinyMagicCircle(c, timer, sc, 7, 1.0);
+  }
+  drawMonsterAura(c, spec, timer, flashWhite, isShiny);
   drawPixelSprite(c, sprite, 0, 5, pixelScale, 0.5, 0.88);
   c.restore();
 }
 
-function createMonsterConfig(opts = {}) {
-  const palKeys = Object.keys(MONSTER_PALETTES);
-  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-  const body = MONSTER_BODIES.includes(opts.body) ? opts.body : pick(MONSTER_BODIES);
-  const face = MONSTER_FACES.includes(opts.face) ? opts.face : pick(MONSTER_FACES);
-  const palette = MONSTER_PALETTES[opts.palette] ? opts.palette : pick(palKeys);
-
-  let decos = [];
-  if (Array.isArray(opts.decos)) {
-    decos = opts.decos.filter(d => MONSTER_DECOS.includes(d));
-  } else if (typeof opts.decos === 'string' && MONSTER_DECOS.includes(opts.decos)) {
-    decos = [opts.decos];
-  } else if (typeof opts.deco === 'string' && MONSTER_DECOS.includes(opts.deco)) {
-    decos = [opts.deco];
-  } else if (opts.decos === undefined && opts.deco === undefined) {
-    decos = [pick(MONSTER_DECOS)];
-  }
-  return { body, face, decos, palette };
-}
-
-function getGeneratedMonsterPixelSprite(cfg, frame, flashWhite) {
-  const f = frame ? 1 : 0;
-  const fl = flashWhite ? 1 : 0;
-  const decos = Array.isArray(cfg.decos) ? cfg.decos : [];
-  const key = `gen_${cfg.body}_${cfg.face}_${decos.join(',')}_${cfg.palette}_${f}_${fl}`;
-  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-
-  const p = new PixelCanvas(32, 32);
-  const pal = MONSTER_PALETTES[cfg.palette] || MONSTER_PALETTES.water;
-  const cx = 16;
-  const by = 27;
-  const bob = f === 1 ? -1 : 0;
-  const flap = f === 1 ? -3 : 2;
-
-  decos.forEach(d => {
-    if (d === 'cape') {
-      p.tri(cx, by - 14 + bob, cx - 10, by, cx + 10, by, pal.dark);
-      p.tri(cx, by - 12 + bob, cx - 6, by - 1, cx + 6, by - 1, pal.light);
-    } else if (d === 'batWings') {
-      pxBatWings(p, cx, by - 10 + bob, 13, flap, pal.light, pal.wing, pal.dark);
-    } else if (d === 'angelWings') {
-      pxFeatherWings(p, cx, by - 10 + bob, 13, flap, '#ffffff', '#e0f2fe', '#94a3b8');
-    }
-  });
-
-  if (cfg.body === 'slime') {
-    const w = f === 1 ? 9 : 8;
-    const h = f === 1 ? 7 : 8;
-    p.shadeEll(cx, by - h + 1, w, h, pal.light, pal.main, pal.dark, true);
-    p.tri(cx - 2, by - h * 2, cx, by - h * 2 - 3 + f, cx + 2, by - h * 2, pal.light);
-  } else if (cfg.body === 'square') {
-    p.shadeRect(cx - 7, by - 15 + bob, 15, 14, pal.light, pal.main, pal.dark);
-  } else if (cfg.body === 'diamond') {
-    p.tri(cx, by - 17 + bob, cx - 9, by - 8 + bob, cx, by + 1, pal.light);
-    p.tri(cx, by - 17 + bob, cx + 9, by - 8 + bob, cx, by + 1, pal.dark);
-    p.shadeEll(cx, by - 8 + bob, 5, 5, pal.light, pal.main, pal.dark, false);
-  } else if (cfg.body === 'cloud') {
-    p.shadeEll(cx - 4, by - 5 + bob, 5, 4, pal.light, pal.main, pal.dark, false);
-    p.shadeEll(cx + 5, by - 5 + bob, 5, 4, pal.light, pal.main, pal.dark, false);
-    p.shadeEll(cx, by - 10 + bob, 6, 5, pal.light, pal.main, pal.dark, true);
-  } else {
-    p.shadeEll(cx, by - 8 + bob, 8, 7, pal.light, pal.main, pal.dark, true);
-  }
-
-  const fy = by - 9 + bob;
-  if (cfg.face === 'googly') {
-    p.rect(cx - 5, fy - 2, 3, 3, '#ffffff');
-    p.rect(cx + 3, fy - 2, 3, 3, '#ffffff');
-    p.dot(cx - 4 + f, fy - 1, '#0f172a');
-    p.dot(cx + 4 - f, fy - 1, '#0f172a');
-    p.dot(cx, fy + 3, '#0f172a');
-  } else if (cfg.face === 'jitome') {
-    p.rect(cx - 5, fy - 1, 3, 2, '#ffffff');
-    p.rect(cx + 3, fy - 1, 3, 2, '#ffffff');
-    p.line(cx - 5, fy - 1, cx - 3, fy - 1, pal.dark);
-    p.line(cx + 3, fy - 1, cx + 5, fy - 1, pal.dark);
-    p.dot(cx - 4, fy, '#0f172a');
-    p.dot(cx + 4, fy, '#0f172a');
-    p.line(cx - 2, fy + 3, cx + 2, fy + 3, pal.dark);
-  } else if (cfg.face === 'cyclops') {
-    p.ell(cx, fy - 1, 3, 3, '#ffffff');
-    p.ell(cx, fy - 1, 2, 2, pal.eye);
-    p.dot(cx, fy - 1, '#0f172a');
-    p.dot(cx - 1, fy - 2, '#ffffff');
-    p.line(cx - 2, fy + 3, cx + 2, fy + 3, pal.dark);
-  } else if (cfg.face === 'fangs') {
-    p.fiercePair(cx, fy - 1, 2, pal.eye, pal.dark);
-    p.rect(cx - 3, fy + 2, 7, 2, '#0f172a');
-    p.dot(cx - 2, fy + 2, '#ffffff');
-    p.dot(cx + 2, fy + 2, '#ffffff');
-  } else {
-    p.eyePair(cx, fy - 1, 2, pal.eye, '#0f172a', '#f472b6', 2);
-    p.rect(cx - 2, fy + 2, 5, 2, '#ef4444');
-  }
-
-  const topY = by - 16 + bob;
-  decos.forEach(d => {
-    if (d === 'oneHorn') {
-      p.tri(cx - 2, topY + 1, cx, topY - 7, cx + 2, topY + 1, '#fde047');
-      p.dot(cx, topY - 6, '#ffffff');
-    } else if (d === 'twoHorns') {
-      p.line(cx - 4, topY + 1, cx - 7, topY - 6, '#fef08a');
-      p.line(cx + 4, topY + 1, cx + 7, topY - 6, '#fef08a');
-    } else if (d === 'crown') {
-      pxCrown(p, cx, topY);
-    } else if (d === 'witchHat') {
-      p.rect(cx - 8, topY, 17, 2, '#1e1b4b');
-      p.tri(cx - 5, topY, cx + 3, topY - 9, cx + 5, topY, '#312e81');
-      p.rect(cx - 4, topY - 2, 9, 2, pal.accent);
-    }
-  });
-
-  p.applyOutline(pal.outline || '#0f172a');
-  if (fl) p.toWhiteSilhouette();
-  const cv = p.toCanvas();
-  PX_SPRITE_CACHE.set(key, cv);
-  return cv;
-}
-
-function drawGeneratedMonster(c, visualOrOpts, cx, cy, sc, timer = 0, flashWhite = false) {
-  const cfg = (visualOrOpts && visualOrOpts.body && visualOrOpts.face && visualOrOpts.palette)
-    ? visualOrOpts
-    : createMonsterConfig(visualOrOpts || {});
-  const frame = Math.floor(timer * 1.6) % 2;
-  const sprite = getGeneratedMonsterPixelSprite(cfg, frame, flashWhite);
-  drawPixelSprite(c, sprite, cx, cy + 6, sc * 1.65, 0.5, 0.88);
-}
-
-function renderPortraitCanvas(canvasEl, type, customVisual = null, cssSize = 56) {
-  if (!canvasEl) return;
+function renderPortraitCanvas(canvasEl, type, cssSize = 56, isShiny = false) {
+  if (!canvasEl || !type) return;
   const dpr = getCanvasDpr();
   const target = Math.round(cssSize * dpr);
   if (canvasEl.width !== target || canvasEl.height !== target) {
@@ -4415,49 +4765,21 @@ function renderPortraitCanvas(canvasEl, type, customVisual = null, cssSize = 56)
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
   c.imageSmoothingEnabled = false;
   c.clearRect(0, 0, cssSize, cssSize);
-  const spec = type ? MONSTER_SPECS[type] : null;
+  const spec = MONSTER_SPECS[type];
   const baseScale = spec ? spec.scale : 1.05;
   const sc = (cssSize / 32) * (0.94 / Math.pow(Math.max(0.95, baseScale), 0.16));
-  if (customVisual) {
-    const sprite = getGeneratedMonsterPixelSprite(customVisual, 0, false);
-    drawPixelSprite(c, sprite, cssSize / 2, cssSize * 0.90, sc, 0.5, 0.88);
-  } else {
-    const sprite = getMonsterPixelSprite(type, 0, false);
-    drawPixelSprite(c, sprite, cssSize / 2, cssSize * 0.90, sc, 0.5, 0.88);
+  if (isShiny) {
+    c.save();
+    c.translate(cssSize / 2, cssSize * 0.78);
+    drawShinyMagicCircle(c, 1.2, 1.0, 0, cssSize / 56);
+    c.restore();
   }
+  const sprite = getMonsterPixelSprite(type, 0, false, isShiny ? 1 : -1);
+  drawPixelSprite(c, sprite, cssSize / 2, cssSize * 0.90, sc, 0.5, 0.88);
 }
 
-function renderGeneratorPreview() {
-  const cv = document.getElementById('genPreviewCanvas');
-  const bSel = document.getElementById('genBodySel');
-  const fSel = document.getElementById('genFaceSel');
-  const dSel = document.getElementById('genDecoSel');
-  const pSel = document.getElementById('genPaletteSel');
-  if (!cv || !bSel || !fSel || !dSel || !pSel) return;
-  const cfg = createMonsterConfig({
-    body: bSel.value,
-    face: fSel.value,
-    decos: [dSel.value],
-    palette: pSel.value
-  });
-  renderPortraitCanvas(cv, null, cfg, 84);
-}
-
-function randomizeGeneratorPreview() {
-  playSe('ui');
-  const cfg = createMonsterConfig({});
-  const bSel = document.getElementById('genBodySel');
-  const fSel = document.getElementById('genFaceSel');
-  const dSel = document.getElementById('genDecoSel');
-  const pSel = document.getElementById('genPaletteSel');
-  if (bSel) bSel.value = cfg.body;
-  if (fSel) fSel.value = cfg.face;
-  if (dSel) dSel.value = cfg.decos[0] || 'batWings';
-  if (pSel) pSel.value = cfg.palette;
-  renderGeneratorPreview();
-       }
- // ==========================================
-// UI & 施設モーダル制御
+// ==========================================
+// UI & 施設モーダル制御（ソート・復活・ガイド・配合）
 // ==========================================
 function openPartyModal() {
   playSe('ui');
@@ -4466,35 +4788,6 @@ function openPartyModal() {
   renderPartyModal();
   const modal = document.getElementById('partyModal');
   if (modal) modal.classList.remove('hidden');
-}
-
-function onDockMixClick() {
-  playSe('ui');
-  if (currentZone === 'town') {
-    openFacilityModal('mix');
-  } else {
-    showOverlayToast('⚠️ 配合は水都の「🧪 ミックス研究所」で行えます！');
-    setLog('⚠️ 配合を行うには、水都エルディアへ帰還して「🧪 ミックス研究所」へ向かいましょう！');
-  }
-}
-
-function onDockStorageClick() {
-  playSe('ui');
-  if (currentZone === 'town') {
-    openFacilityModal('storage');
-  } else {
-    showOverlayToast('⚠️ 預かり所は水都エルディアにあります！');
-    setLog('⚠️ 預かりボックスの出し入れは、水都の「📦 預かり所」で行えます！');
-  }
-}
-
-function onDockGateClick() {
-  playSe('ui');
-  if (currentZone === 'town') {
-    openFacilityModal('gate');
-  } else {
-    returnToTown();
-  }
 }
 
 function openZukanModal() {
@@ -4538,6 +4831,8 @@ function walkToFacility(which) {
     mix: townMixLab,
     storage: townStorage,
     library: townLibrary,
+    revive: townRevive,
+    guide: townGuide,
     board: townBoard
   }[which];
   if (!mapObj) return;
@@ -4550,7 +4845,7 @@ function walkToFacility(which) {
 function triggerPromptAction() {
   playSe('ui');
   if (currentZone === 'town') {
-    if (['gate', 'mix', 'storage', 'library', 'board'].includes(nearbyPromptId)) {
+    if (['gate', 'mix', 'storage', 'library', 'revive', 'guide', 'board'].includes(nearbyPromptId)) {
       openFacilityModal(nearbyPromptId);
     }
   } else if (nearbyPromptId === 'returnGate') {
@@ -4594,6 +4889,13 @@ function openFacilityModal(which) {
     renderStorageModal();
     const modal = document.getElementById('storageModal');
     if (modal) modal.classList.remove('hidden');
+  } else if (which === 'revive') {
+    renderReviveModal();
+    const modal = document.getElementById('reviveModal');
+    if (modal) modal.classList.remove('hidden');
+  } else if (which === 'guide') {
+    const modal = document.getElementById('guideModal');
+    if (modal) modal.classList.remove('hidden');
   } else if (which === 'gate') {
     renderGateModal();
     const modal = document.getElementById('gateModal');
@@ -4605,7 +4907,7 @@ function closeFacilityModal() {
   if (isMixingAnim) return;
   if (activeModal) playSe('close');
   activeModal = null;
-  ['partyModal', 'mixModal', 'storageModal', 'gateModal', 'zukanModal', 'boardModal', 'dataModal'].forEach(id => {
+  ['partyModal', 'mixModal', 'storageModal', 'reviveModal', 'guideModal', 'gateModal', 'zukanModal', 'boardModal', 'dataModal'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
   });
@@ -4619,6 +4921,54 @@ function findHenchLoc(uid) {
   return null;
 }
 
+function sortMonstersList(list, sortCfg, getMonFn) {
+  const dir = sortCfg.dir === 'desc' ? -1 : 1;
+  return [...list].sort((a, b) => {
+    const ma = getMonFn(a);
+    const mb = getMonFn(b);
+    let diff = 0;
+    if (sortCfg.key === 'no') {
+      diff = MONSTER_SPECS[ma.type].no - MONSTER_SPECS[mb.type].no;
+    } else if (sortCfg.key === 'lv') {
+      diff = ma.lv - mb.lv;
+    } else {
+      diff = ma.uid - mb.uid;
+    }
+    if (diff === 0) diff = ma.uid - mb.uid;
+    return diff * dir;
+  });
+}
+
+function renderSortBar(containerId, sortCfg, onChangeFn) {
+  const bar = document.getElementById(containerId);
+  if (!bar) return;
+  bar.innerHTML = '';
+  const opts = [
+    { key: 'uid', label: '取得順' },
+    { key: 'no',  label: 'No.順' },
+    { key: 'lv',  label: 'Lv順' }
+  ];
+  opts.forEach(opt => {
+    const btn = document.createElement('button');
+    const isAct = sortCfg.key === opt.key;
+    btn.className = 'sort-btn' + (isAct ? ' active' : '');
+    const arrow = isAct ? (sortCfg.dir === 'asc' ? ' ↑' : ' ↓') : ' ↑↓';
+    btn.textContent = opt.label + arrow;
+    btn.onclick = () => {
+      if (isMixingAnim) return;
+      playSe('ui');
+      if (sortCfg.key === opt.key) {
+        sortCfg.dir = sortCfg.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortCfg.key = opt.key;
+        sortCfg.dir = opt.key === 'lv' ? 'desc' : 'asc';
+      }
+      onChangeFn();
+    };
+    bar.appendChild(btn);
+  });
+}
+
 function renderPartyModal() {
   const pGrid = document.getElementById('partyModalSlots');
   if (!pGrid) return;
@@ -4630,15 +4980,16 @@ function renderPartyModal() {
       const roleTag = getAttackRangeLabel(m.type);
       const spdText = getMonsterSpeedLabel(m.type);
       const div = document.createElement('div');
-      div.className = 'slot party-slot';
+      div.className = 'slot party-slot' + (m.isShiny ? ' shiny-slot' : '');
       if (m.dead) div.style.opacity = '0.6';
       const pCanvas = document.createElement('canvas');
       pCanvas.className = 'portrait-canvas';
-      renderPortraitCanvas(pCanvas, m.type, null, 56);
+      renderPortraitCanvas(pCanvas, m.type, 56, m.isShiny);
       div.appendChild(pCanvas);
       const info = document.createElement('div');
       const expStr = m.lv >= MONSTER_MAX_LV ? 'MAX' : `${m.exp}/${m.nextExp}`;
-      info.innerHTML = `<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div>` +
+      const shinyHtml = m.isShiny ? `<div class="shiny-tag">🌈色違い</div>` : '';
+      info.innerHTML = `${shinyHtml}<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div>` +
         `<div class="lv">Lv.${m.lv}/${MONSTER_MAX_LV} (${roleTag})</div>` +
         `<div class="meta">${m.dead ? '💀戦闘不能' : `HP:${Math.ceil(m.hp)}/${m.maxHp}`} 攻:${m.atk}</div>` +
         `<div class="meta" style="color:#0284c7;">EXP:${expStr}</div>` +
@@ -4659,10 +5010,16 @@ function renderPartyModal() {
 }
 
 function renderMixModal() {
+  const mixGoldEl = document.getElementById('mixGoldText');
+  if (mixGoldEl) mixGoldEl.textContent = `${gold.toLocaleString()} G`;
+
+  renderSortBar('mixSortBar', mixSort, renderMixModal);
+
   const grid = document.getElementById('mixMonsterGrid');
   if (!grid) return;
   grid.innerHTML = '';
-  const all = [...party.map(m => ({ m, p: true })), ...box.map(m => ({ m, p: false }))];
+  const rawAll = [...party.map(m => ({ m, p: true })), ...box.map(m => ({ m, p: false }))];
+  const all = sortMonstersList(rawAll, mixSort, item => item.m);
   const totalCount = all.length;
 
   const warnEl = document.getElementById('mixCountWarn');
@@ -4679,14 +5036,15 @@ function renderMixModal() {
     const spec = MONSTER_SPECS[m.type];
     const div = document.createElement('div');
     const isSel = mixSelectedUids.includes(m.uid);
-    div.className = 'slot' + (p ? ' party-slot' : '') + (isSel ? ' selected' : '');
+    div.className = 'slot' + (p ? ' party-slot' : '') + (m.isShiny ? ' shiny-slot' : '') + (isSel ? ' selected' : '');
     const pCanvas = document.createElement('canvas');
     pCanvas.className = 'portrait-canvas';
-    renderPortraitCanvas(pCanvas, m.type, null, 56);
+    renderPortraitCanvas(pCanvas, m.type, 56, m.isShiny);
     div.appendChild(pCanvas);
     const info = document.createElement('div');
     const tag = p ? '[連]' : '[箱]';
-    info.innerHTML = `<div class="name">${tag}No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div><div class="meta">HP:${m.maxHp} 攻:${m.atk}</div>`;
+    const shinyHtml = m.isShiny ? `<div class="shiny-tag">🌈色違い</div>` : '';
+    info.innerHTML = `${shinyHtml}<div class="name">${tag}No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div><div class="meta">${m.dead ? '💀' : `HP:${m.maxHp}`} 攻:${m.atk}</div>`;
     div.appendChild(info);
     div.onclick = () => {
       if (isMixingAnim) return;
@@ -4719,19 +5077,28 @@ function renderMixModal() {
       const resType = getMixResult(a.mon.type, b.mon.type);
       const resSpec = MONSTER_SPECS[resType];
       const rate = getMixSuccessRate(resType);
+      const mixCost = getMixCost(resType);
+      const canAfford = gold >= mixCost;
       const resLv = Math.min(MONSTER_MAX_LV, Math.floor((a.mon.lv + b.mon.lv) * 0.65) + 1);
       const known = discovered.includes(resType);
       const rateColor = rate >= 70 ? '#16a34a' : (rate >= 40 ? '#d97706' : '#dc2626');
       if (preview) {
         preview.innerHTML = `🧬 <b>No.${MONSTER_SPECS[a.mon.type].no} ${MONSTER_SPECS[a.mon.type].name}</b> × <b>No.${MONSTER_SPECS[b.mon.type].no} ${MONSTER_SPECS[b.mon.type].name}</b><br>` +
           `➡️ 誕生予測：<b style="color:#d97706;">No.${resSpec.no} ${known ? resSpec.name : '？？？'} (Lv.${resLv})</b><br>` +
-          `✨ 配合成功率：<b style="color:${rateColor}; font-size:13px;">${rate}%</b>`;
+          `✨ 成功率：<b style="color:${rateColor}; font-size:12.5px;">${rate}%</b> ／ 🪙 費用：<b style="color:${canAfford ? '#b45309' : '#dc2626'}; font-size:12.5px;">${mixCost.toLocaleString()} G</b>` +
+          (canAfford ? '' : '<br><span style="color:#dc2626;">※所持ゴールドが不足しています！</span>');
       }
-      if (execBtn) execBtn.disabled = isMixingAnim;
+      if (execBtn) {
+        execBtn.disabled = isMixingAnim || !canAfford || totalCount < 3;
+        execBtn.textContent = canAfford ? `✨ ${mixCost.toLocaleString()} G で配合を実行する！` : `🪙 ゴールド不足（必要：${mixCost.toLocaleString()} G）`;
+      }
     }
   } else {
-    if (preview) preview.innerHTML = '配合したいモンスターを2体選んでください。<br><b>No.が高いほど配合成功率が下がります！</b>';
-    if (execBtn) execBtn.disabled = true;
+    if (preview) preview.innerHTML = '配合したいモンスターを2体選んでください。<br><b>No.が高いほど配合費用が上がり、成功率が下がります！</b>';
+    if (execBtn) {
+      execBtn.disabled = true;
+      execBtn.textContent = '✨ 配合を実行する！';
+    }
   }
 }
 
@@ -4751,6 +5118,18 @@ function executeMixInModal() {
   const a = findHenchLoc(mixSelectedUids[0]);
   const b = findHenchLoc(mixSelectedUids[1]);
   if (!a || !b) return;
+
+  const resType = getMixResult(a.mon.type, b.mon.type);
+  const mixCost = getMixCost(resType);
+  if (gold < mixCost) {
+    playSe('mixFail');
+    showOverlayToast(`🪙 ゴールドが足りません！（必要: ${mixCost.toLocaleString()} G）`);
+    return;
+  }
+
+  gold -= mixCost;
+  saveGame();
+  renderAllUI();
 
   isMixingAnim = true;
   audioState.bgmDucked = true;
@@ -4783,8 +5162,8 @@ function executeMixInModal() {
     coreEl.classList.add('heartbeat');
     coreEl.textContent = '✨';
     resCv.classList.add('hidden');
-    renderPortraitCanvas(monACv, a.mon.type, null, 56);
-    renderPortraitCanvas(monBCv, b.mon.type, null, 56);
+    renderPortraitCanvas(monACv, a.mon.type, 56, a.mon.isShiny);
+    renderPortraitCanvas(monBCv, b.mon.type, 56, b.mon.isShiny);
     barFill.style.width = '12%';
     stageMsg.textContent = '⚗️ 2体の魔力を練り上げています…';
     stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -4808,7 +5187,6 @@ function executeMixInModal() {
   }, 1350);
 
   setTimeout(() => {
-    const resType = getMixResult(a.mon.type, b.mon.type);
     const resSpec = MONSTER_SPECS[resType];
     const rate = getMixSuccessRate(resType);
     const newLv = Math.min(MONSTER_MAX_LV, Math.floor((a.mon.lv + b.mon.lv) * 0.65) + 1);
@@ -4826,27 +5204,33 @@ function executeMixInModal() {
 
     if (isSuccess) {
       playSe('mixSuccess');
-      const newMon = createHench(resType, newLv, true);
+      const isShinyBirth = Math.random() < SHINY_RATE;
+      const newMon = createHench(resType, newLv, true, isShinyBirth);
       if (party.length < 3) party.push(newMon);
       else box.push(newMon);
-      registerDiscovered(resType);
+      registerDiscovered(resType, isShinyBirth);
       mixSelectedUids = [];
 
       if (coreEl) coreEl.classList.add('hidden');
       if (resCv) {
         resCv.classList.remove('hidden');
-        renderPortraitCanvas(resCv, resType, null, 68);
+        renderPortraitCanvas(resCv, resType, 68, isShinyBirth);
       }
-      if (stageMsg) stageMsg.textContent = `🎉 配合大成功！！ No.${resSpec.no} ${resSpec.name} 誕生！`;
+      if (stageMsg) {
+        stageMsg.textContent = isShinyBirth
+          ? `🌈✨ 奇跡！！色違い No.${resSpec.no} ${resSpec.name} 誕生！！`
+          : `🎉 配合大成功！！ No.${resSpec.no} ${resSpec.name} 誕生！`;
+      }
 
       if (banner) {
         banner.className = 'mix-preview mix-success-shimmer';
         banner.classList.remove('hidden');
-        banner.innerHTML = `🎉 配合大成功！！<br><b style="font-size:13px;">No.${resSpec.no} ${resSpec.name} (Lv.${newLv})</b> が誕生しました！`;
+        banner.innerHTML = (isShinyBirth ? '🌈✨ <b>超奇跡！色違い誕生！！</b><br>' : '🎉 配合大成功！！<br>') +
+          `<b style="font-size:13px;">No.${resSpec.no} ${resSpec.name} (Lv.${newLv})</b> が誕生しました！`;
       }
-      effects.push({ x: player.x, y: player.y, text: `✨配合成功！No.${resSpec.no} ${resSpec.name}`, color: '#fde047', life: 60 });
-      showOverlayToast(`✨ 配合大成功！No.${resSpec.no} ${resSpec.name} Lv.${newLv}`);
-      setLog(`🧪 ミックス研究所で No.${resSpec.no}『${resSpec.name} (Lv.${newLv})』の配合に成功した！`);
+      effects.push({ x: player.x, y: player.y, text: isShinyBirth ? `🌈色違い配合！${resSpec.name}` : `✨配合成功！No.${resSpec.no} ${resSpec.name}`, color: '#fde047', life: 60 });
+      showOverlayToast(isShinyBirth ? `🌈✨ 奇跡の色違い誕生！${resSpec.name}` : `✨ 配合大成功！No.${resSpec.no} ${resSpec.name} Lv.${newLv}`);
+      setLog(`🧪 ミックス研究所で ${isShinyBirth ? '🌈色違いの' : ''}No.${resSpec.no}『${resSpec.name} (Lv.${newLv})』の配合に成功した！`);
     } else {
       playSe('mixFail');
       if (party.length === 0 && box.length > 0) {
@@ -4866,7 +5250,7 @@ function executeMixInModal() {
       if (banner) {
         banner.className = 'mix-preview mix-fail-banner';
         banner.classList.remove('hidden');
-        banner.innerHTML = `💥 配合失敗…！材料の2体は消滅しました。`;
+        banner.innerHTML = `💥 配合失敗…！材料の2体と費用（${mixCost.toLocaleString()} G）は失われました。`;
       }
       effects.push({ x: player.x, y: player.y, text: `💥 配合失敗…`, color: '#ef4444', life: 55 });
       showOverlayToast(`💥 配合失敗… 材料は消滅しました`);
@@ -4883,9 +5267,8 @@ function executeMixInModal() {
     renderMixModal();
     renderAllUI();
   }, 2250);
-}
-
-function renderStorageModal() {
+ }
+ function renderStorageModal() {
   const pGrid = document.getElementById('modalPartyGrid');
   const bGrid = document.getElementById('modalBoxGrid');
   if (!pGrid || !bGrid) return;
@@ -4894,18 +5277,22 @@ function renderStorageModal() {
   document.getElementById('modalPartyCount').textContent = `${party.length} / 3`;
   document.getElementById('modalBoxCount').textContent = `${box.length} / 36`;
 
+  renderSortBar('storageSortBar', storageSort, renderStorageModal);
+
   for (let i = 0; i < 3; i++) {
     const m = party[i];
     if (m) {
       const spec = MONSTER_SPECS[m.type];
       const div = document.createElement('div');
-      div.className = 'slot party-slot';
+      div.className = 'slot party-slot' + (m.isShiny ? ' shiny-slot' : '');
+      if (m.dead) div.style.opacity = '0.68';
       const pCanvas = document.createElement('canvas');
       pCanvas.className = 'portrait-canvas';
-      renderPortraitCanvas(pCanvas, m.type, null, 56);
+      renderPortraitCanvas(pCanvas, m.type, 56, m.isShiny);
       div.appendChild(pCanvas);
       const info = document.createElement('div');
-      info.innerHTML = `<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div>`;
+      const shinyHtml = m.isShiny ? `<div class="shiny-tag">🌈色違い</div>` : '';
+      info.innerHTML = `${shinyHtml}<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}${m.dead ? ' 💀' : ''}</div>`;
       div.appendChild(info);
       const btn = document.createElement('button');
       btn.className = 'btn btn-swap';
@@ -4933,16 +5320,19 @@ function renderStorageModal() {
   if (box.length === 0) {
     bGrid.innerHTML = `<div style="grid-column:span 3; text-align:center; padding:18px; font-size:11px; color:#64748b; font-weight:700;">預かりボックスは空です</div>`;
   } else {
-    box.forEach((m, idx) => {
+    const sortedBox = sortMonstersList(box, storageSort, m => m);
+    sortedBox.forEach(m => {
       const spec = MONSTER_SPECS[m.type];
       const div = document.createElement('div');
-      div.className = 'slot';
+      div.className = 'slot' + (m.isShiny ? ' shiny-slot' : '');
+      if (m.dead) div.style.opacity = '0.68';
       const pCanvas = document.createElement('canvas');
       pCanvas.className = 'portrait-canvas';
-      renderPortraitCanvas(pCanvas, m.type, null, 56);
+      renderPortraitCanvas(pCanvas, m.type, 56, m.isShiny);
       div.appendChild(pCanvas);
       const info = document.createElement('div');
-      info.innerHTML = `<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div>`;
+      const shinyHtml = m.isShiny ? `<div class="shiny-tag">🌈色違い</div>` : '';
+      info.innerHTML = `${shinyHtml}<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}${m.dead ? ' 💀' : ''}</div>`;
       div.appendChild(info);
 
       const row = document.createElement('div');
@@ -4954,13 +5344,13 @@ function renderStorageModal() {
       b1.disabled = (party.length >= 3);
       b1.onclick = () => {
         if (party.length >= 3) return;
+        const realIdx = box.indexOf(m);
+        if (realIdx === -1) return;
         playSe('ui');
-        box.splice(idx, 1);
+        box.splice(realIdx, 1);
         m.wx = player.x;
         m.wy = player.y;
         m.lungeTimer = 0;
-        m.dead = false;
-        m.hp = m.maxHp;
         party.push(m);
         setLog(`⚔️ No.${spec.no} ${spec.name} を連れ歩きに加えました！`);
         saveGame(); renderStorageModal(); renderAllUI();
@@ -4972,8 +5362,10 @@ function renderStorageModal() {
       b2.disabled = (party.length + box.length <= 1);
       b2.onclick = () => {
         if (party.length + box.length <= 1) return;
+        const realIdx = box.indexOf(m);
+        if (realIdx === -1) return;
         playSe('close');
-        box.splice(idx, 1);
+        box.splice(realIdx, 1);
         setLog(`🍃 No.${spec.no} ${spec.name} を野生に逃がしました。`);
         saveGame(); renderStorageModal(); renderAllUI();
       };
@@ -4982,6 +5374,122 @@ function renderStorageModal() {
       bGrid.appendChild(div);
     });
   }
+}
+
+function renderReviveModal() {
+  const goldEl = document.getElementById('reviveGoldText');
+  if (goldEl) goldEl.textContent = `${gold.toLocaleString()} G`;
+  const listEl = document.getElementById('reviveList');
+  const allBtn = document.getElementById('reviveAllBtn');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+
+  const deadList = [
+    ...party.filter(m => m.dead || m.hp <= 0).map(m => ({ m, place: '連' })),
+    ...box.filter(m => m.dead || m.hp <= 0).map(m => ({ m, place: '箱' }))
+  ];
+
+  if (deadList.length === 0) {
+    listEl.innerHTML = `<div style="text-align:center; padding:18px 8px; background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; color:#166534; font-size:11.5px; font-weight:800;">✨ 戦闘不能のモンスターはいません！みんな元気です。</div>`;
+    if (allBtn) {
+      allBtn.disabled = true;
+      allBtn.textContent = '✨ 復活が必要な仲間はいません';
+    }
+    return;
+  }
+
+  let totalCost = 0;
+  deadList.forEach(({ m, place }) => {
+    const spec = MONSTER_SPECS[m.type];
+    const cost = getReviveCost(m);
+    totalCost += cost;
+    const canAfford = gold >= cost;
+
+    const card = document.createElement('div');
+    card.className = 'revive-card';
+
+    const left = document.createElement('div');
+    left.style.cssText = 'display:flex; align-items:center; gap:8px; min-width:0;';
+    const pCv = document.createElement('canvas');
+    pCv.className = 'portrait-canvas';
+    pCv.style.cssText = 'width:46px; height:46px; margin:0; flex-shrink:0;';
+    renderPortraitCanvas(pCv, m.type, 46, m.isShiny);
+    left.appendChild(pCv);
+
+    const txt = document.createElement('div');
+    txt.innerHTML = `<div style="font-size:11px; font-weight:900; color:#1e293b;">[${place}] ${m.isShiny ? '🌈' : ''}No.${spec.no} ${spec.name}</div>` +
+      `<div style="font-size:10px; color:#0284c7; font-weight:800;">Lv.${m.lv} ／ 最大HP:${m.maxHp}</div>` +
+      `<div style="font-size:10px; color:${canAfford ? '#b45309' : '#dc2626'}; font-weight:900;">🪙 復活費用：${cost.toLocaleString()} G</div>`;
+    left.appendChild(txt);
+    card.appendChild(left);
+
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-heal';
+    btn.style.cssText = 'padding:8px 10px; font-size:11px; flex-shrink:0;';
+    btn.disabled = !canAfford;
+    btn.textContent = canAfford ? '✨ 復活' : 'G不足';
+    btn.onclick = () => reviveOneMonster(m.uid);
+    card.appendChild(btn);
+
+    listEl.appendChild(card);
+  });
+
+  if (allBtn) {
+    allBtn.disabled = gold < totalCost;
+    allBtn.textContent = gold >= totalCost
+      ? `✨ 全員（${deadList.length}体）を ${totalCost.toLocaleString()} G で復活させる`
+      : `🪙 一括復活には ${totalCost.toLocaleString()} G 必要`;
+  }
+}
+
+function reviveOneMonster(uid) {
+  const loc = findHenchLoc(uid);
+  if (!loc) return;
+  const m = loc.mon;
+  if (!m.dead && m.hp > 0) return;
+  const cost = getReviveCost(m);
+  if (gold < cost) {
+    playSe('mixFail');
+    showOverlayToast(`🪙 ゴールドが足りません！（必要: ${cost.toLocaleString()} G）`);
+    return;
+  }
+  gold -= cost;
+  m.dead = false;
+  m.hp = m.maxHp;
+  playSe('revive');
+  const spec = MONSTER_SPECS[m.type];
+  effects.push({ x: player.x, y: player.y, text: `✨復活！${spec.name}`, color: '#7dd3fc', life: 50 });
+  showOverlayToast(`⛪ ${spec.name} が完全復活した！`);
+  setLog(`⛪ 魂の神殿で ${cost.toLocaleString()} G を捧げ、No.${spec.no} ${spec.name} が復活した！`);
+  saveGame();
+  renderReviveModal();
+  renderAllUI();
+}
+
+function reviveAllMonsters() {
+  const deadList = [
+    ...party.filter(m => m.dead || m.hp <= 0),
+    ...box.filter(m => m.dead || m.hp <= 0)
+  ];
+  if (deadList.length === 0) return;
+  const totalCost = deadList.reduce((sum, m) => sum + getReviveCost(m), 0);
+  if (gold < totalCost) {
+    playSe('mixFail');
+    showOverlayToast(`🪙 全員復活には ${totalCost.toLocaleString()} G 必要です！`);
+    return;
+  }
+  gold -= totalCost;
+  deadList.forEach(m => {
+    m.dead = false;
+    m.hp = m.maxHp;
+  });
+  playSe('revive');
+  effects.push({ x: player.x, y: player.y, text: `✨${deadList.length}体 全員復活！`, color: '#fde047', life: 55 });
+  showOverlayToast(`⛪ ${deadList.length}体の仲間がすべて復活した！`);
+  setLog(`⛪ 魂の神殿で ${totalCost.toLocaleString()} G を捧げ、${deadList.length}体の仲間が復活した！`);
+  saveGame();
+  renderReviveModal();
+  renderAllUI();
 }
 
 function renderGateModal() {
@@ -5014,27 +5522,30 @@ function renderZukanModal() {
   zGrid.innerHTML = '';
   const allKeys = Object.keys(MONSTER_SPECS).sort((a, b) => MONSTER_SPECS[a].no - MONSTER_SPECS[b].no);
   const hCount = document.getElementById('zukanHeaderCount');
-  if (hCount) hCount.textContent = `${discovered.length} / ${allKeys.length}種`;
+  if (hCount) hCount.textContent = `${discovered.length} / ${allKeys.length}種 (🌈${shinyDiscovered.length})`;
 
   allKeys.forEach(key => {
     const spec = MONSTER_SPECS[key];
     const found = discovered.includes(key);
+    const hasShiny = shinyDiscovered.includes(key);
     const card = document.createElement('div');
-    card.className = 'zukan-card ' + (found ? 'found' : 'unknown');
+    card.className = 'zukan-card ' + (found ? 'found' : 'unknown') + (hasShiny ? ' shiny-slot' : '');
     if (found) {
       const pCanvas = document.createElement('canvas');
       pCanvas.className = 'portrait-canvas';
-      renderPortraitCanvas(pCanvas, key, null, 56);
+      renderPortraitCanvas(pCanvas, key, 56, hasShiny);
       card.appendChild(pCanvas);
       const dropRateStr = (getMonsterDropRate(key) * 100).toFixed(1).replace(/\.0$/, '') + '%';
       const mixRatePct = getMixSuccessRate(key);
+      const mixCostStr = getMixCost(key).toLocaleString() + 'G';
       const roleStr = getAttackRangeLabel(key);
       const spdStr = getMonsterSpeedLabel(key);
+      const shinyBadge = hasShiny ? `<div class="shiny-tag">🌈色違い発見済</div>` : '';
       const txt = document.createElement('div');
-      txt.innerHTML = `<div style="font-size:11px; font-weight:900; color:#1e293b;">No.${spec.no} ${spec.name}</div>` +
+      txt.innerHTML = `${shinyBadge}<div style="font-size:11px; font-weight:900; color:#1e293b;">No.${spec.no} ${spec.name}</div>` +
         `<div style="font-size:9.5px; color:#0284c7; font-weight:800;">[${spec.race}・${roleStr}] 基本Lv.${spec.baseLv}</div>` +
-        `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡攻撃速度:${spdStr}</div>` +
-        `<div style="font-size:9px; color:#059669; font-weight:800;">ドロップ率:${dropRateStr} / 配合率:${mixRatePct}%</div>` +
+        `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr} ／ 🪙配合:${mixCostStr}</div>` +
+        `<div style="font-size:9px; color:#059669; font-weight:800;">ドロップ:${dropRateStr} / 成功率:${mixRatePct}%</div>` +
         `<div style="font-size:8.5px; color:#475569; margin-top:3px; line-height:1.35;">📖 ${spec.recipe}</div>`;
       card.appendChild(txt);
     } else {
@@ -5048,7 +5559,7 @@ function renderZukanModal() {
 
 function getAdventureScore() {
   const partyPower = party.reduce((sum, m) => sum + m.lv * 15 + m.atk * 2, 0);
-  return player.lv * 100 + killCount * 15 + discovered.length * 180 + mixCount * 60 + partyPower;
+  return player.lv * 100 + killCount * 15 + discovered.length * 180 + shinyDiscovered.length * 500 + mixCount * 60 + partyPower;
 }
 
 function renderBoardModal() {
@@ -5061,7 +5572,7 @@ function renderBoardModal() {
   myCard.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center;">` +
     `<div><div style="font-size:10px; color:#fde047; font-weight:900;">⚔️ あなたの現在の総合戦績</div>` +
     `<div style="font-size:18px; font-weight:900; color:#ffffff; margin-top:2px;">${myScore.toLocaleString()} <span style="font-size:11px; color:#bae6fd;">pt</span></div></div>` +
-    `<div style="text-align:right; font-size:10px; color:#cbd5e1; line-height:1.45;">主人公Lv.${player.lv}/${PLAYER_MAX_LV} / 討伐${killCount}体<br>図鑑 ${discovered.length}/${totalSpecies}種 / 配合${mixCount}回</div></div>`;
+    `<div style="text-align:right; font-size:10px; color:#cbd5e1; line-height:1.45;">主人公Lv.${player.lv}/${PLAYER_MAX_LV} / 討伐${killCount}体<br>図鑑 ${discovered.length}/${totalSpecies}種 (🌈${shinyDiscovered.length})</div></div>`;
 
   const previewRows = [
     { rank: 1, name: '（アプデ解放枠）エルディアの覇者', meta: 'オンラインランキング集計予定', score: '--- pt', top: true },
@@ -5079,17 +5590,20 @@ function renderBoardModal() {
 
 function renderDataModal() {
   const lvVal = document.getElementById('statLvVal');
+  const gVal = document.getElementById('statGoldVal');
   const kVal = document.getElementById('statKillVal');
   const mVal = document.getElementById('statMixVal');
   const boxVal = document.getElementById('statBoxVal');
   const zVal = document.getElementById('statZukanVal');
+  const shVal = document.getElementById('statShinyVal');
   if (lvVal) lvVal.textContent = player.lv;
+  if (gVal) gVal.textContent = `${gold.toLocaleString()} G`;
   if (kVal) kVal.textContent = killCount;
   if (mVal) mVal.textContent = mixCount;
   if (boxVal) boxVal.textContent = `${box.length}/36`;
   if (zVal) zVal.textContent = `${discovered.length}/${Object.keys(MONSTER_SPECS).length}`;
+  if (shVal) shVal.textContent = `${shinyDiscovered.length}/${Object.keys(MONSTER_SPECS).length}`;
   syncAudioUI();
-  renderGeneratorPreview();
 }
 
 function renderMateHudStrip() {
@@ -5119,7 +5633,7 @@ function renderMateHudStrip() {
     const spec = MONSTER_SPECS[m.type];
     const hpPct = m.dead ? 0 : Math.max(0, Math.min(100, (m.hp / m.maxHp) * 100));
     const expPct = m.lv >= MONSTER_MAX_LV ? 100 : Math.max(0, Math.min(100, (m.exp / Math.max(1, m.nextExp)) * 100));
-    card.className = 'mate-hud-card' + (m.dead ? ' dead' : '');
+    card.className = 'mate-hud-card' + (m.isShiny ? ' shiny-card' : '') + (m.dead ? ' dead' : '');
 
     let miniCv = card.querySelector('canvas.mate-mini-canvas');
     if (!miniCv) {
@@ -5134,14 +5648,20 @@ function renderMateHudStrip() {
       card.appendChild(miniCv);
       card.appendChild(infoDiv);
     }
-    if (miniCv.dataset.type !== m.type) {
+    const shinyKey = String(Boolean(m.isShiny));
+    if (miniCv.dataset.type !== m.type || miniCv.dataset.shiny !== shinyKey) {
       miniCv.dataset.type = m.type;
-      renderPortraitCanvas(miniCv, m.type, null, 26);
+      miniCv.dataset.shiny = shinyKey;
+      renderPortraitCanvas(miniCv, m.type, 26, m.isShiny);
     }
     const nameEl = card.querySelector('.mate-hud-name');
     const hpFill = card.querySelector('.mate-hp-fill');
     const expFill = card.querySelector('.mate-exp-fill');
-    if (nameEl) nameEl.textContent = `${m.dead ? '💀' : ''}Lv${m.lv} ${spec.name}`;
+    const labelTxt = `${m.dead ? '💀' : (m.isShiny ? '🌈' : '')}Lv${m.lv} ${spec.name}`;
+    if (nameEl && nameEl.dataset.raw !== labelTxt) {
+      nameEl.dataset.raw = labelTxt;
+      nameEl.textContent = labelTxt;
+    }
     if (hpFill) hpFill.style.width = `${hpPct}%`;
     if (expFill) expFill.style.width = `${expPct}%`;
   }
@@ -5153,11 +5673,13 @@ function renderAllUI() {
   const pHpB = document.getElementById('pHpBar');
   const pExp = document.getElementById('pExpText');
   const pExpB = document.getElementById('pExpBar');
+  const pGold = document.getElementById('pGoldText');
   if (pLv) pLv.textContent = player.lv;
   if (pHp) pHp.textContent = `${Math.ceil(player.hp)}/${player.maxHp}`;
   if (pHpB) pHpB.style.width = `${Math.max(0, Math.min(100, (player.hp / player.maxHp) * 100))}%`;
   if (pExp) pExp.textContent = player.lv >= PLAYER_MAX_LV ? 'MAX' : `${player.exp}/${player.nextExp}`;
   if (pExpB) pExpB.style.width = player.lv >= PLAYER_MAX_LV ? '100%' : `${Math.max(0, Math.min(100, (player.exp / Math.max(1, player.nextExp)) * 100))}%`;
+  if (pGold) pGold.textContent = gold.toLocaleString();
 
   const pCount = document.getElementById('partyCountText');
   const zCount = document.getElementById('zukanCountText');
@@ -5169,6 +5691,7 @@ function renderAllUI() {
   if (activeModal === 'party') renderPartyModal();
   if (activeModal === 'mix') renderMixModal();
   if (activeModal === 'storage') renderStorageModal();
+  if (activeModal === 'revive') renderReviveModal();
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
@@ -5241,6 +5764,8 @@ function handlePointer(clientX, clientY) {
       { id: 'mix',     obj: townMixLab,  r: 48 },
       { id: 'storage', obj: townStorage, r: 48 },
       { id: 'library', obj: townLibrary, r: 48 },
+      { id: 'revive',  obj: townRevive,  r: 48 },
+      { id: 'guide',   obj: townGuide,   r: 44 },
       { id: 'board',   obj: townBoard,   r: 42 }
     ];
     for (let f of facs) {
@@ -5277,7 +5802,7 @@ function handlePointer(clientX, clientY) {
       targetMonster = clickedMon;
       clickMarker = null;
       pendingFacility = null;
-      setLog(`⚔️ No.${MONSTER_SPECS[clickedMon.type].no} ${MONSTER_SPECS[clickedMon.type].name} を攻撃ターゲット！`);
+      setLog(`⚔️ ${clickedMon.isShiny ? '🌈色違い ' : ''}No.${MONSTER_SPECS[clickedMon.type].no} ${MONSTER_SPECS[clickedMon.type].name} を攻撃ターゲット！`);
       return;
     }
   }
@@ -5354,7 +5879,7 @@ function killPartyMate(mate) {
   playSe('hurt');
   effects.push({ x: mate.wx, y: mate.wy, text: `💀 倒れた！EXP半減`, color: '#ef4444', life: 50 });
   showOverlayToast(`💀 ${spec.name}が倒れた… 経験値が半分に！`);
-  setLog(`💀 ${spec.name} が倒れた！経験値が半分になった…（水都で復活）`);
+  setLog(`💀 ${spec.name} が倒れた！復活には都市の「⛪ 魂の神殿」でお金が必要です！`);
   saveGame();
   renderAllUI();
 }
@@ -5375,18 +5900,29 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
     killCount++;
     awardExp(mon.exp);
 
+    const coinAmt = getMonsterGoldDrop(mon.type);
+    droppedCoins.push({
+      amount: coinAmt,
+      x: mon.x + (Math.random() - 0.5) * 0.45,
+      y: mon.y + (Math.random() - 0.5) * 0.45,
+      phase: Math.random() * 6
+    });
+
     const dropChance = getMonsterDropRate(mon.type);
     if (Math.random() < dropChance) {
       playSe('drop');
-      droppedItems.push({ type: mon.type, x: mon.x, y: mon.y, phase: 0 });
-      setLog(`✨ No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} がドロップ出現！(+${mon.exp}EXP)`);
+      droppedItems.push({ type: mon.type, isShiny: Boolean(mon.isShiny), x: mon.x, y: mon.y, phase: 0 });
+      setLog(`✨ ${mon.isShiny ? '🌈色違い ' : ''}No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} と 🪙${coinAmt}G がドロップ！`);
     } else {
       playSe('kill');
-      setLog(`💥 No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} を討伐！(+${mon.exp}EXP)`);
+      setLog(`💥 No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} を討伐！(+${mon.exp}EXP / 🪙${coinAmt}Gドロップ)`);
     }
     saveGame();
     renderAllUI();
-    setTimeout(() => { if (currentZone === 'field') spawnMonster(); }, 2000);
+    const sess = fieldSessionId;
+    setTimeout(() => {
+      if (currentZone === 'field' && fieldSessionId === sess) spawnMonster();
+    }, 2000);
   } else {
     playSe('hit');
   }
@@ -5428,6 +5964,10 @@ function updateInteractPrompt() {
       nextId = 'storage'; label = '📦 預かり所を開く'; cls = 'storage';
     } else if (Math.hypot(player.x - townLibrary.tx, player.y - townLibrary.ty) <= 1.8) {
       nextId = 'library'; label = '📚 王立図書館で図鑑を見る'; cls = 'library';
+    } else if (Math.hypot(player.x - townRevive.tx, player.y - townRevive.ty) <= 1.8) {
+      nextId = 'revive'; label = '⛪ 魂の神殿（復活所）に入る'; cls = 'revive';
+    } else if (Math.hypot(player.x - townGuide.tx, player.y - townGuide.ty) <= 1.7) {
+      nextId = 'guide'; label = '🪧 初心者案内所を見る'; cls = 'guide';
     } else if (Math.hypot(player.x - townBoard.tx, player.y - townBoard.ty) <= 1.7) {
       nextId = 'board'; label = '🏆 ランキング掲示板を見る'; cls = 'board';
     }
@@ -5447,7 +5987,7 @@ function updateInteractPrompt() {
     btn.className = 'interact-prompt hidden';
     btn.dataset.label = '';
   }
-   }
+ }
  function update() {
   if (activeModal) return;
 
@@ -5466,7 +6006,16 @@ function updateInteractPrompt() {
     player.targetY = Math.max(0.4, Math.min(ms.h - 0.4, player.y + (ky / len) * 0.6));
     clickMarker = null;
   } else if (currentZone === 'field' && autoHunt && !targetMonster && !pendingFacility) {
-    if (droppedItems.length > 0 && (party.length < 3 || box.length < 36)) {
+    if (droppedCoins.length > 0) {
+      let nearCoin = droppedCoins[0];
+      let minD = Math.hypot(nearCoin.x - player.x, nearCoin.y - player.y);
+      droppedCoins.forEach(c => {
+        const d = Math.hypot(c.x - player.x, c.y - player.y);
+        if (d < minD) { minD = d; nearCoin = c; }
+      });
+      player.targetX = nearCoin.x;
+      player.targetY = nearCoin.y;
+    } else if (droppedItems.length > 0 && (party.length < 3 || box.length < 36)) {
       let nearDrop = droppedItems[0];
       let minD = Math.hypot(nearDrop.x - player.x, nearDrop.y - player.y);
       droppedItems.forEach(c => {
@@ -5653,12 +6202,15 @@ function updateInteractPrompt() {
       npc.y = npc.sy + Math.sin(npc.t * 0.8) * 1.1;
     });
 
+    // 回復の泉ではHP回復のみ行い、戦闘不能のモンスターは復活しない
     if (Math.hypot(player.x - townFountain.x, player.y - townFountain.y) < townFountain.r + 1.0) {
       let healed = false;
       if (player.hp < player.maxHp) { player.hp = Math.min(player.maxHp, player.hp + 1.2); healed = true; }
       party.forEach(m => {
-        if (m.dead) { m.dead = false; m.hp = Math.max(1, Math.floor(m.maxHp * 0.25)); healed = true; }
-        if (m.hp < m.maxHp) { m.hp = Math.min(m.maxHp, m.hp + Math.max(1.2, m.maxHp * 0.04)); healed = true; }
+        if (!m.dead && m.hp > 0 && m.hp < m.maxHp) {
+          m.hp = Math.min(m.maxHp, m.hp + Math.max(1.2, m.maxHp * 0.04));
+          healed = true;
+        }
       });
       if (healed && Math.random() < 0.08) {
         playSe('heal');
@@ -5672,6 +6224,8 @@ function updateInteractPrompt() {
       { id: 'mix',     x: townMixLab.tx,  y: townMixLab.ty,  r: 1.0 },
       { id: 'storage', x: townStorage.tx, y: townStorage.ty, r: 1.0 },
       { id: 'library', x: townLibrary.tx, y: townLibrary.ty, r: 1.0 },
+      { id: 'revive',  x: townRevive.tx,  y: townRevive.ty,  r: 1.0 },
+      { id: 'guide',   x: townGuide.tx,   y: townGuide.ty,   r: 0.95 },
       { id: 'board',   x: townBoard.tx,   y: townBoard.ty,   r: 0.9 }
     ];
     let nowInside = null;
@@ -5720,27 +6274,42 @@ function updateInteractPrompt() {
       }
     }
 
+    for (let i = droppedCoins.length - 1; i >= 0; i--) {
+      const c = droppedCoins[i];
+      c.phase += 0.14;
+      const cd = Math.hypot(player.x - c.x, player.y - c.y);
+      if (cd < 1.15) {
+        gold += c.amount;
+        playSe('coin');
+        effects.push({ x: c.x, y: c.y, text: `+${c.amount}G`, color: '#fde047', life: 34 });
+        droppedCoins.splice(i, 1);
+        saveGame();
+        renderAllUI();
+      }
+    }
+
     for (let i = droppedItems.length - 1; i >= 0; i--) {
       const c = droppedItems[i];
       c.phase += 0.1;
       if (Math.hypot(player.x - c.x, player.y - c.y) < 0.85) {
         const spec = MONSTER_SPECS[c.type];
+        const isSh = Boolean(c.isShiny);
         if (party.length < 3) {
           playSe('get');
-          party.push(createHench(c.type));
-          registerDiscovered(c.type);
-          effects.push({ x: player.x, y: player.y, text: `GET! No.${spec.no} ${spec.name}`, color: '#68d391', life: 45 });
-          showOverlayToast(`✨ 仲間に加入！No.${spec.no} ${spec.name}`);
-          setLog(`✨『No.${spec.no} ${spec.name}』を連れ歩きに加えた！`);
+          party.push(createHench(c.type, null, false, isSh));
+          registerDiscovered(c.type, isSh);
+          effects.push({ x: player.x, y: player.y, text: `GET! ${isSh ? '🌈' : ''}No.${spec.no} ${spec.name}`, color: isSh ? '#f472b6' : '#68d391', life: 45 });
+          showOverlayToast(`✨ 仲間に加入！${isSh ? '🌈色違い ' : ''}No.${spec.no} ${spec.name}`);
+          setLog(`✨『${isSh ? '🌈色違い ' : ''}No.${spec.no} ${spec.name}』を連れ歩きに加えた！`);
           droppedItems.splice(i, 1);
           saveGame(); renderAllUI();
         } else if (box.length < 36) {
           playSe('get');
-          box.push(createHench(c.type));
-          registerDiscovered(c.type);
-          effects.push({ x: player.x, y: player.y, text: `📦BOX! No.${spec.no} ${spec.name}`, color: '#38bdf8', life: 45 });
-          showOverlayToast(`📦 ボックスへ収納！No.${spec.no} ${spec.name}`);
-          setLog(`📦『No.${spec.no} ${spec.name}』を水都の預かりボックスに送った！`);
+          box.push(createHench(c.type, null, false, isSh));
+          registerDiscovered(c.type, isSh);
+          effects.push({ x: player.x, y: player.y, text: `📦BOX! ${isSh ? '🌈' : ''}No.${spec.no} ${spec.name}`, color: isSh ? '#f472b6' : '#38bdf8', life: 45 });
+          showOverlayToast(`📦 ボックスへ収納！${isSh ? '🌈色違い ' : ''}No.${spec.no} ${spec.name}`);
+          setLog(`📦『${isSh ? '🌈色違い ' : ''}No.${spec.no} ${spec.name}』を水都の預かりボックスに送った！`);
           droppedItems.splice(i, 1);
           saveGame(); renderAllUI();
         } else {
@@ -5799,8 +6368,8 @@ function updateInteractPrompt() {
         }
       } else {
         const range = spec.no >= 18 ? 1.15 : 0.75;
-        const nx = Math.max(0.8, Math.min(ms.w - 0.8, m.sx + Math.cos(m.timer) * range));
-        const ny = Math.max(0.8, Math.min(ms.h - 0.8, m.sy + Math.sin(m.timer * 1.2) * range));
+        const nx = Math.max(1.2, Math.min(ms.w - 1.2, m.sx + Math.cos(m.timer) * range));
+        const ny = Math.max(1.2, Math.min(ms.h - 1.2, m.sy + Math.sin(m.timer * 1.2) * range));
         if (!isBlocked(nx, ny)) { m.x = nx; m.y = ny; }
       }
     }
@@ -5837,7 +6406,7 @@ function updateInteractPrompt() {
 }
 
 // ==========================================
-// HD-2D ドット絵タイル・背景・崖・水路描画システム（全10ステージ対応）
+// HD-2D ドット絵タイル・背景・立体地形描画システム（全10ステージ対応）
 // ==========================================
 const PX_TILE_CACHE = new Map();
 
@@ -5859,23 +6428,23 @@ function getIsoPixelTile(kind, variant) {
     turf:   { base: '#dfcb9b', hi: '#e8d8af', shd: '#cbb380', edge: '#b89f6d', grass: '#86efac', grassD: '#22c55e' },
     bridge: { base: '#e2cd9d', hi: '#f5e4bd', shd: '#bfa472', edge: '#8c6e42' },
     canal:  { base: '#0ea5e9', hi: '#7dd3fc', shd: '#0369a1', edge: '#64748b' },
-    area0:  { base: '#4ea86d', hi: '#6ed48d', shd: '#358551', edge: '#27673d' },
-    road0:  { base: '#e2cc97', hi: '#f2e1b6', shd: '#c9af76', edge: '#ad925a' },
-    area1:  { base: '#42766f', hi: '#5b968e', shd: '#2f5852', edge: '#1e3f3b' },
+    area0:  { base: '#4ea86d', hi: '#74dc96', shd: '#358551', edge: '#27673d' },
+    road0:  { base: '#e2cc97', hi: '#f5e6bf', shd: '#c9af76', edge: '#ad925a' },
+    area1:  { base: '#42766f', hi: '#62a39b', shd: '#2f5852', edge: '#1e3f3b' },
     road1:  { base: '#94a3b8', hi: '#cbd5e1', shd: '#64748b', edge: '#475569' },
-    area2:  { base: '#6bc6f2', hi: '#bae6fd', shd: '#38bdf8', edge: '#0284c7' },
+    area2:  { base: '#6bc6f2', hi: '#ccf0fe', shd: '#38bdf8', edge: '#0284c7' },
     road2:  { base: '#e0f2fe', hi: '#ffffff', shd: '#bae6fd', edge: '#7dd3fc' },
-    area3:  { base: '#4e2d32', hi: '#6a3e44', shd: '#391f23', edge: '#291316' },
-    road3:  { base: '#8a3418', hi: '#b44a24', shd: '#64210c', edge: '#431407' },
-    area4:  { base: '#3d349e', hi: '#5448c8', shd: '#2d267c', edge: '#1e1b4b' },
+    area3:  { base: '#4e2d32', hi: '#78444b', shd: '#391f23', edge: '#291316' },
+    road3:  { base: '#8a3418', hi: '#c2542b', shd: '#64210c', edge: '#431407' },
+    area4:  { base: '#3d349e', hi: '#6054d8', shd: '#2d267c', edge: '#1e1b4b' },
     road4:  { base: '#ddd6fe', hi: '#f5f3ff', shd: '#c4b5fd', edge: '#a78bfa' },
-    area5:  { base: '#3b1c63', hi: '#582e8e', shd: '#281047', edge: '#1a0930' },
+    area5:  { base: '#3b1c63', hi: '#63359c', shd: '#281047', edge: '#1a0930' },
     road5:  { base: '#4ade80', hi: '#86efac', shd: '#22c55e', edge: '#15803d' },
-    area6:  { base: '#1d4ed8', hi: '#3b82f6', shd: '#1e3a8a', edge: '#0f172a' },
+    area6:  { base: '#1d4ed8', hi: '#60a5fa', shd: '#1e3a8a', edge: '#0f172a' },
     road6:  { base: '#fef08a', hi: '#fef9c3', shd: '#eab308', edge: '#a16207' },
     area7:  { base: '#0e7490', hi: '#22d3ee', shd: '#155e75', edge: '#083344' },
     road7:  { base: '#a5f3fc', hi: '#ecfeff', shd: '#67e8f9', edge: '#0891b2' },
-    area8:  { base: '#6b112c', hi: '#9f1239', shd: '#4c0519', edge: '#2e020d' },
+    area8:  { base: '#6b112c', hi: '#be123c', shd: '#4c0519', edge: '#2e020d' },
     road8:  { base: '#fda4af', hi: '#ffe4e6', shd: '#f43f5e', edge: '#9f1239' },
     area9:  { base: '#ca8a04', hi: '#fde047', shd: '#a16207', edge: '#713f12' },
     road9:  { base: '#fefce8', hi: '#ffffff', shd: '#fef08a', edge: '#eab308' }
@@ -5894,16 +6463,17 @@ function getIsoPixelTile(kind, variant) {
       if (kind === 'plaza') {
         if ((px === 13 || py === 7) && ((px + py) % 2 === 0)) col = pal.edge;
         if (Math.abs(px - 13) + Math.abs(py - 7) === 6) col = pal.hi;
-      } else if (kind === 'road' || kind === 'bridge' || kind === 'road1') {
+      } else if (kind === 'road' || kind === 'bridge' || kind === 'road1' || kind === 'road0') {
         if ((py % 4 === 0 && r > 0.35) || ((px + py * 2) % 7 === 0 && r > 0.45)) col = pal.edge;
       } else if (kind === 'turf') {
         if (r > 0.86) col = pal.grass;
         else if (r > 0.80 && ((px + py) & 1) === 0) col = pal.grassD;
       } else if (kind === 'area0' || kind === 'area5') {
-        if (r > 0.87 && py > 2 && py < 13) { p.dot(px, py - 1, kind === 'area5' ? '#c084fc' : pal.hi); col = pal.shd; }
+        if (r > 0.87 && py > 2 && py < 13) { p.dot(px, py - 1, kind === 'area5' ? '#e879f9' : '#bbf7d0'); col = pal.shd; }
+        if (kind === 'area0' && v === 3 && Math.abs(px - 13) === 3 && py === 7) col = '#fde047';
       } else if (kind === 'area1' || kind === 'area7') {
         if ((px + py) % 6 === 0) col = pal.edge;
-        if (v === 2 && px > 9 && px < 17 && py > 5 && py < 10 && ((px + py) % 3 === 0)) col = '#2dd4bf';
+        if (v === 2 && px > 9 && px < 17 && py > 5 && py < 10 && ((px + py) % 3 === 0)) col = kind === 'area7' ? '#67e8f9' : '#2dd4bf';
       } else if (kind === 'area2') {
         if (r > 0.85) col = '#ffffff';
         if (v === 1 && px === 13 && py >= 5 && py <= 9) col = '#ffffff';
@@ -5913,7 +6483,7 @@ function getIsoPixelTile(kind, variant) {
         }
       } else if (kind === 'area4' || kind === 'area6' || kind === 'area9') {
         if (px === 13 || py === 7) col = pal.hi;
-        if (r > 0.92) col = '#ffffff';
+        if (r > 0.91) col = '#ffffff';
       } else if (kind === 'road4' || kind === 'road6' || kind === 'road9') {
         if (px === 13 && py % 3 === 0) col = '#fde047';
       }
@@ -6003,7 +6573,8 @@ function drawFieldBackdrop() {
   const t = Date.now() * 0.001;
   ctx.save();
   if (currentAreaIdx === 4 || currentAreaIdx === 6 || currentAreaIdx === 9) {
-    for (let i = 0; i < 30; i++) {
+    // 天空・浮遊大陸・光の聖域：星々＋浮かぶ衛星岩＋光のカーテン
+    for (let i = 0; i < 36; i++) {
       const sx = Math.round(((i * 83) % viewW) / 2) * 2;
       const sy = Math.round(((i * 57) % viewH) / 2) * 2;
       const on = Math.sin(t * 2.5 + i) > 0;
@@ -6014,42 +6585,52 @@ function drawFieldBackdrop() {
         ctx.fillRect(sx, sy - 2, 2, 6);
       }
     }
-    [[0.15, 0.72], [0.85, 0.26], [0.82, 0.82]].forEach(([fx, fy], i) => {
+    [[0.14, 0.72], [0.86, 0.24], [0.82, 0.84], [0.18, 0.22]].forEach(([fx, fy], i) => {
       const x = Math.round((viewW * fx) / 2) * 2;
       const y = Math.round((viewH * fy + Math.sin(t + i) * 4) / 2) * 2;
-      ctx.fillStyle = currentAreaIdx === 9 ? '#854d0e' : '#312e81';
+      ctx.fillStyle = currentAreaIdx === 9 ? '#854d0e' : (currentAreaIdx === 6 ? '#1e3a8a' : '#312e81');
       ctx.fillRect(x - 16, y, 32, 6);
       ctx.fillRect(x - 10, y + 6, 20, 6);
       ctx.fillRect(x - 4, y + 12, 8, 4);
-      ctx.fillStyle = currentAreaIdx === 9 ? '#fef08a' : '#818cf8';
+      ctx.fillStyle = currentAreaIdx === 9 ? '#fef08a' : (currentAreaIdx === 6 ? '#38bdf8' : '#818cf8');
       ctx.fillRect(x - 18, y - 2, 36, 4);
     });
   } else if (currentAreaIdx === 2 || currentAreaIdx === 7) {
+    // 雪原・海底：オーロラ／海流光帯＋気泡・氷晶
     for (let i = 0; i < 18; i++) {
       const ax = Math.round((i * (viewW / 18)) / 2) * 2;
       const ay = Math.round((24 + Math.sin(t * 1.3 + i * 0.5) * 14) / 2) * 2;
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(110, 231, 183, 0.18)' : 'rgba(56, 189, 248, 0.18)';
-      ctx.fillRect(ax, ay, Math.ceil(viewW / 18), 36);
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(110, 231, 183, 0.20)' : 'rgba(56, 189, 248, 0.20)';
+      ctx.fillRect(ax, ay, Math.ceil(viewW / 18), 40);
+    }
+    if (currentAreaIdx === 7) {
+      for (let i = 0; i < 16; i++) {
+        const bx = Math.round(((i * 53 + Math.sin(t + i) * 8) % viewW) / 2) * 2;
+        const by = Math.round(((viewH - ((t * 24 + i * 47) % viewH))) / 2) * 2;
+        ctx.strokeStyle = 'rgba(165, 243, 252, 0.45)';
+        ctx.strokeRect(bx, by, 4, 4);
+      }
     }
   } else if (currentAreaIdx === 3 || currentAreaIdx === 8) {
+    // 火山・紅月城塞：赤い月／火の粉とマグマの照り返し
     if (currentAreaIdx === 8) {
-      // 紅月城塞：巨大な赤い月
       ctx.fillStyle = '#be123c';
       ctx.beginPath(); ctx.arc(Math.round(viewW * 0.82), 54, 24, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#fb7185';
       ctx.beginPath(); ctx.arc(Math.round(viewW * 0.82) - 4, 50, 14, 0, Math.PI * 2); ctx.fill();
     }
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 18; i++) {
       const ex = Math.round(((i * 61 + Math.sin(t + i) * 12) % viewW) / 2) * 2;
       const ey = Math.round(((viewH - ((t * 28 + i * 43) % viewH))) / 2) * 2;
       ctx.fillStyle = currentAreaIdx === 8 ? '#f43f5e' : (i % 2 === 0 ? '#fb923c' : '#fde047');
       ctx.fillRect(ex, ey, 2, 2);
     }
   } else {
-    ctx.fillStyle = currentAreaIdx === 5 ? 'rgba(192, 132, 252, 0.12)' : 'rgba(255, 255, 255, 0.08)';
-    for (let i = 0; i < 5; i++) {
+    // 草原・遺跡・樹海：遠景の雲・光る霧・森のシルエット
+    ctx.fillStyle = currentAreaIdx === 5 ? 'rgba(192, 132, 252, 0.14)' : 'rgba(255, 255, 255, 0.10)';
+    for (let i = 0; i < 6; i++) {
       const cx = Math.round((((i * 140 + t * 10) % (viewW + 120)) - 60) / 2) * 2;
-      const cy = Math.round((viewH * (0.14 + i * 0.18)) / 2) * 2;
+      const cy = Math.round((viewH * (0.12 + i * 0.16)) / 2) * 2;
       ctx.fillRect(cx - 24, cy, 48, 8);
       ctx.fillRect(cx - 16, cy - 4, 32, 4);
     }
@@ -6077,61 +6658,89 @@ function getVisibleTileBounds(ms) {
   };
 }
 
-function drawCliffEdges(ms, isTown) {
-  const start = isTown ? 4 : 0;
-  const endW = isTown ? ms.w - 4 : ms.w;
-  const endH = isTown ? ms.h - 4 : ms.h;
+function getFieldCliffPalette(areaIdx) {
+  const cliffCols = [
+    ['#365314', '#1a2e05', '#4ade80'],
+    ['#28524c', '#183834', '#2dd4bf'],
+    ['#475569', '#1e293b', '#bae6fd'],
+    ['#4c1d24', '#290d12', '#fb923c'],
+    ['#312e81', '#1e1b4b', '#c084fc'],
+    ['#3b1c63', '#220f3b', '#c084fc'],
+    ['#1e3a8a', '#0f172a', '#fde047'],
+    ['#0e7490', '#083344', '#67e8f9'],
+    ['#6b112c', '#3d0818', '#f43f5e'],
+    ['#a16207', '#713f12', '#fef08a']
+  ];
+  return cliffCols[areaIdx] || cliffCols[0];
+}
+
+function drawFieldTileCliffSide(wx, wy, side, colL, colR, accentCol, areaIdx) {
+  const p0 = worldToScreen(wx, wy);
+  const depth = 22;
+  const hx = TILE_W / 2;
+  const hy = TILE_H / 2;
+  const t = Date.now() * 0.004;
+
+  if (side === 'left') {
+    const x1 = Math.round(p0.x - hx), y1 = Math.round(p0.y + hy);
+    const x2 = Math.round(p0.x),      y2 = Math.round(p0.y + TILE_H);
+    ctx.fillStyle = colL;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+    ctx.lineTo(x2, y2 + depth); ctx.lineTo(x1, y1 + depth);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = accentCol;
+    ctx.fillRect(x1 + 4, y1 + 3, 6, 3);
+    if ((areaIdx === 3 || areaIdx === 8) && ((wx + wy) % 4 === 0)) {
+      ctx.fillStyle = areaIdx === 8 ? '#f43f5e' : '#f97316';
+      ctx.fillRect(Math.round((x1 + x2) / 2) - 2, Math.round((y1 + y2) / 2), 4, depth - 2);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(Math.round((x1 + x2) / 2) - 1, Math.round((y1 + y2) / 2) + Math.round((t * 10 + wx) % (depth - 6)), 2, 4);
+    } else if ((areaIdx === 0 || areaIdx === 7) && ((wx + wy) % 5 === 0)) {
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(Math.round((x1 + x2) / 2) - 2, Math.round((y1 + y2) / 2), 4, depth - 2);
+    }
+  } else {
+    const x1 = Math.round(p0.x),      y1 = Math.round(p0.y + TILE_H);
+    const x2 = Math.round(p0.x + hx), y2 = Math.round(p0.y + hy);
+    ctx.fillStyle = colR;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+    ctx.lineTo(x2, y2 + depth); ctx.lineTo(x1, y1 + depth);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
+    ctx.fillRect(x1 + 5, y1 + 4, 8, 2);
+  }
+}
+
+function drawTownCliffEdges(ms) {
+  const start = 4;
+  const endW = ms.w - 4;
+  const endH = ms.h - 4;
   const pL = worldToScreen(start, endH);
   const pB = worldToScreen(endW, endH);
   const pR = worldToScreen(endW, start);
-
-  const depth = isTown ? 26 : 30;
-  const cliffCols = [
-    ['#365314', '#1a2e05', '#142603'],
-    ['#28524c', '#183834', '#0e2421'],
-    ['#475569', '#1e293b', '#0f172a'],
-    ['#4c1d24', '#290d12', '#1f070a'],
-    ['#312e81', '#1e1b4b', '#17153b'],
-    ['#3b1c63', '#220f3b', '#140826'],
-    ['#1e3a8a', '#0f172a', '#020617'],
-    ['#0e7490', '#083344', '#041d29'],
-    ['#6b112c', '#3d0818', '#22030c'],
-    ['#a16207', '#713f12', '#422006']
-  ];
-  const [colL, colR, seamCol] = isTown ? ['#9c8259', '#6f5a3d', '#574329'] : (cliffCols[currentAreaIdx] || cliffCols[0]);
+  const depth = 26;
+  const t = Date.now() * 0.004;
 
   ctx.save();
-  ctx.fillStyle = colL;
+  ctx.fillStyle = '#9c8259';
   ctx.beginPath(); ctx.moveTo(pL.x, pL.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pB.x, pB.y + depth); ctx.lineTo(pL.x, pL.y + depth); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = colR;
+  ctx.fillStyle = '#6f5a3d';
   ctx.beginPath(); ctx.moveTo(pB.x, pB.y); ctx.lineTo(pR.x, pR.y); ctx.lineTo(pR.x, pR.y + depth); ctx.lineTo(pB.x, pB.y + depth); ctx.closePath(); ctx.fill();
 
-  ctx.strokeStyle = seamCol; ctx.lineWidth = 2;
+  ctx.strokeStyle = '#574329'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(pL.x, pL.y + depth * 0.45); ctx.lineTo(pB.x, pB.y + depth * 0.45); ctx.lineTo(pR.x, pR.y + depth * 0.45); ctx.stroke();
 
-  const t = Date.now() * 0.004;
   for (let k = 1; k <= 10; k++) {
     const u = k / 11;
     const vx = Math.round(pL.x + (pB.x - pL.x) * u);
     const vy = Math.round(pL.y + (pB.y - pL.y) * u);
-    if ((isTown || currentAreaIdx === 7) && k % 3 === 0) {
+    if (k % 3 === 0) {
       ctx.fillStyle = '#38bdf8';
       ctx.fillRect(vx - 3, vy + 2, 6, depth - 2);
       ctx.fillStyle = '#e0f2fe';
       ctx.fillRect(vx - 1, vy + 4 + Math.round(((t * 12 + k * 5) % (depth - 8))), 2, 4);
-    } else if (!isTown && (currentAreaIdx === 3 || currentAreaIdx === 8) && k % 3 === 0) {
-      ctx.fillStyle = currentAreaIdx === 8 ? '#e11d48' : '#f97316';
-      ctx.fillRect(vx - 4, vy, 8, depth);
-      ctx.fillStyle = '#fde047';
-      ctx.fillRect(vx - 2, vy + Math.round(((t * 10 + k * 4) % (depth - 6))), 4, 6);
-    } else if (!isTown && (currentAreaIdx === 0 || currentAreaIdx === 1 || currentAreaIdx === 5)) {
-      ctx.fillStyle = currentAreaIdx === 5 ? '#7e22ce' : '#15803d';
-      ctx.fillRect(vx - 2, vy, 4, 8 + (k % 3) * 4);
-      ctx.fillStyle = currentAreaIdx === 5 ? '#c084fc' : '#4ade80';
-      ctx.fillRect(vx - 2, vy, 2, 4);
-    } else if (!isTown && (currentAreaIdx === 4 || currentAreaIdx === 6 || currentAreaIdx === 9) && k % 2 === 0) {
-      ctx.fillStyle = 'rgba(253, 224, 71, 0.55)';
-      ctx.fillRect(vx - 2, vy + 2, 4, depth - 4);
     }
   }
   ctx.restore();
@@ -6143,9 +6752,8 @@ function drawMapBase() {
   const t = Date.now() * 0.003;
   const vb = getVisibleTileBounds(ms);
 
-  drawCliffEdges(ms, isTown);
-
   if (isTown) {
+    drawTownCliffEdges(ms);
     for (let wx = vb.x0; wx <= vb.x1; wx++) {
       for (let wy = vb.y0; wy <= vb.y1; wy++) {
         if (!isTownLandTile(wx, wy)) continue;
@@ -6208,14 +6816,41 @@ function drawMapBase() {
   } else {
     const gKind = 'area' + currentAreaIdx;
     const rKind = 'road' + currentAreaIdx;
+    const [colL, colR, accentCol] = getFieldCliffPalette(currentAreaIdx);
 
-    for (let wx = vb.x0; wx <= vb.x1; wx++) {
-      for (let wy = vb.y0; wy <= vb.y1; wy++) {
-        const curveX = 21.5 + Math.sin(wy * 0.25) * 2.2;
-        const curveY = 21.5 + Math.cos(wx * 0.22) * 2.0;
-        const onRoad = (Math.abs(wx - curveX) <= 1.25 && wy >= 4 && wy <= 41) || (Math.abs(wy - curveY) <= 1.15 && wx >= 5 && wx <= 38);
+    // 非四角形ステージを奥から手前へ描画＋陸地の縁に立体崖壁を描画
+    const minSum = vb.x0 + vb.y0;
+    const maxSum = vb.x1 + vb.y1;
+    for (let sum = minSum; sum <= maxSum; sum++) {
+      for (let wx = vb.x0; wx <= vb.x1; wx++) {
+        const wy = sum - wx;
+        if (wy < vb.y0 || wy > vb.y1) continue;
+        if (!isFieldLandTile(currentAreaIdx, wx + 0.5, wy + 0.5)) continue;
+
+        const onRoad = isFieldRoadTile(currentAreaIdx, wx + 0.5, wy + 0.5);
         drawIsoPixelTile(wx, wy, onRoad ? rKind : gKind);
+
+        if (!isFieldLandTile(currentAreaIdx, wx + 0.5, wy + 1.5)) {
+          drawFieldTileCliffSide(wx, wy, 'left', colL, colR, accentCol, currentAreaIdx);
+        }
+        if (!isFieldLandTile(currentAreaIdx, wx + 1.5, wy + 0.5)) {
+          drawFieldTileCliffSide(wx, wy, 'right', colL, colR, accentCol, currentAreaIdx);
+        }
       }
+    }
+
+    // 火山中央火口に煮えたぎるマグマを描画
+    if (currentAreaIdx === 3) {
+      const mp = worldToScreen(21.5, 19.5);
+      const cx = Math.round(mp.x), cy = Math.round(mp.y + 8);
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath(); ctx.ellipse(cx, cy, 128, 72, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath(); ctx.ellipse(cx, cy, 102, 56, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath(); ctx.ellipse(cx, cy, 72, 38, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(cx - 14 + Math.round(Math.sin(t) * 12), cy - 4, 14, 5);
     }
 
     const feat = FIELD_FEATURES[currentAreaIdx];
@@ -6290,9 +6925,9 @@ function drawCityWalls() {
     drawCityWallSegment(4, wy, 4, wy + 1);
     drawCityWallSegment(ms.w - 4, wy, ms.w - 4, wy + 1);
   }
-       }
+  }
  // ==========================================
-// HD-2D ドット絵建築物・オンライン都市NPC・自然物描画
+// HD-2D ドット絵建築物・住民・自然物・キャラクター描画
 // ==========================================
 function drawFacilityIconBadge(x, y, kind) {
   const t = Date.now() * 0.004;
@@ -6303,6 +6938,8 @@ function drawFacilityIconBadge(x, y, kind) {
     fountain: { bg: '#0ea5e9', border: '#e0f2fe', emoji: '💧' },
     gate:     { bg: '#059669', border: '#fde68a', emoji: '⛩️' },
     library:  { bg: '#4338ca', border: '#fde047', emoji: '📚' },
+    revive:   { bg: '#1d4ed8', border: '#7dd3fc', emoji: '⛪' },
+    guide:    { bg: '#15803d', border: '#fde047', emoji: '🪧' },
     board:    { bg: '#b45309', border: '#fef08a', emoji: '🏆' }
   };
   const st = styles[kind] || styles.gate;
@@ -6430,19 +7067,31 @@ function drawTownHouse(h) {
   }
 }
 
+// 🧪 ミックス研究所：紫の錬金ドーム＆巨大ガラスフラスコタワー＆魔法大釜デザイン
 function getMixLabPixelSprite() {
-  const key = 'fac_mixlab';
+  const key = 'fac_mixlab_v2';
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-  const p = new PixelCanvas(56, 56);
-  const cx = 28, by = 50;
-  pxIsoBuildingBase(p, cx, by, 19, 9, 16, 15, '#fef3c7', '#dfd0a5', '#7e22ce', '#581c87', '#c084fc', '#3b0764');
-  p.shadeRect(cx - 8, by - 12, 6, 10, '#a855f7', '#7e22ce', '#3b0764');
-  p.dot(cx - 5, by - 8, '#fde047');
-  p.rect(cx + 6, by - 15, 6, 6, '#3b0764');
-  p.rect(cx + 7, by - 14, 4, 4, '#c084fc');
-  p.dot(cx + 8, by - 13, '#ffffff');
-  p.shadeEll(cx + 15, by - 4, 4, 3, '#64748b', '#475569', '#1e293b', false);
-  p.rect(cx + 13, by - 6, 5, 2, '#a855f7');
+  const p = new PixelCanvas(60, 60);
+  const cx = 28, by = 54;
+  // 石造りの研究所本体＋ドーム屋根
+  p.shadeRect(cx - 18, by - 18, 28, 17, '#f1f5f9', '#cbd5e1', '#64748b');
+  p.shadeEll(cx - 4, by - 21, 14, 10, '#c084fc', '#7e22ce', '#4c1d95', true);
+  p.rect(cx - 5, by - 35, 3, 6, '#facc15');
+  p.dot(cx - 4, by - 36, '#fde047');
+  // アーチ型の魔導扉
+  p.shadeRect(cx - 12, by - 12, 7, 11, '#a855f7', '#581c87', '#2e1065');
+  p.dot(cx - 7, by - 7, '#fde047');
+  // 丸窓
+  p.ell(cx + 2, by - 10, 3, 3, '#c084fc');
+  p.dot(cx + 1, by - 11, '#ffffff');
+  // 右側に併設された巨大なガラスフラスコ塔（中に輝く錬金液）
+  p.shadeEll(cx + 16, by - 10, 8, 9, '#e0f2fe', '#7dd3fc', '#0284c7', true);
+  p.shadeEll(cx + 16, by - 7, 6, 5, '#e879f9', '#a855f7', '#6b21a8', false);
+  p.shadeRect(cx + 13, by - 28, 6, 11, '#e0f2fe', '#bae6fd', '#38bdf8');
+  p.rect(cx + 12, by - 30, 8, 3, '#b45309');
+  // 左手前の魔法大釜
+  p.shadeEll(cx - 19, by - 4, 5, 4, '#64748b', '#334155', '#0f172a', false);
+  p.rect(cx - 22, by - 8, 7, 2, '#c084fc');
   p.applyOutline('#2e1065');
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
@@ -6461,31 +7110,52 @@ function drawMixBuilding() {
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 14 + Math.sin(t * 2) * 2, 7.5 + Math.sin(t * 2), 0, 0, Math.PI * 2); ctx.stroke();
   ctx.restore();
 
-  ctx.fillStyle = 'rgba(46, 16, 101, 0.28)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 7), Math.round(p.y + 10), 38, 18, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(46, 16, 101, 0.28)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 42, 19, 0, 0, Math.PI * 2); ctx.fill();
   drawPixelSprite(ctx, getMixLabPixelSprite(), p.x, p.y + 12, 1.65, 0.5, 0.90);
 
-  const cryX = Math.round(p.x), cryY = Math.round(p.y - 68 + Math.sin(t) * 3);
+  // フラスコ塔＆大釜から昇るキラキラ錬金の泡
+  const cryX = Math.round(p.x - 4), cryY = Math.round(p.y - 76 + Math.sin(t) * 3);
   ctx.fillStyle = '#fde047';
   ctx.fillRect(cryX - 3, cryY - 5, 6, 10);
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(cryX - 1, cryY - 7, 2, 14);
-  ctx.fillStyle = '#fde047';
-  ctx.fillRect(Math.round(p.x + 22 + Math.sin(t * 3) * 3), Math.round(p.y - 6 - ((t * 6) % 10)), 3, 3);
+  for (let b = 0; b < 3; b++) {
+    const byOff = Math.round(((t * 14 + b * 9) % 24));
+    ctx.fillStyle = b % 2 === 0 ? '#e879f9' : '#38bdf8';
+    ctx.fillRect(Math.round(p.x + 25 + Math.sin(t * 2 + b) * 3), Math.round(p.y - 42 - byOff), 3, 3);
+  }
+  ctx.fillStyle = '#a855f7';
+  ctx.fillRect(Math.round(p.x - 32 + Math.cos(t * 2) * 2), Math.round(p.y - 12 - ((t * 8) % 12)), 4, 4);
 
-  drawFacilityIconBadge(cryX, cryY - 18, 'mix');
-  drawLabelPill(cryX, cryY - 38, '🧪 ミックス研究所', 'rgba(126, 34, 206, 0.92)');
+  drawFacilityIconBadge(p.x, p.y - 94, 'mix');
+  drawLabelPill(p.x, p.y - 114, '🧪 ミックス研究所', 'rgba(126, 34, 206, 0.92)');
 }
 
+// 📦 預かり所：木組み大倉庫＋滑車クレーン＋積み上げられた木箱と樽デザイン
 function getStoragePixelSprite() {
-  const key = 'fac_storage';
+  const key = 'fac_storage_v2';
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-  const p = new PixelCanvas(56, 56);
-  const cx = 28, by = 50;
-  pxIsoBuildingBase(p, cx, by, 19, 9, 15, 14, '#fde68a', '#dfd0a5', '#0284c7', '#0369a1', '#7dd3fc', '#0c4a6e');
-  p.shadeRect(cx - 9, by - 12, 8, 10, '#b45309', '#78350f', '#451a03');
-  p.line(cx - 5, by - 12, cx - 5, by - 2, '#451a03');
-  p.shadeRect(cx + 10, by - 8, 7, 7, '#f59e0b', '#b45309', '#78350f');
-  p.dot(cx + 13, by - 5, '#fde047');
+  const p = new PixelCanvas(60, 60);
+  const cx = 30, by = 54;
+  // 横長の木造・レンガ倉庫本体
+  p.shadeRect(cx - 20, by - 20, 38, 19, '#fde68a', '#d97706', '#78350f');
+  p.tri(cx - 22, by - 20, cx - 1, by - 34, cx + 20, by - 20, '#0284c7');
+  p.tri(cx - 18, by - 20, cx - 1, by - 31, cx + 16, by - 20, '#38bdf8');
+  p.rect(cx - 22, by - 20, 42, 2, '#075985');
+  // 大きな両開き倉庫扉
+  p.shadeRect(cx - 10, by - 14, 16, 13, '#b45309', '#92400e', '#451a03');
+  p.line(cx - 2, by - 14, cx - 2, by - 1, '#451a03');
+  p.rect(cx - 9, by - 10, 14, 2, '#78350f');
+  // 屋根上の荷揚げ滑車クレーン＆吊り木箱
+  p.rect(cx + 10, by - 34, 3, 14, '#78350f');
+  p.rect(cx + 10, by - 35, 11, 2, '#92400e');
+  p.line(cx + 20, by - 33, cx + 20, by - 24, '#cbd5e1');
+  p.shadeRect(cx + 17, by - 24, 7, 6, '#fbbf24', '#d97706', '#78350f');
+  // 手前に積まれた木箱＆樽
+  p.shadeRect(cx - 22, by - 9, 8, 8, '#fde047', '#d97706', '#78350f');
+  p.shadeRect(cx - 17, by - 15, 6, 6, '#fef08a', '#f59e0b', '#92400e');
+  p.shadeEll(cx + 13, by - 5, 5, 5, '#b45309', '#92400e', '#451a03', false);
+  p.rect(cx + 9, by - 6, 8, 1, '#94a3b8');
   p.applyOutline('#082f49');
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
@@ -6499,23 +7169,38 @@ function drawStorageBuilding() {
   ctx.strokeStyle = 'rgba(56, 189, 248, 0.9)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 21, 11, 0, 0, Math.PI * 2); ctx.stroke();
 
-  ctx.fillStyle = 'rgba(12, 74, 110, 0.26)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 7), Math.round(p.y + 10), 38, 18, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(12, 74, 110, 0.26)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 42, 19, 0, 0, Math.PI * 2); ctx.fill();
   drawPixelSprite(ctx, getStoragePixelSprite(), p.x, p.y + 12, 1.65, 0.5, 0.90);
 
-  drawFacilityIconBadge(p.x, p.y - 76, 'storage');
-  drawLabelPill(p.x, p.y - 96, '📦 預かり所', 'rgba(3, 105, 161, 0.92)');
+  drawFacilityIconBadge(p.x, p.y - 84, 'storage');
+  drawLabelPill(p.x, p.y - 104, '📦 預かり所', 'rgba(3, 105, 161, 0.92)');
 }
 
+// 📚 王立図書館：大理石柱の神殿ファサード＋大ドーム＋黄金の開いた本モニュメント
 function getLibraryPixelSprite() {
-  const key = 'fac_library';
+  const key = 'fac_library_v2';
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-  const p = new PixelCanvas(56, 56);
-  const cx = 28, by = 50;
-  pxIsoBuildingBase(p, cx, by, 20, 9, 16, 15, '#f8fafc', '#cbd5e1', '#4338ca', '#312e81', '#a5b4fc', '#1e1b4b');
-  p.shadeRect(cx - 8, by - 13, 6, 11, '#4f46e5', '#3730a3', '#1e1b4b');
-  p.rect(cx + 6, by - 16, 6, 8, '#1e1b4b');
-  p.rect(cx + 7, by - 15, 4, 6, '#38bdf8');
-  p.dot(cx + 8, by - 14, '#ffffff');
+  const p = new PixelCanvas(60, 60);
+  const cx = 30, by = 54;
+  // 石段基壇
+  p.shadeRect(cx - 21, by - 4, 42, 4, '#f8fafc', '#cbd5e1', '#64748b');
+  // 本体壁＆青い大ドーム
+  p.shadeRect(cx - 18, by - 22, 36, 18, '#ffffff', '#e2e8f0', '#94a3b8');
+  p.shadeEll(cx, by - 25, 16, 11, '#818cf8', '#4338ca', '#1e1b4b', true);
+  p.tri(cx - 20, by - 22, cx, by - 31, cx + 20, by - 22, '#312e81');
+  p.tri(cx - 16, by - 22, cx, by - 29, cx + 16, by - 22, '#e2e8f0');
+  // 正面4本の白い大理石柱
+  [-15, -8, 6, 13].forEach(ox => {
+    p.shadeRect(cx + ox, by - 21, 3, 17, '#ffffff', '#e2e8f0', '#94a3b8');
+  });
+  // 中央の大きな書庫扉＋ステンドグラス
+  p.shadeRect(cx - 4, by - 14, 8, 10, '#4f46e5', '#312e81', '#1e1b4b');
+  p.ell(cx, by - 17, 3, 3, '#38bdf8');
+  p.dot(cx, by - 17, '#fef08a');
+  // 屋根頂上の巨大な「開いた本」オブジェ
+  p.rect(cx - 7, by - 40, 6, 5, '#fef9c3');
+  p.rect(cx + 1, by - 40, 6, 5, '#fde047');
+  p.rect(cx - 8, by - 35, 16, 2, '#b45309');
   p.applyOutline('#1e1b4b');
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
@@ -6530,18 +7215,129 @@ function drawLibraryBuilding() {
   ctx.strokeStyle = 'rgba(129, 140, 248, 0.92)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 21, 11, 0, 0, Math.PI * 2); ctx.stroke();
 
-  ctx.fillStyle = 'rgba(30, 27, 75, 0.28)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 7), Math.round(p.y + 10), 40, 19, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(30, 27, 75, 0.28)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 42, 19, 0, 0, Math.PI * 2); ctx.fill();
   drawPixelSprite(ctx, getLibraryPixelSprite(), p.x, p.y + 12, 1.65, 0.5, 0.90);
 
-  const by = Math.round(p.y - 68 + Math.sin(t) * 2);
-  ctx.fillStyle = '#fde047';
-  ctx.fillRect(Math.round(p.x - 8), by - 4, 16, 8);
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(Math.round(p.x - 6), by - 2, 5, 4);
-  ctx.fillRect(Math.round(p.x + 1), by - 2, 5, 4);
+  // 宙に浮かぶ光るページ粒子
+  const fy = Math.round(p.y - 66 + Math.sin(t) * 2.5);
+  ctx.fillStyle = '#fef08a';
+  ctx.fillRect(Math.round(p.x - 16), fy, 3, 3);
+  ctx.fillRect(Math.round(p.x + 14), fy - 3, 3, 3);
 
-  drawFacilityIconBadge(p.x, p.y - 84, 'library');
-  drawLabelPill(p.x, p.y - 104, '📚 王立図書館（図鑑）', 'rgba(67, 56, 202, 0.92)');
+  drawFacilityIconBadge(p.x, p.y - 90, 'library');
+  drawLabelPill(p.x, p.y - 110, '📚 王立図書館（図鑑）', 'rgba(67, 56, 202, 0.92)');
+}
+
+// ⛪ 魂の神殿（復活所）：白亜の聖堂＋高い尖塔＋薔薇ステンドグラス＋聖火台デザイン
+function getRevivePixelSprite() {
+  const key = 'fac_revive_v1';
+  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
+  const p = new PixelCanvas(60, 64);
+  const cx = 30, by = 58;
+  // 白い石造り聖堂本体
+  p.shadeRect(cx - 19, by - 20, 38, 19, '#ffffff', '#e0f2fe', '#94a3b8');
+  // 左右の青い翼屋根
+  p.tri(cx - 21, by - 20, cx - 10, by - 29, cx, by - 20, '#0284c7');
+  p.tri(cx, by - 20, cx + 10, by - 29, cx + 21, by - 20, '#0369a1');
+  // 中央に高くそびえる鐘楼尖塔
+  p.shadeRect(cx - 7, by - 36, 14, 18, '#ffffff', '#bae6fd', '#64748b');
+  p.tri(cx - 9, by - 36, cx, by - 51, cx + 9, by - 36, '#38bdf8');
+  p.tri(cx, by - 51, cx + 9, by - 36, cx, by - 36, '#0284c7');
+  // 尖塔の頂上の黄金の聖紋（十字・光星）
+  p.line(cx, by - 57, cx, by - 51, '#fde047');
+  p.line(cx - 3, by - 55, cx + 3, by - 55, '#fde047');
+  // 中央の薔薇窓ステンドグラス
+  p.ell(cx, by - 26, 4, 4, '#38bdf8');
+  p.ell(cx, by - 26, 2, 2, '#fef08a');
+  // 聖堂アーチ扉
+  p.shadeRect(cx - 5, by - 14, 10, 13, '#38bdf8', '#0284c7', '#1e3a8a');
+  p.dot(cx, by - 8, '#fde047');
+  // 入口両脇の聖火台座
+  p.shadeRect(cx - 15, by - 8, 4, 7, '#cbd5e1', '#94a3b8', '#475569');
+  p.shadeRect(cx + 11, by - 8, 4, 7, '#cbd5e1', '#94a3b8', '#475569');
+  p.applyOutline('#0c4a6e');
+  const cv = p.toCanvas();
+  PX_SPRITE_CACHE.set(key, cv);
+  return cv;
+}
+
+function drawReviveBuilding() {
+  const p = worldToScreen(townRevive.x, townRevive.y);
+  const matP = worldToScreen(townRevive.tx, townRevive.ty);
+  const t = Date.now() * 0.005;
+
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.92)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 21, 11, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(253, 224, 71, 0.78)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 13 + Math.sin(t * 2) * 2, 7 + Math.sin(t * 2), 0, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.fillStyle = 'rgba(12, 74, 110, 0.28)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 42, 19, 0, 0, Math.PI * 2); ctx.fill();
+  drawPixelSprite(ctx, getRevivePixelSprite(), p.x, p.y + 12, 1.65, 0.5, 0.90);
+
+  // 聖火台にゆらめく青い復活の炎
+  [-21, 21].forEach((ox, idx) => {
+    const fx = Math.round(p.x + ox);
+    const fy = Math.round(p.y - 14 + Math.sin(t * 4 + idx) * 2);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(fx - 3, fy - 4, 6, 7);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(fx - 1, fy - 2, 2, 4);
+  });
+
+  drawFacilityIconBadge(p.x, p.y - 102, 'revive');
+  drawLabelPill(p.x, p.y - 122, '⛪ 魂の神殿（復活所）', 'rgba(29, 78, 216, 0.92)');
+}
+
+// 🪧 初心者案内所：緑屋根の案内カウンター＆大きな黄金「？」看板デザイン
+function getGuidePixelSprite() {
+  const key = 'fac_guide_v1';
+  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
+  const p = new PixelCanvas(50, 52);
+  const cx = 25, by = 47;
+  // 木造案内ブース
+  p.shadeRect(cx - 15, by - 14, 30, 13, '#fef3c7', '#d97706', '#78350f');
+  // 受付カウンター窓
+  p.rect(cx - 10, by - 11, 20, 6, '#1e293b');
+  p.rect(cx - 12, by - 5, 24, 2, '#f59e0b');
+  // 受付に立つ緑の帽子の案内係シルエット
+  p.ell(cx, by - 8, 3, 2, '#fde68a');
+  p.rect(cx - 3, by - 11, 6, 2, '#16a34a');
+  // 緑のアーチ屋根
+  p.shadeEll(cx, by - 17, 17, 6, '#86efac', '#16a34a', '#14532d', false);
+  p.rect(cx - 17, by - 16, 34, 2, '#fde047');
+  // 屋根の上の大きな「？」看板ボード
+  p.shadeRect(cx - 7, by - 36, 14, 14, '#fef08a', '#f59e0b', '#92400e');
+  p.rect(cx - 5, by - 34, 10, 10, '#14532d');
+  // 「？」のドット描画
+  p.rect(cx - 2, by - 33, 4, 2, '#fde047');
+  p.rect(cx + 1, by - 31, 2, 2, '#fde047');
+  p.rect(cx - 1, by - 29, 2, 2, '#fde047');
+  p.dot(cx - 1, by - 26, '#fde047');
+  p.applyOutline('#052e16');
+  const cv = p.toCanvas();
+  PX_SPRITE_CACHE.set(key, cv);
+  return cv;
+}
+
+function drawGuideBuilding() {
+  const p = worldToScreen(townGuide.x, townGuide.y);
+  const matP = worldToScreen(townGuide.tx, townGuide.ty);
+  const t = Date.now() * 0.004;
+
+  ctx.strokeStyle = 'rgba(74, 222, 128, 0.92)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 18, 9.5, 0, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.fillStyle = 'rgba(5, 46, 22, 0.25)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 4), Math.round(p.y + 8), 28, 13, 0, 0, Math.PI * 2); ctx.fill();
+  drawPixelSprite(ctx, getGuidePixelSprite(), p.x, p.y + 10, 1.65, 0.5, 0.90);
+
+  if (Math.sin(t * 2) > 0) {
+    ctx.fillStyle = '#fde047';
+    ctx.fillRect(Math.round(p.x - 15), Math.round(p.y - 54), 3, 3);
+    ctx.fillRect(Math.round(p.x + 12), Math.round(p.y - 58), 3, 3);
+  }
+
+  drawFacilityIconBadge(p.x, p.y - 74, 'guide');
+  drawLabelPill(p.x, p.y - 94, '🪧 初心者案内所', 'rgba(21, 128, 61, 0.92)');
 }
 
 function drawBoardObject() {
@@ -6608,6 +7404,7 @@ function getNpcPixelSprite(npc, frame) {
   return cv;
 }
 
+// 都市の住民（名前タグなし、住民らしい会話吹き出しのみ）
 function drawTownNpc(npc) {
   const p = worldToScreen(npc.x, npc.y);
   const rx = Math.round(p.x), ry = Math.round(p.y);
@@ -6617,32 +7414,21 @@ function drawTownNpc(npc) {
   ctx.beginPath(); ctx.ellipse(rx, ry + 7, 10, 5, 0, 0, Math.PI * 2); ctx.fill();
   drawPixelSprite(ctx, getNpcPixelSprite(npc, frame), rx, ry + 7, 1.55, 0.5, 0.90);
 
-  // MMO風プレイヤー名＆ギルド名タグ
-  ctx.save();
-  ctx.font = '800 8.5px "Hiragino Maru Gothic ProN", sans-serif';
-  ctx.textAlign = 'center';
-  const tagTxt = `[${npc.guild}] ${npc.name}`;
-  const tw = Math.ceil(ctx.measureText(tagTxt).width) + 8;
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
-  roundRectPath(ctx, rx - tw / 2, ry - 48, tw, 13, 4);
-  ctx.fill();
-  ctx.fillStyle = '#7dd3fc';
-  ctx.fillText(tagTxt, rx, ry - 38.5);
-
-  // 定期チャット吹き出し
   const chatPhase = Math.floor((Date.now() * 0.0004 + npc.sx) % 4);
   if (chatPhase === 0) {
+    ctx.save();
     ctx.font = '800 9px "Hiragino Maru Gothic ProN", sans-serif';
+    ctx.textAlign = 'center';
     const cw = Math.ceil(ctx.measureText(npc.chat).width) + 12;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
     ctx.strokeStyle = '#334155';
     ctx.lineWidth = 1;
-    roundRectPath(ctx, rx - cw / 2, ry - 66, cw, 16, 6);
+    roundRectPath(ctx, rx - cw / 2, ry - 54, cw, 16, 6);
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#0f172a';
-    ctx.fillText(npc.chat, rx, ry - 55);
+    ctx.fillText(npc.chat, rx, ry - 43);
+    ctx.restore();
   }
-  ctx.restore();
 }
 
 function drawTownBench(b) {
@@ -6714,7 +7500,7 @@ function drawTownFountain() {
   }
 
   drawFacilityIconBadge(p.x, p.y - 62, 'fountain');
-  drawLabelPill(p.x, p.y - 82, '💧 回復の泉', 'rgba(2, 132, 199, 0.90)');
+  drawLabelPill(p.x, p.y - 82, '💧 回復の泉（HP回復）', 'rgba(2, 132, 199, 0.90)');
 }
 
 function drawGateObject(gateObj, isReturnGate) {
@@ -6904,16 +7690,44 @@ function drawLamp(l) {
   ctx.fillStyle = '#fef08a'; ctx.fillRect(rx - 3, ry - 35, 6, 6);
 }
 
+function drawDropCoin(c) {
+  const p = worldToScreen(c.x, c.y);
+  const rx = Math.round(p.x);
+  const fy = Math.round(p.y - 6 + Math.sin(c.phase) * 2.5);
+  const spinW = Math.max(2, Math.round(Math.abs(Math.cos(c.phase * 0.9)) * 5) + 1);
+  ctx.fillStyle = 'rgba(15,23,42,0.3)';
+  ctx.beginPath(); ctx.ellipse(rx, Math.round(p.y + 5), 6, 3, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#b45309';
+  ctx.beginPath(); ctx.ellipse(rx, fy, spinW + 1, 6, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#facc15';
+  ctx.beginPath(); ctx.ellipse(rx, fy, spinW, 5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fef9c3';
+  ctx.fillRect(rx - 1, fy - 3, 2, 5);
+}
+
 function drawDropItem(c) {
   const p = worldToScreen(c.x, c.y);
   const rx = Math.round(p.x);
   const fy = Math.round(p.y - 10 + Math.sin(c.phase) * 4);
-  ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.ellipse(rx, Math.round(p.y + 6), 9, 4.5, 0, 0, Math.PI * 2); ctx.fill();
-  const g = ctx.createRadialGradient(rx, fy, 2, rx, fy, 15);
-  g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, '#facc15'); g.addColorStop(1, 'rgba(237,137,54,0)');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(rx, fy, 15, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#facc15';
-  ctx.fillRect(rx - 4, fy - 4, 8, 8);
+  if (c.isShiny) {
+    const hue = (Date.now() * 0.25) % 360;
+    ctx.fillStyle = `hsla(${hue}, 95%, 70%, 0.45)`;
+    ctx.beginPath(); ctx.ellipse(rx, Math.round(p.y + 6), 12, 6, 0, 0, Math.PI * 2); ctx.fill();
+    const g = ctx.createRadialGradient(rx, fy, 2, rx, fy, 18);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.5, `hsl(${hue}, 95%, 65%)`);
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(rx, fy, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = `hsl(${(hue + 90) % 360}, 95%, 72%)`;
+    ctx.fillRect(rx - 4, fy - 4, 8, 8);
+  } else {
+    ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.ellipse(rx, Math.round(p.y + 6), 9, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+    const g = ctx.createRadialGradient(rx, fy, 2, rx, fy, 15);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, '#facc15'); g.addColorStop(1, 'rgba(237,137,54,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(rx, fy, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(rx - 4, fy - 4, 8, 8);
+  }
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(rx - 2, fy - 6, 4, 12);
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
@@ -6937,6 +7751,7 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   const spec = MONSTER_SPECS[type];
   const sc = spec.scale;
   const flash = Boolean(mObj && mObj.hurtTimer > 0 && mObj.hurtTimer % 2 === 1);
+  const isShiny = isWild ? Boolean(mObj && mObj.isShiny) : Boolean(mateObj && mateObj.isShiny);
 
   ctx.fillStyle = 'rgba(15,23,42,0.30)';
   ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 12.5 * sc, 5.8 * sc, 0, 0, Math.PI * 2); ctx.fill();
@@ -6949,7 +7764,7 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
 
   ctx.save();
   if (!isWild && mateObj && mateObj.dead) ctx.globalAlpha = 0.45;
-  drawMonsterArt(ctx, type, p.x, p.y, sc, timer, flash);
+  drawMonsterArt(ctx, type, p.x, p.y, sc, timer, flash, isShiny);
   ctx.restore();
 
   if (isWild && mObj) {
@@ -6957,13 +7772,13 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
     const barY = Math.round(p.y - 36 * sc);
     const barX = Math.round(p.x - barW / 2);
     ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(barX, barY, barW, 4.5);
-    ctx.fillStyle = '#4ade80'; ctx.fillRect(barX, barY, Math.round(barW * Math.max(0, mObj.hp / mObj.maxHp)), 4.5);
+    ctx.fillStyle = isShiny ? '#e879f9' : '#4ade80';
+    ctx.fillRect(barX, barY, Math.round(barW * Math.max(0, mObj.hp / mObj.maxHp)), 4.5);
     if (targetMonster === mObj) {
       ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 17.5 * sc, 8.8 * sc, 0, 0, Math.PI * 2); ctx.stroke();
     }
   } else if (!isWild && mateObj) {
-    // ゲーム画面上の味方モンスター頭上にもHP・経験値バーを表示
     const barW = Math.round(32 * Math.max(1, sc * 0.85));
     const barY = Math.round(p.y - 38 * sc);
     const barX = Math.round(p.x - barW / 2);
@@ -6980,9 +7795,8 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
     ctx.fillStyle = '#38bdf8';
     ctx.fillRect(barX, barY + 4.5, Math.round(barW * expRatio), 2.5);
   }
-}
-
-function drawGodRays() {
+          }
+ function drawGodRays() {
   ctx.save();
   const rg = ctx.createLinearGradient(0, 0, viewW * 0.75, viewH * 0.75);
   const col = currentZone === 'town' ? 'rgba(254, 249, 195, 0.09)' :
@@ -6993,6 +7807,35 @@ function drawGodRays() {
   ctx.fillStyle = rg;
   ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(viewW * 0.45, 0); ctx.lineTo(viewW * 0.95, viewH); ctx.lineTo(viewW * 0.18, viewH); ctx.closePath(); ctx.fill();
   ctx.restore();
+}
+
+const MINIMAP_SHAPE_CACHE = new Map();
+
+function getFieldMinimapCanvas(areaIdx, w, h) {
+  const key = `mm_${areaIdx}_${w}_${h}`;
+  if (MINIMAP_SHAPE_CACHE.has(key)) return MINIMAP_SHAPE_CACHE.get(key);
+  const cv = document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const c = cv.getContext('2d');
+  const ms = FIELD_MAP;
+  const scale = Math.min((w - 8) / ms.w, (h - 8) / ms.h);
+  const ox = (w - ms.w * scale) / 2;
+  const oy = (h - ms.h * scale) / 2;
+  const area = AREAS[areaIdx] || AREAS[0];
+
+  c.fillStyle = '#0f172a';
+  c.fillRect(0, 0, w, h);
+
+  for (let wx = 0; wx < ms.w; wx++) {
+    for (let wy = 0; wy < ms.h; wy++) {
+      if (!isFieldLandTile(areaIdx, wx + 0.5, wy + 0.5)) continue;
+      c.fillStyle = isFieldRoadTile(areaIdx, wx + 0.5, wy + 0.5) ? area.roadA : area.tileB;
+      c.fillRect(ox + wx * scale, oy + wy * scale, Math.ceil(scale), Math.ceil(scale));
+    }
+  }
+  MINIMAP_SHAPE_CACHE.set(key, cv);
+  return cv;
 }
 
 function drawMinimap() {
@@ -7010,40 +7853,44 @@ function drawMinimap() {
   const ms = getMapSize();
   mCtx.clearRect(0, 0, w, h);
 
-  mCtx.fillStyle = isTown ? '#155e75' : '#0f172a';
-  mCtx.fillRect(0, 0, w, h);
-
   const scale = Math.min((w - 8) / ms.w, (h - 8) / ms.h);
   const ox = (w - ms.w * scale) / 2;
   const oy = (h - ms.h * scale) / 2;
 
+  const drawDot = (wx, wy, col, r) => {
+    mCtx.fillStyle = col;
+    mCtx.beginPath(); mCtx.arc(ox + wx * scale, oy + wy * scale, r, 0, Math.PI * 2); mCtx.fill();
+  };
+
   if (isTown) {
+    mCtx.fillStyle = '#155e75';
+    mCtx.fillRect(0, 0, w, h);
     mCtx.fillStyle = '#dcc696';
     mCtx.fillRect(ox + 4 * scale, oy + 4 * scale, (ms.w - 8) * scale, (ms.h - 8) * scale);
     mCtx.fillRect(ox + 19 * scale, oy + 0 * scale, 6 * scale, 4 * scale);
 
-    const drawDot = (wx, wy, col, r) => {
-      mCtx.fillStyle = col;
-      mCtx.beginPath(); mCtx.arc(ox + wx * scale, oy + wy * scale, r, 0, Math.PI * 2); mCtx.fill();
-    };
     drawDot(townGate.x, townGate.y, '#10b981', 2.8);
     drawDot(townMixLab.x, townMixLab.y, '#c084fc', 2.8);
     drawDot(townStorage.x, townStorage.y, '#38bdf8', 2.8);
     drawDot(townLibrary.x, townLibrary.y, '#818cf8', 2.8);
+    drawDot(townRevive.x, townRevive.y, '#38bdf8', 2.8);
+    drawDot(townGuide.x, townGuide.y, '#4ade80', 2.5);
     drawDot(townBoard.x, townBoard.y, '#facc15', 2.5);
     drawDot(townFountain.x, townFountain.y, '#60a5fa', 2.5);
   } else {
-    const area = AREAS[currentAreaIdx];
-    mCtx.fillStyle = area.tileB;
-    mCtx.fillRect(ox, oy, ms.w * scale, ms.h * scale);
+    const bgShape = getFieldMinimapCanvas(currentAreaIdx, w, h);
+    mCtx.drawImage(bgShape, 0, 0, w, h);
 
-    mCtx.fillStyle = '#38bdf8';
-    mCtx.beginPath(); mCtx.arc(ox + fieldReturnGate.x * scale, oy + fieldReturnGate.y * scale, 2.8, 0, Math.PI * 2); mCtx.fill();
+    drawDot(fieldReturnGate.x, fieldReturnGate.y, '#38bdf8', 2.8);
 
-    mCtx.fillStyle = '#f87171';
-    wildMonsters.forEach(m => { mCtx.fillRect(ox + m.x * scale - 1.2, oy + m.y * scale - 1.2, 2.4, 2.4); });
+    wildMonsters.forEach(m => {
+      mCtx.fillStyle = m.isShiny ? '#e879f9' : '#f87171';
+      mCtx.fillRect(ox + m.x * scale - 1.3, oy + m.y * scale - 1.3, 2.6, 2.6);
+    });
+    mCtx.fillStyle = '#fbbf24';
+    droppedCoins.forEach(c => { mCtx.fillRect(ox + c.x * scale - 1.0, oy + c.y * scale - 1.0, 2.0, 2.0); });
     mCtx.fillStyle = '#facc15';
-    droppedItems.forEach(c => { mCtx.fillRect(ox + c.x * scale - 1.2, oy + c.y * scale - 1.2, 2.4, 2.4); });
+    droppedItems.forEach(c => { mCtx.fillRect(ox + c.x * scale - 1.4, oy + c.y * scale - 1.4, 2.8, 2.8); });
   }
 
   const pulse = 2.3 + Math.sin(Date.now() * 0.01) * 0.8;
@@ -7098,6 +7945,8 @@ function draw() {
     renderList.push({ depth: townMixLab.x + townMixLab.y, fn: drawMixBuilding });
     renderList.push({ depth: townStorage.x + townStorage.y, fn: drawStorageBuilding });
     renderList.push({ depth: townLibrary.x + townLibrary.y, fn: drawLibraryBuilding });
+    renderList.push({ depth: townRevive.x + townRevive.y, fn: drawReviveBuilding });
+    renderList.push({ depth: townGuide.x + townGuide.y, fn: drawGuideBuilding });
     renderList.push({ depth: townBoard.x + townBoard.y, fn: drawBoardObject });
     townHouses.forEach(h => renderList.push({ depth: h.x + h.y, fn: () => drawTownHouse(h) }));
     townTrees.forEach(t => renderList.push({ depth: t.x + t.y, fn: () => drawTree(t) }));
@@ -7114,6 +7963,7 @@ function draw() {
       feat.pillars.forEach(pl => renderList.push({ depth: pl.x + pl.y, fn: () => drawFieldPillar(pl) }));
       feat.trees.forEach(t => renderList.push({ depth: t.x + t.y, fn: () => drawTree(t) }));
     }
+    droppedCoins.forEach(c => renderList.push({ depth: c.x + c.y, fn: () => drawDropCoin(c) }));
     droppedItems.forEach(c => renderList.push({ depth: c.x + c.y, fn: () => drawDropItem(c) }));
     wildMonsters.forEach(m => renderList.push({ depth: m.x + m.y, fn: () => drawMonsterSprite(m.type, m.x, m.y, m.timer, true, m, null) }));
   }
