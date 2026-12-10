@@ -39,7 +39,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 0 36px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 42px rgba(0, 0, 0, 0.55);
     touch-action: manipulation;
   }
   .canvas-box {
@@ -68,28 +68,28 @@
     transition: background 0.6s ease, opacity 0.6s ease;
   }
   .atmosphere-overlay.atmo-town {
-    background: radial-gradient(circle at 50% 18%, rgba(254, 249, 195, 0.14) 0%, transparent 55%),
-                radial-gradient(ellipse at center, transparent 62%, rgba(15, 23, 42, 0.25) 100%);
+    background: radial-gradient(circle at 50% 15%, rgba(254, 249, 195, 0.16) 0%, transparent 56%),
+                radial-gradient(ellipse at center, transparent 60%, rgba(15, 23, 42, 0.28) 100%);
     animation: atmoPulse 5s ease-in-out infinite alternate;
   }
   .atmosphere-overlay.atmo-area0 {
-    background: linear-gradient(125deg, rgba(254, 240, 138, 0.16) 0%, transparent 45%, rgba(16, 185, 129, 0.08) 100%);
+    background: linear-gradient(125deg, rgba(254, 240, 138, 0.18) 0%, transparent 45%, rgba(16, 185, 129, 0.10) 100%);
     animation: atmoPulse 4.5s ease-in-out infinite alternate;
   }
   .atmosphere-overlay.atmo-area1 {
-    background: radial-gradient(circle at 50% 30%, rgba(45, 212, 191, 0.14) 0%, rgba(15, 23, 42, 0.34) 95%);
+    background: radial-gradient(circle at 50% 30%, rgba(45, 212, 191, 0.16) 0%, rgba(15, 23, 42, 0.36) 95%);
     animation: atmoPulse 3.8s ease-in-out infinite alternate;
   }
   .atmosphere-overlay.atmo-area2 {
-    background: radial-gradient(circle at 50% 25%, rgba(186, 230, 253, 0.16) 0%, rgba(30, 58, 138, 0.28) 95%);
+    background: radial-gradient(circle at 50% 25%, rgba(186, 230, 253, 0.18) 0%, rgba(30, 58, 138, 0.30) 95%);
     animation: atmoPulse 4.2s ease-in-out infinite alternate;
   }
   .atmosphere-overlay.atmo-area3 {
-    background: radial-gradient(circle at 50% 70%, rgba(249, 115, 22, 0.20) 0%, rgba(127, 29, 29, 0.26) 65%, rgba(15, 23, 42, 0.40) 100%);
+    background: radial-gradient(circle at 50% 70%, rgba(249, 115, 22, 0.22) 0%, rgba(127, 29, 29, 0.28) 65%, rgba(15, 23, 42, 0.42) 100%);
     animation: heatShimmer 2.4s ease-in-out infinite alternate;
   }
   .atmosphere-overlay.atmo-area4 {
-    background: radial-gradient(circle at 50% 20%, rgba(216, 180, 254, 0.18) 0%, rgba(49, 46, 129, 0.32) 75%, rgba(15, 23, 42, 0.44) 100%);
+    background: radial-gradient(circle at 50% 20%, rgba(216, 180, 254, 0.20) 0%, rgba(49, 46, 129, 0.34) 75%, rgba(15, 23, 42, 0.46) 100%);
     animation: atmoPulse 3.2s ease-in-out infinite alternate;
   }
   @keyframes atmoPulse {
@@ -103,77 +103,78 @@
 
   .area-badge {
     position: absolute; top: 8px; left: 8px; z-index: 5;
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 41, 59, 0.85));
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.90), rgba(30, 41, 59, 0.88));
     color: #fde047;
     padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 900;
-    pointer-events: none; border: 1.5px solid rgba(253, 224, 71, 0.55);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
-    backdrop-filter: blur(4px);
+    pointer-events: none; border: 1.5px solid rgba(253, 224, 71, 0.65);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(5px);
     display: flex; align-items: center; gap: 5px;
-    max-width: calc(100% - 106px);
+    max-width: calc(100% - 110px);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .zone-tag {
-    font-size: 8.5px; padding: 1px 5px; border-radius: 999px; font-weight: 900;
-    background: #059669; color: #ffffff; letter-spacing: 0.4px; flex-shrink: 0;
+    font-size: 8.5px; padding: 1px 6px; border-radius: 999px; font-weight: 900;
+    background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; letter-spacing: 0.4px; flex-shrink: 0;
   }
-  .zone-tag.battle { background: #dc2626; }
+  .zone-tag.battle { background: linear-gradient(135deg, #ef4444, #dc2626); }
 
   .log-pill-overlay {
     position: absolute; top: 38px; left: 8px; z-index: 5;
-    max-width: calc(100% - 110px);
-    background: rgba(15, 23, 42, 0.74);
+    max-width: calc(100% - 112px);
+    background: rgba(15, 23, 42, 0.78);
     color: #e0f2fe;
-    border: 1px solid rgba(125, 211, 252, 0.35);
+    border: 1px solid rgba(125, 211, 252, 0.40);
     border-radius: 10px;
-    padding: 4px 8px;
+    padding: 4px 9px;
     font-size: 10px;
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.32;
     pointer-events: none;
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
   }
 
   .minimap-wrap {
     position: absolute; top: 8px; right: 8px; z-index: 6;
-    background: rgba(15, 23, 42, 0.84);
-    border: 2px solid rgba(253, 224, 71, 0.55);
-    border-radius: 11px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 2px solid rgba(253, 224, 71, 0.62);
+    border-radius: 12px;
     padding: 3px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
-    backdrop-filter: blur(4px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(5px);
     pointer-events: none;
   }
   #minimapCanvas {
     display: block;
-    width: 72px;
-    height: 72px;
-    border-radius: 7px;
+    width: 78px;
+    height: 78px;
+    border-radius: 8px;
   }
   .minimap-label {
-    font-size: 8px; font-weight: 900; color: #cbd5e1; text-align: center;
+    font-size: 8px; font-weight: 900; color: #fde68a; text-align: center;
     margin-top: 2px; letter-spacing: 0.5px;
   }
 
   .field-controls {
-    position: absolute; top: 102px; right: 8px; z-index: 6;
+    position: absolute; top: 108px; right: 8px; z-index: 6;
     display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
   }
   .zoom-row {
     display: flex; gap: 4px;
   }
   .mini-pill-btn {
-    border: 1.5px solid rgba(255,255,255,0.55);
+    border: 1.5px solid rgba(255,255,255,0.58);
     border-radius: 999px;
-    padding: 5px 9px;
+    padding: 5px 8px;
     font-size: 10px;
     font-weight: 900;
     cursor: pointer;
     color: #fff;
-    background: rgba(15, 23, 42, 0.86);
-    box-shadow: 0 3px 9px rgba(0,0,0,0.3);
+    background: rgba(15, 23, 42, 0.88);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.34);
     transition: transform 0.12s ease;
     touch-action: manipulation;
   }
@@ -194,15 +195,15 @@
     transform: translateX(-50%);
     z-index: 8;
     pointer-events: none;
-    background: linear-gradient(90deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.88) 18%, rgba(15,23,42,0.88) 82%, rgba(15,23,42,0) 100%);
+    background: linear-gradient(90deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.90) 18%, rgba(15,23,42,0.90) 82%, rgba(15,23,42,0) 100%);
     color: #fef08a;
-    padding: 6px 30px;
+    padding: 6px 32px;
     font-size: 12.5px;
     font-weight: 900;
     letter-spacing: 0.6px;
     white-space: nowrap;
-    border-top: 1px solid rgba(250, 204, 21, 0.5);
-    border-bottom: 1px solid rgba(250, 204, 21, 0.5);
+    border-top: 1px solid rgba(250, 204, 21, 0.55);
+    border-bottom: 1px solid rgba(250, 204, 21, 0.55);
     text-shadow: 0 2px 6px rgba(0,0,0,0.8);
     opacity: 0;
   }
@@ -252,7 +253,7 @@
     bottom: 10px; left: 50%;
     transform: translateX(-50%);
     z-index: 7;
-    padding: 8px 16px;
+    padding: 8px 18px;
     border-radius: 999px;
     border: 2px solid #fde68a;
     background: linear-gradient(135deg, #059669, #047857);
@@ -260,13 +261,15 @@
     font-size: 11.5px;
     font-weight: 900;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
     animation: promptFloat 1.3s ease-in-out infinite alternate;
     white-space: nowrap;
     touch-action: manipulation;
   }
   .interact-prompt.mix { background: linear-gradient(135deg, #d97706, #b45309); }
   .interact-prompt.storage { background: linear-gradient(135deg, #0284c7, #0369a1); }
+  .interact-prompt.library { background: linear-gradient(135deg, #4f46e5, #3730a3); }
+  .interact-prompt.board { background: linear-gradient(135deg, #b45309, #78350f); }
   @keyframes promptFloat {
     0%   { transform: translate(-50%, 0) scale(1); }
     100% { transform: translate(-50%, -4px) scale(1.03); }
@@ -275,8 +278,8 @@
   /* ===== 画面下部固定HUD＆タブバー ===== */
   .bottom-dock {
     flex: 0 0 auto;
-    background: #0f172a;
-    border-top: 2px solid #334155;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    border-top: 2px solid #475569;
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
     z-index: 20;
     touch-action: manipulation;
@@ -299,7 +302,7 @@
   .hud-exp-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); transition: width 0.2s; }
   .hud-stat-chip {
     background: #1e293b;
-    border: 1px solid #334155;
+    border: 1px solid #475569;
     border-radius: 8px;
     padding: 3px 6px;
     font-size: 9.5px;
@@ -315,7 +318,7 @@
   .dock-btn {
     padding: 7px 2px;
     border: 1.5px solid #475569;
-    border-bottom: 3px solid #1e293b;
+    border-bottom: 3px solid #0f172a;
     border-radius: 10px;
     background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
     color: #f8fafc;
@@ -341,14 +344,15 @@
 
   /* ===== モーダル＆カード ===== */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68);
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
     display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 999;
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(4px);
   }
   .modal-card {
     width: 100%; max-width: 480px; max-height: 86dvh; overflow-y: auto;
-    background: #ffffff; border-radius: 18px; border: 2px solid #bae6fd;
-    padding: 14px; box-shadow: 0 20px 48px rgba(15, 23, 42, 0.42);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 18px; border: 2px solid #7dd3fc;
+    padding: 14px; box-shadow: 0 22px 52px rgba(15, 23, 42, 0.48);
     animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
   @keyframes modalPopIn {
@@ -499,6 +503,48 @@
     100% { transform: scale(1) rotate(0); opacity: 1; }
   }
 
+  /* ===== ランキング掲示板モーダル用UI ===== */
+  .board-notice-banner {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 1.5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #78350f;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .board-my-score-card {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 2px solid #facc15;
+    border-radius: 13px;
+    padding: 11px 12px;
+    color: #f8fafc;
+    margin-bottom: 10px;
+  }
+  .board-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #334155;
+  }
+  .board-row.top1 { border-color: #facc15; background: #fefce8; }
+  .board-rank-badge {
+    width: 26px; height: 26px; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900; margin-right: 8px; flex-shrink: 0;
+    background: #e2e8f0; color: #334155;
+  }
+  .board-row.top1 .board-rank-badge { background: #facc15; color: #713f12; }
+
   /* ===== サウンド音量コントロールUI ===== */
   .audio-ctrl-box {
     background: #f0f9ff;
@@ -617,7 +663,7 @@
     <div class="log-pill-overlay" id="logBox">水都エルディアへようこそ！門から冒険へ出発しよう！</div>
 
     <div class="minimap-wrap">
-      <canvas id="minimapCanvas" width="72" height="72"></canvas>
+      <canvas id="minimapCanvas" width="78" height="78"></canvas>
       <div class="minimap-label" id="minimapLabel">ELDIA</div>
     </div>
 
@@ -645,7 +691,7 @@
         <div class="hud-bar-label"><span>EXP</span><span id="pExpText">0/30</span></div>
         <div class="hud-bar-bg"><div class="hud-exp-fill" id="pExpBar" style="width:0%;"></div></div>
       </div>
-      <div class="hud-stat-chip">🐾<span id="partyCountText">1/3</span> 📖<span id="zukanCountText">1/30</span></div>
+      <div class="hud-stat-chip">🐾<span id="partyCountText">1/3</span> 📖<span id="zukanCountText">1/50</span></div>
     </div>
 
     <div class="dock-tab-grid">
@@ -668,7 +714,7 @@
       <div class="modal-title">⚔️ 連れ歩きメイト（共闘メンバー）</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 8px;">No.1〜15は近接攻撃で敵に突撃！No.16〜30は遠距離魔法で共闘します。<br>入れ替えやミックスは水都の施設で行えます。</p>
+    <p style="font-size:11px; color:#475569; margin:0 0 8px;">No.が高いモンスターほど攻撃速度がアップします！<br>入れ替えやミックスは水都の施設で行えます。</p>
     <div class="party-slots" id="partyModalSlots"></div>
     <div style="display:flex; gap:6px;">
       <button class="btn btn-heal" style="flex:1;" id="partyWalkFountainBtn" onclick="closeFacilityModal(); walkToFacility('fountain');">💧 回復の泉へ歩く</button>
@@ -729,20 +775,37 @@
       <div class="modal-title">⛩️ 都市の門 — 出発エリア選択</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 10px;">橋の先にあるモンスター生息エリアを選んで出発しよう！</p>
+    <p style="font-size:11px; color:#475569; margin:0 0 10px;">広大な橋の先にあるモンスター生息エリアを選んで出発しよう！</p>
     <div id="gateAreaList"></div>
   </div>
 </div>
 
-<!-- 📖 図鑑＆配合表モーダル -->
+<!-- 📖 王立図書館（図鑑＆配合表）モーダル -->
 <div id="zukanModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
-      <div class="modal-title">📖 モンスター図鑑＆配合表 <span id="zukanHeaderCount" style="color:#0284c7; font-size:12px;">1/30種</span></div>
+      <div class="modal-title">📚 王立図書館 — モンスター図鑑 <span id="zukanHeaderCount" style="color:#0284c7; font-size:12px;">1/50種</span></div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:10.5px; color:#475569; margin:0 0 8px;">全30種のモンスター図鑑です。No.1〜15は近距離攻撃、No.16〜30は遠距離攻撃を行います！</p>
+    <p style="font-size:10.5px; color:#475569; margin:0 0 8px;">全50種のモンスター図鑑です。No.が高いほど攻撃速度も速くなります！</p>
     <div class="zukan-grid" id="zukanGrid"></div>
+  </div>
+</div>
+
+<!-- 🏆 ランキング掲示板モーダル（今後のアップデート対応枠） -->
+<div id="boardModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">🏆 水都のランキング掲示板</div>
+      <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
+    </div>
+    <div class="board-notice-banner">
+      📣 <b>今後のアップデート準備中！</b><br>
+      オンラインランキング・週間討伐イベント・図鑑コンプ殿堂入り機能が今後のアップデートでこの掲示板に開放されます！
+    </div>
+    <div class="board-my-score-card" id="boardMyScoreCard"></div>
+    <div class="panel-title"><span>📜 現在のエルディア英雄ランク（プレビュー）</span><span style="color:#d97706;">SEASON 0</span></div>
+    <div id="boardRankingList"></div>
   </div>
 </div>
 
@@ -775,7 +838,7 @@
       <b>📊 冒険レコード</b><br>
       ・討伐数：<b id="statKillVal">0</b>体 ／ 配合回数：<b id="statMixVal">0</b>回<br>
       ・配合熟練ボーナス：<b id="statMixBonusVal">+0%</b>（失敗時の経験で上昇・最大+15%）<br>
-      ・預かりボックス：<b id="statBoxVal">0/36</b>体 ／ 図鑑：<b id="statZukanVal">1/30</b>種
+      ・預かりボックス：<b id="statBoxVal">0/36</b>体 ／ 図鑑：<b id="statZukanVal">1/50</b>種
     </div>
     <div class="gen-preview-box">
       <div style="font-size:11.5px; font-weight:900; color:#1e293b; margin-bottom:6px;">🎨 2Dフラットモンスター自動生成プレビュー</div>
@@ -817,7 +880,6 @@
     <button class="btn btn-release" style="width:100%; background:linear-gradient(135deg,#ef4444,#dc2626);" onclick="resetSaveData()">🗑️ セーブデータを初期化する</button>
   </div>
 </div>
-
 <script>
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
@@ -871,7 +933,8 @@ if (window.visualViewport) {
   window.visualViewport.addEventListener('resize', syncViewportLayout);
   window.visualViewport.addEventListener('scroll', syncViewportLayout);
 }
- // ==========================================
+
+// ==========================================
 // UI用 Twemoji (CC-BY 4.0) 統一描画
 // ==========================================
 let twemojiReady = false;
@@ -926,7 +989,7 @@ function initTwemoji() {
     muts.forEach(m => { if (m.target) parseEl(m.target); });
   });
   obs.observe(document.body, { childList: true, subtree: true });
-  ['🧪', '📦', '💧', '⛩️'].forEach(getTwemojiImage);
+  ['🧪', '📦', '💧', '⛩️', '📚', '🏆'].forEach(getTwemojiImage);
 }
 
 function roundRectPath(c, x, y, w, h, r) {
@@ -969,7 +1032,7 @@ function screenToWorld(sx, sy) {
 }
 
 // ==========================================
-// Web Audio API 自作シンセ BGM & SE エンジン
+// Web Audio API ステージ別BGM & SE シンセエンジン
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v1';
 const audioState = {
@@ -1173,43 +1236,124 @@ function playNoiseBurst(dur, filterFreq, vol, targetGain, delay = 0) {
 }
 
 const BGM_TRACKS = {
+  // 🏰 水都エルディア：澄んだ水辺の穏やかなワルツ・ハープ風
   town: {
-    stepMs: 260,
+    stepMs: 255,
     leadType: 'triangle',
+    arpType: 'sine',
     bassType: 'sine',
+    perc: false,
     melody: [
       72, 0, 76, 79, 84, 0, 79, 76, 74, 0, 77, 81, 79, 0, 0, 0,
       76, 0, 79, 83, 84, 0, 81, 79, 77, 76, 74, 72, 74, 0, 0, 0
     ],
+    arp: [
+      60, 64, 67, 64, 60, 64, 67, 64, 62, 65, 69, 65, 59, 62, 67, 62,
+      64, 67, 71, 67, 57, 60, 64, 60, 65, 69, 67, 71, 60, 64, 67, 0
+    ],
     bass: [
-      48, 55, 60, 55, 48, 55, 60, 55, 50, 57, 62, 57, 43, 55, 59, 55,
-      52, 59, 64, 59, 45, 52, 57, 52, 53, 57, 55, 59, 48, 55, 60, 0
+      48, 0, 55, 0, 48, 0, 55, 0, 50, 0, 57, 0, 43, 0, 55, 0,
+      52, 0, 59, 0, 45, 0, 52, 0, 53, 0, 55, 0, 48, 0, 0, 0
     ]
   },
-  fieldEarly: {
-    stepMs: 185,
+  // 🌿 エメラルド草原：爽やかで軽快な冒険マーチ
+  area0: {
+    stepMs: 175,
     leadType: 'square',
+    arpType: 'triangle',
     bassType: 'triangle',
+    perc: true,
     melody: [
-      76, 79, 84, 0, 83, 79, 81, 0, 77, 79, 81, 84, 79, 0, 76, 0,
-      74, 77, 81, 0, 79, 76, 74, 0, 72, 74, 76, 79, 84, 0, 0, 0
+      79, 0, 76, 79, 84, 0, 83, 81, 79, 0, 76, 74, 72, 0, 74, 0,
+      76, 0, 79, 81, 83, 0, 84, 86, 84, 81, 79, 76, 74, 0, 72, 0
+    ],
+    arp: [
+      67, 72, 67, 72, 64, 67, 64, 67, 65, 69, 65, 69, 60, 64, 62, 67,
+      64, 67, 64, 67, 67, 71, 67, 71, 65, 69, 64, 67, 62, 67, 60, 64
     ],
     bass: [
-      48, 60, 48, 60, 43, 55, 45, 57, 41, 53, 41, 53, 43, 55, 48, 60,
-      50, 62, 50, 62, 43, 55, 43, 55, 48, 52, 55, 59, 48, 0, 48, 55
+      48, 60, 48, 60, 45, 57, 45, 57, 41, 53, 41, 53, 48, 52, 43, 55,
+      48, 60, 48, 60, 43, 55, 43, 55, 41, 53, 48, 52, 43, 55, 48, 0
     ]
   },
-  fieldDeep: {
-    stepMs: 170,
-    leadType: 'sawtooth',
+  // 🏛️ 翡翠の古代遺跡：神秘的なドリアン調アルペジオ
+  area1: {
+    stepMs: 210,
+    leadType: 'triangle',
+    arpType: 'sine',
     bassType: 'triangle',
+    perc: false,
     melody: [
-      69, 72, 76, 0, 77, 76, 72, 0, 74, 76, 79, 81, 79, 0, 76, 0,
-      81, 79, 77, 76, 74, 72, 71, 0, 69, 71, 72, 76, 81, 0, 79, 0
+      74, 0, 77, 81, 79, 0, 77, 76, 74, 0, 72, 74, 76, 0, 0, 0,
+      81, 0, 84, 83, 81, 0, 79, 77, 76, 74, 72, 71, 74, 0, 0, 0
+    ],
+    arp: [
+      62, 65, 69, 74, 62, 65, 69, 74, 60, 64, 67, 72, 62, 65, 69, 74,
+      69, 72, 76, 81, 67, 71, 74, 79, 65, 69, 72, 64, 62, 69, 74, 0
     ],
     bass: [
-      45, 45, 57, 45, 41, 41, 53, 41, 43, 43, 55, 43, 40, 40, 52, 40,
-      45, 45, 57, 45, 43, 43, 55, 43, 41, 41, 43, 43, 45, 52, 57, 0
+      50, 0, 57, 0, 50, 0, 57, 0, 48, 0, 55, 0, 50, 0, 57, 0,
+      45, 0, 52, 0, 43, 0, 50, 0, 41, 0, 40, 0, 50, 0, 0, 0
+    ]
+  },
+  // ❄️ 蒼氷の雪原：澄んだクリスタルベル音色の冬景色
+  area2: {
+    stepMs: 200,
+    leadType: 'sine',
+    arpType: 'sine',
+    bassType: 'triangle',
+    perc: false,
+    melody: [
+      88, 0, 83, 84, 88, 0, 91, 88, 86, 0, 83, 81, 79, 0, 0, 0,
+      84, 0, 86, 88, 91, 0, 89, 88, 86, 84, 83, 81, 83, 0, 0, 0
+    ],
+    arp: [
+      76, 79, 83, 79, 76, 79, 83, 79, 74, 79, 83, 79, 71, 76, 79, 76,
+      72, 76, 79, 76, 74, 77, 81, 77, 71, 74, 79, 74, 76, 79, 83, 0
+    ],
+    bass: [
+      52, 0, 59, 0, 52, 0, 59, 0, 55, 0, 62, 0, 47, 0, 55, 0,
+      48, 0, 55, 0, 50, 0, 57, 0, 47, 0, 55, 0, 52, 0, 0, 0
+    ]
+  },
+  // 🔥 紅蓮の黒曜火山：熱いバトルロック・リフ
+  area3: {
+    stepMs: 145,
+    leadType: 'sawtooth',
+    arpType: 'square',
+    bassType: 'sawtooth',
+    perc: true,
+    melody: [
+      69, 69, 72, 74, 76, 0, 74, 72, 69, 0, 67, 69, 72, 0, 74, 0,
+      76, 76, 79, 81, 80, 0, 76, 74, 72, 74, 76, 79, 81, 0, 0, 0
+    ],
+    arp: [
+      57, 64, 57, 64, 57, 64, 57, 64, 55, 62, 55, 62, 57, 64, 55, 62,
+      53, 60, 53, 60, 52, 59, 52, 59, 55, 62, 57, 64, 57, 64, 57, 0
+    ],
+    bass: [
+      45, 45, 45, 57, 45, 45, 45, 57, 43, 43, 43, 55, 45, 45, 43, 43,
+      41, 41, 41, 53, 40, 40, 40, 52, 43, 43, 45, 45, 45, 57, 45, 0
+    ]
+  },
+  // 🌌 星屑の天空神殿：荘厳なオルガン＆星屑シンフォニー
+  area4: {
+    stepMs: 160,
+    leadType: 'sawtooth',
+    arpType: 'sine',
+    bassType: 'triangle',
+    perc: true,
+    melody: [
+      76, 0, 80, 83, 88, 0, 87, 83, 85, 0, 83, 81, 80, 0, 78, 0,
+      81, 0, 83, 85, 88, 0, 90, 88, 87, 85, 83, 80, 88, 0, 0, 0
+    ],
+    arp: [
+      64, 68, 71, 76, 64, 68, 71, 76, 61, 64, 69, 73, 63, 68, 71, 75,
+      69, 73, 76, 81, 66, 69, 73, 78, 63, 68, 71, 75, 64, 68, 71, 76
+    ],
+    bass: [
+      52, 52, 59, 52, 52, 52, 59, 52, 49, 49, 56, 49, 47, 47, 54, 47,
+      45, 45, 52, 45, 42, 42, 49, 42, 47, 47, 54, 47, 52, 59, 64, 0
     ]
   }
 };
@@ -1228,14 +1372,21 @@ function startBgmTrack(trackKey) {
     if (!audioState.ctx || audioState.ctx.state !== 'running') return;
     const idx = audioState.bgmStep % track.melody.length;
     const mNote = track.melody[idx];
+    const aNote = track.arp ? track.arp[idx] : 0;
     const bNote = track.bass[idx];
     const durSec = (track.stepMs / 1000) * 0.88;
 
     if (mNote > 0) {
-      playSynthTone(midiToFreq(mNote), durSec, track.leadType, 0.36, audioState.bgmGain, 0);
+      playSynthTone(midiToFreq(mNote), durSec, track.leadType, 0.32, audioState.bgmGain, 0);
+    }
+    if (aNote > 0) {
+      playSynthTone(midiToFreq(aNote), durSec * 0.72, track.arpType || 'sine', 0.16, audioState.bgmGain, 0);
     }
     if (bNote > 0) {
-      playSynthTone(midiToFreq(bNote), durSec * 0.92, track.bassType, 0.42, audioState.bgmGain, 0);
+      playSynthTone(midiToFreq(bNote), durSec * 0.92, track.bassType, 0.36, audioState.bgmGain, 0);
+    }
+    if (track.perc && idx % 2 === 0) {
+      playNoiseBurst(0.035, idx % 4 === 2 ? 2200 : 4800, idx % 4 === 2 ? 0.11 : 0.05, audioState.bgmGain, 0);
     }
     audioState.bgmStep++;
   }, track.stepMs);
@@ -1252,7 +1403,7 @@ function stopBgm() {
 function startBgmForCurrentZone() {
   if (!audioState.ctx) return;
   if (typeof currentZone !== 'undefined' && currentZone === 'field') {
-    const key = (typeof currentAreaIdx === 'number' && currentAreaIdx >= 2) ? 'fieldDeep' : 'fieldEarly';
+    const key = 'area' + (typeof currentAreaIdx === 'number' ? Math.max(0, Math.min(4, currentAreaIdx)) : 0);
     startBgmTrack(key);
   } else {
     startBgmTrack('town');
@@ -1360,47 +1511,88 @@ const MONSTER_PALETTES = {
 };
 
 // ==========================================
-// 全30種モンスター図鑑データ（No.1〜No.30）
+// 全50種モンスター図鑑データ（No.1〜No.50）
 // ==========================================
 const MONSTER_SPECS = {
-  slime:       { no: 1,  name: 'ぷるぷるスライム',   race: '水系',   hp: 34,   atk: 7,   exp: 10,  baseLv: 1,  color: '#38bdf8', dark: '#0369a1', scale: 0.92, recipe: 'エメラルド草原で出現' },
-  rabbit:      { no: 2,  name: 'ツノウサギ',         race: '獣系',   hp: 40,   atk: 9,   exp: 13,  baseLv: 1,  color: '#f9a8d4', dark: '#be185d', scale: 0.95, recipe: 'エメラルド草原で出現' },
-  goblin:      { no: 3,  name: '森のゴブリン',       race: '自然系', hp: 52,   atk: 11,  exp: 16,  baseLv: 2,  color: '#4ade80', dark: '#166534', scale: 0.98, recipe: 'エメラルド草原で出現' },
-  bat:         { no: 4,  name: 'シャドウバット',     race: '悪魔系', hp: 58,   atk: 13,  exp: 18,  baseLv: 2,  color: '#a78bfa', dark: '#5b21b6', scale: 0.98, recipe: 'エメラルド草原・遺跡で出現' },
-  frog:        { no: 5,  name: 'ポイズンフロッグ',   race: '水系',   hp: 66,   atk: 14,  exp: 21,  baseLv: 3,  color: '#34d399', dark: '#065f46', scale: 1.00, recipe: 'エメラルド草原で出現' },
-  bee:         { no: 6,  name: 'キラービー',         race: '虫系',   hp: 64,   atk: 17,  exp: 24,  baseLv: 3,  color: '#facc15', dark: '#a16207', scale: 1.00, recipe: 'エメラルド草原で出現' },
-  spider:      { no: 7,  name: 'ヴェノムスパイダー', race: '虫系',   hp: 84,   atk: 19,  exp: 28,  baseLv: 4,  color: '#818cf8', dark: '#312e81', scale: 1.02, recipe: '翡翠の古代遺跡で出現 / No.5×No.6' },
-  crab:        { no: 8,  name: 'アイアンクラブ',     race: '水系',   hp: 105,  atk: 18,  exp: 32,  baseLv: 4,  color: '#fb7185', dark: '#9f1239', scale: 1.05, recipe: '翡翠の古代遺跡で出現 / No.1×No.5' },
-  fox:         { no: 9,  name: 'ファイアフォックス', race: '獣系',   hp: 96,   atk: 23,  exp: 36,  baseLv: 5,  color: '#fb923c', dark: '#9a3412', scale: 1.05, recipe: '翡翠の古代遺跡で出現 / No.2×No.3' },
-  golem:       { no: 10, name: 'ロックゴーレム',     race: '鉄系',   hp: 135,  atk: 22,  exp: 42,  baseLv: 5,  color: '#94a3b8', dark: '#334155', scale: 1.12, recipe: '翡翠の古代遺跡で出現 / No.1×No.3' },
-  kingslime:   { no: 11, name: 'キングスライム',     race: '水系',   hp: 155,  atk: 25,  exp: 48,  baseLv: 6,  color: '#3b82f6', dark: '#1e3a8a', scale: 1.18, recipe: '配合：No.1×No.1' },
-  orc:         { no: 12, name: 'ゴブリンロード',     race: '自然系', hp: 175,  atk: 29,  exp: 56,  baseLv: 6,  color: '#16a34a', dark: '#14532d', scale: 1.18, recipe: '配合：No.3×No.3' },
-  scorpion:    { no: 13, name: 'デススコーピオン',   race: '虫系',   hp: 195,  atk: 34,  exp: 66,  baseLv: 7,  color: '#c084fc', dark: '#581c87', scale: 1.15, recipe: '蒼氷の雪原で出現 / No.6×No.7' },
-  penguin:     { no: 14, name: 'フロストペンギン',   race: '鳥系',   hp: 215,  atk: 32,  exp: 72,  baseLv: 8,  color: '#38bdf8', dark: '#075985', scale: 1.12, recipe: '蒼氷のクリスタル雪原で出現' },
-  wolf:        { no: 15, name: 'シルバーウルフ',     race: '獣系',   hp: 230,  atk: 39,  exp: 82,  baseLv: 8,  color: '#cbd5e1', dark: '#475569', scale: 1.18, recipe: '蒼氷の雪原で出現 / No.4×No.9' },
-  kraken:      { no: 16, name: '深海クラーケン',     race: '水系',   hp: 265,  atk: 38,  exp: 92,  baseLv: 9,  color: '#06b6d4', dark: '#155e75', scale: 1.22, recipe: '蒼氷の雪原で出現 / No.8×No.11' },
-  polarbear:   { no: 17, name: 'アイスグリズリー',   race: '獣系',   hp: 310,  atk: 42,  exp: 105, baseLv: 10, color: '#7dd3fc', dark: '#0369a1', scale: 1.24, recipe: '配合：No.10×No.14' },
-  ghost:       { no: 18, name: 'ファントムロード',   race: '謎系',   hp: 290,  atk: 48,  exp: 115, baseLv: 10, color: '#a855f7', dark: '#4c1d95', scale: 1.20, recipe: '配合：No.4×No.13' },
-  tiger:       { no: 19, name: 'ブレイズタイガー',   race: '獣系',   hp: 340,  atk: 54,  exp: 132, baseLv: 11, color: '#f97316', dark: '#9a3412', scale: 1.22, recipe: '紅蓮の黒曜火山で出現 / No.9×No.15' },
-  trex:        { no: 20, name: 'ティラノレックス',   race: '竜系',   hp: 410,  atk: 58,  exp: 150, baseLv: 12, color: '#22c55e', dark: '#14532d', scale: 1.26, recipe: '紅蓮の黒曜火山で出現 / No.10×No.12' },
-  knight:      { no: 21, name: 'フレイムナイト',     race: '鉄系',   hp: 430,  atk: 64,  exp: 168, baseLv: 13, color: '#ef4444', dark: '#7f1d1d', scale: 1.22, recipe: '紅蓮の黒曜火山で出現 / No.12×No.17' },
-  dragon:      { no: 22, name: 'レッドドラゴン',     race: '竜系',   hp: 490,  atk: 72,  exp: 190, baseLv: 14, color: '#dc2626', dark: '#7f1d1d', scale: 1.28, recipe: '紅蓮の黒曜火山で出現 / No.19×No.20' },
-  cerberus:    { no: 23, name: 'ヘルケルベロス',     race: '悪魔系', hp: 540,  atk: 80,  exp: 220, baseLv: 15, color: '#ea580c', dark: '#7c2d12', scale: 1.28, recipe: '配合：No.15×No.19' },
-  phoenix:     { no: 24, name: '不死鳥フェニックス', race: '鳥系',   hp: 580,  atk: 86,  exp: 250, baseLv: 16, color: '#f59e0b', dark: '#92400e', scale: 1.30, recipe: '配合：No.18×No.22' },
-  medusa:      { no: 25, name: 'サンダーメデューサ', race: '謎系',   hp: 640,  atk: 94,  exp: 290, baseLv: 17, color: '#a855f7', dark: '#581c87', scale: 1.26, recipe: '星屑の天空神殿で出現 / No.13×No.18' },
-  unicorn:     { no: 26, name: '聖獣ユニコーン',     race: '獣系',   hp: 700,  atk: 102, exp: 330, baseLv: 18, color: '#f472b6', dark: '#9d174d', scale: 1.28, recipe: '星屑の天空神殿で出現 / No.14×No.21' },
-  vampire:     { no: 27, name: '真祖ヴァンパイア',   race: '悪魔系', hp: 760,  atk: 112, exp: 380, baseLv: 19, color: '#be123c', dark: '#4c0519', scale: 1.28, recipe: '星屑の天空神殿で出現 / No.18×No.23' },
-  devil:       { no: 28, name: 'カオスデビル',       race: '悪魔系', hp: 880,  atk: 126, exp: 450, baseLv: 21, color: '#7e22ce', dark: '#3b0764', scale: 1.34, recipe: '配合：No.23×No.27' },
-  chaosdragon: { no: 29, name: 'カオスドラゴン',     race: '竜系',   hp: 1050, atk: 145, exp: 540, baseLv: 23, color: '#9333ea', dark: '#1e1b4b', scale: 1.38, recipe: '配合：No.22×No.28' },
-  seraph:      { no: 30, name: 'セラフィムスター',   race: '神聖系', hp: 1350, atk: 180, exp: 700, baseLv: 26, color: '#facc15', dark: '#b45309', scale: 1.42, recipe: '配合：No.24×No.29 または No.26×No.29' }
+  slime:       { no: 1,  name: 'ぷるぷるスライム',     race: '水系',   hp: 34,   atk: 7,   exp: 10,   baseLv: 1,  color: '#38bdf8', dark: '#0369a1', scale: 0.92, ranged: false, recipe: 'エメラルド草原で出現' },
+  rabbit:      { no: 2,  name: 'ツノウサギ',           race: '獣系',   hp: 40,   atk: 9,   exp: 13,   baseLv: 1,  color: '#f9a8d4', dark: '#be185d', scale: 0.95, ranged: false, recipe: 'エメラルド草原で出現' },
+  goblin:      { no: 3,  name: '森のゴブリン',         race: '自然系', hp: 52,   atk: 11,  exp: 16,   baseLv: 2,  color: '#4ade80', dark: '#166534', scale: 0.98, ranged: false, recipe: 'エメラルド草原で出現' },
+  bat:         { no: 4,  name: 'シャドウバット',       race: '悪魔系', hp: 58,   atk: 13,  exp: 18,   baseLv: 2,  color: '#a78bfa', dark: '#5b21b6', scale: 0.96, ranged: false, recipe: 'エメラルド草原・遺跡で出現' },
+  frog:        { no: 5,  name: 'ポイズンフロッグ',     race: '水系',   hp: 66,   atk: 14,  exp: 21,   baseLv: 3,  color: '#34d399', dark: '#065f46', scale: 1.00, ranged: false, recipe: 'エメラルド草原で出現' },
+  bee:         { no: 6,  name: 'キラービー',           race: '虫系',   hp: 64,   atk: 17,  exp: 24,   baseLv: 3,  color: '#facc15', dark: '#a16207', scale: 0.98, ranged: false, recipe: 'エメラルド草原で出現' },
+  spider:      { no: 7,  name: 'ヴェノムスパイダー',   race: '虫系',   hp: 84,   atk: 19,  exp: 28,   baseLv: 4,  color: '#818cf8', dark: '#312e81', scale: 1.04, ranged: false, recipe: '翡翠の古代遺跡で出現 / No.5×No.6' },
+  crab:        { no: 8,  name: 'アイアンクラブ',       race: '水系',   hp: 105,  atk: 18,  exp: 32,   baseLv: 4,  color: '#fb7185', dark: '#9f1239', scale: 1.12, ranged: false, recipe: '翡翠の古代遺跡で出現 / No.1×No.5' },
+  fox:         { no: 9,  name: 'ファイアフォックス',   race: '獣系',   hp: 96,   atk: 23,  exp: 36,   baseLv: 5,  color: '#fb923c', dark: '#9a3412', scale: 1.08, ranged: false, recipe: '翡翠の古代遺跡で出現 / No.2×No.3' },
+  golem:       { no: 10, name: 'ロックゴーレム',       race: '鉄系',   hp: 135,  atk: 22,  exp: 42,   baseLv: 5,  color: '#94a3b8', dark: '#334155', scale: 1.32, ranged: false, recipe: '翡翠の古代遺跡で出現 / No.1×No.3' },
+  kingslime:   { no: 11, name: 'キングスライム',       race: '水系',   hp: 155,  atk: 25,  exp: 48,   baseLv: 6,  color: '#3b82f6', dark: '#1e3a8a', scale: 1.28, ranged: false, recipe: '配合：No.1×No.1' },
+  orc:         { no: 12, name: 'ゴブリンロード',       race: '自然系', hp: 175,  atk: 29,  exp: 56,   baseLv: 6,  color: '#16a34a', dark: '#14532d', scale: 1.28, ranged: false, recipe: '配合：No.3×No.3' },
+  scorpion:    { no: 13, name: 'デススコーピオン',     race: '虫系',   hp: 195,  atk: 34,  exp: 66,   baseLv: 7,  color: '#c084fc', dark: '#581c87', scale: 1.20, ranged: false, recipe: '蒼氷の雪原で出現 / No.6×No.7' },
+  penguin:     { no: 14, name: 'フロストペンギン',     race: '鳥系',   hp: 215,  atk: 32,  exp: 72,   baseLv: 8,  color: '#38bdf8', dark: '#075985', scale: 1.12, ranged: false, recipe: '蒼氷のクリスタル雪原で出現' },
+  wolf:        { no: 15, name: 'シルバーウルフ',       race: '獣系',   hp: 230,  atk: 39,  exp: 82,   baseLv: 8,  color: '#cbd5e1', dark: '#475569', scale: 1.22, ranged: false, recipe: '蒼氷の雪原で出現 / No.4×No.9' },
+  kraken:      { no: 16, name: '深海クラーケン',       race: '水系',   hp: 265,  atk: 38,  exp: 92,   baseLv: 9,  color: '#06b6d4', dark: '#155e75', scale: 1.32, ranged: true,  recipe: '蒼氷の雪原で出現 / No.8×No.11' },
+  polarbear:   { no: 17, name: 'アイスグリズリー',     race: '獣系',   hp: 310,  atk: 42,  exp: 105,  baseLv: 10, color: '#7dd3fc', dark: '#0369a1', scale: 1.38, ranged: true,  recipe: '配合：No.10×No.14' },
+  ghost:       { no: 18, name: 'ファントムロード',     race: '謎系',   hp: 290,  atk: 48,  exp: 115,  baseLv: 10, color: '#a855f7', dark: '#4c1d95', scale: 1.20, ranged: true,  recipe: '配合：No.4×No.13' },
+  tiger:       { no: 19, name: 'ブレイズタイガー',     race: '獣系',   hp: 340,  atk: 54,  exp: 132,  baseLv: 11, color: '#f97316', dark: '#9a3412', scale: 1.26, ranged: true,  recipe: '紅蓮の黒曜火山で出現 / No.9×No.15' },
+  trex:        { no: 20, name: 'ティラノレックス',     race: '竜系',   hp: 410,  atk: 58,  exp: 150,  baseLv: 12, color: '#22c55e', dark: '#14532d', scale: 1.40, ranged: true,  recipe: '紅蓮の黒曜火山で出現 / No.10×No.12' },
+  knight:      { no: 21, name: 'フレイムナイト',       race: '鉄系',   hp: 430,  atk: 64,  exp: 168,  baseLv: 13, color: '#ef4444', dark: '#7f1d1d', scale: 1.22, ranged: true,  recipe: '紅蓮の黒曜火山で出現 / No.12×No.17' },
+  dragon:      { no: 22, name: 'レッドドラゴン',       race: '竜系',   hp: 490,  atk: 72,  exp: 190,  baseLv: 14, color: '#dc2626', dark: '#7f1d1d', scale: 1.42, ranged: true,  recipe: '紅蓮の黒曜火山で出現 / No.19×No.20' },
+  cerberus:    { no: 23, name: 'ヘルケルベロス',       race: '悪魔系', hp: 540,  atk: 80,  exp: 220,  baseLv: 15, color: '#ea580c', dark: '#7c2d12', scale: 1.36, ranged: true,  recipe: '配合：No.15×No.19' },
+  phoenix:     { no: 24, name: '不死鳥フェニックス',   race: '鳥系',   hp: 580,  atk: 86,  exp: 250,  baseLv: 16, color: '#f59e0b', dark: '#92400e', scale: 1.36, ranged: true,  recipe: '配合：No.18×No.22' },
+  medusa:      { no: 25, name: 'サンダーメデューサ',   race: '謎系',   hp: 640,  atk: 94,  exp: 290,  baseLv: 17, color: '#a855f7', dark: '#581c87', scale: 1.24, ranged: true,  recipe: '星屑の天空神殿で出現 / No.13×No.18' },
+  unicorn:     { no: 26, name: '聖獣ユニコーン',       race: '獣系',   hp: 700,  atk: 102, exp: 330,  baseLv: 18, color: '#f472b6', dark: '#9d174d', scale: 1.28, ranged: true,  recipe: '星屑の天空神殿で出現 / No.14×No.21' },
+  vampire:     { no: 27, name: '真祖ヴァンパイア',     race: '悪魔系', hp: 760,  atk: 112, exp: 380,  baseLv: 19, color: '#be123c', dark: '#4c0519', scale: 1.26, ranged: true,  recipe: '星屑の天空神殿で出現 / No.18×No.23' },
+  devil:       { no: 28, name: 'カオスデビル',         race: '悪魔系', hp: 880,  atk: 126, exp: 450,  baseLv: 21, color: '#7e22ce', dark: '#3b0764', scale: 1.38, ranged: true,  recipe: '配合：No.23×No.27' },
+  chaosdragon: { no: 29, name: 'カオスドラゴン',       race: '竜系',   hp: 1050, atk: 145, exp: 540,  baseLv: 23, color: '#9333ea', dark: '#1e1b4b', scale: 1.46, ranged: true,  recipe: '配合：No.22×No.28' },
+  seraph:      { no: 30, name: 'セラフィムスター',     race: '神聖系', hp: 1350, atk: 180, exp: 700,  baseLv: 26, color: '#facc15', dark: '#b45309', scale: 1.42, ranged: true,  recipe: '配合：No.24×No.29 または No.26×No.29' },
+  treant:      { no: 31, name: 'エンシェントトレント', race: '自然系', hp: 125,  atk: 21,  exp: 44,   baseLv: 5,  color: '#22c55e', dark: '#14532d', scale: 1.42, ranged: false, recipe: 'エメラルド草原で出現 / No.3×No.10' },
+  mimic:       { no: 32, name: 'トレジャーミミック',   race: '謎系',   hp: 145,  atk: 26,  exp: 52,   baseLv: 6,  color: '#f59e0b', dark: '#78350f', scale: 1.08, ranged: false, recipe: '翡翠の古代遺跡で出現 / No.8×No.10' },
+  yeti:        { no: 33, name: 'ビッグイエティ',       race: '獣系',   hp: 295,  atk: 44,  exp: 108,  baseLv: 9,  color: '#e0f2fe', dark: '#0369a1', scale: 1.44, ranged: false, recipe: '蒼氷の雪原で出現 / No.14×No.17' },
+  frostwyrm:   { no: 34, name: 'フロストワイバーン',   race: '竜系',   hp: 360,  atk: 52,  exp: 136,  baseLv: 11, color: '#38bdf8', dark: '#075985', scale: 1.44, ranged: true,  recipe: '蒼氷の雪原で出現 / No.16×No.33' },
+  magma:       { no: 35, name: 'マグマジャイアント',   race: '鉄系',   hp: 470,  atk: 68,  exp: 178,  baseLv: 13, color: '#ea580c', dark: '#7c2d12', scale: 1.48, ranged: false, recipe: '紅蓮の黒曜火山で出現 / No.10×No.21' },
+  basilisk:    { no: 36, name: 'ヘルバジリスク',       race: '竜系',   hp: 510,  atk: 75,  exp: 205,  baseLv: 15, color: '#84cc16', dark: '#365314', scale: 1.32, ranged: true,  recipe: '紅蓮の黒曜火山で出現 / No.20×No.22' },
+  valkyrie:    { no: 37, name: 'スターヴァルキリー',   race: '神聖系', hp: 660,  atk: 98,  exp: 310,  baseLv: 18, color: '#38bdf8', dark: '#1e3a8a', scale: 1.18, ranged: false, recipe: '星屑の天空神殿で出現 / No.21×No.26' },
+  pegasus:     { no: 38, name: 'ギャラクシーペガサス', race: '獣系',   hp: 740,  atk: 108, exp: 360,  baseLv: 19, color: '#c084fc', dark: '#581c87', scale: 1.34, ranged: true,  recipe: '配合：No.24×No.26' },
+  hydras:      { no: 39, name: 'ヴェノムヒュドラ',     race: '竜系',   hp: 840,  atk: 120, exp: 420,  baseLv: 20, color: '#10b981', dark: '#064e3b', scale: 1.48, ranged: true,  recipe: '配合：No.23×No.36' },
+  behemoth:    { no: 40, name: 'アースベヒーモス',     race: '獣系',   hp: 960,  atk: 134, exp: 480,  baseLv: 22, color: '#d97706', dark: '#78350f', scale: 1.50, ranged: false, recipe: '配合：No.20×No.35' },
+  lich:        { no: 41, name: 'アークリッチ',         race: '謎系',   hp: 920,  atk: 142, exp: 520,  baseLv: 22, color: '#6366f1', dark: '#312e81', scale: 1.24, ranged: true,  recipe: '星屑の天空神殿で出現 / No.18×No.27' },
+  siren:       { no: 42, name: 'アクアセイレーン',     race: '水系',   hp: 980,  atk: 148, exp: 560,  baseLv: 23, color: '#2dd4bf', dark: '#115e59', scale: 1.18, ranged: true,  recipe: '配合：No.16×No.38' },
+  thunderbird: { no: 43, name: 'サンダーバード',       race: '鳥系',   hp: 1080, atk: 158, exp: 610,  baseLv: 24, color: '#fde047', dark: '#a16207', scale: 1.40, ranged: true,  recipe: '星屑の天空神殿で出現 / No.24×No.25' },
+  leviathan:   { no: 44, name: 'リヴァイアサン',       race: '水系',   hp: 1200, atk: 168, exp: 660,  baseLv: 25, color: '#0284c7', dark: '#0c4a6e', scale: 1.50, ranged: true,  recipe: '配合：No.34×No.42' },
+  titan:       { no: 45, name: 'アイアンタイタン',     race: '鉄系',   hp: 1380, atk: 176, exp: 720,  baseLv: 26, color: '#cbd5e1', dark: '#334155', scale: 1.54, ranged: false, recipe: '配合：No.35×No.40' },
+  bahamut:     { no: 46, name: 'バハムート',           race: '竜系',   hp: 1520, atk: 194, exp: 800,  baseLv: 27, color: '#64748b', dark: '#1e293b', scale: 1.54, ranged: true,  recipe: '配合：No.29×No.44' },
+  fenrir:      { no: 47, name: '蒼炎狼フェンリル',     race: '獣系',   hp: 1640, atk: 208, exp: 880,  baseLv: 28, color: '#38bdf8', dark: '#1e3a8a', scale: 1.44, ranged: false, recipe: '配合：No.15×No.43' },
+  lucifer:     { no: 48, name: '堕天ルシファー',       race: '悪魔系', hp: 1780, atk: 224, exp: 960,  baseLv: 29, color: '#a855f7', dark: '#3b0764', scale: 1.38, ranged: true,  recipe: '配合：No.28×No.41' },
+  chronos:     { no: 49, name: 'クロノスギア',         race: '謎系',   hp: 1960, atk: 245, exp: 1100, baseLv: 30, color: '#f59e0b', dark: '#78350f', scale: 1.48, ranged: true,  recipe: '配合：No.45×No.46' },
+  odin:        { no: 50, name: '星皇オーディン・ゼロ', race: '神聖系', hp: 2300, atk: 280, exp: 1400, baseLv: 32, color: '#fde047', dark: '#92400e', scale: 1.56, ranged: false, recipe: '配合：No.30×No.49 または No.47×No.48' }
 };
 
+function isMonsterRanged(type) {
+  const spec = MONSTER_SPECS[type];
+  if (!spec) return false;
+  if (spec.no <= 15) return false;
+  if (spec.no <= 30) return true;
+  return Boolean(spec.ranged);
+}
+
+// No.が高いほど攻撃速度が速くなる（クールダウンが短くなる）
+function getMonsterAtkCooldown(type, isMelee) {
+  const spec = MONSTER_SPECS[type];
+  const no = spec ? spec.no : 1;
+  const base = isMelee ? 46 : 50;
+  return Math.max(12, Math.round(base - (no - 1) * 0.68));
+}
+
+function getMonsterSpeedLabel(type) {
+  const cd = getMonsterAtkCooldown(type, !isMonsterRanged(type));
+  return (60 / cd).toFixed(1) + '回/秒';
+}
+
 const AREAS = [
-  { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,  skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee'] },
-  { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 4,  skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['bat', 'spider', 'crab', 'fox', 'golem'] },
-  { id: 2, name: '❄️ 蒼氷の雪原',           reqLv: 8,  skyTop: '#0c2340', skyBot: '#1e3a8a', tileA: '#7dd3fc', tileB: '#38bdf8', roadA: '#f0f9ff', roadB: '#e0f2fe', pool: ['scorpion', 'penguin', 'wolf', 'kraken'] },
-  { id: 3, name: '🔥 紅蓮の黒曜火山',       reqLv: 12, skyTop: '#230707', skyBot: '#5c1916', tileA: '#57363b', tileB: '#43282d', roadA: '#9a3412', roadB: '#7c2d12', pool: ['tiger', 'trex', 'knight', 'dragon'] },
-  { id: 4, name: '🌌 星屑の天空神殿',       reqLv: 17, skyTop: '#1e1b4b', skyBot: '#312e81', tileA: '#4338ca', tileB: '#3730a3', roadA: '#ddd6fe', roadB: '#c4b5fd', pool: ['medusa', 'unicorn', 'vampire'] }
+  { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,  skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee', 'treant'] },
+  { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 4,  skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['bat', 'spider', 'crab', 'fox', 'golem', 'mimic'] },
+  { id: 2, name: '❄️ 蒼氷の雪原',           reqLv: 8,  skyTop: '#0c2340', skyBot: '#1e3a8a', tileA: '#7dd3fc', tileB: '#38bdf8', roadA: '#f0f9ff', roadB: '#e0f2fe', pool: ['scorpion', 'penguin', 'wolf', 'kraken', 'yeti', 'frostwyrm'] },
+  { id: 3, name: '🔥 紅蓮の黒曜火山',       reqLv: 12, skyTop: '#230707', skyBot: '#5c1916', tileA: '#57363b', tileB: '#43282d', roadA: '#9a3412', roadB: '#7c2d12', pool: ['tiger', 'trex', 'knight', 'dragon', 'magma', 'basilisk'] },
+  { id: 4, name: '🌌 星屑の天空神殿',       reqLv: 17, skyTop: '#1e1b4b', skyBot: '#312e81', tileA: '#4338ca', tileB: '#3730a3', roadA: '#ddd6fe', roadB: '#c4b5fd', pool: ['medusa', 'unicorn', 'vampire', 'valkyrie', 'lich', 'thunderbird'] }
 ];
 
 const MIX_TABLE = {
@@ -1410,24 +1602,45 @@ const MIX_TABLE = {
   'slime+frog': 'crab',
   'rabbit+goblin': 'fox',
   'slime+goblin': 'golem',
+  'goblin+golem': 'treant',
+  'crab+golem': 'mimic',
   'bee+spider': 'scorpion',
   'bat+fox': 'wolf',
   'crab+kingslime': 'kraken',
   'golem+penguin': 'polarbear',
+  'penguin+polarbear': 'yeti',
+  'kraken+yeti': 'frostwyrm',
   'bat+scorpion': 'ghost',
   'fox+wolf': 'tiger',
   'golem+orc': 'trex',
   'orc+polarbear': 'knight',
+  'golem+knight': 'magma',
+  'trex+dragon': 'basilisk',
   'tiger+trex': 'dragon',
   'wolf+tiger': 'cerberus',
   'ghost+dragon': 'phoenix',
   'scorpion+ghost': 'medusa',
   'penguin+knight': 'unicorn',
+  'knight+unicorn': 'valkyrie',
+  'phoenix+unicorn': 'pegasus',
   'ghost+cerberus': 'vampire',
+  'cerberus+basilisk': 'hydras',
+  'trex+magma': 'behemoth',
+  'ghost+vampire': 'lich',
+  'kraken+pegasus': 'siren',
+  'phoenix+medusa': 'thunderbird',
   'cerberus+vampire': 'devil',
   'dragon+devil': 'chaosdragon',
   'phoenix+chaosdragon': 'seraph',
-  'unicorn+chaosdragon': 'seraph'
+  'unicorn+chaosdragon': 'seraph',
+  'frostwyrm+siren': 'leviathan',
+  'magma+behemoth': 'titan',
+  'chaosdragon+leviathan': 'bahamut',
+  'wolf+thunderbird': 'fenrir',
+  'devil+lich': 'lucifer',
+  'titan+bahamut': 'chronos',
+  'seraph+chronos': 'odin',
+  'fenrir+lucifer': 'odin'
 };
 
 function getMixResult(typeA, typeB) {
@@ -1439,9 +1652,9 @@ function getMixResult(typeA, typeB) {
   const noB = MONSTER_SPECS[typeB].no;
   const maxNo = Math.max(noA, noB);
   const minNo = Math.min(noA, noB);
-  let targetNo = Math.min(30, Math.max(1, Math.floor((maxNo + minNo) / 2) + 2));
+  let targetNo = Math.min(50, Math.max(1, Math.floor((maxNo + minNo) / 2) + 2));
   if (targetNo === noA || targetNo === noB) {
-    targetNo = Math.min(30, targetNo + 1);
+    targetNo = Math.min(50, targetNo + 1);
   }
   const found = Object.keys(MONSTER_SPECS).find(k => MONSTER_SPECS[k].no === targetNo);
   return found || 'golem';
@@ -1449,129 +1662,197 @@ function getMixResult(typeA, typeB) {
 
 function getMixSuccessRate(resultType, bonusPct = 0) {
   const no = MONSTER_SPECS[resultType].no;
-  let baseRate = 96 - (no - 1) * 2.9;
-  baseRate = Math.max(18, Math.min(95, Math.round(baseRate + bonusPct)));
+  let baseRate = 96 - (no - 1) * 1.65;
+  baseRate = Math.max(15, Math.min(95, Math.round(baseRate + bonusPct)));
   return baseRate;
 }
 
 function getCoreDropRate(type) {
   const no = MONSTER_SPECS[type].no;
-  let rate = 0.88 - (no - 1) * 0.026;
+  let rate = 0.88 - (no - 1) * 0.0155;
   return Math.max(0.12, Math.min(0.90, rate));
 }
-
-const TOWN_MAP = { w: 22, h: 22 };
-const FIELD_MAP = { w: 22, h: 22 };
+ const TOWN_MAP = { w: 44, h: 44 };
+const FIELD_MAP = { w: 44, h: 44 };
 
 function isTownCanalTile(wx, wy) {
-  if (wx === 5 && wy >= 5 && wy <= 8) return true;
-  if (wx === 16 && wy >= 14 && wy <= 17) return true;
-  if (wy === 17 && wx >= 5 && wx <= 8) return true;
+  if (wx === 9 && ((wy >= 8 && wy <= 16) || (wy >= 27 && wy <= 34))) return true;
+  if (wx === 34 && ((wy >= 8 && wy <= 16) || (wy >= 27 && wy <= 34))) return true;
+  if (wy === 36 && ((wx >= 12 && wx <= 17) || (wx >= 26 && wx <= 31))) return true;
   return false;
 }
 
 function isTownBridgeTile(wx, wy) {
-  if (wy === 0 && (wx >= 9 && wx <= 12)) return true;
-  if (wy === 1 && (wx >= 9 && wx <= 12)) return true;
+  if (wy >= 0 && wy <= 3 && wx >= 19 && wx <= 24) return true;
   return false;
 }
 
 function isTownLandTile(wx, wy) {
   if (isTownBridgeTile(wx, wy)) return true;
-  return wx >= 2 && wx <= 19 && wy >= 2 && wy <= 19;
+  return wx >= 4 && wx <= 39 && wy >= 4 && wy <= 39;
 }
 
-const townFountain = { x: 11.0, y: 11.5, r: 1.8 };
-const townGate     = { x: 10.5, y: 0.8,  tx: 10.5, ty: 2.2, label: '⛩️ 都市の門' };
-const townMixLab   = { x: 6.5,  y: 7.5,  tx: 8.0,  ty: 8.6, label: '🧪 ミックス研究所' };
-const townStorage  = { x: 15.5, y: 7.5,  tx: 14.0, ty: 8.6, label: '📦 預かり所' };
+const townFountain = { x: 22.0, y: 22.0, r: 2.3 };
+const townGate     = { x: 21.5, y: 1.4,  tx: 21.5, ty: 3.6,  label: '⛩️ 都市の門' };
+const townMixLab   = { x: 13.5, y: 14.5, tx: 15.5, ty: 16.0, label: '🧪 ミックス研究所' };
+const townStorage  = { x: 30.5, y: 14.5, tx: 28.5, ty: 16.0, label: '📦 預かり所' };
+const townLibrary  = { x: 13.5, y: 28.5, tx: 15.5, ty: 29.8, label: '📚 王立図書館' };
+const townBoard    = { x: 26.8, y: 18.2, tx: 25.5, ty: 19.6, label: '🏆 ランキング掲示板' };
 
 const townHouses = [
-  { x: 4.0,  y: 4.2,  kind: 'house', roof: '#b45309', wall: '#fef3c7', chimney: true },
-  { x: 14.5, y: 4.2,  kind: 'house', roof: '#991b1b', wall: '#fde68a', chimney: true },
-  { x: 17.5, y: 4.8,  kind: 'house', roof: '#b45309', wall: '#fef3c7', chimney: false },
-  { x: 4.2,  y: 13.5, kind: 'stall', roof: '#0284c7', wall: '#fef3c7', chimney: false },
-  { x: 17.2, y: 13.0, kind: 'house', roof: '#0f766e', wall: '#fde68a', chimney: true },
-  { x: 8.5,  y: 17.5, kind: 'house', roof: '#991b1b', wall: '#fef3c7', chimney: true },
-  { x: 14.5, y: 17.5, kind: 'stall', roof: '#d97706', wall: '#fde68a', chimney: false }
+  { x: 6.5,  y: 7.0,  kind: 'house', roof: '#b45309', wall: '#fef3c7', chimney: true },
+  { x: 13.5, y: 7.0,  kind: 'house', roof: '#991b1b', wall: '#fde68a', chimney: true },
+  { x: 17.0, y: 9.5,  kind: 'stall', roof: '#0284c7', wall: '#fef3c7', chimney: false },
+  { x: 27.0, y: 9.5,  kind: 'stall', roof: '#d97706', wall: '#fde68a', chimney: false },
+  { x: 30.5, y: 7.0,  kind: 'house', roof: '#0f766e', wall: '#fef3c7', chimney: true },
+  { x: 37.0, y: 7.5,  kind: 'house', roof: '#b45309', wall: '#fde68a', chimney: false },
+  { x: 6.5,  y: 15.0, kind: 'house', roof: '#991b1b', wall: '#fef3c7', chimney: true },
+  { x: 37.0, y: 15.0, kind: 'stall', roof: '#059669', wall: '#fef3c7', chimney: false },
+  { x: 6.5,  y: 27.5, kind: 'house', roof: '#0f766e', wall: '#fde68a', chimney: true },
+  { x: 6.5,  y: 34.5, kind: 'stall', roof: '#d97706', wall: '#fef3c7', chimney: false },
+  { x: 30.5, y: 27.5, kind: 'house', roof: '#991b1b', wall: '#fef3c7', chimney: true },
+  { x: 37.0, y: 27.5, kind: 'house', roof: '#b45309', wall: '#fde68a', chimney: false },
+  { x: 37.0, y: 34.5, kind: 'house', roof: '#0f766e', wall: '#fef3c7', chimney: true },
+  { x: 16.5, y: 34.0, kind: 'stall', roof: '#0284c7', wall: '#fde68a', chimney: false },
+  { x: 27.5, y: 34.0, kind: 'house', roof: '#b45309', wall: '#fef3c7', chimney: true }
 ];
 
 const townTrees = [
-  { x: 3.5, y: 8.5 }, { x: 3.5, y: 10.5 }, { x: 18.0, y: 9.5 },
-  { x: 3.8, y: 17.5 }, { x: 11.0, y: 17.5 }, { x: 6.2, y: 3.5 },
-  { x: 18.0, y: 17.0 }, { x: 6.5, y: 14.5 }, { x: 15.5, y: 14.5 }
+  { x: 5.5,  y: 11.5 }, { x: 5.5,  y: 21.5 }, { x: 5.5,  y: 31.5 },
+  { x: 17.5, y: 6.0 },  { x: 26.5, y: 6.0 },  { x: 17.5, y: 13.0 },
+  { x: 26.5, y: 13.0 }, { x: 38.0, y: 11.5 }, { x: 38.0, y: 21.5 },
+  { x: 38.0, y: 31.5 }, { x: 11.5, y: 24.5 }, { x: 32.5, y: 24.5 },
+  { x: 11.5, y: 38.0 }, { x: 21.5, y: 38.0 }, { x: 32.5, y: 38.0 },
+  { x: 17.5, y: 26.5 }, { x: 26.5, y: 26.5 }
 ];
 
 const townLamps = [
-  { x: 8.5,  y: 13.8 }, { x: 13.5, y: 13.8 },
-  { x: 8.5,  y: 5.8 },  { x: 13.5, y: 5.8 }
+  { x: 18.5, y: 7.5 },  { x: 25.5, y: 7.5 },
+  { x: 18.5, y: 17.5 }, { x: 25.5, y: 17.5 },
+  { x: 18.5, y: 26.5 }, { x: 25.5, y: 26.5 },
+  { x: 12.5, y: 18.5 }, { x: 31.5, y: 18.5 },
+  { x: 12.5, y: 25.5 }, { x: 31.5, y: 25.5 }
 ];
 
-const fieldReturnGate = { x: 10.5, y: 20.2, tx: 10.5, ty: 19.0, label: '⛩️ 水都へ戻る門' };
+const townBenches = [
+  { x: 19.2, y: 20.5 }, { x: 19.2, y: 23.5 },
+  { x: 24.8, y: 23.5 }, { x: 22.0, y: 18.8 }
+];
+
+const townPlanters = [
+  { x: 18.0, y: 19.2 }, { x: 26.0, y: 24.8 },
+  { x: 18.0, y: 24.8 }, { x: 20.2, y: 25.5 }, { x: 23.8, y: 25.5 }
+];
+
+const fieldReturnGate = { x: 21.5, y: 41.2, tx: 21.5, ty: 39.4, label: '⛩️ 水都へ戻る門' };
 
 const FIELD_FEATURES = {
   0: {
-    ponds: [{ x: 5.5, y: 10.0, rx: 1.8, ry: 1.3 }, { x: 16.0, y: 14.5, rx: 1.7, ry: 1.2 }],
-    rocks: [{ x: 4.0, y: 5.0 }, { x: 17.5, y: 6.5 }, { x: 14.5, y: 10.5 }, { x: 7.5, y: 16.5 }],
+    ponds: [
+      { x: 10.5, y: 15.0, rx: 2.3, ry: 1.7 },
+      { x: 32.0, y: 28.0, rx: 2.2, ry: 1.6 },
+      { x: 12.0, y: 33.5, rx: 1.9, ry: 1.4 },
+      { x: 33.0, y: 11.5, rx: 2.0, ry: 1.5 }
+    ],
+    rocks: [
+      { x: 7.5, y: 8.5 }, { x: 35.5, y: 8.5 }, { x: 27.5, y: 19.5 },
+      { x: 15.5, y: 27.5 }, { x: 8.5, y: 37.0 }, { x: 36.0, y: 36.5 }
+    ],
     trees: [
-      { x: 2.5, y: 2.5 }, { x: 19.0, y: 2.5 }, { x: 2.5, y: 12.0 },
-      { x: 19.0, y: 14.0 }, { x: 3.0, y: 19.5 }, { x: 18.5, y: 19.5 },
-      { x: 9.0, y: 5.5 }, { x: 13.0, y: 17.0 }
+      { x: 4.5, y: 4.5 }, { x: 39.0, y: 4.5 }, { x: 5.0, y: 22.0 },
+      { x: 38.5, y: 22.0 }, { x: 5.0, y: 39.0 }, { x: 38.5, y: 39.0 },
+      { x: 16.5, y: 10.5 }, { x: 26.5, y: 11.5 }, { x: 17.5, y: 32.5 },
+      { x: 27.5, y: 33.5 }, { x: 22.0, y: 7.5 }, { x: 13.5, y: 21.5 }
     ],
     flowers: [
-      { x: 7.0, y: 7.5 }, { x: 13.5, y: 8.5 }, { x: 6.5, y: 14.5 },
-      { x: 15.5, y: 17.0 }, { x: 11.0, y: 12.0 }
+      { x: 14.0, y: 14.5 }, { x: 28.0, y: 16.5 }, { x: 13.0, y: 28.5 },
+      { x: 30.0, y: 33.0 }, { x: 21.5, y: 22.5 }, { x: 24.5, y: 27.5 },
+      { x: 18.5, y: 17.5 }, { x: 9.5, y: 25.0 }
     ],
     pillars: []
   },
   1: {
-    ponds: [{ x: 15.0, y: 10.5, rx: 1.8, ry: 1.3 }],
-    rocks: [{ x: 5.0, y: 5.0 }, { x: 16.5, y: 16.5 }, { x: 6.5, y: 15.5 }],
+    ponds: [
+      { x: 30.0, y: 19.0, rx: 2.3, ry: 1.7 },
+      { x: 12.5, y: 29.0, rx: 2.1, ry: 1.5 }
+    ],
+    rocks: [
+      { x: 8.5, y: 9.0 }, { x: 34.5, y: 33.5 }, { x: 11.5, y: 35.5 },
+      { x: 34.0, y: 9.0 }, { x: 26.5, y: 25.5 }
+    ],
     trees: [
-      { x: 2.5, y: 2.5 }, { x: 19.0, y: 3.0 }, { x: 2.5, y: 18.0 }, { x: 19.0, y: 18.5 }
+      { x: 4.5, y: 5.0 }, { x: 38.5, y: 5.5 }, { x: 5.0, y: 37.5 },
+      { x: 38.5, y: 38.0 }, { x: 8.0, y: 22.0 }, { x: 36.0, y: 23.0 }
     ],
     flowers: [],
     pillars: [
-      { x: 6.0, y: 8.0, glow: true }, { x: 15.0, y: 6.5, glow: true },
-      { x: 6.0, y: 14.0, glow: false }, { x: 15.0, y: 14.0, glow: false }
+      { x: 14.0, y: 13.0, glow: true },  { x: 29.0, y: 13.0, glow: true },
+      { x: 14.0, y: 24.0, glow: false }, { x: 29.0, y: 26.0, glow: true },
+      { x: 18.0, y: 34.0, glow: false }, { x: 25.0, y: 34.0, glow: true },
+      { x: 21.5, y: 18.0, glow: true }
     ]
   },
   2: {
-    ponds: [{ x: 6.0, y: 7.5, rx: 1.8, ry: 1.3 }, { x: 16.0, y: 13.5, rx: 1.6, ry: 1.2 }],
-    rocks: [{ x: 4.5, y: 14.5 }, { x: 16.5, y: 6.0 }, { x: 9.0, y: 4.5 }],
+    ponds: [
+      { x: 12.0, y: 14.0, rx: 2.4, ry: 1.7 },
+      { x: 32.0, y: 26.0, rx: 2.2, ry: 1.6 },
+      { x: 14.0, y: 32.0, rx: 2.0, ry: 1.4 }
+    ],
+    rocks: [
+      { x: 9.0, y: 26.0 }, { x: 34.0, y: 12.0 }, { x: 18.0, y: 8.5 },
+      { x: 27.5, y: 35.0 }, { x: 7.5, y: 8.5 }
+    ],
     trees: [
-      { x: 2.5, y: 2.5 }, { x: 19.0, y: 3.0 }, { x: 2.5, y: 18.5 }, { x: 19.0, y: 18.5 }
+      { x: 4.5, y: 5.0 }, { x: 38.5, y: 5.5 }, { x: 5.0, y: 38.0 },
+      { x: 38.5, y: 38.0 }, { x: 6.5, y: 20.0 }, { x: 37.5, y: 19.5 }
     ],
     flowers: [],
     pillars: [
-      { x: 5.5, y: 11.5, glow: true }, { x: 15.5, y: 8.5, glow: true }
+      { x: 15.0, y: 21.0, glow: true }, { x: 28.0, y: 16.0, glow: true },
+      { x: 22.0, y: 29.0, glow: true }, { x: 22.0, y: 12.0, glow: true }
     ]
   },
   3: {
-    ponds: [{ x: 5.5, y: 8.0, rx: 1.9, ry: 1.35 }, { x: 15.5, y: 13.5, rx: 1.8, ry: 1.3 }],
-    rocks: [{ x: 4.0, y: 15.0 }, { x: 16.5, y: 6.0 }, { x: 9.5, y: 4.0 }],
+    ponds: [
+      { x: 11.0, y: 15.5, rx: 2.5, ry: 1.8 },
+      { x: 31.5, y: 25.5, rx: 2.4, ry: 1.7 },
+      { x: 14.0, y: 32.0, rx: 2.1, ry: 1.5 }
+    ],
+    rocks: [
+      { x: 8.5, y: 28.5 }, { x: 34.5, y: 12.5 }, { x: 19.0, y: 8.0 },
+      { x: 27.5, y: 34.0 }, { x: 35.0, y: 35.0 }, { x: 8.0, y: 8.0 }
+    ],
     trees: [
-      { x: 2.5, y: 2.5 }, { x: 19.0, y: 3.0 }, { x: 2.5, y: 18.5 }, { x: 19.0, y: 18.5 }
+      { x: 4.5, y: 5.0 }, { x: 38.5, y: 5.5 }, { x: 5.0, y: 38.0 }, { x: 38.5, y: 38.0 }
     ],
     flowers: [],
     pillars: [
-      { x: 5.0, y: 12.0, glow: true }, { x: 15.5, y: 8.5, glow: true }
+      { x: 14.5, y: 22.5, glow: true }, { x: 29.0, y: 16.5, glow: true },
+      { x: 22.0, y: 13.0, glow: true }, { x: 23.0, y: 30.0, glow: true }
     ]
   },
   4: {
-    ponds: [{ x: 11.0, y: 10.0, rx: 2.1, ry: 1.5 }],
-    rocks: [{ x: 5.0, y: 5.5 }, { x: 16.5, y: 5.5 }, { x: 5.0, y: 16.5 }, { x: 16.5, y: 16.5 }],
+    ponds: [
+      { x: 21.5, y: 20.0, rx: 2.8, ry: 2.0 },
+      { x: 10.5, y: 12.0, rx: 1.8, ry: 1.3 },
+      { x: 32.5, y: 12.0, rx: 1.8, ry: 1.3 }
+    ],
+    rocks: [
+      { x: 9.0, y: 9.0 }, { x: 34.0, y: 9.0 }, { x: 9.0, y: 34.0 }, { x: 34.0, y: 34.0 }
+    ],
     trees: [
-      { x: 2.5, y: 2.5 }, { x: 19.0, y: 3.0 }, { x: 2.5, y: 18.5 }, { x: 19.0, y: 18.5 }
+      { x: 4.5, y: 4.5 }, { x: 39.0, y: 4.5 }, { x: 4.5, y: 39.0 }, { x: 39.0, y: 39.0 }
     ],
     flowers: [],
     pillars: [
-      { x: 7.0, y: 7.0, glow: true }, { x: 14.5, y: 7.0, glow: true },
-      { x: 7.0, y: 14.5, glow: true }, { x: 14.5, y: 14.5, glow: true }
+      { x: 14.5, y: 14.5, glow: true }, { x: 28.5, y: 14.5, glow: true },
+      { x: 14.5, y: 28.5, glow: true }, { x: 28.5, y: 28.5, glow: true },
+      { x: 21.5, y: 9.5,  glow: true }, { x: 21.5, y: 31.5, glow: true }
     ]
   }
 };
- let nextUid = 1;
+
+let nextUid = 1;
 function createHench(type, lvOverride = null, isMixBorn = false) {
   const spec = MONSTER_SPECS[type];
   const lv = lvOverride || spec.baseLv;
@@ -1582,14 +1863,14 @@ function createHench(type, lvOverride = null, isMixBorn = false) {
     type, lv, exp: 0, nextExp: lv * 24, hp: maxHp, maxHp,
     atk: Math.max(4, Math.round(spec.atk * mult)),
     isMixBorn: Boolean(isMixBorn), bobOffset: Math.random() * 6, atkCd: 0,
-    wx: player ? player.x : 11.0,
-    wy: player ? player.y : 14.0,
+    wx: player ? player.x : 22.0,
+    wy: player ? player.y : 27.5,
     lungeTimer: 0
   };
 }
 
 const player = {
-  x: 11.0, y: 14.0, targetX: 11.0, targetY: 14.0,
+  x: 22.0, y: 27.5, targetX: 22.0, targetY: 27.5,
   dir: 4, walkFrame: 0, attackTimer: 0,
   lv: 1, exp: 0, nextExp: 30, hp: 100, maxHp: 100, atk: 18
 };
@@ -1623,7 +1904,7 @@ let isMixingAnim = false;
 
 function initAmbientParticles() {
   ambientParticles = [];
-  for (let i = 0; i < 28; i++) {
+  for (let i = 0; i < 34; i++) {
     ambientParticles.push({
       x: Math.random() * viewW,
       y: Math.random() * viewH,
@@ -1673,29 +1954,37 @@ function snapCameraToPlayer() {
 function isBlocked(nx, ny) {
   const ms = getMapSize();
   if (currentZone === 'town') {
-    const onBridge = (ny >= 0.2 && ny <= 2.3 && (nx >= 8.6 && nx <= 12.4));
-    if (!onBridge && (nx < 2.2 || nx > ms.w - 2.2 || ny < 2.2 || ny > ms.h - 2.2)) return true;
+    const onBridge = (ny >= 0.4 && ny <= 4.3 && (nx >= 19.2 && nx <= 24.8));
+    if (!onBridge && (nx < 4.3 || nx > ms.w - 4.3 || ny < 4.3 || ny > ms.h - 4.3)) return true;
     const tx = Math.floor(nx), ty = Math.floor(ny);
     if (isTownCanalTile(tx, ty)) return true;
     if (Math.hypot(nx - townFountain.x, ny - townFountain.y) < townFountain.r) return true;
-    if (Math.hypot(nx - townMixLab.x, ny - townMixLab.y) < 1.1) return true;
-    if (Math.hypot(nx - townStorage.x, ny - townStorage.y) < 1.1) return true;
+    if (Math.hypot(nx - townMixLab.x, ny - townMixLab.y) < 1.2) return true;
+    if (Math.hypot(nx - townStorage.x, ny - townStorage.y) < 1.2) return true;
+    if (Math.hypot(nx - townLibrary.x, ny - townLibrary.y) < 1.25) return true;
+    if (Math.hypot(nx - townBoard.x, ny - townBoard.y) < 0.85) return true;
     for (let h of townHouses) {
-      if (Math.hypot(nx - h.x, ny - h.y) < 1.0) return true;
+      if (Math.hypot(nx - h.x, ny - h.y) < 1.05) return true;
+    }
+    for (let b of townBenches) {
+      if (Math.hypot(nx - b.x, ny - b.y) < 0.55) return true;
+    }
+    for (let pl of townPlanters) {
+      if (Math.hypot(nx - pl.x, ny - pl.y) < 0.55) return true;
     }
     return false;
   } else {
-    if (nx < 0.8 || nx > ms.w - 0.8 || ny < 0.8 || ny > ms.h - 0.8) return true;
+    if (nx < 1.0 || nx > ms.w - 1.0 || ny < 1.0 || ny > ms.h - 1.0) return true;
     const feat = FIELD_FEATURES[currentAreaIdx];
     if (feat) {
       for (let pd of feat.ponds) {
         if (Math.hypot((nx - pd.x) / pd.rx, (ny - pd.y) / pd.ry) < 0.95) return true;
       }
       for (let rk of feat.rocks) {
-        if (Math.hypot(nx - rk.x, ny - rk.y) < 0.85) return true;
+        if (Math.hypot(nx - rk.x, ny - rk.y) < 0.88) return true;
       }
       for (let pl of feat.pillars) {
-        if (Math.hypot(nx - pl.x, ny - pl.y) < 0.75) return true;
+        if (Math.hypot(nx - pl.x, ny - pl.y) < 0.78) return true;
       }
     }
     return false;
@@ -1709,15 +1998,16 @@ function spawnMonster(typeOverride = null) {
   const ms = getMapSize();
   let x, y, tries = 0;
   do {
-    x = 1.4 + Math.random() * (ms.w - 2.8);
-    y = 1.4 + Math.random() * (ms.h - 2.8);
+    x = 2.0 + Math.random() * (ms.w - 4.0);
+    y = 2.0 + Math.random() * (ms.h - 4.0);
     tries++;
-  } while (tries < 35 && (isBlocked(x, y) || Math.hypot(x - fieldReturnGate.x, y - fieldReturnGate.y) < 4.2));
+  } while (tries < 40 && (isBlocked(x, y) || Math.hypot(x - fieldReturnGate.x, y - fieldReturnGate.y) < 5.5));
   const spec = MONSTER_SPECS[type];
   wildMonsters.push({
     type, x, y, sx: x, sy: y,
     hp: spec.hp, maxHp: spec.hp, atk: spec.atk, exp: spec.exp,
-    timer: Math.random() * 6, hurtTimer: 0, atkCd: 40 + Math.floor(Math.random() * 30)
+    timer: Math.random() * 6, hurtTimer: 0,
+    atkCd: Math.max(36, 82 - Math.floor(spec.no * 0.85))
   });
 }
 
@@ -1730,8 +2020,8 @@ function enterTown(fromField = false) {
   projectiles = [];
   slashEffects = [];
   pendingFacility = null;
-  player.x = fromField ? 10.5 : 11.0;
-  player.y = fromField ? 3.0 : 14.0;
+  player.x = fromField ? 21.5 : 22.0;
+  player.y = fromField ? 5.2 : 27.5;
   player.targetX = player.x;
   player.targetY = player.y;
   player.hp = player.maxHp;
@@ -1749,8 +2039,8 @@ function enterTown(fromField = false) {
   renderAllUI();
   startBgmForCurrentZone();
   if (fromField) playSe('gate');
-  showZoneBanner('🏰 水都エルディア（安全地帯）');
-  setLog(fromField ? '🏰 水都エルディアに帰還しました！HP全回復！' : '🏰 水都エルディアへようこそ！北の門から冒険へ出発しよう！');
+  showZoneBanner('🏰 水都エルディア（広大な安全地帯）');
+  setLog(fromField ? '🏰 水都エルディアに帰還しました！HP全回復！' : '🏰 水都エルディアへようこそ！図書館や掲示板も探検しよう！');
 }
 
 function enterField(areaIdx) {
@@ -1762,8 +2052,8 @@ function enterField(areaIdx) {
   slashEffects = [];
   pendingFacility = null;
   closeFacilityModal();
-  player.x = 10.5;
-  player.y = 18.0;
+  player.x = 21.5;
+  player.y = 38.0;
   player.targetX = player.x;
   player.targetY = player.y;
   party.forEach(m => {
@@ -1775,7 +2065,7 @@ function enterField(areaIdx) {
   resetPathHistory();
   snapCameraToPlayer();
   wildMonsters = [];
-  for (let i = 0; i < 8; i++) spawnMonster();
+  for (let i = 0; i < 18; i++) spawnMonster();
   updateZoneUI();
   updateAtmosphereOverlay();
   saveGame();
@@ -1783,7 +2073,7 @@ function enterField(areaIdx) {
   startBgmForCurrentZone();
   playSe('gate');
   showZoneBanner(`${AREAS[areaIdx].name}（推奨Lv.${AREAS[areaIdx].reqLv}+）`);
-  setLog(`🚪 都市の門をくぐり、${AREAS[areaIdx].name} へ出発した！`);
+  setLog(`🚪 都市の門をくぐり、広大な ${AREAS[areaIdx].name} へ出発した！`);
 }
 
 function returnToTown() {
@@ -1883,7 +2173,7 @@ function resetSaveData() {
 }
 
 // ==========================================
-// 2頭身・全身スタイル ベクターモンスター描画システム（全30種）
+// 2頭身・全身スタイル ベクターモンスター描画システム（全50種）
 // ==========================================
 function drawCuteEyes(c, y, span, r, irisCol, cheekCol, darkEyeCol) {
   c.fillStyle = darkEyeCol || '#1e293b';
@@ -2084,11 +2374,9 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       const y0 = pulse * 0.5;
       const line = ol('#be185d');
       c.strokeStyle = line; c.lineWidth = 1.5;
-      // 背後レイヤー：丸い尻尾・足
       c.fillStyle = flashWhite ? '#ffffff' : '#fff1f2';
       c.beginPath(); c.arc(-7.5, 0 + y0 * 0.3, 3.4, 0, Math.PI * 2); c.fill(); c.stroke();
       drawChibiFeet(c, 4.5, 4.6, 3.4, 2.1, flashWhite ? '#ffffff' : '#fbcfe8', line, walk);
-      // 胴体レイヤー：丸いピンク白の胴体＋前足
       c.fillStyle = makeGrad('#fbcfe8', '#f472b6', -3);
       c.beginPath(); c.ellipse(0, -2 + y0 * 0.4, 7.8, 7.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       if (!flashWhite) {
@@ -2096,7 +2384,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.beginPath(); c.ellipse(0, -1 + y0 * 0.4, 4.6, 4.8, 0, 0, Math.PI * 2); c.fill();
       }
       drawChibiArms(c, -5.5 + y0 * 0.4, 7.0, 5.5, 3.2, flashWhite ? '#ffffff' : '#f9a8d4', line, 0.45);
-      // 手前レイヤー：長い耳＋頭＋金の1本ツノ
       [-4.2, 4.2].forEach((ex, i) => {
         c.fillStyle = makeGrad('#f9a8d4', '#ec4899', -22);
         c.beginPath(); c.ellipse(ex, -22 + y0, 2.8, 7.8, i === 0 ? -0.16 : 0.16, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -2120,7 +2407,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'goblin': {
       const y0 = pulse * 0.45;
       const line = ol('#14532d');
-      // 背後レイヤー：こん棒
       c.save();
       c.translate(5, -6 + y0 * 0.4);
       c.rotate(0.55);
@@ -2128,7 +2414,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       c.strokeStyle = ol('#451a03'); c.lineWidth = 1.4;
       roundRectPath(c, -2.5, -16, 5, 18, 2.5); c.fill(); c.stroke();
       c.restore();
-      // ちっちゃな足＋緑の胴体＋腰布＋手
       drawChibiFeet(c, 4.5, 4.2, 3.3, 2.0, flashWhite ? '#ffffff' : '#22c55e', line, walk);
       c.fillStyle = makeGrad('#4ade80', '#16a34a', -3);
       c.strokeStyle = line; c.lineWidth = 1.5;
@@ -2137,12 +2422,10 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       c.strokeStyle = ol('#451a03');
       roundRectPath(c, -7.2, -1.5 + y0 * 0.4, 14.4, 5.2, 2); c.fill(); c.stroke();
       drawChibiArms(c, -6.5 + y0 * 0.4, 6.8, 6.5, 3.2, flashWhite ? '#ffffff' : '#4ade80', line, 0.35);
-      // 頭レイヤー：長い尖り耳＋頭＋茶色い鉢巻き＋牙
       c.strokeStyle = line; c.fillStyle = makeGrad('#4ade80', '#16a34a', -14);
       c.beginPath(); c.moveTo(-7, -15 + y0); c.lineTo(-16.5, -18.5 + y0); c.lineTo(-8, -11 + y0); c.closePath(); c.fill(); c.stroke();
       c.beginPath(); c.moveTo(7, -15 + y0); c.lineTo(16.5, -18.5 + y0); c.lineTo(8, -11 + y0); c.closePath(); c.fill(); c.stroke();
       c.beginPath(); c.ellipse(0, -14 + y0, 8.6, 7.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-      // 茶色い鉢巻き
       c.fillStyle = flashWhite ? '#ffffff' : '#b45309';
       c.strokeStyle = ol('#78350f');
       roundRectPath(c, -8.5, -19.5 + y0, 17, 3.6, 1.5); c.fill(); c.stroke();
@@ -2161,12 +2444,10 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       const y0 = -5 + pulse * 0.8;
       const line = ol('#3b0764');
       drawBatWings(c, y0 - 1, 22, flap, flashWhite ? '#ffffff' : '#7c3aed', '#4c1d95', line);
-      // 胴体＋小さな足
       drawChibiFeet(c, y0 + 8.5, 3.2, 2.2, 1.6, flashWhite ? '#ffffff' : '#6d28d9', line, 0);
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = makeGrad('#a78bfa', '#6d28d9', y0 + 2);
       c.beginPath(); c.ellipse(0, y0 + 3, 6.2, 6.0, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-      // 頭＋尖り耳＋牙
       c.fillStyle = makeGrad('#a78bfa', '#7c3aed', y0 - 7);
       c.beginPath(); c.moveTo(-5, y0 - 10); c.lineTo(-8.5, y0 - 19); c.lineTo(-1.5, y0 - 13); c.closePath(); c.fill(); c.stroke();
       c.beginPath(); c.moveTo(5, y0 - 10); c.lineTo(8.5, y0 - 19); c.lineTo(1.5, y0 - 13); c.closePath(); c.fill(); c.stroke();
@@ -2184,19 +2465,14 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       const y0 = pulse * 0.4;
       const line = ol('#065f46');
       c.strokeStyle = line; c.lineWidth = 1.5;
-      // しゃがんだ後ろ足
       c.fillStyle = flashWhite ? '#ffffff' : '#10b981';
       c.beginPath(); c.ellipse(-9.5, 1.5, 5.2, 3.8, -0.4, 0, Math.PI * 2); c.fill(); c.stroke();
       c.beginPath(); c.ellipse(9.5, 1.5, 5.2, 3.8, 0.4, 0, Math.PI * 2); c.fill(); c.stroke();
-      // 胴体
       c.fillStyle = makeGrad('#34d399', '#059669', -4);
       c.beginPath(); c.ellipse(0, -3.5 + y0, 10.5, 8.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-      // 膨らむ喉袋
       c.fillStyle = flashWhite ? '#ffffff' : '#a7f3d0';
       c.beginPath(); c.ellipse(0, -2 + y0 + Math.sin(timer * 5) * 0.7, 6.5, 4.4 + Math.sin(timer * 5) * 0.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-      // 前足
       drawChibiArms(c, -2 + y0 * 0.5, 5.8, 6.2, 2.8, flashWhite ? '#ffffff' : '#34d399', line, 0.15);
-      // 飛び出た大きな目＋紫斑点
       c.fillStyle = makeGrad('#34d399', '#059669', -12);
       c.beginPath(); c.arc(-5.2, -12 + y0, 4.1, 0, Math.PI * 2); c.fill(); c.stroke();
       c.beginPath(); c.arc(5.2, -12 + y0, 4.1, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -2217,14 +2493,12 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       const y0 = -5 + pulse * 0.9;
       const wFlap = Math.sin(timer * 15) * 3.5;
       const line = ol('#854d0e');
-      // 透ける4枚羽
       c.strokeStyle = ol('#0284c7'); c.lineWidth = 1.2;
       c.fillStyle = flashWhite ? '#ffffff' : 'rgba(224, 242, 254, 0.85)';
       c.beginPath(); c.ellipse(-9, y0 - 11 + wFlap * 0.4, 8.2, 3.8, -0.45, 0, Math.PI * 2); c.fill(); c.stroke();
       c.beginPath(); c.ellipse(9, y0 - 11 + wFlap * 0.4, 8.2, 3.8, 0.45, 0, Math.PI * 2); c.fill(); c.stroke();
       c.beginPath(); c.ellipse(-7, y0 - 6 + wFlap * 0.25, 6.2, 2.8, -0.25, 0, Math.PI * 2); c.fill(); c.stroke();
       c.beginPath(); c.ellipse(7, y0 - 6 + wFlap * 0.25, 6.2, 2.8, 0.25, 0, Math.PI * 2); c.fill(); c.stroke();
-      // お尻の毒針＋黄黒しましま腹部
       c.strokeStyle = line; c.lineWidth = 1.45;
       c.fillStyle = flashWhite ? '#ffffff' : '#713f12';
       c.beginPath(); c.moveTo(-2.2, y0 + 6); c.lineTo(0, y0 + 13); c.lineTo(2.2, y0 + 6); c.closePath(); c.fill(); c.stroke();
@@ -2235,7 +2509,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.fillRect(-7.5, y0 - 0.5, 15, 2.2);
         c.fillRect(-6.5, y0 + 3.0, 13, 2.0);
       }
-      // 小さな手足＋頭＋触角
       drawChibiArms(c, y0 - 2, 6.2, 4.5, 2.2, flashWhite ? '#ffffff' : '#422006', line, 0.5);
       c.fillStyle = makeGrad('#fde047', '#eab308', y0 - 8);
       c.beginPath(); c.ellipse(0, y0 - 7.5, 7.2, 6.4, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -2250,7 +2523,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'spider': {
       const y0 = pulse * 0.45;
       const line = ol('#312e81');
-      // 背後レイヤー：大きなお尻（腹部）＋紫毒模様
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = makeGrad('#6366f1', '#3730a3', -10);
       c.beginPath(); c.ellipse(0, -10 + y0, 10.5, 8.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -2258,7 +2530,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.fillStyle = '#c084fc';
         c.beginPath(); c.moveTo(0, -15 + y0); c.lineTo(3.2, -10.5 + y0); c.lineTo(0, -6 + y0); c.lineTo(-3.2, -10.5 + y0); c.closePath(); c.fill();
       }
-      // 左右6本の節足
       c.strokeStyle = line; c.lineWidth = 2.0;
       [-1, 1].forEach(dir => {
         for (let i = 0; i < 3; i++) {
@@ -2271,7 +2542,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
           c.stroke();
         }
       });
-      // 手前レイヤー：丸い頭胸＋目＋牙
       c.fillStyle = makeGrad('#818cf8', '#4f46e5', -2);
       c.lineWidth = 1.5;
       c.beginPath(); c.ellipse(0, -2 + y0 * 0.6, 7.6, 6.4, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -2290,7 +2560,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'crab': {
       const y0 = pulse * 0.4;
       const line = ol('#9f1239');
-      // 左右6本の足
       c.strokeStyle = line; c.lineWidth = 1.8;
       [-1, 1].forEach(dir => {
         for (let i = 0; i < 3; i++) {
@@ -2302,7 +2571,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
           c.stroke();
         }
       });
-      // 左右に大きく構えたハサミ
       [-1, 1].forEach(dir => {
         const snap = Math.sin(timer * 5 + dir) * 1.8;
         c.fillStyle = makeGrad('#fb7185', '#e11d48', -11);
@@ -2314,11 +2582,9 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
           c.beginPath(); c.moveTo(dir * 14.5, -13 + y0); c.lineTo(dir * 19, -18 + y0); c.lineTo(dir * 11, -17 + y0); c.closePath(); c.fill();
         }
       });
-      // 横長の赤い甲羅
       c.fillStyle = makeGrad('#fb7185', '#e11d48', -4);
       c.strokeStyle = line; c.lineWidth = 1.6;
       c.beginPath(); c.ellipse(0, -3 + y0, 12.8, 8.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-      // 飛び出た目
       if (!flashWhite) {
         c.strokeStyle = line; c.lineWidth = 1.5;
         c.beginPath(); c.moveTo(-4.5, -10 + y0); c.lineTo(-5.5, -15 + y0); c.moveTo(4.5, -10 + y0); c.lineTo(5.5, -15 + y0); c.stroke();
@@ -2333,7 +2599,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'fox': {
       const y0 = pulse * 0.45;
       const line = ol('#9a3412');
-      // 背後レイヤー：炎のように揺れる大きな尻尾
       const wag = Math.sin(timer * 6) * 2.5;
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = makeGrad('#fb923c', '#ea580c', -5);
@@ -2346,14 +2611,12 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.fillStyle = '#fef3c7';
         c.beginPath(); c.arc(-15, -12.5 + wag, 3.0, 0, Math.PI * 2); c.fill();
       }
-      // 4本足＋キツネ胴体＋白い首毛
       drawChibiFeet(c, 4.5, 4.6, 3.0, 2.0, flashWhite ? '#ffffff' : '#c2410c', line, walk);
       c.fillStyle = makeGrad('#fb923c', '#ea580c', -3);
       c.beginPath(); c.ellipse(0, -2 + y0 * 0.4, 7.6, 6.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       drawChibiArms(c, -4.5 + y0 * 0.4, 6.2, 6.0, 2.8, flashWhite ? '#ffffff' : '#fb923c', line, 0.25);
       c.fillStyle = flashWhite ? '#ffffff' : '#fffbeb';
       c.beginPath(); c.moveTo(-6.5, -8 + y0 * 0.5); c.lineTo(0, -1 + y0 * 0.5); c.lineTo(6.5, -8 + y0 * 0.5); c.closePath(); c.fill(); c.stroke();
-      // 頭＋耳＋マズル
       c.fillStyle = makeGrad('#fb923c', '#ea580c', -13);
       c.beginPath(); c.moveTo(-6.5, -16 + y0); c.lineTo(-10, -25.5 + y0); c.lineTo(-1.5, -19 + y0); c.closePath(); c.fill(); c.stroke();
       c.beginPath(); c.moveTo(6.5, -16 + y0); c.lineTo(10, -25.5 + y0); c.lineTo(1.5, -19 + y0); c.closePath(); c.fill(); c.stroke();
@@ -2372,22 +2635,17 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'golem': {
       const y0 = pulse * 0.3;
       const line = ol('#334155');
-      // 太い岩の脚
       drawChibiFeet(c, 4.2, 5.5, 4.2, 2.4, flashWhite ? '#ffffff' : '#64748b', line, walk);
-      // 岩の胴体
       c.strokeStyle = line; c.lineWidth = 1.6;
       c.fillStyle = makeGrad('#94a3b8', '#475569', -5);
       roundRectPath(c, -9.5, -11 + y0 * 0.4, 19, 15, 3); c.fill(); c.stroke();
-      // 左右の巨大な岩の腕
       c.fillStyle = makeGrad('#94a3b8', '#475569', -4);
       roundRectPath(c, -16.5, -9 + y0 * 0.4, 6.2, 13.5, 2.5); c.fill(); c.stroke();
       roundRectPath(c, 10.3, -9 + y0 * 0.4, 6.2, 13.5, 2.5); c.fill(); c.stroke();
-      // 胸の青ダイヤコア
       if (!flashWhite) {
         c.fillStyle = '#38bdf8'; c.strokeStyle = '#0369a1'; c.lineWidth = 1.1;
         c.beginPath(); c.moveTo(0, -7.5 + y0 * 0.4); c.lineTo(3.6, -3.5 + y0 * 0.4); c.lineTo(0, 0.5 + y0 * 0.4); c.lineTo(-3.6, -3.5 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
       }
-      // 岩の頭＋苔
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = makeGrad('#cbd5e1', '#64748b', -16);
       roundRectPath(c, -7.5, -21 + y0, 15, 11, 2.5); c.fill(); c.stroke();
@@ -2400,8 +2658,7 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.beginPath(); c.arc(-2.6, -15.5 + y0, 1.2, 0, Math.PI * 2); c.arc(2.6, -15.5 + y0, 1.2, 0, Math.PI * 2); c.fill();
       }
       break;
-    }
-
+ }
     case 'kingslime': {
       const y0 = pulse * 0.4;
       const line = ol('#1e3a8a');
@@ -2427,7 +2684,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'orc': {
       const y0 = pulse * 0.4;
       const line = ol('#14532d');
-      // 背後/右手の大きな戦斧
       c.save();
       c.translate(11, -5 + y0 * 0.4);
       c.rotate(0.28);
@@ -2438,7 +2694,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       c.fillStyle = flashWhite ? '#ffffff' : '#cbd5e1';
       c.beginPath(); c.moveTo(1, -18); c.quadraticCurveTo(10, -19, 9, -8); c.lineTo(1, -10); c.closePath(); c.fill(); c.stroke();
       c.restore();
-      // 胴体＋肩当て＋腰鎧＋足
       drawChibiFeet(c, 4.5, 5.0, 3.8, 2.2, flashWhite ? '#ffffff' : '#15803d', line, walk);
       c.strokeStyle = line; c.lineWidth = 1.55;
       c.fillStyle = makeGrad('#22c55e', '#15803d', -4);
@@ -2448,7 +2703,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       c.beginPath(); c.arc(-8.5, -8.5 + y0 * 0.4, 3.6, 0, Math.PI * 2); c.fill(); c.stroke();
       c.beginPath(); c.arc(8.5, -8.5 + y0 * 0.4, 3.6, 0, Math.PI * 2); c.fill(); c.stroke();
       drawChibiArms(c, -7 + y0 * 0.4, 8.6, 6.8, 3.4, flashWhite ? '#ffffff' : '#16a34a', line, 0.3);
-      // 頭＋2本ツノ鉄兜＋牙
       c.strokeStyle = line; c.fillStyle = makeGrad('#22c55e', '#15803d', -16);
       c.beginPath(); c.ellipse(0, -15 + y0, 9.5, 8.4, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       c.strokeStyle = ol('#334155'); c.fillStyle = flashWhite ? '#ffffff' : '#64748b';
@@ -2463,11 +2717,11 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.beginPath(); c.moveTo(1.8, -9.5 + y0); c.lineTo(3.2, -13 + y0); c.lineTo(4.5, -9.5 + y0); c.fill();
       }
       break;
-   }
+    }
+
     case 'scorpion': {
       const y0 = pulse * 0.45;
       const line = ol('#581c87');
-      // 背後レイヤー：頭上へ大きく反り返る節のある毒針しっぽ
       c.strokeStyle = line; c.lineWidth = 1.45;
       c.fillStyle = makeGrad('#a855f7', '#6b21a8', -16);
       c.beginPath(); c.arc(0, -14 + y0 * 0.6, 4.2, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -2475,7 +2729,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       c.beginPath(); c.arc(4.5, -24.5 + y0 * 0.8, 3.4, 0, Math.PI * 2); c.fill(); c.stroke();
       c.strokeStyle = ol('#92400e'); c.fillStyle = flashWhite ? '#ffffff' : '#fde047';
       c.beginPath(); c.moveTo(2.5, -26.5 + y0 * 0.8); c.lineTo(-3.5, -30.5 + y0 * 0.8); c.lineTo(5.8, -24.5 + y0 * 0.8); c.closePath(); c.fill(); c.stroke();
-      // 左右の節足
       c.strokeStyle = line; c.lineWidth = 1.7;
       [-1, 1].forEach(dir => {
         for (let i = 0; i < 3; i++) {
@@ -2483,7 +2736,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
           c.beginPath(); c.moveTo(dir * 7, -1 + i * 2); c.lineTo(dir * 14, 1 + i * 2 + step); c.lineTo(dir * 16, 4.5 + i * 1.6 + step); c.stroke();
         }
       });
-      // 紫甲殻の胴体＋前ハサミ＋顔
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = makeGrad('#c084fc', '#7e22ce', -4);
       c.beginPath(); c.ellipse(0, -3 + y0 * 0.4, 9.5, 6.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -2503,9 +2755,7 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'penguin': {
       const y0 = pulse * 0.4;
       const line = ol('#075985');
-      // オレンジの足
       drawChibiFeet(c, 4.5, 4.4, 3.8, 2.0, flashWhite ? '#ffffff' : '#fb923c', ol('#c2410c'), walk);
-      // ふっくら胴体＋フリッパー翼
       c.strokeStyle = line; c.lineWidth = 1.55;
       [-1, 1].forEach(dir => {
         c.fillStyle = makeGrad('#38bdf8', '#0284c7', -4);
@@ -2517,7 +2767,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.fillStyle = '#ffffff';
         c.beginPath(); c.ellipse(0, -3 + y0 * 0.4, 6.2, 7.2, 0, 0, Math.PI * 2); c.fill();
       }
-      // 頭＋マフラー
       c.fillStyle = makeGrad('#38bdf8', '#0284c7', -15);
       c.beginPath(); c.ellipse(0, -14.5 + y0, 8.2, 7.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       if (!flashWhite) {
@@ -2538,18 +2787,15 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'wolf': {
       const y0 = pulse * 0.45;
       const line = ol('#475569');
-      // 大きな銀尾
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = makeGrad('#e2e8f0', '#94a3b8', -4);
       c.beginPath(); c.moveTo(-6, -1 + y0 * 0.4); c.quadraticCurveTo(-18, -3, -15, -13 + Math.sin(timer * 5) * 2); c.quadraticCurveTo(-10, -10, -5, -5 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
-      // 4本足＋銀狼胴体＋氷青のたてがみ
       drawChibiFeet(c, 4.5, 5.0, 3.2, 2.0, flashWhite ? '#ffffff' : '#94a3b8', line, walk);
       c.fillStyle = makeGrad('#e2e8f0', '#94a3b8', -3);
       c.beginPath(); c.ellipse(0, -2 + y0 * 0.4, 8.2, 6.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       drawChibiArms(c, -4.5 + y0 * 0.4, 6.8, 6.2, 3.0, flashWhite ? '#ffffff' : '#cbd5e1', line, 0.25);
       c.strokeStyle = ol('#0369a1'); c.fillStyle = flashWhite ? '#ffffff' : '#38bdf8';
       c.beginPath(); c.moveTo(-8, -9 + y0 * 0.5); c.lineTo(-4, -1 + y0 * 0.5); c.lineTo(0, -4 + y0 * 0.5); c.lineTo(4, -1 + y0 * 0.5); c.lineTo(8, -9 + y0 * 0.5); c.closePath(); c.fill(); c.stroke();
-      // 頭＋耳＋マズル
       c.strokeStyle = line; c.fillStyle = makeGrad('#f1f5f9', '#94a3b8', -15);
       c.beginPath(); c.moveTo(-6.5, -16 + y0); c.lineTo(-9.5, -26 + y0); c.lineTo(-1.5, -19 + y0); c.closePath(); c.fill(); c.stroke();
       c.beginPath(); c.moveTo(6.5, -16 + y0); c.lineTo(9.5, -26 + y0); c.lineTo(1.5, -19 + y0); c.closePath(); c.fill(); c.stroke();
@@ -2566,7 +2812,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'kraken': {
       const y0 = pulse * 0.55;
       const line = ol('#155e75');
-      // 吸盤付きでうねる6本の触手
       c.strokeStyle = line; c.lineWidth = 1.5;
       [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5].forEach((pos, idx) => {
         const wave = Math.sin(timer * 5.5 + idx * 1.1) * 2.4;
@@ -2583,7 +2828,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
           c.beginPath(); c.arc(tx * 0.85, ty - 0.5, 1.1, 0, Math.PI * 2); c.fill();
         }
       });
-      // 丸いタコ頭
       c.fillStyle = makeGrad('#22d3ee', '#0e7490', -13);
       c.beginPath(); c.ellipse(0, -12 + y0, 11.2, 10.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       if (!flashWhite) {
@@ -2597,25 +2841,20 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'polarbear': {
       const y0 = pulse * 0.35;
       const line = ol('#0369a1');
-      // どっしり太い足
       drawChibiFeet(c, 4.5, 5.5, 4.2, 2.4, flashWhite ? '#ffffff' : '#bae6fd', line, walk);
-      // 胴体＋青い爪の前足＋肩の氷結晶トゲ
       c.strokeStyle = line; c.lineWidth = 1.55;
       c.fillStyle = makeGrad('#f0f9ff', '#7dd3fc', -4);
       c.beginPath(); c.ellipse(0, -3 + y0 * 0.4, 10.2, 8.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       drawChibiArms(c, -6 + y0 * 0.4, 9.2, 7.2, 4.0, flashWhite ? '#ffffff' : '#e0f2fe', line, 0.32);
-      // 青い爪
       if (!flashWhite) {
         c.fillStyle = '#0284c7';
         [-11.8, -10.2, 10.2, 11.8].forEach(cxPos => {
           c.beginPath(); c.moveTo(cxPos - 0.8, 0.5 + y0 * 0.4); c.lineTo(cxPos, 3.2 + y0 * 0.4); c.lineTo(cxPos + 0.8, 0.5 + y0 * 0.4); c.fill();
         });
       }
-      // 肩の氷結晶トゲ
       c.strokeStyle = ol('#0284c7'); c.fillStyle = flashWhite ? '#ffffff' : '#38bdf8';
       c.beginPath(); c.moveTo(-7, -9 + y0 * 0.5); c.lineTo(-15, -16 + y0 * 0.5); c.lineTo(-10, -6 + y0 * 0.5); c.closePath(); c.fill(); c.stroke();
       c.beginPath(); c.moveTo(7, -9 + y0 * 0.5); c.lineTo(15, -16 + y0 * 0.5); c.lineTo(10, -6 + y0 * 0.5); c.closePath(); c.fill(); c.stroke();
-      // クマ頭＋丸耳
       c.strokeStyle = line; c.fillStyle = makeGrad('#ffffff', '#bae6fd', -15);
       c.beginPath(); c.arc(-7.5, -20.5 + y0, 3.5, 0, Math.PI * 2); c.fill(); c.stroke();
       c.beginPath(); c.arc(7.5, -20.5 + y0, 3.5, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -2634,7 +2873,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       const sway = Math.sin(timer * 5) * 2.2;
       const line = ol('#4c1d95');
       c.strokeStyle = line; c.lineWidth = 1.55;
-      // 紫のフードマントがたなびく浮遊全身
       c.fillStyle = makeGrad('#9333ea', '#4c1d95', y0 - 2);
       c.beginPath();
       c.moveTo(-10.5, y0 + 8);
@@ -2644,7 +2882,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       c.lineTo(sway, y0 + 10);
       c.lineTo(-5 + sway * 0.5, y0 + 4.5);
       c.closePath(); c.fill(); c.stroke();
-      // 左右の袖腕＋光る魔力オーブ
       drawChibiArms(c, y0 - 3, 8.0, 6.2, 3.2, flashWhite ? '#ffffff' : '#7e22ce', line, 0.45);
       if (!flashWhite) {
         const orbY = y0 + 1 + Math.cos(timer * 4.5) * 2;
@@ -2654,7 +2891,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.fillStyle = '#fdf4ff'; c.strokeStyle = '#a855f7'; c.lineWidth = 1.1;
         c.beginPath(); c.arc(12.5, orbY, 2.8, 0, Math.PI * 2); c.fill(); c.stroke();
       }
-      // フード頭
       c.strokeStyle = line; c.lineWidth = 1.55;
       c.fillStyle = makeGrad('#a855f7', '#581c87', y0 - 13);
       c.beginPath();
@@ -2674,11 +2910,9 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'tiger': {
       const y0 = pulse * 0.45;
       const line = ol('#9a3412');
-      // 長い尻尾
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = flashWhite ? '#ffffff' : '#ea580c';
       c.beginPath(); c.moveTo(-6, -1 + y0 * 0.4); c.quadraticCurveTo(-18, -6, -14, -15 + Math.sin(timer * 6) * 2); c.quadraticCurveTo(-11, -9, -5, -4 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
-      // 4本足＋橙胴体＋虎縞＋燃えるたてがみ
       drawChibiFeet(c, 4.5, 5.2, 3.4, 2.1, flashWhite ? '#ffffff' : '#ea580c', line, walk);
       c.fillStyle = makeGrad('#fb923c', '#ea580c', -3);
       c.beginPath(); c.ellipse(0, -2 + y0 * 0.4, 8.8, 7.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -2687,7 +2921,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.beginPath(); c.moveTo(-7, -3 + y0 * 0.4); c.lineTo(-4, -2 + y0 * 0.4); c.moveTo(7, -3 + y0 * 0.4); c.lineTo(4, -2 + y0 * 0.4); c.stroke();
       }
       drawChibiArms(c, -4.5 + y0 * 0.4, 7.2, 6.2, 3.2, flashWhite ? '#ffffff' : '#f97316', line, 0.25);
-      // 燃えるたてがみ
       c.strokeStyle = ol('#b91c1c'); c.fillStyle = flashWhite ? '#ffffff' : '#ef4444';
       c.beginPath();
       for (let i = 0; i < 8; i++) {
@@ -2697,7 +2930,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
       }
       c.closePath(); c.fill(); c.stroke();
-      // 虎頭
       c.strokeStyle = line; c.fillStyle = makeGrad('#fb923c', '#f97316', -14);
       c.beginPath(); c.arc(-7.5, -20.5 + y0, 3.0, 0, Math.PI * 2); c.fill(); c.stroke();
       c.beginPath(); c.arc(7.5, -20.5 + y0, 3.0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -2717,16 +2949,13 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       const y0 = pulse * 0.4;
       const line = ol('#14532d');
       c.strokeStyle = line; c.lineWidth = 1.55;
-      // 斜め横向き：太い尻尾＋背ビレ
       c.fillStyle = makeGrad('#22c55e', '#15803d', -4);
       c.beginPath(); c.moveTo(-4, -3 + y0 * 0.4); c.lineTo(-19, -4 + y0 * 0.4); c.lineTo(-6, 3.5 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
       c.fillStyle = flashWhite ? '#ffffff' : '#86efac';
       [[-8, -10], [-4, -14], [-1, -17]].forEach(([bx, by]) => {
         c.beginPath(); c.moveTo(bx - 2, by + 3 + y0 * 0.5); c.lineTo(bx - 4, by + y0 * 0.5); c.lineTo(bx + 1, by + 1 + y0 * 0.5); c.closePath(); c.fill(); c.stroke();
       });
-      // 太い後ろ足
       drawChibiFeet(c, 4.5, 3.5, 4.2, 2.3, flashWhite ? '#ffffff' : '#15803d', line, walk);
-      // 胴体＋小さな前足
       c.fillStyle = makeGrad('#22c55e', '#15803d', -5);
       c.beginPath(); c.ellipse(-1, -4 + y0 * 0.4, 8.6, 8.5, 0.2, 0, Math.PI * 2); c.fill(); c.stroke();
       if (!flashWhite) {
@@ -2735,7 +2964,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       }
       c.fillStyle = flashWhite ? '#ffffff' : '#4ade80';
       roundRectPath(c, 4.5, -6.5 + y0 * 0.4, 5.2, 2.6, 1.2); c.fill(); c.stroke();
-      // 白い歯が並ぶ大アゴの頭
       c.fillStyle = makeGrad('#4ade80', '#16a34a', -16);
       c.beginPath(); c.ellipse(2.5, -15 + y0, 9.5, 6.8, -0.05, 0, Math.PI * 2); c.fill(); c.stroke();
       c.fillStyle = flashWhite ? '#ffffff' : '#15803d';
@@ -2755,11 +2983,9 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       const y0 = pulse * 0.4;
       const line = ol('#7f1d1d');
       const ironLine = ol('#334155');
-      // 背後：赤マント＋燃える剣
       c.strokeStyle = line; c.lineWidth = 1.45;
       c.fillStyle = flashWhite ? '#ffffff' : '#b91c1c';
       c.beginPath(); c.moveTo(-7, -10 + y0 * 0.4); c.lineTo(-11, 4); c.lineTo(11, 4); c.lineTo(7, -10 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
-      // 銀と赤の鎧全身＋足
       drawChibiFeet(c, 4.5, 4.2, 3.4, 2.1, flashWhite ? '#ffffff' : '#64748b', ironLine, walk);
       c.strokeStyle = ironLine; c.fillStyle = makeGrad('#cbd5e1', '#64748b', -4);
       roundRectPath(c, -7.8, -10 + y0 * 0.4, 15.6, 13, 3.5); c.fill(); c.stroke();
@@ -2767,17 +2993,14 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.fillStyle = '#ef4444';
         roundRectPath(c, -5.5, -8.5 + y0 * 0.4, 11, 8, 2); c.fill();
       }
-      // 右手：燃える剣
       c.save(); c.translate(10.5, -4 + y0 * 0.4); c.rotate(0.25);
       c.strokeStyle = ol('#b91c1c'); c.fillStyle = flashWhite ? '#ffffff' : '#fb923c';
       c.beginPath(); c.moveTo(-2, 0); c.lineTo(0, -18); c.lineTo(2, 0); c.closePath(); c.fill(); c.stroke();
       c.strokeStyle = ol('#92400e'); c.fillStyle = flashWhite ? '#ffffff' : '#facc15';
       c.fillRect(-3.8, -1, 7.6, 2.6); c.strokeRect(-3.8, -1, 7.6, 2.6);
       c.restore();
-      // 左手：盾
       c.strokeStyle = ironLine; c.fillStyle = flashWhite ? '#ffffff' : '#dc2626';
       c.beginPath(); c.moveTo(-13.5, -8 + y0 * 0.4); c.lineTo(-6.5, -8 + y0 * 0.4); c.lineTo(-7, -1 + y0 * 0.4); c.lineTo(-10, 2.5 + y0 * 0.4); c.lineTo(-13, -1 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
-      // 赤い羽根兜
       c.strokeStyle = line; c.fillStyle = flashWhite ? '#ffffff' : '#f97316';
       c.beginPath(); c.moveTo(-2, -21 + y0); c.quadraticCurveTo(0, -31 + y0, 8, -24 + y0); c.quadraticCurveTo(3, -20 + y0, 2, -19 + y0); c.closePath(); c.fill(); c.stroke();
       c.strokeStyle = ironLine; c.fillStyle = makeGrad('#e2e8f0', '#64748b', -15);
@@ -2793,12 +3016,10 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'dragon': {
       const y0 = pulse * 0.55;
       const line = ol('#7f1d1d');
-      // 背後レイヤー：左右に大きく広げた翼＋太い尻尾
       drawBatWings(c, -9 + y0 * 0.5, 24, flap, flashWhite ? '#ffffff' : '#dc2626', '#facc15', line);
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = makeGrad('#ef4444', '#991b1b', 0);
       c.beginPath(); c.moveTo(-5, 0 + y0 * 0.3); c.quadraticCurveTo(-18, 2, -16, -8); c.quadraticCurveTo(-11, -4, -5, -4 + y0 * 0.3); c.closePath(); c.fill(); c.stroke();
-      // 足＋黄色い丸い腹甲の赤胴体
       drawChibiFeet(c, 4.5, 5.2, 3.8, 2.2, flashWhite ? '#ffffff' : '#b91c1c', line, walk);
       c.fillStyle = makeGrad('#ef4444', '#b91c1c', -4);
       c.beginPath(); c.ellipse(0, -3 + y0 * 0.4, 9.2, 8.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -2807,7 +3028,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.beginPath(); c.ellipse(0, -2 + y0 * 0.4, 5.6, 5.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       }
       drawChibiArms(c, -6 + y0 * 0.4, 7.6, 5.8, 3.0, flashWhite ? '#ffffff' : '#ef4444', line, 0.35);
-      // 頭＋金ツノ＋鼻の穴付きマズル
       c.strokeStyle = ol('#92400e'); c.fillStyle = flashWhite ? '#ffffff' : '#facc15';
       c.beginPath(); c.moveTo(-4.5, -18 + y0); c.lineTo(-9.5, -27 + y0); c.lineTo(-1.5, -20 + y0); c.closePath(); c.fill(); c.stroke();
       c.beginPath(); c.moveTo(4.5, -18 + y0); c.lineTo(9.5, -27 + y0); c.lineTo(1.5, -20 + y0); c.closePath(); c.fill(); c.stroke();
@@ -2825,11 +3045,9 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'cerberus': {
       const y0 = pulse * 0.45;
       const line = ol('#7c2d12');
-      // 炎の尻尾
       c.strokeStyle = line; c.lineWidth = 1.45;
       c.fillStyle = flashWhite ? '#ffffff' : '#f97316';
       c.beginPath(); c.moveTo(-6, -1); c.quadraticCurveTo(-17, -4, -15, -13 + Math.sin(timer * 7) * 2); c.quadraticCurveTo(-11, -8, -5, -4); c.closePath(); c.fill(); c.stroke();
-      // 4本足＋赤黒胴体＋炎の首輪
       drawChibiFeet(c, 4.5, 5.4, 3.4, 2.1, flashWhite ? '#ffffff' : '#9a3412', line, walk);
       c.fillStyle = makeGrad('#ea580c', '#7c2d12', -3);
       c.beginPath(); c.ellipse(0, -2 + y0 * 0.4, 9.6, 6.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -2837,7 +3055,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.fillStyle = '#fde047'; c.strokeStyle = '#9a3412'; c.lineWidth = 1.1;
         roundRectPath(c, -8.5, -8.2 + y0 * 0.4, 17, 2.8, 1.4); c.fill(); c.stroke();
       }
-      // 3つの犬の頭
       [[-8.5, -11.5, -0.22], [8.5, -11.5, 0.22], [0, -15, 0]].forEach(([hx, hy, rot]) => {
         c.save();
         c.translate(hx, hy + y0 * 0.8);
@@ -2859,16 +3076,13 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'phoenix': {
       const y0 = -4 + pulse * 0.8;
       const line = ol('#9a3412');
-      // 3本の長い炎尾羽
       c.strokeStyle = line; c.lineWidth = 1.35;
       [-4, 0, 4].forEach((ox, idx) => {
         const sw = Math.sin(timer * 6 + idx) * 2.2;
         c.fillStyle = flashWhite ? '#ffffff' : (idx === 1 ? '#facc15' : '#f97316');
         c.beginPath(); c.moveTo(ox, y0 + 4); c.quadraticCurveTo(ox * 1.8 + sw, y0 + 11, ox * 2.1 + sw, y0 + 14); c.quadraticCurveTo(ox + sw * 0.5, y0 + 9, ox + 1.5, y0 + 4); c.closePath(); c.fill(); c.stroke();
       });
-      // 大きく広がる炎の翼
       drawFeatherWings(c, y0 - 2, 24, flap, flashWhite ? '#ffffff' : '#f97316', '#fde047', line);
-      // 鳥の足＋黄金赤の胴体＋頭＋冠羽
       drawChibiFeet(c, y0 + 10, 3.4, 2.5, 1.5, flashWhite ? '#ffffff' : '#f59e0b', ol('#92400e'), 0);
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = makeGrad('#fbbf24', '#ea580c', y0);
@@ -2888,7 +3102,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'medusa': {
       const y0 = pulse * 0.45;
       const line = ol('#581c87');
-      // 左手に稲妻の杖
       c.save(); c.translate(-11.5, -5 + y0 * 0.4); c.rotate(-0.18);
       c.strokeStyle = ol('#3b0764'); c.lineWidth = 1.35;
       c.fillStyle = flashWhite ? '#ffffff' : '#7e22ce';
@@ -2896,7 +3109,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       c.strokeStyle = ol('#0284c7'); c.fillStyle = flashWhite ? '#ffffff' : '#38bdf8';
       c.beginPath(); c.moveTo(0, -21); c.lineTo(4.2, -15); c.lineTo(0, -12); c.lineTo(-4.2, -15); c.closePath(); c.fill(); c.stroke();
       c.restore();
-      // 紫ドレス風の蛇胴体（下に向かって蛇尾がうねる）
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = makeGrad('#a855f7', '#6b21a8', -2);
       c.beginPath();
@@ -2906,7 +3118,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       c.quadraticCurveTo(7.5, 0, 6, -9 + y0 * 0.4);
       c.closePath(); c.fill(); c.stroke();
       drawChibiArms(c, -6.5 + y0 * 0.4, 6.2, 5.8, 2.6, flashWhite ? '#ffffff' : '#e9d5ff', line, 0.35);
-      // 動く5本の雷蛇の髪＋頭
       [-9, -4.5, 0, 4.5, 9].forEach((sx, i) => {
         const w = Math.sin(timer * 7 + i) * 2.2;
         c.strokeStyle = line; c.lineWidth = 2.8;
@@ -2926,18 +3137,15 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'unicorn': {
       const y0 = pulse * 0.45;
       const line = ol('#9d174d');
-      // 流れる尾＋小さな光の翼
       c.strokeStyle = line; c.lineWidth = 1.4;
       c.fillStyle = flashWhite ? '#ffffff' : '#f472b6';
       c.beginPath(); c.moveTo(-6, -1 + y0 * 0.4); c.quadraticCurveTo(-16, -3, -15, 4); c.quadraticCurveTo(-10, 2, -6, 1 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
       drawFeatherWings(c, -7 + y0 * 0.5, 16, flap * 0.6, flashWhite ? '#ffffff' : '#fdf2f8', '#fbcfe8', line);
-      // 4本足＋白ピンクの馬型胴体
       drawChibiFeet(c, 4.5, 5.0, 3.0, 2.0, flashWhite ? '#ffffff' : '#fbcfe8', line, walk);
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = makeGrad('#ffffff', '#fbcfe8', -3);
       c.beginPath(); c.ellipse(0, -2.5 + y0 * 0.4, 8.2, 6.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       drawChibiArms(c, -4.5 + y0 * 0.4, 6.5, 6.2, 2.8, flashWhite ? '#ffffff' : '#fce7f3', line, 0.2);
-      // 流れるたてがみ＋馬型頭＋螺旋の黄金角
       c.fillStyle = flashWhite ? '#ffffff' : '#f472b6';
       c.beginPath(); c.ellipse(-6.5, -14 + y0 * 0.8, 3.6, 6.8, 0.25, 0, Math.PI * 2); c.fill(); c.stroke();
       c.fillStyle = makeGrad('#ffffff', '#fbcfe8', -14);
@@ -2954,11 +3162,9 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       const y0 = pulse * 0.45;
       const line = ol('#4c0519');
       const suitLine = ol('#1e293b');
-      // 背後：高襟の深紅マント
       c.strokeStyle = line; c.lineWidth = 1.55;
       c.fillStyle = makeGrad('#e11d48', '#881337', -6);
       c.beginPath(); c.moveTo(-12.5, 5); c.lineTo(-11.5, -16 + y0 * 0.7); c.lineTo(0, -10 + y0 * 0.7); c.lineTo(11.5, -16 + y0 * 0.7); c.lineTo(12.5, 5); c.closePath(); c.fill(); c.stroke();
-      // 黒タキシード立ち姿＋足＋腕
       drawChibiFeet(c, 4.5, 3.8, 3.0, 1.9, flashWhite ? '#ffffff' : '#334155', suitLine, walk);
       c.strokeStyle = suitLine; c.fillStyle = makeGrad('#475569', '#1e293b', -4);
       roundRectPath(c, -6.5, -9.5 + y0 * 0.4, 13, 13, 3); c.fill(); c.stroke();
@@ -2969,7 +3175,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.beginPath(); c.arc(0, -8 + y0 * 0.4, 1.5, 0, Math.PI * 2); c.fill();
       }
       drawChibiArms(c, -7.5 + y0 * 0.4, 6.8, 6.5, 2.8, flashWhite ? '#ffffff' : '#334155', suitLine, 0.35);
-      // 白い顔＋黒髪＋赤い目と牙
       c.strokeStyle = suitLine; c.fillStyle = flashWhite ? '#ffffff' : '#fff1f2';
       c.beginPath(); c.ellipse(0, -15.5 + y0, 7.6, 7.0, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       if (!flashWhite) {
@@ -2986,24 +3191,20 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'devil': {
       const y0 = pulse * 0.5;
       const line = ol('#3b0764');
-      // 背後：大きな蝙蝠翼＋矢じり尻尾
       drawBatWings(c, -8 + y0 * 0.5, 24, flap, flashWhite ? '#ffffff' : '#6b21a8', '#3b0764', line);
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = flashWhite ? '#ffffff' : '#581c87';
       c.beginPath(); c.moveTo(-4, 0); c.quadraticCurveTo(-16, 2, -14, -7); c.lineTo(-17, -9); c.lineTo(-12, -11); c.lineTo(-13, -7); c.quadraticCurveTo(-11, 0, -4, -3); c.closePath(); c.fill(); c.stroke();
-      // 右手：黄金の三叉槍
       c.save(); c.translate(11.5, -5 + y0 * 0.4); c.rotate(0.2);
       c.strokeStyle = ol('#92400e'); c.lineWidth = 1.35;
       c.fillStyle = flashWhite ? '#ffffff' : '#facc15';
       roundRectPath(c, -1.2, -15, 2.4, 24, 1); c.fill(); c.stroke();
       c.beginPath(); c.moveTo(-4.5, -19); c.lineTo(-4.5, -14); c.lineTo(4.5, -14); c.lineTo(4.5, -19); c.moveTo(0, -21); c.lineTo(0, -14); c.stroke();
       c.restore();
-      // 悪魔胴体＋手足
       drawChibiFeet(c, 4.5, 4.4, 3.4, 2.1, flashWhite ? '#ffffff' : '#581c87', line, walk);
       c.strokeStyle = line; c.fillStyle = makeGrad('#9333ea', '#4c1d95', -4);
       roundRectPath(c, -7.2, -10 + y0 * 0.4, 14.4, 12.5, 4); c.fill(); c.stroke();
       drawChibiArms(c, -7 + y0 * 0.4, 7.2, 6.2, 3.0, flashWhite ? '#ffffff' : '#7e22ce', line, 0.35);
-      // 頭＋曲がった大ツノ
       c.fillStyle = makeGrad('#a855f7', '#581c87', -15);
       c.beginPath(); c.ellipse(0, -15.5 + y0, 8.2, 7.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       c.strokeStyle = ol('#1e1b4b'); c.fillStyle = flashWhite ? '#ffffff' : '#4c1d95';
@@ -3018,12 +3219,10 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
     case 'chaosdragon': {
       const y0 = pulse * 0.55;
       const line = ol('#1e1b4b');
-      // ギザギザの暗黒翼＋太い竜尾
       drawBatWings(c, -9 + y0 * 0.5, 25, flap, flashWhite ? '#ffffff' : '#4c1d95', '#1e1b4b', line);
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = makeGrad('#7e22ce', '#312e81', 0);
       c.beginPath(); c.moveTo(-6, 0); c.quadraticCurveTo(-19, 2, -16, -8); c.quadraticCurveTo(-11, -3, -5, -4); c.closePath(); c.fill(); c.stroke();
-      // 濃紫胴体＋光る胸の水晶コア＋足・腕
       drawChibiFeet(c, 4.5, 5.4, 3.8, 2.2, flashWhite ? '#ffffff' : '#312e81', line, walk);
       c.fillStyle = makeGrad('#9333ea', '#3b0764', -4);
       c.beginPath(); c.ellipse(0, -3 + y0 * 0.4, 9.6, 8.4, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -3032,7 +3231,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.beginPath(); c.moveTo(0, -6.5 + y0 * 0.4); c.lineTo(3.5, -2.5 + y0 * 0.4); c.lineTo(0, 1.5 + y0 * 0.4); c.lineTo(-3.5, -2.5 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
       }
       drawChibiArms(c, -6 + y0 * 0.4, 8.2, 6.2, 3.2, flashWhite ? '#ffffff' : '#7e22ce', line, 0.35);
-      // 大ツノ＆3つ目の頭
       c.strokeStyle = ol('#4c1d95'); c.fillStyle = flashWhite ? '#ffffff' : '#c084fc';
       c.beginPath(); c.moveTo(-5, -19 + y0); c.lineTo(-11, -29 + y0); c.lineTo(-1.5, -21 + y0); c.closePath(); c.fill(); c.stroke();
       c.beginPath(); c.moveTo(5, -19 + y0); c.lineTo(11, -29 + y0); c.lineTo(1.5, -21 + y0); c.closePath(); c.fill(); c.stroke();
@@ -3049,16 +3247,13 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
       const y0 = -2 + pulse * 0.75;
       const line = ol('#b45309');
       const wingLine = ol('#64748b');
-      // 頭上の光輪
       if (!flashWhite) {
         c.strokeStyle = '#fde047'; c.lineWidth = 2.0;
         c.beginPath(); c.ellipse(0, -25 + y0, 11, 3.2, 0, 0, Math.PI * 2); c.stroke();
       }
-      // 左右3対（計6枚）の純白翼
       drawFeatherWings(c, -12 + y0 * 0.7, 23, flap * 0.7, flashWhite ? '#ffffff' : '#ffffff', '#fef9c3', wingLine);
       drawFeatherWings(c, -5 + y0 * 0.6, 20, -flap * 0.5, flashWhite ? '#ffffff' : '#fef9c3', '#fde047', wingLine);
       drawFeatherWings(c, 1 + y0 * 0.5, 16, flap * 0.4, flashWhite ? '#ffffff' : '#fef08a', '#facc15', wingLine);
-      // 白金のローブ全身＋胸の星結晶
       c.strokeStyle = line; c.lineWidth = 1.5;
       c.fillStyle = makeGrad('#ffffff', '#fef08a', -4);
       c.beginPath(); c.moveTo(-6, -10 + y0 * 0.4); c.lineTo(-9, 5); c.quadraticCurveTo(0, 7, 9, 5); c.lineTo(6, -10 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
@@ -3067,11 +3262,476 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite) {
         c.beginPath(); c.moveTo(0, -6.5 + y0 * 0.4); c.lineTo(3, -3 + y0 * 0.4); c.lineTo(0, 0.5 + y0 * 0.4); c.lineTo(-3, -3 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
       }
       drawChibiArms(c, -7 + y0 * 0.4, 6.2, 5.5, 2.6, flashWhite ? '#ffffff' : '#fef9c3', line, 0.38);
-      // 神聖な頭
       c.strokeStyle = line; c.fillStyle = makeGrad('#ffffff', '#fde68a', -15);
       c.beginPath(); c.ellipse(0, -15 + y0, 7.2, 6.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       if (!flashWhite) {
         drawCuteEyes(c, -15 + y0, 2.7, 1.5, '#0284c7', 'rgba(244,114,182,0.45)', '#075985');
+      }
+      break;
+    }
+
+    case 'treant': {
+      const y0 = pulse * 0.3;
+      const woodLine = ol('#451a03');
+      const leafLine = ol('#14532d');
+      // 根っこの足＋幹の胴体
+      drawChibiFeet(c, 4.5, 5.4, 4.4, 2.2, flashWhite ? '#ffffff' : '#92400e', woodLine, walk * 0.6);
+      c.strokeStyle = woodLine; c.lineWidth = 1.6;
+      c.fillStyle = makeGrad('#b45309', '#78350f', -5);
+      roundRectPath(c, -8.5, -13 + y0 * 0.3, 17, 17, 4); c.fill(); c.stroke();
+      // 枝の腕
+      drawChibiArms(c, -8 + y0 * 0.3, 8.8, 7.5, 3.0, flashWhite ? '#ffffff' : '#92400e', woodLine, 0.45);
+      // 葉の冠（3つのかたまり）
+      c.strokeStyle = leafLine; c.lineWidth = 1.5;
+      [[-7.5, -17, 7.2, '#16a34a'], [7.5, -17, 7.2, '#16a34a'], [0, -21, 9.2, '#22c55e']].forEach(([lx, ly, lr, lcol]) => {
+        c.fillStyle = flashWhite ? '#ffffff' : lcol;
+        c.beginPath(); c.arc(lx, ly + y0 * 0.6, lr, 0, Math.PI * 2); c.fill(); c.stroke();
+      });
+      if (!flashWhite) {
+        drawCuteEyes(c, -7 + y0 * 0.3, 3.2, 1.7, '#fde047', null, '#451a03');
+        c.fillStyle = '#4ade80'; c.strokeStyle = '#14532d'; c.lineWidth = 1.0;
+        c.beginPath(); c.moveTo(-4, -2 + y0 * 0.3); c.lineTo(0, 3.5 + y0 * 0.3); c.lineTo(4, -2 + y0 * 0.3); c.closePath(); c.fill(); c.stroke();
+      }
+      break;
+    }
+
+    case 'mimic': {
+      const y0 = pulse * 0.5;
+      const line = ol('#78350f');
+      // 小さな手足
+      drawChibiFeet(c, 4.5, 4.8, 3.2, 1.9, flashWhite ? '#ffffff' : '#92400e', line, walk);
+      drawChibiArms(c, -4 + y0 * 0.3, 8.8, 5.8, 2.8, flashWhite ? '#ffffff' : '#b45309', line, 0.5);
+      // 宝箱本体
+      c.strokeStyle = line; c.lineWidth = 1.6;
+      c.fillStyle = makeGrad('#d97706', '#92400e', -4);
+      roundRectPath(c, -9.5, -9 + y0 * 0.4, 19, 12.5, 2.5); c.fill(); c.stroke();
+      // 開いた口＆長い舌＋金歯
+      if (!flashWhite) {
+        c.fillStyle = '#450a0a';
+        c.fillRect(-8, -11.5 + y0 * 0.4, 16, 4.5);
+        c.fillStyle = '#f43f5e'; c.strokeStyle = '#9f1239'; c.lineWidth = 1.1;
+        c.beginPath(); c.moveTo(-2.5, -8 + y0 * 0.4); c.quadraticCurveTo(0, 1 + y0 * 0.4, 3.5, -2 + y0 * 0.4); c.quadraticCurveTo(2.5, -8 + y0 * 0.4, 1.5, -8 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#ffffff';
+        for (let tx = -6; tx <= 6; tx += 4) {
+          c.beginPath(); c.moveTo(tx - 1.2, -11.5 + y0 * 0.4); c.lineTo(tx, -8.5 + y0 * 0.4); c.lineTo(tx + 1.2, -11.5 + y0 * 0.4); c.fill();
+        }
+      }
+      // フタ（斜めに開く）
+      c.strokeStyle = line; c.fillStyle = makeGrad('#f59e0b', '#b45309', -15);
+      roundRectPath(c, -9.8, -20 + y0, 19.6, 8.5, 4); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#fde047';
+        c.fillRect(-9.5, -13.5 + y0, 19, 2.2);
+        c.fillStyle = '#ef4444';
+        c.beginPath(); c.arc(-3.5, -10.5 + y0 * 0.7, 1.5, 0, Math.PI * 2); c.arc(3.5, -10.5 + y0 * 0.7, 1.5, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'yeti': {
+      const y0 = pulse * 0.35;
+      const line = ol('#0369a1');
+      drawChibiFeet(c, 4.5, 5.8, 4.4, 2.4, flashWhite ? '#ffffff' : '#7dd3fc', line, walk);
+      c.strokeStyle = line; c.lineWidth = 1.6;
+      c.fillStyle = makeGrad('#ffffff', '#bae6fd', -4);
+      c.beginPath(); c.ellipse(0, -3.5 + y0 * 0.4, 11.2, 9.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      drawChibiArms(c, -6 + y0 * 0.4, 10.5, 8.2, 4.4, flashWhite ? '#ffffff' : '#e0f2fe', line, 0.35);
+      c.fillStyle = makeGrad('#ffffff', '#bae6fd', -15);
+      c.beginPath(); c.ellipse(0, -15 + y0, 9.4, 8.0, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.strokeStyle = ol('#0284c7'); c.fillStyle = flashWhite ? '#ffffff' : '#38bdf8';
+      c.beginPath(); c.moveTo(-6, -20 + y0); c.lineTo(-10, -27 + y0); c.lineTo(-3, -22 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(6, -20 + y0); c.lineTo(10, -27 + y0); c.lineTo(3, -22 + y0); c.closePath(); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#7dd3fc';
+        c.beginPath(); c.ellipse(0, -14 + y0, 6.2, 4.5, 0, 0, Math.PI * 2); c.fill();
+        drawCuteEyes(c, -15 + y0, 3.0, 1.7, '#0369a1', null, '#0c4a6e');
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.moveTo(-2.8, -11 + y0); c.lineTo(-1.8, -13 + y0); c.lineTo(-0.8, -11 + y0); c.fill();
+        c.beginPath(); c.moveTo(0.8, -11 + y0); c.lineTo(1.8, -13 + y0); c.lineTo(2.8, -11 + y0); c.fill();
+      }
+      break;
+    }
+
+    case 'frostwyrm': {
+      const y0 = pulse * 0.55;
+      const line = ol('#075985');
+      drawBatWings(c, -8 + y0 * 0.5, 24, flap, flashWhite ? '#ffffff' : '#38bdf8', '#e0f2fe', line);
+      c.strokeStyle = line; c.lineWidth = 1.5;
+      c.fillStyle = makeGrad('#7dd3fc', '#0284c7', 0);
+      c.beginPath(); c.moveTo(-5, 0); c.quadraticCurveTo(-18, 2, -16, -7); c.quadraticCurveTo(-11, -3, -5, -4); c.closePath(); c.fill(); c.stroke();
+      drawChibiFeet(c, 4.5, 4.8, 3.6, 2.1, flashWhite ? '#ffffff' : '#0284c7', line, walk);
+      c.fillStyle = makeGrad('#bae6fd', '#0284c7', -4);
+      c.beginPath(); c.ellipse(0, -3 + y0 * 0.4, 8.6, 7.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.strokeStyle = ol('#0369a1'); c.fillStyle = flashWhite ? '#ffffff' : '#e0f2fe';
+      c.beginPath(); c.moveTo(-4, -19 + y0); c.lineTo(-8, -28 + y0); c.lineTo(-1, -21 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(4, -19 + y0); c.lineTo(8, -28 + y0); c.lineTo(1, -21 + y0); c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle = line; c.fillStyle = makeGrad('#e0f2fe', '#38bdf8', -15);
+      c.beginPath(); c.ellipse(0, -15 + y0, 8.2, 6.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, -15.5 + y0, 3.4, '#fde047', '#075985');
+      }
+      break;
+    }
+
+    case 'magma': {
+      const y0 = pulse * 0.3;
+      const line = ol('#450a0a');
+      drawChibiFeet(c, 4.5, 5.8, 4.4, 2.5, flashWhite ? '#ffffff' : '#57242c', line, walk);
+      c.strokeStyle = line; c.lineWidth = 1.65;
+      c.fillStyle = makeGrad('#7f1d1d', '#3b0712', -5);
+      roundRectPath(c, -10.5, -12 + y0 * 0.3, 21, 16, 3.5); c.fill(); c.stroke();
+      roundRectPath(c, -17.5, -10 + y0 * 0.3, 6.4, 14, 2.5); c.fill(); c.stroke();
+      roundRectPath(c, 11.1, -10 + y0 * 0.3, 6.4, 14, 2.5); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.strokeStyle = '#fb923c'; c.lineWidth = 2.0;
+        c.beginPath(); c.moveTo(-6, -8 + y0 * 0.3); c.lineTo(0, -3 + y0 * 0.3); c.lineTo(5, -7 + y0 * 0.3); c.moveTo(0, -3 + y0 * 0.3); c.lineTo(0, 2 + y0 * 0.3); c.stroke();
+      }
+      c.strokeStyle = line; c.fillStyle = flashWhite ? '#ffffff' : '#f97316';
+      c.beginPath(); c.moveTo(-4, -21 + y0); c.lineTo(0, -30 + y0); c.lineTo(4, -21 + y0); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = makeGrad('#991b1b', '#450a0a', -16);
+      roundRectPath(c, -8.2, -22 + y0, 16.4, 11, 3); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#fde047';
+        c.beginPath(); c.arc(-3.2, -16.5 + y0, 1.6, 0, Math.PI * 2); c.arc(3.2, -16.5 + y0, 1.6, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'basilisk': {
+      const y0 = pulse * 0.45;
+      const line = ol('#365314');
+      c.strokeStyle = line; c.lineWidth = 1.5;
+      c.fillStyle = makeGrad('#a3e635', '#4d7c0f', 0);
+      c.beginPath(); c.moveTo(-5, 0); c.quadraticCurveTo(-19, 2, -17, -7); c.quadraticCurveTo(-11, -3, -5, -4); c.closePath(); c.fill(); c.stroke();
+      drawChibiFeet(c, 4.5, 4.8, 3.6, 2.1, flashWhite ? '#ffffff' : '#65a30d', line, walk);
+      c.fillStyle = makeGrad('#bef264', '#4d7c0f', -4);
+      c.beginPath(); c.ellipse(0, -3 + y0 * 0.4, 8.6, 7.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      drawChibiArms(c, -5.5 + y0 * 0.4, 7.2, 5.5, 2.8, flashWhite ? '#ffffff' : '#84cc16', line, 0.35);
+      // 赤いトサカ＋頭
+      c.strokeStyle = ol('#991b1b'); c.fillStyle = flashWhite ? '#ffffff' : '#ef4444';
+      c.beginPath(); c.moveTo(-3, -18 + y0); c.lineTo(-1, -27 + y0); c.lineTo(3, -24 + y0); c.lineTo(4, -18 + y0); c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle = line; c.fillStyle = makeGrad('#d9f99d', '#65a30d', -14);
+      c.beginPath(); c.ellipse(0, -14 + y0, 8.2, 6.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, -14.5 + y0, 3.4, '#f43f5e', '#365314');
+      }
+      break;
+                }
+    case 'valkyrie': {
+      const y0 = pulse * 0.45;
+      const line = ol('#1e3a8a');
+      c.strokeStyle = line; c.lineWidth = 1.45;
+      c.fillStyle = flashWhite ? '#ffffff' : '#eff6ff';
+      c.beginPath(); c.moveTo(-6, -10 + y0 * 0.4); c.lineTo(-11, 5); c.lineTo(11, 5); c.lineTo(6, -10 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
+      c.save(); c.translate(10.5, -4 + y0 * 0.4); c.rotate(0.2);
+      c.strokeStyle = ol('#92400e'); c.fillStyle = flashWhite ? '#ffffff' : '#facc15';
+      roundRectPath(c, -1.2, -20, 2.4, 26, 1); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(-3.2, -19); c.lineTo(0, -26); c.lineTo(3.2, -19); c.closePath(); c.fill(); c.stroke();
+      c.restore();
+      drawChibiFeet(c, 4.5, 3.8, 3.0, 1.9, flashWhite ? '#ffffff' : '#93c5fd', line, walk);
+      c.strokeStyle = line; c.fillStyle = makeGrad('#60a5fa', '#1d4ed8', -4);
+      c.beginPath(); c.moveTo(-6, -10 + y0 * 0.4); c.lineTo(-9, 3.5); c.lineTo(9, 3.5); c.lineTo(6, -10 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#fef08a';
+      c.beginPath(); c.moveTo(-12.5, -7 + y0 * 0.4); c.lineTo(-6.5, -7 + y0 * 0.4); c.lineTo(-9.5, 2 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
+      drawFeatherWings(c, -18 + y0, 15, flap * 0.5, flashWhite ? '#ffffff' : '#ffffff', '#bae6fd', line);
+      c.fillStyle = flashWhite ? '#ffffff' : '#fde68a';
+      c.beginPath(); c.ellipse(0, -15 + y0, 7.2, 6.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = makeGrad('#93c5fd', '#2563eb', -19);
+      c.beginPath(); c.arc(0, -17.5 + y0, 7.6, Math.PI, 0); c.closePath(); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawCuteEyes(c, -14.5 + y0, 2.8, 1.5, '#0284c7', 'rgba(244,114,182,0.5)', '#1e3a8a');
+      }
+      break;
+    }
+
+    case 'pegasus': {
+      const y0 = pulse * 0.5;
+      const line = ol('#581c87');
+      c.strokeStyle = line; c.lineWidth = 1.4;
+      c.fillStyle = flashWhite ? '#ffffff' : '#e879f9';
+      c.beginPath(); c.moveTo(-6, -1 + y0 * 0.4); c.quadraticCurveTo(-16, -4, -15, 4); c.quadraticCurveTo(-10, 2, -6, 1 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
+      drawFeatherWings(c, -8 + y0 * 0.5, 22, flap * 0.7, flashWhite ? '#ffffff' : '#f5d0fe', '#c084fc', line);
+      drawChibiFeet(c, 4.5, 5.0, 3.0, 2.0, flashWhite ? '#ffffff' : '#d8b4fe', line, walk);
+      c.strokeStyle = line; c.lineWidth = 1.5;
+      c.fillStyle = makeGrad('#f3e8ff', '#a855f7', -3);
+      c.beginPath(); c.ellipse(0, -2.5 + y0 * 0.4, 8.4, 6.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#c084fc';
+      c.beginPath(); c.ellipse(-6.5, -14 + y0 * 0.8, 3.4, 6.5, 0.25, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = makeGrad('#faf5ff', '#c084fc', -14);
+      c.beginPath(); c.ellipse(1, -14 + y0, 8.2, 6.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawCuteEyes(c, -14.5 + y0, 3.2, 1.7, '#7e22ce', 'rgba(232,121,249,0.5)', '#4c1d95');
+        c.fillStyle = '#fde047';
+        c.beginPath(); c.arc(0, -2 + y0 * 0.4, 2.0, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'hydras': {
+      const y0 = pulse * 0.45;
+      const line = ol('#064e3b');
+      c.strokeStyle = line; c.lineWidth = 1.5;
+      c.fillStyle = makeGrad('#10b981', '#065f46', 0);
+      c.beginPath(); c.moveTo(-6, 0); c.quadraticCurveTo(-19, 2, -16, -7); c.quadraticCurveTo(-11, -3, -5, -4); c.closePath(); c.fill(); c.stroke();
+      drawChibiFeet(c, 4.5, 5.4, 3.8, 2.2, flashWhite ? '#ffffff' : '#059669', line, walk);
+      c.fillStyle = makeGrad('#34d399', '#047857', -3);
+      c.beginPath(); c.ellipse(0, -2.5 + y0 * 0.4, 9.8, 7.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      [[-9.5, -14.5, -0.25], [9.5, -14.5, 0.25], [0, -18.5, 0]].forEach(([hx, hy, rot], idx) => {
+        const sw = Math.sin(timer * 5 + idx) * 1.4;
+        c.strokeStyle = line; c.lineWidth = 3.2;
+        c.beginPath(); c.moveTo(hx * 0.4, -7 + y0 * 0.4); c.quadraticCurveTo(hx * 0.8 + sw, hy + 5, hx + sw, hy + y0 * 0.8); c.stroke();
+        c.save(); c.translate(hx + sw, hy + y0 * 0.8); c.rotate(rot);
+        c.lineWidth = 1.4; c.fillStyle = makeGrad('#34d399', '#047857', -1);
+        c.beginPath(); c.ellipse(0, 0, 5.2, 4.4, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        if (!flashWhite) {
+          drawFierceEyes(c, -0.5, 2.0, '#fde047', '#064e3b');
+        }
+        c.restore();
+      });
+      break;
+    }
+
+    case 'behemoth': {
+      const y0 = pulse * 0.35;
+      const line = ol('#78350f');
+      drawChibiFeet(c, 4.5, 6.2, 4.4, 2.4, flashWhite ? '#ffffff' : '#92400e', line, walk);
+      c.strokeStyle = line; c.lineWidth = 1.65;
+      c.fillStyle = makeGrad('#f59e0b', '#92400e', -4);
+      c.beginPath(); c.ellipse(0, -4 + y0 * 0.3, 12.2, 9.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#78350f';
+        c.beginPath(); c.ellipse(0, -9.5 + y0 * 0.3, 9.2, 3.8, 0, 0, Math.PI * 2); c.fill();
+      }
+      c.fillStyle = makeGrad('#fbbf24', '#b45309', -13);
+      c.beginPath(); c.ellipse(0, -13 + y0 * 0.6, 8.8, 7.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.strokeStyle = ol('#92400e'); c.fillStyle = flashWhite ? '#ffffff' : '#fef08a';
+      c.beginPath(); c.moveTo(-6, -15 + y0 * 0.6); c.quadraticCurveTo(-15, -18 + y0 * 0.6, -13, -25 + y0 * 0.6); c.quadraticCurveTo(-9, -19 + y0 * 0.6, -4, -18 + y0 * 0.6); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(6, -15 + y0 * 0.6); c.quadraticCurveTo(15, -18 + y0 * 0.6, 13, -25 + y0 * 0.6); c.quadraticCurveTo(9, -19 + y0 * 0.6, 4, -18 + y0 * 0.6); c.closePath(); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, -13.5 + y0 * 0.6, 3.6, '#ef4444', '#451a03');
+      }
+      break;
+    }
+
+    case 'lich': {
+      const y0 = -3 + pulse * 0.9;
+      const line = ol('#312e81');
+      c.strokeStyle = line; c.lineWidth = 1.5;
+      c.fillStyle = makeGrad('#4f46e5', '#1e1b4b', y0 - 2);
+      c.beginPath(); c.moveTo(-7, y0 - 9); c.lineTo(-10.5, y0 + 8); c.quadraticCurveTo(0, y0 + 10, 10.5, y0 + 8); c.lineTo(7, y0 - 9); c.closePath(); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#fde047'; c.fillRect(-1.5, y0 - 8, 3, 15);
+      }
+      // 魔導書
+      c.strokeStyle = ol('#78350f'); c.fillStyle = flashWhite ? '#ffffff' : '#b45309';
+      roundRectPath(c, -15, y0 - 5, 6.5, 8.2, 1.5); c.fill(); c.stroke();
+      // 骸骨頭＋王冠
+      c.strokeStyle = ol('#475569'); c.fillStyle = flashWhite ? '#ffffff' : '#f8fafc';
+      c.beginPath(); c.ellipse(0, y0 - 14.5, 7.2, 6.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      drawCrown(c, 0, y0 - 21.5, 0.9, flashWhite ? '#ffffff' : '#facc15', ol('#92400e'));
+      if (!flashWhite) {
+        c.fillStyle = '#1e1b4b';
+        c.beginPath(); c.arc(-2.6, y0 - 15, 1.9, 0, Math.PI * 2); c.arc(2.6, y0 - 15, 1.9, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#f43f5e';
+        c.beginPath(); c.arc(-2.6, y0 - 15, 0.9, 0, Math.PI * 2); c.arc(2.6, y0 - 15, 0.9, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'siren': {
+      const y0 = -2 + pulse * 0.65;
+      const line = ol('#115e59');
+      c.strokeStyle = line; c.lineWidth = 1.45;
+      c.fillStyle = makeGrad('#2dd4bf', '#0f766e', y0 + 2);
+      c.beginPath(); c.moveTo(-5, y0 - 6); c.quadraticCurveTo(-7, y0 + 4, -12, y0 + 7); c.lineTo(-4, y0 + 9); c.lineTo(0, y0 + 6); c.lineTo(6, y0 + 9); c.quadraticCurveTo(6, y0 + 2, 5, y0 - 6); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#fef2f2';
+      c.beginPath(); c.ellipse(0, y0 - 7, 5.6, 5.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      // 小さな竪琴
+      c.strokeStyle = ol('#92400e'); c.fillStyle = flashWhite ? '#ffffff' : '#fde047';
+      c.beginPath(); c.arc(9.5, y0 - 4, 4.2, 0, Math.PI * 1.4); c.stroke();
+      // 水色長髪＋頭
+      c.strokeStyle = line; c.fillStyle = makeGrad('#5eead4', '#0d9488', y0 - 15);
+      c.beginPath(); c.ellipse(0, y0 - 15, 9.2, 7.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#fff1f2';
+      c.beginPath(); c.ellipse(0, y0 - 14.5, 6.6, 6.0, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawCuteEyes(c, y0 - 14.5, 2.5, 1.45, '#0d9488', 'rgba(244,114,182,0.5)', '#115e59');
+      }
+      break;
+    }
+
+    case 'thunderbird': {
+      const y0 = -4 + pulse * 0.8;
+      const line = ol('#a16207');
+      drawFeatherWings(c, y0 - 2, 24, flap, flashWhite ? '#ffffff' : '#fde047', '#38bdf8', line);
+      drawChibiFeet(c, y0 + 10, 3.6, 2.5, 1.5, flashWhite ? '#ffffff' : '#f59e0b', line, 0);
+      c.strokeStyle = line; c.lineWidth = 1.5;
+      c.fillStyle = makeGrad('#fef08a', '#eab308', y0);
+      c.beginPath(); c.ellipse(0, y0 + 2, 7.8, 7.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#38bdf8';
+      c.beginPath(); c.moveTo(0, y0 - 11); c.lineTo(-5, y0 - 22); c.lineTo(0, y0 - 16); c.lineTo(5, y0 - 22); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = makeGrad('#fef9c3', '#facc15', y0 - 9);
+      c.beginPath(); c.ellipse(0, y0 - 8, 6.8, 6.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, y0 - 9, 2.9, '#38bdf8', '#713f12');
+        c.strokeStyle = line; c.fillStyle = '#f59e0b'; c.lineWidth = 1.1;
+        c.beginPath(); c.moveTo(-2.2, y0 - 6.5); c.lineTo(2.2, y0 - 6.5); c.lineTo(0, y0 - 3.0); c.closePath(); c.fill(); c.stroke();
+      }
+      break;
+    }
+
+    case 'leviathan': {
+      const y0 = pulse * 0.5;
+      const line = ol('#0c4a6e');
+      drawFeatherWings(c, -8 + y0 * 0.5, 22, flap * 0.7, flashWhite ? '#ffffff' : '#38bdf8', '#bae6fd', line);
+      c.strokeStyle = line; c.lineWidth = 1.55;
+      c.fillStyle = makeGrad('#0ea5e9', '#0369a1', -2);
+      c.beginPath(); c.moveTo(-6, 2); c.quadraticCurveTo(-18, 4, -17, -6); c.quadraticCurveTo(-11, -2, -5, -4); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(0, -3 + y0 * 0.4, 9.2, 7.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = makeGrad('#7dd3fc', '#0284c7', -14);
+      c.beginPath(); c.ellipse(0, -14.5 + y0, 8.8, 7.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#fde047'; c.beginPath(); c.arc(0, -19 + y0, 2.0, 0, Math.PI * 2); c.fill();
+        drawFierceEyes(c, -14.5 + y0, 3.6, '#fde047', '#0c4a6e');
+      }
+      break;
+    }
+
+    case 'titan': {
+      const y0 = pulse * 0.28;
+      const line = ol('#334155');
+      // 背後：回転黄金歯車
+      c.save(); c.translate(0, -14 + y0 * 0.4); c.rotate(timer * 1.4);
+      c.strokeStyle = ol('#92400e'); c.fillStyle = flashWhite ? '#ffffff' : '#facc15'; c.lineWidth = 1.4;
+      c.beginPath(); c.arc(0, 0, 12.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.restore();
+      drawChibiFeet(c, 4.5, 5.8, 4.5, 2.5, flashWhite ? '#ffffff' : '#475569', line, walk * 0.7);
+      c.strokeStyle = line; c.lineWidth = 1.65;
+      c.fillStyle = makeGrad('#e2e8f0', '#64748b', -5);
+      roundRectPath(c, -10.5, -12 + y0 * 0.3, 21, 16, 3.5); c.fill(); c.stroke();
+      roundRectPath(c, -17.5, -10 + y0 * 0.3, 6.4, 14, 2.5); c.fill(); c.stroke();
+      roundRectPath(c, 11.1, -10 + y0 * 0.3, 6.4, 14, 2.5); c.fill(); c.stroke();
+      c.fillStyle = makeGrad('#f8fafc', '#94a3b8', -16);
+      roundRectPath(c, -7.8, -22 + y0, 15.6, 11, 3); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#1e293b'; c.fillRect(-5.5, -17.5 + y0, 11, 3.5);
+        c.fillStyle = '#facc15'; c.beginPath(); c.arc(0, -15.8 + y0, 2.0, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'bahamut': {
+      const y0 = pulse * 0.5;
+      const line = ol('#1e293b');
+      drawBatWings(c, -9 + y0 * 0.5, 26, flap, flashWhite ? '#ffffff' : '#475569', '#ef4444', line);
+      c.strokeStyle = line; c.lineWidth = 1.55;
+      c.fillStyle = makeGrad('#94a3b8', '#334155', 0);
+      c.beginPath(); c.moveTo(-6, 0); c.quadraticCurveTo(-19, 2, -16, -8); c.quadraticCurveTo(-11, -3, -5, -4); c.closePath(); c.fill(); c.stroke();
+      drawChibiFeet(c, 4.5, 5.4, 4.0, 2.2, flashWhite ? '#ffffff' : '#475569', line, walk);
+      c.fillStyle = makeGrad('#cbd5e1', '#475569', -4);
+      c.beginPath(); c.ellipse(0, -3 + y0 * 0.4, 9.8, 8.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#ef4444'; c.beginPath(); c.ellipse(0, -2.5 + y0 * 0.4, 5.2, 5.2, 0, 0, Math.PI * 2); c.fill();
+      }
+      c.strokeStyle = ol('#991b1b'); c.fillStyle = flashWhite ? '#ffffff' : '#f87171';
+      c.beginPath(); c.moveTo(-5, -19 + y0); c.lineTo(-11, -29 + y0); c.lineTo(-1.5, -21 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(5, -19 + y0); c.lineTo(11, -29 + y0); c.lineTo(1.5, -21 + y0); c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle = line; c.fillStyle = makeGrad('#e2e8f0', '#475569', -15);
+      c.beginPath(); c.ellipse(0, -15.5 + y0, 9.0, 7.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, -15.5 + y0, 3.8, '#fde047', '#0f172a');
+      }
+      break;
+    }
+
+    case 'fenrir': {
+      const y0 = pulse * 0.45;
+      const line = ol('#1e3a8a');
+      c.strokeStyle = line; c.lineWidth = 1.5;
+      c.fillStyle = makeGrad('#7dd3fc', '#1d4ed8', -4);
+      c.beginPath(); c.moveTo(-6, -1 + y0 * 0.4); c.quadraticCurveTo(-19, -4, -16, -14 + Math.sin(timer * 6) * 2); c.quadraticCurveTo(-11, -10, -5, -5 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
+      drawChibiFeet(c, 4.5, 5.2, 3.4, 2.1, flashWhite ? '#ffffff' : '#2563eb', line, walk);
+      c.fillStyle = makeGrad('#60a5fa', '#1e40af', -3);
+      c.beginPath(); c.ellipse(0, -2.5 + y0 * 0.4, 8.8, 7.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#bae6fd';
+      c.beginPath(); c.moveTo(-8.5, -9 + y0 * 0.5); c.lineTo(-4, -1 + y0 * 0.5); c.lineTo(0, -4 + y0 * 0.5); c.lineTo(4, -1 + y0 * 0.5); c.lineTo(8.5, -9 + y0 * 0.5); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = makeGrad('#93c5fd', '#1d4ed8', -15);
+      c.beginPath(); c.moveTo(-6.5, -16 + y0); c.lineTo(-10, -27 + y0); c.lineTo(-1.5, -19 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(6.5, -16 + y0); c.lineTo(10, -27 + y0); c.lineTo(1.5, -19 + y0); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(0, -14.5 + y0, 9.0, 7.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, -14.5 + y0, 3.6, '#fde047', '#1e3a8a');
+      }
+      break;
+    }
+
+    case 'lucifer': {
+      const y0 = -2 + pulse * 0.6;
+      const line = ol('#3b0764');
+      drawBatWings(c, -12 + y0 * 0.6, 23, flap * 0.7, flashWhite ? '#ffffff' : '#4c1d95', '#1e1b4b', line);
+      drawBatWings(c, -5 + y0 * 0.5, 20, -flap * 0.5, flashWhite ? '#ffffff' : '#581c87', '#1e1b4b', line);
+      drawBatWings(c, 1 + y0 * 0.4, 16, flap * 0.4, flashWhite ? '#ffffff' : '#6b21a8', '#1e1b4b', line);
+      c.strokeStyle = line; c.lineWidth = 1.5;
+      c.fillStyle = makeGrad('#7e22ce', '#1e1b4b', -4);
+      c.beginPath(); c.moveTo(-6, -10 + y0 * 0.4); c.lineTo(-9, 5); c.quadraticCurveTo(0, 7, 9, 5); c.lineTo(6, -10 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
+      drawChibiArms(c, -7 + y0 * 0.4, 6.2, 5.6, 2.6, flashWhite ? '#ffffff' : '#c084fc', line, 0.35);
+      c.fillStyle = flashWhite ? '#ffffff' : '#f3e8ff';
+      c.beginPath(); c.ellipse(0, -15 + y0, 7.2, 6.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        drawFierceEyes(c, -15 + y0, 2.8, '#f43f5e', '#3b0764');
+      }
+      break;
+    }
+
+    case 'chronos': {
+      const y0 = -3 + pulse * 0.75;
+      const line = ol('#78350f');
+      if (!flashWhite) {
+        c.save(); c.translate(0, -11 + y0 * 0.5); c.rotate(timer * 1.1);
+        c.strokeStyle = '#facc15'; c.lineWidth = 2.0;
+        c.beginPath(); c.arc(0, 0, 15.5, 0, Math.PI * 2); c.stroke();
+        c.beginPath(); c.moveTo(0, -15.5); c.lineTo(0, 15.5); c.moveTo(-15.5, 0); c.lineTo(15.5, 0); c.stroke();
+        c.restore();
+      }
+      c.strokeStyle = line; c.lineWidth = 1.5;
+      c.fillStyle = makeGrad('#fde047', '#b45309', -3);
+      c.beginPath(); c.moveTo(-6, -10 + y0 * 0.4); c.lineTo(-9.5, 5); c.quadraticCurveTo(0, 7.5, 9.5, 5); c.lineTo(6, -10 + y0 * 0.4); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = makeGrad('#fef9c3', '#d97706', -15);
+      c.beginPath(); c.ellipse(0, -15 + y0, 7.6, 7.0, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#38bdf8'; c.beginPath(); c.arc(0, -15 + y0, 2.8, 0, Math.PI * 2); c.fill();
+      }
+      break;
+    }
+
+    case 'odin': {
+      const y0 = pulse * 0.45;
+      const line = ol('#92400e');
+      if (!flashWhite) {
+        c.strokeStyle = '#fde047'; c.lineWidth = 2.0;
+        c.beginPath(); c.ellipse(0, -27 + y0, 12.5, 3.5, 0, 0, Math.PI * 2); c.stroke();
+      }
+      drawFeatherWings(c, -9 + y0 * 0.5, 25, flap * 0.7, flashWhite ? '#ffffff' : '#fef9c3', '#facc15', line);
+      // 聖槍グングニル
+      c.save(); c.translate(12, -5 + y0 * 0.4); c.rotate(0.18);
+      c.strokeStyle = line; c.lineWidth = 1.4; c.fillStyle = flashWhite ? '#ffffff' : '#facc15';
+      roundRectPath(c, -1.4, -22, 2.8, 30, 1); c.fill(); c.stroke();
+      c.fillStyle = flashWhite ? '#ffffff' : '#38bdf8';
+      c.beginPath(); c.moveTo(-3.6, -21); c.lineTo(0, -29); c.lineTo(3.6, -21); c.closePath(); c.fill(); c.stroke();
+      c.restore();
+      drawChibiFeet(c, 4.5, 4.6, 3.6, 2.1, flashWhite ? '#ffffff' : '#d97706', line, walk);
+      c.strokeStyle = line; c.lineWidth = 1.6;
+      c.fillStyle = makeGrad('#fef08a', '#b45309', -4);
+      roundRectPath(c, -8.5, -11 + y0 * 0.4, 17, 14, 4); c.fill(); c.stroke();
+      if (!flashWhite) {
+        c.fillStyle = '#38bdf8';
+        c.beginPath(); c.moveTo(0, -7.5 + y0 * 0.4); c.lineTo(3.5, -3.5 + y0 * 0.4); c.lineTo(0, 0.5 + y0 * 0.4); c.lineTo(-3.5, -3.5 + y0 * 0.4); c.closePath(); c.fill();
+      }
+      c.fillStyle = makeGrad('#ffffff', '#facc15', -16);
+      c.beginPath(); c.ellipse(0, -16 + y0, 8.0, 7.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      drawCrown(c, 0, -22.5 + y0, 1.0, flashWhite ? '#ffffff' : '#fde047', line);
+      if (!flashWhite) {
+        drawFierceEyes(c, -16 + y0, 3.2, '#38bdf8', '#78350f');
       }
       break;
     }
@@ -3099,7 +3759,7 @@ function renderPortraitCanvas(canvasEl, type, customVisual = null, cssSize = 52)
   c.clearRect(0, 0, cssSize, cssSize);
   const spec = type ? MONSTER_SPECS[type] : null;
   const baseScale = spec ? spec.scale : 1.05;
-  const sc = (cssSize / 52) * (0.88 / Math.pow(Math.max(0.90, baseScale), 0.48));
+  const sc = (cssSize / 52) * (0.86 / Math.pow(Math.max(0.90, baseScale), 0.58));
   if (customVisual) {
     drawGeneratedMonster(c, customVisual, cssSize / 2, cssSize * 0.74, sc, 0.6, false);
   } else {
@@ -3555,7 +4215,7 @@ function randomizeGeneratorPreview() {
   if (dSel) dSel.value = cfg.decos[0] || 'batWings';
   if (pSel) pSel.value = cfg.palette;
   renderGeneratorPreview();
-         }
+       }
  // ==========================================
 // UI & 施設モーダル制御
 // ==========================================
@@ -3606,6 +4266,15 @@ function openZukanModal() {
   if (modal) modal.classList.remove('hidden');
 }
 
+function openBoardModal() {
+  playSe('ui');
+  activeModal = 'board';
+  pendingFacility = null;
+  renderBoardModal();
+  const modal = document.getElementById('boardModal');
+  if (modal) modal.classList.remove('hidden');
+}
+
 function openDataModal() {
   playSe('ui');
   activeModal = 'data';
@@ -3619,12 +4288,18 @@ function walkToFacility(which) {
   if (currentZone !== 'town') return;
   if (which === 'fountain') {
     pendingFacility = null;
-    player.targetX = 11.0;
-    player.targetY = 13.0;
+    player.targetX = 22.0;
+    player.targetY = 25.0;
     setLog('💧 回復の泉へ向かっています…');
     return;
   }
-  const mapObj = { gate: townGate, mix: townMixLab, storage: townStorage }[which];
+  const mapObj = {
+    gate: townGate,
+    mix: townMixLab,
+    storage: townStorage,
+    library: townLibrary,
+    board: townBoard
+  }[which];
   if (!mapObj) return;
   pendingFacility = which;
   player.targetX = mapObj.tx;
@@ -3635,7 +4310,7 @@ function walkToFacility(which) {
 function triggerPromptAction() {
   playSe('ui');
   if (currentZone === 'town') {
-    if (nearbyPromptId === 'gate' || nearbyPromptId === 'mix' || nearbyPromptId === 'storage') {
+    if (['gate', 'mix', 'storage', 'library', 'board'].includes(nearbyPromptId)) {
       openFacilityModal(nearbyPromptId);
     }
   } else if (nearbyPromptId === 'returnGate') {
@@ -3644,8 +4319,22 @@ function triggerPromptAction() {
 }
 
 function openFacilityModal(which) {
-  activeModal = which;
   pendingFacility = null;
+  if (which === 'library') {
+    activeModal = 'zukan';
+    renderZukanModal();
+    const modal = document.getElementById('zukanModal');
+    if (modal) modal.classList.remove('hidden');
+    return;
+  }
+  if (which === 'board') {
+    activeModal = 'board';
+    renderBoardModal();
+    const modal = document.getElementById('boardModal');
+    if (modal) modal.classList.remove('hidden');
+    return;
+  }
+  activeModal = which;
   if (which === 'mix') {
     isMixingAnim = false;
     mixSelectedUids = [];
@@ -3676,7 +4365,7 @@ function closeFacilityModal() {
   if (isMixingAnim) return;
   if (activeModal) playSe('close');
   activeModal = null;
-  ['partyModal', 'mixModal', 'storageModal', 'gateModal', 'zukanModal', 'dataModal'].forEach(id => {
+  ['partyModal', 'mixModal', 'storageModal', 'gateModal', 'zukanModal', 'boardModal', 'dataModal'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
   });
@@ -3698,7 +4387,8 @@ function renderPartyModal() {
     const m = party[i];
     if (m) {
       const spec = MONSTER_SPECS[m.type];
-      const roleTag = spec.no <= 15 ? '🗡️近接' : '✨遠距離';
+      const roleTag = isMonsterRanged(m.type) ? '✨遠距離' : '🗡️近接';
+      const spdText = getMonsterSpeedLabel(m.type);
       const div = document.createElement('div');
       div.className = 'slot party-slot';
       const pCanvas = document.createElement('canvas');
@@ -3706,7 +4396,7 @@ function renderPartyModal() {
       renderPortraitCanvas(pCanvas, m.type, null, 52);
       div.appendChild(pCanvas);
       const info = document.createElement('div');
-      info.innerHTML = `<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv} (${roleTag})</div><div class="meta">HP:${m.hp}/${m.maxHp} 攻:${m.atk}</div>`;
+      info.innerHTML = `<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv} (${roleTag})</div><div class="meta">HP:${m.hp}/${m.maxHp} 攻:${m.atk}</div><div class="meta" style="color:#d97706;">⚡速度:${spdText}</div>`;
       div.appendChild(info);
       pGrid.appendChild(div);
     } else {
@@ -4091,10 +4781,12 @@ function renderZukanModal() {
       card.appendChild(pCanvas);
       const dropRatePct = Math.round(getCoreDropRate(key) * 100);
       const mixRatePct = getMixSuccessRate(key, mixBonus);
-      const roleStr = spec.no <= 15 ? '近接' : '遠距離';
+      const roleStr = isMonsterRanged(key) ? '遠距離' : '近接';
+      const spdStr = getMonsterSpeedLabel(key);
       const txt = document.createElement('div');
       txt.innerHTML = `<div style="font-size:11px; font-weight:900; color:#1e293b;">No.${spec.no} ${spec.name}</div>` +
         `<div style="font-size:9.5px; color:#0284c7; font-weight:800;">[${spec.race}・${roleStr}] 基本Lv.${spec.baseLv}</div>` +
+        `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡攻撃速度:${spdStr}</div>` +
         `<div style="font-size:9px; color:#059669; font-weight:800;">コア率:${dropRatePct}% / 配合率:${mixRatePct}%</div>` +
         `<div style="font-size:8.5px; color:#475569; margin-top:3px; line-height:1.35;">📖 ${spec.recipe}</div>`;
       card.appendChild(txt);
@@ -4104,6 +4796,37 @@ function renderZukanModal() {
         `<div style="font-size:9px; color:#64748b; margin-top:3px;">💡 ${spec.recipe}</div>`;
     }
     zGrid.appendChild(card);
+  });
+}
+
+function getAdventureScore() {
+  const partyPower = party.reduce((sum, m) => sum + m.lv * 15 + m.atk * 2, 0);
+  return player.lv * 100 + killCount * 15 + discovered.length * 180 + mixCount * 60 + partyPower;
+}
+
+function renderBoardModal() {
+  const myCard = document.getElementById('boardMyScoreCard');
+  const list = document.getElementById('boardRankingList');
+  if (!myCard || !list) return;
+  const totalSpecies = Object.keys(MONSTER_SPECS).length;
+  const myScore = getAdventureScore();
+
+  myCard.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center;">` +
+    `<div><div style="font-size:10px; color:#fde047; font-weight:900;">⚔️ あなたの現在の総合戦績</div>` +
+    `<div style="font-size:18px; font-weight:900; color:#ffffff; margin-top:2px;">${myScore.toLocaleString()} <span style="font-size:11px; color:#bae6fd;">pt</span></div></div>` +
+    `<div style="text-align:right; font-size:10px; color:#cbd5e1; line-height:1.45;">戦士Lv.${player.lv} / 討伐${killCount}体<br>図鑑 ${discovered.length}/${totalSpecies}種 / 配合${mixCount}回</div></div>`;
+
+  const previewRows = [
+    { rank: 1, name: '（アプデ解放枠）エルディアの覇者', meta: 'オンラインランキング集計予定', score: '--- pt', top: true },
+    { rank: 2, name: '（アプデ解放枠）星皇の召喚士', meta: '週間討伐イベント対応予定', score: '--- pt', top: false },
+    { rank: 3, name: '（あなた）水都の冒険者', meta: `Lv.${player.lv} ・ 図鑑${discovered.length}/${totalSpecies}種`, score: `${myScore.toLocaleString()} pt`, top: false }
+  ];
+  list.innerHTML = '';
+  previewRows.forEach(r => {
+    const row = document.createElement('div');
+    row.className = 'board-row' + (r.top ? ' top1' : '');
+    row.innerHTML = `<div style="display:flex; align-items:center;"><span class="board-rank-badge">${r.rank}</span><div><div>${r.name}</div><div style="font-size:9.5px; color:#64748b;">${r.meta}</div></div></div><div style="color:#d97706; font-weight:900;">${r.score}</div>`;
+    list.appendChild(row);
   });
 }
 
@@ -4143,6 +4866,7 @@ function renderAllUI() {
   if (activeModal === 'mix') renderMixModal();
   if (activeModal === 'storage') renderStorageModal();
   if (activeModal === 'zukan') renderZukanModal();
+  if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
 }
 
@@ -4209,9 +4933,11 @@ function handlePointer(clientX, clientY) {
 
   if (currentZone === 'town') {
     const facs = [
-      { id: 'gate',    obj: townGate,    r: 46 },
-      { id: 'mix',     obj: townMixLab,  r: 46 },
-      { id: 'storage', obj: townStorage, r: 46 }
+      { id: 'gate',    obj: townGate,    r: 48 },
+      { id: 'mix',     obj: townMixLab,  r: 48 },
+      { id: 'storage', obj: townStorage, r: 48 },
+      { id: 'library', obj: townLibrary, r: 48 },
+      { id: 'board',   obj: townBoard,   r: 42 }
     ];
     for (let f of facs) {
       const fp = worldToScreen(f.obj.x, f.obj.y);
@@ -4224,7 +4950,7 @@ function handlePointer(clientX, clientY) {
     }
   } else {
     const rp = worldToScreen(fieldReturnGate.x, fieldReturnGate.y);
-    if (Math.hypot(csx - rp.x, csy - (rp.y - 20)) < 46) {
+    if (Math.hypot(csx - rp.x, csy - (rp.y - 20)) < 48) {
       playSe('ui');
       pendingFacility = 'returnGate';
       player.targetX = fieldReturnGate.tx;
@@ -4237,7 +4963,7 @@ function handlePointer(clientX, clientY) {
     let clickedMon = null;
     for (let m of wildMonsters) {
       const mp = worldToScreen(m.x, m.y);
-      if (Math.hypot(csx - mp.x, csy - (mp.y - 10)) < 28) {
+      if (Math.hypot(csx - mp.x, csy - (mp.y - 12)) < 32) {
         clickedMon = m;
         break;
       }
@@ -4366,15 +5092,19 @@ function updateInteractPrompt() {
   if (!btn) return;
   let nextId = null, label = '', cls = '';
   if (currentZone === 'town' && !activeModal) {
-    if (Math.hypot(player.x - townGate.tx, player.y - townGate.ty) <= 1.8) {
+    if (Math.hypot(player.x - townGate.tx, player.y - townGate.ty) <= 1.9) {
       nextId = 'gate'; label = '⛩️ 都市の門から出発する'; cls = '';
-    } else if (Math.hypot(player.x - townMixLab.tx, player.y - townMixLab.ty) <= 1.7) {
+    } else if (Math.hypot(player.x - townMixLab.tx, player.y - townMixLab.ty) <= 1.8) {
       nextId = 'mix'; label = '🧪 ミックス研究所に入る'; cls = 'mix';
-    } else if (Math.hypot(player.x - townStorage.tx, player.y - townStorage.ty) <= 1.7) {
+    } else if (Math.hypot(player.x - townStorage.tx, player.y - townStorage.ty) <= 1.8) {
       nextId = 'storage'; label = '📦 預かり所を開く'; cls = 'storage';
+    } else if (Math.hypot(player.x - townLibrary.tx, player.y - townLibrary.ty) <= 1.8) {
+      nextId = 'library'; label = '📚 王立図書館で図鑑を見る'; cls = 'library';
+    } else if (Math.hypot(player.x - townBoard.tx, player.y - townBoard.ty) <= 1.7) {
+      nextId = 'board'; label = '🏆 ランキング掲示板を見る'; cls = 'board';
     }
   } else if (currentZone === 'field' && !activeModal) {
-    if (Math.hypot(player.x - fieldReturnGate.tx, player.y - fieldReturnGate.ty) <= 1.9) {
+    if (Math.hypot(player.x - fieldReturnGate.tx, player.y - fieldReturnGate.ty) <= 2.0) {
       nextId = 'returnGate'; label = '⛩️ 水都エルディアへ戻る'; cls = '';
     }
   }
@@ -4453,7 +5183,7 @@ function update() {
     }
   }
 
-  // 連れ歩きモンスター：No.1〜15は敵へ近接突撃、No.16〜30は遠距離魔法
+  // 連れ歩きモンスター：No.が高いほど攻撃速度が速くなる
   party.forEach((mate, idx) => {
     if (typeof mate.wx !== 'number') mate.wx = player.x;
     if (typeof mate.wy !== 'number') mate.wy = player.y;
@@ -4461,7 +5191,7 @@ function update() {
     if (mate.lungeTimer > 0) mate.lungeTimer--;
 
     const spec = MONSTER_SPECS[mate.type];
-    const isMeleeMate = spec.no <= 15;
+    const isMeleeMate = !isMonsterRanged(mate.type);
     const histIdx = Math.min(pathHistory.length - 1, (idx + 1) * 18);
     const formPos = pathHistory[histIdx] || { x: player.x, y: player.y };
 
@@ -4473,13 +5203,13 @@ function update() {
       const mdy = gy - mate.wy;
       const mdist = Math.hypot(mdx, mdy);
       if (mdist > 0.14) {
-        const mStep = Math.min(mdist, 4.9 / 60);
+        const mStep = Math.min(mdist, 5.2 / 60);
         mate.wx += (mdx / mdist) * mStep;
         mate.wy += (mdy / mdist) * mStep;
       }
       const enemyDist = Math.hypot(targetMonster.x - mate.wx, targetMonster.y - mate.wy);
-      if (enemyDist <= 1.2 && mate.atkCd <= 0) {
-        mate.atkCd = 36 + idx * 4;
+      if (enemyDist <= 1.25 && mate.atkCd <= 0) {
+        mate.atkCd = getMonsterAtkCooldown(mate.type, true);
         mate.lungeTimer = 10;
         const tRef = targetMonster;
         slashEffects.push({
@@ -4493,22 +5223,22 @@ function update() {
       const fdx = formPos.x - mate.wx;
       const fdy = formPos.y - mate.wy;
       const fdist = Math.hypot(fdx, fdy);
-      if (fdist > 6.5) {
+      if (fdist > 6.8) {
         mate.wx = formPos.x;
         mate.wy = formPos.y;
       } else if (fdist > 0.08) {
-        const fStep = Math.min(fdist, 4.8 / 60);
+        const fStep = Math.min(fdist, 5.0 / 60);
         mate.wx += (fdx / fdist) * fStep;
         mate.wy += (fdy / fdist) * fStep;
       }
 
       if (currentZone === 'field' && !isMeleeMate && targetMonster && wildMonsters.includes(targetMonster) && mate.atkCd <= 0) {
-        if (Math.hypot(targetMonster.x - mate.wx, targetMonster.y - mate.wy) <= 3.8) {
-          mate.atkCd = 42 + idx * 5;
+        if (Math.hypot(targetMonster.x - mate.wx, targetMonster.y - mate.wy) <= 4.2) {
+          mate.atkCd = getMonsterAtkCooldown(mate.type, false);
           playSe('magic');
           projectiles.push({
             x: mate.wx, y: mate.wy, target: targetMonster,
-            dmg: mate.atk, color: spec.color, coreColor: '#ffffff', size: 5
+            dmg: mate.atk, color: spec.color, coreColor: '#ffffff', size: 5.5
           });
         }
       }
@@ -4519,7 +5249,7 @@ function update() {
 
   const dx = player.targetX - player.x, dy = player.targetY - player.y;
   const dist = Math.hypot(dx, dy);
-  const step = 4.1 / 60;
+  const step = 4.4 / 60;
   if (dist > 0.06) {
     const moved = tryMovePlayer(dx, dy, step);
     if (moved) {
@@ -4543,7 +5273,7 @@ function update() {
   camY += (targetCam.y - camY) * 0.16;
 
   if (currentZone === 'town') {
-    if (Math.hypot(player.x - townFountain.x, player.y - townFountain.y) < townFountain.r + 0.95) {
+    if (Math.hypot(player.x - townFountain.x, player.y - townFountain.y) < townFountain.r + 1.0) {
       let healed = false;
       if (player.hp < player.maxHp) { player.hp = Math.min(player.maxHp, player.hp + 0.8); healed = true; }
       party.forEach(m => { if (m.hp < m.maxHp) { m.hp = Math.min(m.maxHp, m.hp + 0.8); healed = true; } });
@@ -4556,8 +5286,10 @@ function update() {
 
     const triggers = [
       { id: 'gate',    x: townGate.tx,    y: townGate.ty,    r: 1.05 },
-      { id: 'mix',     x: townMixLab.tx,  y: townMixLab.ty,  r: 0.95 },
-      { id: 'storage', x: townStorage.tx, y: townStorage.ty, r: 0.95 }
+      { id: 'mix',     x: townMixLab.tx,  y: townMixLab.ty,  r: 1.0 },
+      { id: 'storage', x: townStorage.tx, y: townStorage.ty, r: 1.0 },
+      { id: 'library', x: townLibrary.tx, y: townLibrary.ty, r: 1.0 },
+      { id: 'board',   x: townBoard.tx,   y: townBoard.ty,   r: 0.9 }
     ];
     let nowInside = null;
     for (let t of triggers) {
@@ -4587,7 +5319,7 @@ function update() {
     } else if (rDist < 1.0 && insideTriggerId !== 'returnGate') {
       returnToTown();
       return;
-    } else if (rDist >= 1.25) {
+    } else if (rDist >= 1.35) {
       insideTriggerId = null;
     }
 
@@ -4600,8 +5332,8 @@ function update() {
         damageWildMonster(pr.target, pr.dmg, pr.coreColor === '#fde047' ? '#fde047' : '#ffffff');
         projectiles.splice(i, 1);
       } else {
-        pr.x += (pdx / pdist) * 0.25;
-        pr.y += (pdy / pdist) * 0.25;
+        pr.x += (pdx / pdist) * 0.26;
+        pr.y += (pdy / pdist) * 0.26;
       }
     }
 
@@ -4638,13 +5370,14 @@ function update() {
       m.timer += 0.024;
       if (m.hurtTimer > 0) m.hurtTimer--;
       if (m.atkCd > 0) m.atkCd--;
-      const range = MONSTER_SPECS[m.type].no >= 18 ? 0.95 : 0.65;
-      const nx = Math.max(0.7, Math.min(ms.w - 0.7, m.sx + Math.cos(m.timer) * range));
-      const ny = Math.max(0.7, Math.min(ms.h - 0.7, m.sy + Math.sin(m.timer * 1.2) * range));
+      const spec = MONSTER_SPECS[m.type];
+      const range = spec.no >= 18 ? 1.15 : 0.75;
+      const nx = Math.max(0.8, Math.min(ms.w - 0.8, m.sx + Math.cos(m.timer) * range));
+      const ny = Math.max(0.8, Math.min(ms.h - 0.8, m.sy + Math.sin(m.timer * 1.2) * range));
       if (!isBlocked(nx, ny)) { m.x = nx; m.y = ny; }
 
-      if (targetMonster === m && Math.hypot(m.x - player.x, m.y - player.y) < 1.65 && m.atkCd <= 0) {
-        m.atkCd = 75;
+      if (targetMonster === m && Math.hypot(m.x - player.x, m.y - player.y) < 1.7 && m.atkCd <= 0) {
+        m.atkCd = Math.max(32, 82 - Math.floor(spec.no * 0.9));
         const dmg = Math.max(1, m.atk - Math.floor(player.lv * 1.2));
         player.hp -= dmg;
         playSe('hurt');
@@ -4679,7 +5412,7 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-   }
+ }
  function drawIsoBox(wx, wy, wSize, dSize, hPx, colTop, colLeft, colRight, outlineCol) {
   const hw = wSize / 2, hd = dSize / 2;
   const n = worldToScreen(wx - hw, wy - hd);
@@ -4689,7 +5422,7 @@ function update() {
 
   ctx.save();
   ctx.lineJoin = 'round';
-  ctx.strokeStyle = outlineCol || '#1e293b';
+  ctx.strokeStyle = outlineCol || '#334155';
   ctx.lineWidth = 1.4;
 
   ctx.fillStyle = colLeft;
@@ -4726,7 +5459,7 @@ function drawIsoPitchedRoof(wx, wy, wSize, dSize, baseH, ridgeH, colSlopeL, colS
 
   ctx.save();
   ctx.lineJoin = 'round';
-  ctx.strokeStyle = outlineCol || '#1e293b';
+  ctx.strokeStyle = outlineCol || '#334155';
   ctx.lineWidth = 1.5;
 
   ctx.fillStyle = colSlopeR;
@@ -4747,10 +5480,10 @@ function drawIsoPitchedRoof(wx, wy, wSize, dSize, baseH, ridgeH, colSlopeL, colS
   ctx.lineTo(r2.x, r2.y); ctx.lineTo(r1.x, r1.y);
   ctx.closePath(); ctx.fill(); ctx.stroke();
 
-  ctx.strokeStyle = 'rgba(0,0,0,0.18)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.22)';
   ctx.lineWidth = 1;
-  for (let k = 1; k <= 2; k++) {
-    const t = k / 3;
+  for (let k = 1; k <= 3; k++) {
+    const t = k / 4;
     const mx1 = w.x + (s.x - w.x) * t, my1 = (w.y - baseH) + ((s.y - baseH) - (w.y - baseH)) * t;
     const mx2 = r1.x + (r2.x - r1.x) * t, my2 = r1.y + (r2.y - r1.y) * t;
     ctx.beginPath(); ctx.moveTo(mx1, my1); ctx.lineTo(mx2, my2); ctx.stroke();
@@ -4771,33 +5504,54 @@ function drawDiamondTile(wx, wy, fill, stroke) {
   ctx.fill();
   if (stroke) {
     ctx.strokeStyle = stroke;
-    ctx.lineWidth = 0.8;
+    ctx.lineWidth = 0.85;
     ctx.stroke();
   }
 }
 
 function drawWaterBackground() {
   const g = ctx.createLinearGradient(0, 0, 0, viewH);
-  g.addColorStop(0, '#134e5e');
+  g.addColorStop(0, '#0f4c5c');
   g.addColorStop(0.5, '#0e7490');
-  g.addColorStop(1, '#155e75');
+  g.addColorStop(1, '#164e63');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, viewW, viewH);
 }
 
 function drawWaterRipples() {
   const t = Date.now() * 0.0025;
-  ctx.strokeStyle = 'rgba(186, 230, 253, 0.28)';
+  ctx.strokeStyle = 'rgba(186, 230, 253, 0.30)';
   ctx.lineWidth = 1.6;
-  for (let i = 0; i < 32; i++) {
-    const wx = ((i * 2.1 + Math.sin(t + i) * 0.4) % 34) - 6;
-    const wy = ((i * 2.5 + Math.cos(t * 0.8 + i) * 0.4) % 34) - 6;
+  for (let i = 0; i < 42; i++) {
+    const wx = ((i * 3.1 + Math.sin(t + i) * 0.5) % 48) - 4;
+    const wy = ((i * 3.7 + Math.cos(t * 0.8 + i) * 0.5) % 48) - 4;
     const sp = worldToScreen(wx, wy);
+    if (sp.x < -30 || sp.x > viewW + 30 || sp.y < -30 || sp.y > viewH + 30) continue;
     ctx.beginPath();
-    ctx.moveTo(sp.x - 12, sp.y);
-    ctx.lineTo(sp.x + 12, sp.y);
+    ctx.moveTo(sp.x - 13, sp.y);
+    ctx.lineTo(sp.x + 13, sp.y);
     ctx.stroke();
   }
+}
+
+function getVisibleTileBounds(ms) {
+  const corners = [
+    screenToWorld(0, 0),
+    screenToWorld(viewW, 0),
+    screenToWorld(0, viewH),
+    screenToWorld(viewW, viewH)
+  ];
+  let minX = ms.w - 1, maxX = 0, minY = ms.h - 1, maxY = 0;
+  corners.forEach(c => {
+    minX = Math.min(minX, Math.floor(c.x) - 3);
+    maxX = Math.max(maxX, Math.ceil(c.x) + 3);
+    minY = Math.min(minY, Math.floor(c.y) - 3);
+    maxY = Math.max(maxY, Math.ceil(c.y) + 3);
+  });
+  return {
+    x0: Math.max(0, minX), x1: Math.min(ms.w - 1, maxX),
+    y0: Math.max(0, minY), y1: Math.min(ms.h - 1, maxY)
+  };
 }
 
 function drawMapBase() {
@@ -4805,37 +5559,47 @@ function drawMapBase() {
   const isTown = currentZone === 'town';
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const t = Date.now() * 0.003;
+  const vb = getVisibleTileBounds(ms);
 
   if (isTown) {
-    const pL = worldToScreen(2, ms.h - 2), pB = worldToScreen(ms.w - 2, ms.h - 2), pR = worldToScreen(ms.w - 2, 2);
+    const pL = worldToScreen(4, ms.h - 4), pB = worldToScreen(ms.w - 4, ms.h - 4), pR = worldToScreen(ms.w - 4, 4);
     ctx.fillStyle = '#927954';
-    ctx.beginPath(); ctx.moveTo(pL.x, pL.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pB.x, pB.y + 20); ctx.lineTo(pL.x, pL.y + 20); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(pL.x, pL.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pB.x, pB.y + 22); ctx.lineTo(pL.x, pL.y + 22); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#6f5a3d';
-    ctx.beginPath(); ctx.moveTo(pB.x, pB.y); ctx.lineTo(pR.x, pR.y); ctx.lineTo(pR.x, pR.y + 20); ctx.lineTo(pB.x, pB.y + 20); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(pB.x, pB.y); ctx.lineTo(pR.x, pR.y); ctx.lineTo(pR.x, pR.y + 22); ctx.lineTo(pB.x, pB.y + 22); ctx.closePath(); ctx.fill();
 
-    for (let wx = 0; wx < ms.w; wx++) {
-      for (let wy = 0; wy < ms.h; wy++) {
+    for (let wx = vb.x0; wx <= vb.x1; wx++) {
+      for (let wy = vb.y0; wy <= vb.y1; wy++) {
         if (!isTownLandTile(wx, wy)) continue;
 
         if (isTownBridgeTile(wx, wy)) {
-          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#e6d3a7' : '#d5be8a', 'rgba(120, 88, 42, 0.38)');
+          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#ebd8ae' : '#d8c18c', 'rgba(120, 88, 42, 0.42)');
+          if (wx === 19 || wx === 24) {
+            const bp = worldToScreen(wx, wy);
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(bp.x - 2, bp.y + 8, 4, 8);
+          }
           continue;
         }
 
         if (isTownCanalTile(wx, wy)) {
           const wave = Math.sin(t + wx + wy) * 8;
-          drawDiamondTile(wx, wy, `rgb(${22 + wave}, ${135 + wave}, ${180 + wave})`, 'rgba(186,230,253,0.5)');
+          drawDiamondTile(wx, wy, `rgb(${20 + wave}, ${142 + wave}, ${190 + wave})`, 'rgba(186,230,253,0.55)');
           continue;
         }
 
-        const isMainRoad = (wx >= 9 && wx <= 12 && wy >= 2 && wy <= 18) || (wy >= 10 && wy <= 13 && wx >= 3 && wx <= 18);
-        const isBorderWalk = (wx === 2 || wx === ms.w - 3 || wy === 2 || wy === ms.h - 3);
-        if (isMainRoad) {
-          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#f3e7c9' : '#e4d2a8', 'rgba(146, 118, 66, 0.16)');
+        const inPlaza = (wx >= 17 && wx <= 26 && wy >= 17 && wy <= 26);
+        const isMainRoad = (wx >= 19 && wx <= 24 && wy >= 4 && wy <= 37) || (wy >= 19 && wy <= 24 && wx >= 6 && wx <= 37);
+        const isBorderWalk = (wx === 4 || wx === ms.w - 5 || wy === 4 || wy === ms.h - 5);
+        if (inPlaza) {
+          const alt = (wx + wy) % 2 === 0;
+          drawDiamondTile(wx, wy, alt ? '#fef3c7' : '#f5e4b8', 'rgba(180, 130, 50, 0.25)');
+        } else if (isMainRoad) {
+          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#f3e7c9' : '#e4d2a8', 'rgba(146, 118, 66, 0.20)');
         } else if (isBorderWalk) {
-          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#d8c394' : '#cbb27e', 'rgba(120, 92, 48, 0.24)');
+          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#d8c394' : '#cbb27e', 'rgba(120, 92, 48, 0.28)');
         } else {
-          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#e8d7ae' : '#dcc696', 'rgba(146, 118, 66, 0.12)');
+          drawDiamondTile(wx, wy, (wx + wy) % 2 === 0 ? '#e8d7ae' : '#dcc696', 'rgba(146, 118, 66, 0.14)');
         }
       }
     }
@@ -4844,17 +5608,31 @@ function drawMapBase() {
     const bottom = worldToScreen(ms.w, ms.h);
     const left = worldToScreen(0, ms.h);
     ctx.fillStyle = currentAreaIdx === 3 ? '#3f1d24' : '#2d3748';
-    ctx.beginPath(); ctx.moveTo(left.x, left.y); ctx.lineTo(bottom.x, bottom.y); ctx.lineTo(bottom.x, bottom.y + 20); ctx.lineTo(left.x, left.y + 20); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(left.x, left.y); ctx.lineTo(bottom.x, bottom.y); ctx.lineTo(bottom.x, bottom.y + 22); ctx.lineTo(left.x, left.y + 22); ctx.closePath(); ctx.fill();
     ctx.fillStyle = currentAreaIdx === 3 ? '#230d12' : '#1a202c';
-    ctx.beginPath(); ctx.moveTo(bottom.x, bottom.y); ctx.lineTo(right.x, right.y); ctx.lineTo(right.x, right.y + 20); ctx.lineTo(bottom.x, bottom.y + 20); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(bottom.x, bottom.y); ctx.lineTo(right.x, right.y); ctx.lineTo(right.x, right.y + 22); ctx.lineTo(bottom.x, bottom.y + 22); ctx.closePath(); ctx.fill();
 
-    for (let wx = 0; wx < ms.w; wx++) {
-      for (let wy = 0; wy < ms.h; wy++) {
-        const isTrail = (Math.abs(wx - 10.5) <= 1.0 && wy >= 4 && wy <= 20) || ((wx + wy) % 6 === 0);
+    for (let wx = vb.x0; wx <= vb.x1; wx++) {
+      for (let wy = vb.y0; wy <= vb.y1; wy++) {
+        const isTrail = (Math.abs(wx - 21.5) <= 1.2 && wy >= 6 && wy <= 41) || (Math.abs(wy - 21.5) <= 1.0 && wx >= 6 && wx <= 37) || ((wx + wy) % 9 === 0);
         const col = isTrail
           ? ((wx + wy) % 2 === 0 ? area.roadA : area.roadB)
           : ((wx + wy) % 2 === 0 ? area.tileA : area.tileB);
-        drawDiamondTile(wx, wy, col, 'rgba(0,0,0,0.08)');
+        drawDiamondTile(wx, wy, col, currentAreaIdx === 4 ? 'rgba(253,224,71,0.16)' : 'rgba(0,0,0,0.08)');
+
+        if ((wx * 13 + wy * 7) % 19 === 0) {
+          const sp = worldToScreen(wx + 0.5, wy + 0.5);
+          if (currentAreaIdx === 3) {
+            ctx.strokeStyle = 'rgba(251, 146, 60, 0.55)'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(sp.x - 6, sp.y + 8); ctx.lineTo(sp.x + 1, sp.y + 12); ctx.lineTo(sp.x + 7, sp.y + 9); ctx.stroke();
+          } else if (currentAreaIdx === 4) {
+            ctx.fillStyle = 'rgba(254, 240, 138, 0.45)';
+            ctx.beginPath(); ctx.arc(sp.x, sp.y + 10, 2.0, 0, Math.PI * 2); ctx.fill();
+          } else if (currentAreaIdx === 1) {
+            ctx.strokeStyle = 'rgba(94, 234, 212, 0.35)'; ctx.lineWidth = 1.2;
+            ctx.strokeRect(sp.x - 4, sp.y + 7, 8, 5);
+          }
+        }
       }
     }
 
@@ -4866,20 +5644,19 @@ function drawMapBase() {
         if (currentAreaIdx === 3) {
           const pulse = Math.sin(t * 2 + pd.x) * 3;
           const lg = ctx.createRadialGradient(sp.x, sp.y + 10, 4, sp.x, sp.y + 10, rxPx);
-          lg.addColorStop(0, '#fef08a');
-          lg.addColorStop(0.45, '#f97316');
-          lg.addColorStop(1, '#991b1b');
+          lg.addColorStop(0, '#fef08a'); lg.addColorStop(0.45, '#f97316'); lg.addColorStop(1, '#991b1b');
           ctx.fillStyle = '#3b0712'; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 6, ryPx + 5, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = lg; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + pulse * 0.4, ryPx + pulse * 0.2, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#fef9c3';
-          ctx.beginPath(); ctx.arc(sp.x - 10 + Math.sin(t + pd.x) * 5, sp.y + 10, 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(sp.x - 10 + Math.sin(t + pd.x) * 5, sp.y + 10, 2.6, 0, Math.PI * 2); ctx.fill();
         } else {
           const pg = ctx.createRadialGradient(sp.x, sp.y + 10, 4, sp.x, sp.y + 10, rxPx);
           pg.addColorStop(0, currentAreaIdx === 1 ? '#5eead4' : (currentAreaIdx === 2 ? '#e0f2fe' : (currentAreaIdx === 4 ? '#e9d5ff' : '#bae6fd')));
           pg.addColorStop(1, currentAreaIdx === 1 ? '#0f766e' : (currentAreaIdx === 2 ? '#0284c7' : (currentAreaIdx === 4 ? '#4c1d95' : '#0284c7')));
-          ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 5, ryPx + 4, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = currentAreaIdx === 2 ? '#cbd5e1' : '#64748b';
+          ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx + 5, ryPx + 4, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx, ryPx, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.2;
+          ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.ellipse(sp.x, sp.y + 12, rxPx * 0.5 + Math.sin(t * 1.5) * 4, ryPx * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
         }
       });
@@ -4905,24 +5682,24 @@ function drawCityWallSegment(wx1, wy1, wx2, wy2) {
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
-  ctx.lineTo(p2.x, p2.y - 13); ctx.lineTo(p1.x, p1.y - 13);
+  ctx.lineTo(p2.x, p2.y - 14); ctx.lineTo(p1.x, p1.y - 14);
   ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#e6d3a7';
-  ctx.beginPath(); ctx.arc(p1.x, p1.y - 13, 3.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(p1.x, p1.y - 14, 3.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.restore();
 }
 
 function drawCityWalls() {
   const ms = getMapSize();
-  for (let wx = 2; wx < ms.w - 2; wx++) {
-    if (!(wx >= 9 && wx <= 12)) {
-      drawCityWallSegment(wx, 2, wx + 1, 2);
+  for (let wx = 4; wx < ms.w - 4; wx++) {
+    if (!(wx >= 19 && wx <= 24)) {
+      drawCityWallSegment(wx, 4, wx + 1, 4);
     }
-    drawCityWallSegment(wx, ms.h - 2, wx + 1, ms.h - 2);
+    drawCityWallSegment(wx, ms.h - 4, wx + 1, ms.h - 4);
   }
-  for (let wy = 2; wy < ms.h - 2; wy++) {
-    drawCityWallSegment(2, wy, 2, wy + 1);
-    drawCityWallSegment(ms.w - 2, wy, ms.w - 2, wy + 1);
+  for (let wy = 4; wy < ms.h - 4; wy++) {
+    drawCityWallSegment(4, wy, 4, wy + 1);
+    drawCityWallSegment(ms.w - 4, wy, ms.w - 4, wy + 1);
   }
 }
 
@@ -4933,7 +5710,9 @@ function drawFacilityIconBadge(x, y, kind) {
     mix:      { bg: '#7e22ce', border: '#fde047', emoji: '🧪' },
     storage:  { bg: '#0284c7', border: '#bae6fd', emoji: '📦' },
     fountain: { bg: '#0ea5e9', border: '#e0f2fe', emoji: '💧' },
-    gate:     { bg: '#059669', border: '#fde68a', emoji: '⛩️' }
+    gate:     { bg: '#059669', border: '#fde68a', emoji: '⛩️' },
+    library:  { bg: '#4338ca', border: '#fde047', emoji: '📚' },
+    board:    { bg: '#b45309', border: '#fef08a', emoji: '🏆' }
   };
   const st = styles[kind] || styles.gate;
 
@@ -4969,7 +5748,7 @@ function drawLabelPill(x, y, text, bgColor) {
   const h = 20;
 
   ctx.fillStyle = bgColor || 'rgba(15, 23, 42, 0.88)';
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
   ctx.lineWidth = 1.2;
   roundRectPath(ctx, rx - w / 2, ry - h / 2, w, h, 10);
   ctx.fill();
@@ -4985,33 +5764,33 @@ function drawLabelPill(x, y, text, bgColor) {
 function drawTownHouse(h) {
   const t = Date.now() * 0.004;
   const p = worldToScreen(h.x, h.y);
-  ctx.fillStyle = 'rgba(0,0,0,0.22)';
+  ctx.fillStyle = 'rgba(15,23,42,0.22)';
   ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 28, 14, 0, 0, Math.PI * 2); ctx.fill();
 
   if (h.kind === 'stall') {
-    drawIsoBox(h.x, h.y, 1.0, 0.85, 14, '#d97706', '#92400e', '#78350f', '#451a03');
-    drawIsoPitchedRoof(h.x, h.y, 1.15, 0.95, 22, 10, h.roof, '#1e293b', '#fef3c7', '#1e293b');
+    drawIsoBox(h.x, h.y, 1.05, 0.9, 14, '#d97706', '#92400e', '#78350f', '#451a03');
+    drawIsoPitchedRoof(h.x, h.y, 1.2, 1.0, 22, 10, h.roof, '#334155', '#fef3c7', '#451a03');
     ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(p.x - 4, p.y - 14, 3, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(p.x + 3, p.y - 13, 3, 0, Math.PI * 2); ctx.fill();
     return;
   }
 
-  const box = drawIsoBox(h.x, h.y, 1.25, 1.1, 23, '#e2e8f0', h.wall, '#e5cf99', '#334155');
+  const box = drawIsoBox(h.x, h.y, 1.3, 1.15, 24, '#e2e8f0', h.wall, '#e5cf99', '#78350f');
   const doorBase = { x: (box.w.x + box.s.x) / 2, y: (box.w.y + box.s.y) / 2 };
-  ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.2;
-  ctx.fillRect(doorBase.x - 4, doorBase.y - 12, 8, 12);
-  ctx.strokeRect(doorBase.x - 4, doorBase.y - 12, 8, 12);
+  ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.2;
+  ctx.fillRect(doorBase.x - 4, doorBase.y - 13, 8, 13);
+  ctx.strokeRect(doorBase.x - 4, doorBase.y - 13, 8, 13);
 
   const winBase = { x: (box.s.x + box.e.x) / 2, y: (box.s.y + box.e.y) / 2 };
-  ctx.fillStyle = '#fde047';
-  ctx.fillRect(winBase.x - 4, winBase.y - 15, 7, 7);
-  ctx.strokeRect(winBase.x - 4, winBase.y - 15, 7, 7);
+  ctx.fillStyle = '#fef08a';
+  ctx.fillRect(winBase.x - 4, winBase.y - 16, 7, 7);
+  ctx.strokeRect(winBase.x - 4, winBase.y - 16, 7, 7);
 
-  const roof = drawIsoPitchedRoof(h.x, h.y, 1.45, 1.25, 23, 17, h.roof, '#64748b', h.wall, '#1e293b');
+  const roof = drawIsoPitchedRoof(h.x, h.y, 1.5, 1.3, 24, 18, h.roof, '#475569', h.wall, '#451a03');
 
   if (h.chimney) {
     const cx = roof.r1.x + 8, cy = roof.r1.y + 2;
-    ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.2;
+    ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.2;
     ctx.fillRect(cx - 3, cy - 10, 6, 12); ctx.strokeRect(cx - 3, cy - 10, 6, 12);
     for (let s = 0; s < 3; s++) {
       const lift = ((t * 6 + s * 6) % 18);
@@ -5028,16 +5807,16 @@ function drawMixBuilding() {
 
   ctx.save();
   ctx.strokeStyle = 'rgba(192, 132, 252, 0.9)'; ctx.lineWidth = 2.2;
-  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 20, 11, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 21, 11, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.strokeStyle = 'rgba(250, 204, 21, 0.8)'; ctx.lineWidth = 1.4;
-  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 13 + Math.sin(t * 2) * 2, 7 + Math.sin(t * 2), 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 14 + Math.sin(t * 2) * 2, 7.5 + Math.sin(t * 2), 0, 0, Math.PI * 2); ctx.stroke();
   ctx.restore();
 
-  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 34, 17, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(15,23,42,0.26)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 36, 18, 0, 0, Math.PI * 2); ctx.fill();
 
-  const box = drawIsoBox(townMixLab.x, townMixLab.y, 1.45, 1.3, 30, '#ddd6fe', '#fef3c7', '#e5cf99', '#1e1b4b');
+  const box = drawIsoBox(townMixLab.x, townMixLab.y, 1.55, 1.35, 32, '#ddd6fe', '#fef3c7', '#e5cf99', '#3b0764');
   const doorBase = { x: (box.w.x + box.s.x) / 2, y: (box.w.y + box.s.y) / 2 };
-  ctx.fillStyle = '#7e22ce'; ctx.strokeStyle = '#1e1b4b'; ctx.lineWidth = 1.4;
+  ctx.fillStyle = '#7e22ce'; ctx.strokeStyle = '#3b0764'; ctx.lineWidth = 1.4;
   roundRectPath(ctx, doorBase.x - 6, doorBase.y - 16, 12, 16, 4); ctx.fill(); ctx.stroke();
 
   const winBase = { x: (box.s.x + box.e.x) / 2, y: (box.s.y + box.e.y) / 2 };
@@ -5045,7 +5824,7 @@ function drawMixBuilding() {
   ctx.fillRect(winBase.x - 5, winBase.y - 19, 9, 9);
   ctx.strokeRect(winBase.x - 5, winBase.y - 19, 9, 9);
 
-  const roof = drawIsoPitchedRoof(townMixLab.x, townMixLab.y, 1.65, 1.45, 30, 24, '#7e22ce', '#581c87', '#fef3c7', '#1e1b4b');
+  const roof = drawIsoPitchedRoof(townMixLab.x, townMixLab.y, 1.75, 1.55, 32, 25, '#7e22ce', '#581c87', '#fef3c7', '#3b0764');
 
   const cryX = (roof.r1.x + roof.r2.x) / 2, cryY = roof.r1.y - 8 + Math.sin(t) * 2.5;
   ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.3;
@@ -5054,7 +5833,7 @@ function drawMixBuilding() {
   ctx.closePath(); ctx.fill(); ctx.stroke();
 
   const potX = box.s.x + 4, potY = box.s.y - 3;
-  ctx.fillStyle = '#334155'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4;
+  ctx.fillStyle = '#475569'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.arc(potX, potY, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#a855f7';
   ctx.beginPath(); ctx.ellipse(potX, potY - 3, 5.5, 2.5, 0, 0, Math.PI * 2); ctx.fill();
@@ -5062,7 +5841,7 @@ function drawMixBuilding() {
   ctx.beginPath(); ctx.arc(potX + Math.sin(t * 3) * 3, potY - 7 - ((t * 5) % 8), 2, 0, Math.PI * 2); ctx.fill();
 
   drawFacilityIconBadge(cryX, cryY - 22, 'mix');
-  drawLabelPill(cryX, cryY - 42, '🧪 ミックス研究所', 'rgba(147, 51, 234, 0.92)');
+  drawLabelPill(cryX, cryY - 42, '🧪 ミックス研究所', 'rgba(126, 34, 206, 0.92)');
 }
 
 function drawStorageBuilding() {
@@ -5070,13 +5849,13 @@ function drawStorageBuilding() {
   const matP = worldToScreen(townStorage.tx, townStorage.ty);
 
   ctx.strokeStyle = 'rgba(56, 189, 248, 0.9)'; ctx.lineWidth = 2.2;
-  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 20, 11, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 21, 11, 0, 0, Math.PI * 2); ctx.stroke();
 
-  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 34, 17, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(15,23,42,0.26)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 36, 18, 0, 0, Math.PI * 2); ctx.fill();
 
-  const box = drawIsoBox(townStorage.x, townStorage.y, 1.45, 1.3, 28, '#bae6fd', '#fde68a', '#e5c16c', '#1e293b');
+  const box = drawIsoBox(townStorage.x, townStorage.y, 1.55, 1.35, 30, '#bae6fd', '#fde68a', '#e5c16c', '#0c4a6e');
   const doorBase = { x: (box.w.x + box.s.x) / 2, y: (box.w.y + box.s.y) / 2 };
-  ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.4;
+  ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.4;
   roundRectPath(ctx, doorBase.x - 7, doorBase.y - 16, 14, 16, 2); ctx.fill(); ctx.stroke();
 
   const crateX = box.s.x - 2, crateY = box.s.y + 1;
@@ -5085,122 +5864,230 @@ function drawStorageBuilding() {
   ctx.fillStyle = '#facc15';
   ctx.fillRect(crateX + 7, crateY - 7, 4, 3);
 
-  const roof = drawIsoPitchedRoof(townStorage.x, townStorage.y, 1.65, 1.45, 28, 22, '#0284c7', '#0369a1', '#fde68a', '#0f172a');
+  const roof = drawIsoPitchedRoof(townStorage.x, townStorage.y, 1.75, 1.55, 30, 23, '#0284c7', '#0369a1', '#fde68a', '#0c4a6e');
   const topX = (roof.r1.x + roof.r2.x) / 2, topY = roof.r1.y;
 
   drawFacilityIconBadge(topX, topY - 16, 'storage');
   drawLabelPill(topX, topY - 36, '📦 預かり所', 'rgba(3, 105, 161, 0.92)');
 }
 
+function drawLibraryBuilding() {
+  const p = worldToScreen(townLibrary.x, townLibrary.y);
+  const matP = worldToScreen(townLibrary.tx, townLibrary.ty);
+  const t = Date.now() * 0.004;
+
+  ctx.strokeStyle = 'rgba(129, 140, 248, 0.92)'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 21, 11, 0, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.fillStyle = 'rgba(15,23,42,0.26)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 38, 19, 0, 0, Math.PI * 2); ctx.fill();
+
+  const box = drawIsoBox(townLibrary.x, townLibrary.y, 1.65, 1.4, 32, '#c7d2fe', '#f8fafc', '#cbd5e1', '#1e1b4b');
+  const doorBase = { x: (box.w.x + box.s.x) / 2, y: (box.w.y + box.s.y) / 2 };
+  ctx.fillStyle = '#4338ca'; ctx.strokeStyle = '#1e1b4b'; ctx.lineWidth = 1.4;
+  roundRectPath(ctx, doorBase.x - 6, doorBase.y - 17, 12, 17, 5); ctx.fill(); ctx.stroke();
+
+  const winBase = { x: (box.s.x + box.e.x) / 2, y: (box.s.y + box.e.y) / 2 };
+  ctx.fillStyle = '#38bdf8';
+  roundRectPath(ctx, winBase.x - 5, winBase.y - 21, 9, 11, 4); ctx.fill(); ctx.stroke();
+
+  const roof = drawIsoPitchedRoof(townLibrary.x, townLibrary.y, 1.85, 1.6, 32, 24, '#4338ca', '#312e81', '#e0e7ff', '#1e1b4b');
+  const topX = (roof.r1.x + roof.r2.x) / 2, topY = roof.r1.y;
+
+  // 屋根上の黄金の本シンボル
+  const by = topY - 7 + Math.sin(t) * 1.8;
+  ctx.fillStyle = '#fef08a'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(topX - 8, by - 3); ctx.lineTo(topX, by - 1); ctx.lineTo(topX + 8, by - 3);
+  ctx.lineTo(topX + 8, by + 5); ctx.lineTo(topX, by + 7); ctx.lineTo(topX - 8, by + 5);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  drawFacilityIconBadge(topX, topY - 22, 'library');
+  drawLabelPill(topX, topY - 42, '📚 王立図書館（図鑑）', 'rgba(67, 56, 202, 0.92)');
+}
+
+function drawBoardObject() {
+  const p = worldToScreen(townBoard.x, townBoard.y);
+  const matP = worldToScreen(townBoard.tx, townBoard.ty);
+
+  ctx.strokeStyle = 'rgba(250, 204, 21, 0.92)'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 18, 9.5, 0, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 22, 11, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.5;
+  // 2本の木柱
+  ctx.fillStyle = '#78350f';
+  ctx.fillRect(p.x - 14, p.y - 30, 5, 36); ctx.strokeRect(p.x - 14, p.y - 30, 5, 36);
+  ctx.fillRect(p.x + 9, p.y - 30, 5, 36); ctx.strokeRect(p.x + 9, p.y - 30, 5, 36);
+  // 掲示板本体
+  ctx.fillStyle = '#b45309';
+  roundRectPath(ctx, p.x - 17, p.y - 34, 34, 24, 3); ctx.fill(); ctx.stroke();
+  // 羊皮紙3枚
+  ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.0;
+  ctx.fillRect(p.x - 13, p.y - 30, 8, 14); ctx.strokeRect(p.x - 13, p.y - 30, 8, 14);
+  ctx.fillRect(p.x - 3, p.y - 31, 8, 15); ctx.strokeRect(p.x - 3, p.y - 31, 8, 15);
+  ctx.fillRect(p.x + 7, p.y - 29, 7, 13); ctx.strokeRect(p.x + 7, p.y - 29, 7, 13);
+  // 屋根飾り
+  ctx.fillStyle = '#92400e'; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(p.x - 21, p.y - 33); ctx.lineTo(p.x, p.y - 43); ctx.lineTo(p.x + 21, p.y - 33); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  drawFacilityIconBadge(p.x, p.y - 56, 'board');
+  drawLabelPill(p.x, p.y - 76, '🏆 ランキング掲示板', 'rgba(180, 83, 9, 0.92)');
+}
+
+function drawTownBench(b) {
+  const p = worldToScreen(b.x, b.y);
+  ctx.save();
+  ctx.fillStyle = 'rgba(15,23,42,0.22)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 5, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#92400e'; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.2;
+  roundRectPath(ctx, p.x - 10, p.y - 6, 20, 6, 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#b45309';
+  roundRectPath(ctx, p.x - 10, p.y - 12, 20, 5, 2); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
+function drawTownPlanter(pl) {
+  const p = worldToScreen(pl.x, pl.y);
+  ctx.save();
+  ctx.fillStyle = 'rgba(15,23,42,0.22)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 5, 11, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#b45309'; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.2;
+  roundRectPath(ctx, p.x - 9, p.y - 5, 18, 9, 2.5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#22c55e'; ctx.strokeStyle = '#14532d';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 6, 9, 4.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  [[-4, -7, '#f43f5e'], [0, -8, '#facc15'], [4, -6.5, '#38bdf8']].forEach(([fx, fy, fcol]) => {
+    ctx.fillStyle = fcol; ctx.beginPath(); ctx.arc(p.x + fx, p.y + fy, 2.2, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.restore();
+}
+
 function drawTownFountain() {
   const p = worldToScreen(townFountain.x, townFountain.y);
   const t = Date.now() * 0.004;
 
-  ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 6, 64, 34, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 1, 62, 32, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 7, 72, 38, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f1f5f9'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 1, 70, 36, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-  const wg = ctx.createRadialGradient(p.x, p.y + 1, 5, p.x, p.y + 1, 52);
-  wg.addColorStop(0, '#bae6fd'); wg.addColorStop(1, '#0284c7');
-  ctx.fillStyle = wg; ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 52, 25, 0, 0, Math.PI * 2); ctx.fill();
+  const wg = ctx.createRadialGradient(p.x, p.y + 1, 5, p.x, p.y + 1, 60);
+  wg.addColorStop(0, '#e0f2fe'); wg.addColorStop(0.5, '#38bdf8'); wg.addColorStop(1, '#0284c7');
+  ctx.fillStyle = wg; ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 59, 29, 0, 0, Math.PI * 2); ctx.fill();
 
-  ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1.5;
   const wave = (t % 1);
-  ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 14 + wave * 32, 7 + wave * 16, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 16 + wave * 38, 8 + wave * 18, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.3;
-  roundRectPath(ctx, p.x - 8, p.y - 26, 16, 26, 3); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#f1f5f9';
-  ctx.beginPath(); ctx.ellipse(p.x, p.y - 20, 24, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, p.x - 9, p.y - 30, 18, 30, 3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#f8fafc';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 22, 27, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#38bdf8';
-  ctx.beginPath(); ctx.ellipse(p.x, p.y - 20, 19, 8, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 22, 21, 9, 0, 0, Math.PI * 2); ctx.fill();
 
-  for (let i = 0; i < 4; i++) {
-    const ang = t * 2 + (i * Math.PI / 2);
-    const sx = p.x + Math.cos(ang) * 10, sy = p.y - 30 + Math.abs(Math.sin(t * 3 + i)) * 10;
+  ctx.fillStyle = '#f8fafc';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 34, 14, 6.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  for (let i = 0; i < 6; i++) {
+    const ang = t * 2 + (i * Math.PI / 3);
+    const sx = p.x + Math.cos(ang) * 12, sy = p.y - 39 + Math.abs(Math.sin(t * 3 + i)) * 12;
     ctx.fillStyle = '#e0f2fe';
-    ctx.beginPath(); ctx.arc(sx, sy, 3.4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fill();
   }
 
-  drawFacilityIconBadge(p.x, p.y - 56, 'fountain');
-  drawLabelPill(p.x, p.y - 76, '💧 回復の泉', 'rgba(2, 132, 199, 0.90)');
+  drawFacilityIconBadge(p.x, p.y - 62, 'fountain');
+  drawLabelPill(p.x, p.y - 82, '💧 回復の泉', 'rgba(2, 132, 199, 0.90)');
 }
 
 function drawGateObject(gateObj, isReturnGate) {
   const p = worldToScreen(gateObj.x, gateObj.y);
   const matP = worldToScreen(gateObj.tx, gateObj.ty);
   const t = Date.now() * 0.004;
+  const lineCol = isReturnGate ? '#0c4a6e' : '#064e3b';
 
-  ctx.strokeStyle = isReturnGate ? 'rgba(56, 189, 248, 0.9)' : 'rgba(52, 211, 153, 0.95)';
+  ctx.strokeStyle = isReturnGate ? 'rgba(56, 189, 248, 0.92)' : 'rgba(52, 211, 153, 0.95)';
   ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 24 + Math.sin(t) * 2, 12 + Math.sin(t) * 1, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.save();
   ctx.lineJoin = 'round';
-  ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.6;
-  roundRectPath(ctx, p.x - 34, p.y - 52, 15, 56, 3); ctx.fill(); ctx.stroke();
-  roundRectPath(ctx, p.x + 19, p.y - 52, 15, 56, 3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = lineCol; ctx.lineWidth = 1.6;
+  roundRectPath(ctx, p.x - 36, p.y - 56, 16, 60, 3); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, p.x + 20, p.y - 56, 16, 60, 3); ctx.fill(); ctx.stroke();
 
   ctx.fillStyle = isReturnGate ? '#0369a1' : '#047857';
-  ctx.beginPath(); ctx.moveTo(p.x - 37, p.y - 52); ctx.lineTo(p.x - 26, p.y - 68); ctx.lineTo(p.x - 15, p.y - 52); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(p.x + 16, p.y - 52); ctx.lineTo(p.x + 27, p.y - 68); ctx.lineTo(p.x + 38, p.y - 52); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(p.x - 39, p.y - 56); ctx.lineTo(p.x - 28, p.y - 72); ctx.lineTo(p.x - 17, p.y - 56); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(p.x + 17, p.y - 56); ctx.lineTo(p.x + 28, p.y - 72); ctx.lineTo(p.x + 39, p.y - 56); ctx.closePath(); ctx.fill(); ctx.stroke();
 
   ctx.fillStyle = isReturnGate ? '#0284c7' : '#059669';
-  roundRectPath(ctx, p.x - 26, p.y - 48, 52, 14, 3); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, p.x - 28, p.y - 50, 56, 15, 3); ctx.fill(); ctx.stroke();
 
-  const pg = ctx.createRadialGradient(p.x, p.y - 18, 2, p.x, p.y - 18, 22);
+  const pg = ctx.createRadialGradient(p.x, p.y - 18, 2, p.x, p.y - 18, 24);
   pg.addColorStop(0, '#ffffff');
   pg.addColorStop(0.45, isReturnGate ? '#38bdf8' : '#34d399');
   pg.addColorStop(1, 'rgba(15, 23, 42, 0)');
   ctx.fillStyle = pg;
-  ctx.beginPath(); ctx.ellipse(p.x, p.y - 18, 16, 22, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(p.x, p.y - 18, 17, 24, 0, 0, Math.PI * 2); ctx.fill();
 
-  [p.x - 27, p.x + 27].forEach((fx, i) => {
+  [p.x - 28, p.x + 28].forEach((fx, i) => {
     ctx.fillStyle = '#fb923c';
-    ctx.beginPath(); ctx.arc(fx, p.y - 30 + Math.sin(t * 5 + i) * 1.5, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(fx, p.y - 32 + Math.sin(t * 5 + i) * 1.5, 4.2, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fef08a';
-    ctx.beginPath(); ctx.arc(fx, p.y - 30, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(fx, p.y - 32, 2.2, 0, Math.PI * 2); ctx.fill();
   });
   ctx.restore();
 
-  drawFacilityIconBadge(p.x, p.y - 80, 'gate');
-  drawLabelPill(p.x, p.y - 100, isReturnGate ? '⛩️ 水都エルディアへ' : '⛩️ 都市の門（外へ）', isReturnGate ? 'rgba(2, 132, 199, 0.92)' : 'rgba(5, 150, 105, 0.92)');
+  drawFacilityIconBadge(p.x, p.y - 84, 'gate');
+  drawLabelPill(p.x, p.y - 104, isReturnGate ? '⛩️ 水都エルディアへ' : '⛩️ 都市の門（外へ）', isReturnGate ? 'rgba(2, 132, 199, 0.92)' : 'rgba(5, 150, 105, 0.92)');
 }
 
 function drawTree(t) {
   const p = worldToScreen(t.x, t.y);
   ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 17, 8.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(15,23,42,0.25)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 17, 8.5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.2;
   ctx.beginPath(); ctx.moveTo(p.x - 5, p.y + 7); ctx.lineTo(p.x - 3, p.y - 14); ctx.lineTo(p.x + 3, p.y - 14); ctx.lineTo(p.x + 5, p.y + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
 
-  const isVolcano = (currentZone === 'field' && currentAreaIdx === 3);
-  const cDark = isVolcano ? '#9a3412' : '#166534';
-  const cMid  = isVolcano ? '#ea580c' : '#22c55e';
-  const cTop  = isVolcano ? '#fb923c' : '#86efac';
+  if (currentZone === 'field' && currentAreaIdx === 2) {
+    // 雪原：雪を被った針葉樹モミの木
+    ctx.strokeStyle = '#075985'; ctx.lineWidth = 1.3;
+    [[0, -10, 15, '#0369a1'], [0, -21, 12, '#0284c7'], [0, -31, 9, '#e0f2fe']].forEach(([ox, oy, w, col]) => {
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.moveTo(p.x - w, p.y + oy + 8); ctx.lineTo(p.x, p.y + oy - 8); ctx.lineTo(p.x + w, p.y + oy + 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    });
+  } else {
+    const isVolcano = (currentZone === 'field' && currentAreaIdx === 3);
+    const isSky = (currentZone === 'field' && currentAreaIdx === 4);
+    const cDark = isVolcano ? '#9a3412' : (isSky ? '#d97706' : '#166534');
+    const cMid  = isVolcano ? '#ea580c' : (isSky ? '#facc15' : '#22c55e');
+    const cTop  = isVolcano ? '#fb923c' : (isSky ? '#fef08a' : '#86efac');
 
-  ctx.strokeStyle = isVolcano ? '#431407' : '#14532d'; ctx.lineWidth = 1.3;
-  [[-7, -15, 11, cDark], [7, -15, 11, cDark], [0, -21, 13, cMid], [0, -28, 10, cTop]].forEach(([ox, oy, r, col]) => {
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(p.x + ox, p.y + oy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  });
+    ctx.strokeStyle = isVolcano ? '#431407' : (isSky ? '#92400e' : '#14532d'); ctx.lineWidth = 1.3;
+    [[-7, -15, 11, cDark], [7, -15, 11, cDark], [0, -21, 13, cMid], [0, -28, 10, cTop]].forEach(([ox, oy, r, col]) => {
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(p.x + ox, p.y + oy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+  }
   ctx.restore();
 }
 
 function drawFieldRock(rk) {
   const p = worldToScreen(rk.x, rk.y);
   ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
   const isVolc = (currentAreaIdx === 3);
-  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4;
-  ctx.fillStyle = isVolc ? '#57242c' : '#94a3b8';
-  ctx.beginPath(); ctx.moveTo(p.x - 15, p.y + 5); ctx.lineTo(p.x - 11, p.y - 13); ctx.lineTo(p.x, p.y - 19); ctx.lineTo(p.x + 2, p.y + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = isVolc ? '#361318' : '#64748b';
-  ctx.beginPath(); ctx.moveTo(p.x, p.y - 19); ctx.lineTo(p.x + 15, p.y - 7); ctx.lineTo(p.x + 13, p.y + 6); ctx.lineTo(p.x + 2, p.y + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+  const isIce = (currentAreaIdx === 2);
+  ctx.strokeStyle = isVolc ? '#3b0712' : (isIce ? '#0369a1' : '#334155'); ctx.lineWidth = 1.4;
+  ctx.fillStyle = isVolc ? '#57242c' : (isIce ? '#bae6fd' : '#94a3b8');
+  ctx.beginPath(); ctx.moveTo(p.x - 15, p.y + 5); ctx.lineTo(p.x - 11, p.y - 13); ctx.lineTo(p.x, p.y - 20); ctx.lineTo(p.x + 2, p.y + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = isVolc ? '#361318' : (isIce ? '#38bdf8' : '#64748b');
+  ctx.beginPath(); ctx.moveTo(p.x, p.y - 20); ctx.lineTo(p.x + 15, p.y - 7); ctx.lineTo(p.x + 13, p.y + 6); ctx.lineTo(p.x + 2, p.y + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
 
   if (isVolc) {
     ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.moveTo(p.x - 6, p.y - 7); ctx.lineTo(p.x + 3, p.y - 2); ctx.lineTo(p.x + 1, p.y + 4); ctx.stroke();
-  } else {
+  } else if (!isIce) {
     ctx.fillStyle = '#4ade80';
     ctx.beginPath(); ctx.ellipse(p.x - 5, p.y - 11, 5, 2.5, -0.3, 0, Math.PI * 2); ctx.fill();
   }
@@ -5211,12 +6098,13 @@ function drawFieldPillar(pl) {
   const p = worldToScreen(pl.x, pl.y);
   const t = Date.now() * 0.005;
   ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 17, 8, 0, 0, Math.PI * 2); ctx.fill();
-  const cL = currentAreaIdx === 3 ? '#57242c' : '#cbd5e1';
-  const cR = currentAreaIdx === 3 ? '#3b151b' : '#64748b';
-  drawIsoBox(pl.x, pl.y, 0.65, 0.65, 38, '#e2e8f0', cL, cR, '#1e293b');
+  ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 17, 8, 0, 0, Math.PI * 2); ctx.fill();
+  const cT = currentAreaIdx === 4 ? '#fef08a' : (currentAreaIdx === 2 ? '#e0f2fe' : '#e2e8f0');
+  const cL = currentAreaIdx === 3 ? '#57242c' : (currentAreaIdx === 2 ? '#7dd3fc' : '#cbd5e1');
+  const cR = currentAreaIdx === 3 ? '#3b151b' : (currentAreaIdx === 2 ? '#0284c7' : '#64748b');
+  drawIsoBox(pl.x, pl.y, 0.65, 0.65, 38, cT, cL, cR, currentAreaIdx === 3 ? '#3b0712' : '#334155');
   if (pl.glow) {
-    const col = currentAreaIdx === 3 ? '#fb923c' : (currentAreaIdx === 4 ? '#c084fc' : '#2dd4bf');
+    const col = currentAreaIdx === 3 ? '#fb923c' : (currentAreaIdx === 4 ? '#facc15' : (currentAreaIdx === 2 ? '#38bdf8' : '#2dd4bf'));
     const g = ctx.createRadialGradient(p.x, p.y - 46 + Math.sin(t) * 2, 1, p.x, p.y - 46 + Math.sin(t) * 2, 13);
     g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, col); g.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = g;
@@ -5227,11 +6115,11 @@ function drawFieldPillar(pl) {
 
 function drawLamp(l) {
   const p = worldToScreen(l.x, l.y);
-  ctx.fillStyle = '#1e293b'; ctx.fillRect(p.x - 2, p.y - 28, 4, 32);
+  ctx.fillStyle = '#334155'; ctx.fillRect(p.x - 2, p.y - 28, 4, 32);
   ctx.fillStyle = '#475569'; ctx.fillRect(p.x - 4, p.y - 29, 8, 3);
-  const glow = ctx.createRadialGradient(p.x, p.y - 31, 2, p.x, p.y - 31, 22);
+  const glow = ctx.createRadialGradient(p.x, p.y - 31, 2, p.x, p.y - 31, 24);
   glow.addColorStop(0, 'rgba(254, 240, 138, 0.95)'); glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
-  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y - 31, 22, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y - 31, 24, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(p.x, p.y - 31, 4.5, 0, Math.PI * 2); ctx.fill();
 }
 
@@ -5253,7 +6141,7 @@ function drawPlayer() {
   ctx.save();
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
-  ctx.fillStyle = 'rgba(0,0,0,0.32)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 13, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(15,23,42,0.30)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 13, 6.5, 0, 0, Math.PI * 2); ctx.fill();
 
   const cy = p.y - 8 - bob;
   const facingLeft = (player.dir === 1 || player.dir === 2 || player.dir === 3);
@@ -5261,43 +6149,39 @@ function drawPlayer() {
   const shieldDir = -swordDir;
   const swinging = player.attackTimer > 12;
 
-  // 戦士の赤いマント
-  ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.6;
+  ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 1.6;
   ctx.beginPath();
   ctx.moveTo(p.x, cy - 5);
   ctx.lineTo(p.x - 13, cy + 12);
   ctx.quadraticCurveTo(p.x, cy + 15, p.x + 13, cy + 12);
   ctx.closePath(); ctx.fill(); ctx.stroke();
 
-  // 銀青の鎧ボディ
-  ctx.fillStyle = '#3b82f6'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.7;
+  ctx.fillStyle = '#3b82f6'; ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 1.7;
   roundRectPath(ctx, p.x - 9, cy - 3, 18, 16, 4); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#334155';
   roundRectPath(ctx, p.x - 7, cy - 2, 14, 8, 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#facc15';
   ctx.fillRect(p.x - 8, cy + 6, 16, 2.5);
 
-  // 頭（肌＋顔）
-  ctx.fillStyle = '#fde68a'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5;
+  ctx.fillStyle = '#fde68a'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.arc(p.x, cy - 9, 8.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
   if (![3, 4, 5].includes(player.dir)) {
     const es = (player.dir === 6 || player.dir === 7) ? 2.4 : (player.dir === 1 || player.dir === 2) ? -2.4 : 0;
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = '#1e293b';
     ctx.beginPath(); ctx.arc(p.x + es - 2.6, cy - 8.2, 1.5, 0, Math.PI * 2); ctx.arc(p.x + es + 2.6, cy - 8.2, 1.5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#f472b6';
     ctx.beginPath(); ctx.arc(p.x + es - 4.4, cy - 6.5, 1.3, 0, Math.PI * 2); ctx.arc(p.x + es + 4.4, cy - 6.5, 1.3, 0, Math.PI * 2); ctx.fill();
   }
 
-  // 戦士の兜＆赤い羽根飾り
-  ctx.fillStyle = '#ef4444'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4;
+  ctx.fillStyle = '#ef4444'; ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(p.x - 2, cy - 17);
   ctx.quadraticCurveTo(p.x - 7, cy - 27, p.x + 4, cy - 26);
   ctx.quadraticCurveTo(p.x + 3, cy - 19, p.x + 2, cy - 17);
   ctx.closePath(); ctx.fill(); ctx.stroke();
 
-  ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.7;
+  ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.7;
   ctx.beginPath();
   ctx.arc(p.x, cy - 11.5, 9.2, Math.PI * 0.95, Math.PI * 2.05);
   ctx.lineTo(p.x + 8.5, cy - 10);
@@ -5310,34 +6194,25 @@ function drawPlayer() {
   ctx.fillStyle = '#facc15';
   ctx.fillRect(p.x - 7.5, cy - 15.5, 15, 2.2);
 
-  // カイトシールド（盾）
   const shX = p.x + shieldDir * 11, shY = cy + 4;
-  ctx.fillStyle = '#0284c7'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6;
+  ctx.fillStyle = '#0284c7'; ctx.strokeStyle = '#0c4a6e'; ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.moveTo(shX - 5, shY - 6);
-  ctx.lineTo(shX + 5, shY - 6);
-  ctx.lineTo(shX + 4.5, shY + 2);
-  ctx.lineTo(shX, shY + 7);
-  ctx.lineTo(shX - 4.5, shY + 2);
+  ctx.moveTo(shX - 5, shY - 6); ctx.lineTo(shX + 5, shY - 6);
+  ctx.lineTo(shX + 4.5, shY + 2); ctx.lineTo(shX, shY + 7); ctx.lineTo(shX - 4.5, shY + 2);
   ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#facc15';
   ctx.fillRect(shX - 1, shY - 4, 2, 8);
   ctx.fillRect(shX - 3.2, shY - 1.5, 6.4, 2);
 
-  // 剣（近距離斬撃アニメーション付き）
   const swX = p.x + swordDir * 12, swY = cy + 5;
   ctx.save();
   ctx.translate(swX, swY);
   ctx.rotate(swinging ? swordDir * 1.15 : swordDir * 0.25);
-  ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6;
+  ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.moveTo(-2.5, 0);
-  ctx.lineTo(-2.2, -17);
-  ctx.lineTo(0, -22);
-  ctx.lineTo(2.2, -17);
-  ctx.lineTo(2.5, 0);
+  ctx.moveTo(-2.5, 0); ctx.lineTo(-2.2, -17); ctx.lineTo(0, -22); ctx.lineTo(2.2, -17); ctx.lineTo(2.5, 0);
   ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#facc15';
+  ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#92400e';
   roundRectPath(ctx, -5, -2, 10, 3.5, 1.5); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#78350f';
   ctx.fillRect(-1.6, 1.5, 3.2, 5.5);
@@ -5352,32 +6227,32 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj) {
   const sc = spec.scale;
   const flash = Boolean(mObj && mObj.hurtTimer > 0 && mObj.hurtTimer % 2 === 1);
 
-  ctx.fillStyle = 'rgba(0,0,0,0.3)';
-  ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 12 * sc, 5.5 * sc, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(15,23,42,0.30)';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 12.5 * sc, 5.8 * sc, 0, 0, Math.PI * 2); ctx.fill();
 
   if (!isWild) {
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.78)'; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 13.5 * sc, 6.5 * sc, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.80)'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 14 * sc, 6.8 * sc, 0, 0, Math.PI * 2); ctx.stroke();
   }
 
   drawMonsterArt(ctx, type, p.x, p.y, sc, timer, flash);
 
   if (isWild && mObj) {
-    const barW = 32;
+    const barW = Math.round(32 * Math.max(1, sc * 0.9));
     const barY = Math.round(p.y - 36 * sc);
     const barX = Math.round(p.x - barW / 2);
     ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(barX, barY, barW, 4.5);
     ctx.fillStyle = '#4ade80'; ctx.fillRect(barX, barY, barW * Math.max(0, mObj.hp / mObj.maxHp), 4.5);
     if (targetMonster === mObj) {
       ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 17 * sc, 8.5 * sc, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(p.x, p.y + 8, 17.5 * sc, 8.8 * sc, 0, 0, Math.PI * 2); ctx.stroke();
     }
   }
 }
 
 function drawMinimap() {
   const dpr = getCanvasDpr();
-  const w = 72, h = 72;
+  const w = 78, h = 78;
   const target = Math.round(w * dpr);
   if (miniCanvas.width !== target || miniCanvas.height !== target) {
     miniCanvas.width = target;
@@ -5398,17 +6273,19 @@ function drawMinimap() {
 
   if (isTown) {
     mCtx.fillStyle = '#dcc696';
-    mCtx.fillRect(ox + 2 * scale, oy + 2 * scale, (ms.w - 4) * scale, (ms.h - 4) * scale);
-    mCtx.fillRect(ox + 9 * scale, oy + 0 * scale, 4 * scale, 2 * scale);
+    mCtx.fillRect(ox + 4 * scale, oy + 4 * scale, (ms.w - 8) * scale, (ms.h - 8) * scale);
+    mCtx.fillRect(ox + 19 * scale, oy + 0 * scale, 6 * scale, 4 * scale);
 
     const drawDot = (wx, wy, col, r) => {
       mCtx.fillStyle = col;
       mCtx.beginPath(); mCtx.arc(ox + wx * scale, oy + wy * scale, r, 0, Math.PI * 2); mCtx.fill();
     };
-    drawDot(townGate.x, townGate.y, '#10b981', 3.0);
-    drawDot(townMixLab.x, townMixLab.y, '#c084fc', 3.0);
-    drawDot(townStorage.x, townStorage.y, '#38bdf8', 3.0);
-    drawDot(townFountain.x, townFountain.y, '#60a5fa', 2.6);
+    drawDot(townGate.x, townGate.y, '#10b981', 2.8);
+    drawDot(townMixLab.x, townMixLab.y, '#c084fc', 2.8);
+    drawDot(townStorage.x, townStorage.y, '#38bdf8', 2.8);
+    drawDot(townLibrary.x, townLibrary.y, '#818cf8', 2.8);
+    drawDot(townBoard.x, townBoard.y, '#facc15', 2.5);
+    drawDot(townFountain.x, townFountain.y, '#60a5fa', 2.5);
   } else {
     const area = AREAS[currentAreaIdx];
     mCtx.fillStyle = area.tileB;
@@ -5418,9 +6295,9 @@ function drawMinimap() {
     mCtx.beginPath(); mCtx.arc(ox + fieldReturnGate.x * scale, oy + fieldReturnGate.y * scale, 2.8, 0, Math.PI * 2); mCtx.fill();
 
     mCtx.fillStyle = '#f87171';
-    wildMonsters.forEach(m => { mCtx.fillRect(ox + m.x * scale - 1.4, oy + m.y * scale - 1.4, 2.8, 2.8); });
+    wildMonsters.forEach(m => { mCtx.fillRect(ox + m.x * scale - 1.2, oy + m.y * scale - 1.2, 2.4, 2.4); });
     mCtx.fillStyle = '#facc15';
-    droppedCores.forEach(c => { mCtx.fillRect(ox + c.x * scale - 1.4, oy + c.y * scale - 1.4, 2.8, 2.8); });
+    droppedCores.forEach(c => { mCtx.fillRect(ox + c.x * scale - 1.2, oy + c.y * scale - 1.2, 2.4, 2.4); });
   }
 
   const pulse = 2.3 + Math.sin(Date.now() * 0.01) * 0.8;
@@ -5453,9 +6330,7 @@ function draw() {
   ctx.scale(camZoom, camZoom);
   ctx.translate(-viewW / 2, -viewH / 2);
 
-  if (isTown) {
-    drawWaterRipples();
-  }
+  if (isTown) drawWaterRipples();
   drawMapBase();
   if (isTown) drawCityWalls();
 
@@ -5472,9 +6347,13 @@ function draw() {
     renderList.push({ depth: townGate.x + townGate.y, fn: () => drawGateObject(townGate, false) });
     renderList.push({ depth: townMixLab.x + townMixLab.y, fn: drawMixBuilding });
     renderList.push({ depth: townStorage.x + townStorage.y, fn: drawStorageBuilding });
+    renderList.push({ depth: townLibrary.x + townLibrary.y, fn: drawLibraryBuilding });
+    renderList.push({ depth: townBoard.x + townBoard.y, fn: drawBoardObject });
     townHouses.forEach(h => renderList.push({ depth: h.x + h.y, fn: () => drawTownHouse(h) }));
     townTrees.forEach(t => renderList.push({ depth: t.x + t.y, fn: () => drawTree(t) }));
     townLamps.forEach(l => renderList.push({ depth: l.x + l.y, fn: () => drawLamp(l) }));
+    townBenches.forEach(b => renderList.push({ depth: b.x + b.y, fn: () => drawTownBench(b) }));
+    townPlanters.forEach(pl => renderList.push({ depth: pl.x + pl.y, fn: () => drawTownPlanter(pl) }));
   } else {
     const feat = FIELD_FEATURES[currentAreaIdx];
     renderList.push({ depth: fieldReturnGate.x + fieldReturnGate.y, fn: () => drawGateObject(fieldReturnGate, true) });
@@ -5541,7 +6420,7 @@ function draw() {
   effects.forEach(ef => {
     const ep = worldToScreen(ef.x, ef.y);
     const tx = Math.round(ep.x);
-    const ty = Math.round(ep.y - 32 - (45 - ef.life) * 0.4);
+    const ty = Math.round(ep.y - 34 - (45 - ef.life) * 0.4);
     ctx.font = '900 13px "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.lineWidth = 3;
