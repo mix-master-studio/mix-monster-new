@@ -31,12 +31,15 @@
     user-select: none;
   }
 
-  /* ===== スタート画面（背景画像＋中央Tap to startのみ・縦スクロール固定） ===== */
+  /* ===== スタート画面（背景画像＋中央Tap to start文字のみ・広告より上で完結） ===== */
   .start-screen {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 50px;
     width: 100%;
-    height: 100dvh;
+    height: calc(100dvh - 50px);
     overflow: hidden;
     overscroll-behavior: none;
     touch-action: none;
@@ -59,22 +62,20 @@
     pointer-events: none;
   }
   .start-tap-btn {
-    padding: 13px 34px;
-    border-radius: 999px;
-    border: 2px solid #fef08a;
-    background: rgba(15, 23, 42, 0.78);
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
     color: #ffffff;
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 900;
-    letter-spacing: 1.5px;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-    box-shadow: 0 0 26px rgba(56, 189, 248, 0.65), 0 8px 22px rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(4px);
+    letter-spacing: 2px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 18px rgba(0, 0, 0, 0.85);
     animation: tapPulse 1.35s ease-in-out infinite alternate;
   }
   @keyframes tapPulse {
-    0%   { transform: scale(0.96); opacity: 0.88; box-shadow: 0 0 16px rgba(56, 189, 248, 0.55); }
-    100% { transform: scale(1.05); opacity: 1; box-shadow: 0 0 34px rgba(250, 204, 21, 0.90); }
+    0%   { transform: scale(0.96); opacity: 0.76; }
+    100% { transform: scale(1.05); opacity: 1; }
   }
 
   .game-wrapper {
@@ -84,7 +85,7 @@
     transform: translateX(-50%);
     width: 100%;
     max-width: 540px;
-    height: 100dvh;
+    height: calc(100dvh - 50px);
     background: #0b1120;
     display: flex;
     flex-direction: column;
@@ -354,12 +355,12 @@
     100% { transform: translate(-50%, -4px) scale(1.03); }
   }
 
-  /* ===== 画面下部固定HUD＆パーティーHP・経験値バー ===== */
+  /* ===== 画面下部固定HUD＆パーティーHP・経験値バー（広告より上に配置） ===== */
   .bottom-dock {
     flex: 0 0 auto;
     background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
     border-top: 2px solid #475569;
-    padding: 5px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    padding: 5px 8px 6px;
     z-index: 20;
     touch-action: manipulation;
   }
@@ -491,15 +492,16 @@
   }
   .dock-btn:active { transform: translateY(1px); }
 
-  /* ===== モーダル＆固定ヘッダ／一覧のみスクロール構造 ===== */
+  /* ===== モーダル＆固定ヘッダ／一覧のみスクロール構造（広告より上で完結） ===== */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
-    display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 999;
+    position: fixed; top: 0; left: 0; right: 0; bottom: 50px;
+    background: rgba(15, 23, 42, 0.72);
+    display: flex; align-items: center; justify-content: center; padding: 10px 12px; z-index: 999;
     backdrop-filter: blur(4px);
   }
   .modal-backdrop.confirm-layer { z-index: 1200; background: rgba(15, 23, 42, 0.80); }
   .modal-card {
-    width: 100%; max-width: 480px; max-height: 86dvh; overflow-y: auto;
+    width: 100%; max-width: 480px; max-height: calc(100% - 12px); overflow-y: auto;
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
     border-radius: 18px; border: 2px solid #7dd3fc;
     padding: 14px; box-shadow: 0 22px 52px rgba(15, 23, 42, 0.48);
@@ -509,7 +511,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    max-height: 88dvh;
+    max-height: calc(100% - 8px);
     padding: 12px;
   }
   .modal-card.fixed-list-modal > :not(.scroll-list-area) {
@@ -982,7 +984,7 @@
 
   .zukan-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
-    max-height: 55dvh; overflow-y: auto; padding: 2px;
+    max-height: 50dvh; overflow-y: auto; padding: 2px;
   }
   .zukan-card {
     background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px;
@@ -1195,7 +1197,6 @@
     <div class="zukan-grid" id="zukanGrid"></div>
   </div>
 </div>
-
 <!-- 🏆 ランキング掲示板モーダル -->
 <div id="boardModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
@@ -1339,7 +1340,7 @@ function syncViewportLayout() {
   const vv = window.visualViewport;
   if (wrap && vv) {
     const w = Math.min(540, Math.floor(vv.width));
-    const h = Math.max(280, Math.floor(vv.height));
+    const h = Math.max(230, Math.floor(vv.height) - 50);
     const leftOffset = Math.floor(vv.offsetLeft + Math.max(0, (vv.width - w) / 2));
     wrap.style.width = `${w}px`;
     wrap.style.maxWidth = '540px';
@@ -2146,7 +2147,7 @@ function getMonsterAtkCooldown(type, isMelee) {
   const spec = MONSTER_SPECS[type];
   const no = spec ? spec.no : 1;
   const base = isMelee ? 46 : 50;
-  return Math.max(10, Math.round(base - (no - 1) * 0.36));
+  return Math.max(10, Math.round(base - (no - 1) * 0.36)) * 2;
 }
 
 function getMonsterSpeedLabel(type) {
@@ -2193,8 +2194,7 @@ function getBoxExpandCost() {
   const expands = Math.max(0, Math.floor((boxCapacity - BASE_BOX_CAPACITY) / BOX_EXPAND_STEP));
   return Math.round((500 * Math.pow(1.6, expands)) / 50) * 50;
 }
-
-const AREAS = [
+ const AREAS = [
   { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,   skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee', 'treant'] },
   { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 6,   skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['bat', 'spider', 'crab', 'fox', 'golem', 'mimic'] },
   { id: 2, name: '❄️ 蒼氷の雪原',           reqLv: 14,  skyTop: '#0c2340', skyBot: '#1e3a8a', tileA: '#7dd3fc', tileB: '#38bdf8', roadA: '#f0f9ff', roadB: '#e0f2fe', pool: ['scorpion', 'penguin', 'wolf', 'kraken', 'yeti', 'frostwyrm'] },
@@ -3049,7 +3049,7 @@ function spawnMonster(typeOverride = null) {
     hp: spec.hp, maxHp: spec.hp, atk: spec.atk, exp: spec.exp,
     isShiny,
     timer: Math.random() * 6, hurtTimer: 0,
-    atkCd: Math.max(24, 78 - Math.floor(spec.no * 0.5)),
+    atkCd: Math.max(24, 78 - Math.floor(spec.no * 0.5)) * 2,
     isAggro: false,
     firstAttackerUid: null,
     skipUntil: 0
@@ -3288,9 +3288,8 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
-}
-
-// ==========================================
+ }
+ // ==========================================
 // HD-2D ピクセルアートエンジン（多階調・1px輪郭線・棺＆色違い対応）
 // ==========================================
 const PX_SPRITE_CACHE = new Map();
@@ -3728,8 +3727,8 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-                      }
- function buildMonsterPixels(p, type, frame) {
+}
+function buildMonsterPixels(p, type, frame) {
   const f = frame ? 1 : 0;
   const cx = 16;
   const by = 27;
@@ -4354,8 +4353,7 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
       p.shadeEll(cx + 1, by - 12 + bob, 5, 4, '#faf5ff', '#e9d5ff', '#c084fc', false);
       p.eyePair(cx + 1, by - 12 + bob, 2, '#c084fc', '#581c87', '#f0abfc', 2);
       break;
-    }
-
+}
     case 'hydras': {
       outlineCol = '#064e3b';
       p.tri(cx - 4, by - 4, cx - 14, by - 5 + f, cx - 4, by - 1, '#065f46');
@@ -4687,7 +4685,7 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
       p.shadeEll(cx, by - 12 + bob, 6, 4, '#fef9c3', '#fde047', '#ca8a04', false);
       p.fiercePair(cx, by - 13 + bob, 2, '#38bdf8', '#713f12');
       break;
-  }
+    }
     case 'sahagin': {
       outlineCol = '#134e4a';
       p.line(cx + 8, by, cx + 8, by - 18 + bob, '#cbd5e1');
@@ -5409,9 +5407,8 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   img.alt = '';
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
-}
-
-// ==========================================
+ }
+ // ==========================================
 // UI & 施設モーダル制御（確認・ロック・ソート・拡張・復活・ランキング・データ管理）
 // ==========================================
 function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
@@ -5841,8 +5838,9 @@ function renderPartyModal() {
   }
   const rBtn = document.getElementById('partyReturnBtn');
   if (rBtn) rBtn.classList.toggle('hidden', currentZone === 'town');
- }
- function updateMixPreviewAndButton() {
+}
+
+function updateMixPreviewAndButton() {
   const preview = document.getElementById('mixPreview');
   const execBtn = document.getElementById('modalMixExecBtn');
   const hintEl = document.getElementById('mixSelectHint');
@@ -6342,8 +6340,7 @@ function renderStorageModal() {
     bGrid.appendChild(frag);
   }
 }
-
-function renderReviveModal() {
+ function renderReviveModal() {
   const goldEl = document.getElementById('reviveGoldText');
   if (goldEl) goldEl.textContent = `${gold.toLocaleString()} G`;
   const listEl = document.getElementById('reviveList');
@@ -6828,8 +6825,8 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
- }
- let targetMonster = null;
+}
+let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
@@ -7133,9 +7130,8 @@ function updateInteractPrompt() {
     btn.className = 'interact-prompt hidden';
     btn.dataset.label = '';
   }
-}
-
-function update() {
+                   }
+ function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive) return;
 
@@ -7208,7 +7204,7 @@ function update() {
         clearPlayerPath();
         player.dir = getDirection8(targetMonster.x - player.x, targetMonster.y - player.y);
         if (player.attackTimer <= 0) {
-          player.attackTimer = 22;
+          player.attackTimer = 44;
           playSe('slash');
           const tRef = targetMonster;
           slashEffects.push({
@@ -7539,7 +7535,7 @@ function update() {
           if (!isBlocked(nx, ny)) { m.x = nx; m.y = ny; }
         }
         if (vDist <= 1.65 && m.atkCd <= 0) {
-          m.atkCd = Math.max(24, 78 - Math.floor(spec.no * 0.5));
+          m.atkCd = Math.max(24, 78 - Math.floor(spec.no * 0.5)) * 2;
           if (aggroMate) {
             const dmg = Math.max(1, m.atk - Math.floor(aggroMate.lv * 1.1));
             aggroMate.hp -= dmg;
@@ -8160,7 +8156,7 @@ function drawCityWalls() {
     drawCityWallSegment(4, wy, 4, wy + 1);
     drawCityWallSegment(ms.w - 4, wy, ms.w - 4, wy + 1);
   }
-       }
+ }
  function drawFacilityIconBadge(x, y, kind) {
   const t = Date.now() * 0.004;
   const by = Math.round(y + Math.sin(t) * 2.5);
@@ -8923,9 +8919,8 @@ function drawTree(t) {
     else if (currentAreaIdx === 4 || currentAreaIdx === 6 || currentAreaIdx === 9) kind = 'sky';
   }
   drawPixelSprite(ctx, getTreePixelSprite(kind), p.x, p.y + 9, 1.65, 0.5, 0.92);
-}
-
-function getRockPixelSprite(areaIdx) {
+                 }
+ function getRockPixelSprite(areaIdx) {
   const key = `rock_${areaIdx}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(28, 24);
@@ -9002,7 +8997,7 @@ function drawFieldPillar(pl) {
     ctx.fillRect(Math.round(p.x - 4), cy - 2, 8, 4);
   }
 }
- function getStagePropPixelSprite(kind) {
+function getStagePropPixelSprite(kind) {
   const key = `sprop_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
 
@@ -9385,7 +9380,7 @@ function drawPlayer() {
   const p = worldToScreen(player.x, player.y);
   const isMoving = Math.hypot(player.targetX - player.x, player.targetY - player.y) > 0.08 && player.walkFrame > 0;
   const frame = isMoving ? (Math.floor(player.walkFrame * 1.4) % 2) : 0;
-  const swinging = player.attackTimer > 12;
+  const swinging = player.attackTimer > 34;
 
   ctx.fillStyle = 'rgba(15,23,42,0.34)';
   ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 14, 7, 0, 0, Math.PI * 2); ctx.fill();
