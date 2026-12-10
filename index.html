@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
 <title>Mix Monster Lab｜モンスター配合RPG</title>
+<link rel="icon" type="image/jpeg" href="アイコン.jpg">
+<link rel="apple-touch-icon" href="アイコン.jpg">
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js" crossorigin="anonymous" defer onload="if(typeof initTwemoji==='function') initTwemoji();"></script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -29,7 +31,7 @@
     user-select: none;
   }
 
-  /* ===== スタート画面（縦スクロール完全固定・中央Tap to start） ===== */
+  /* ===== スタート画面（背景画像＋中央Tap to startのみ・縦スクロール固定） ===== */
   .start-screen {
     position: fixed;
     inset: 0;
@@ -39,144 +41,40 @@
     overscroll-behavior: none;
     touch-action: none;
     z-index: 3000;
-    background: radial-gradient(circle at 50% 25%, #0e7490 0%, #0f172a 55%, #020617 100%);
+    background-color: #0b1120;
+    background-image: url('スタート画面.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    padding: 24px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    justify-content: center;
     cursor: pointer;
     user-select: none;
-    transition: opacity 0.38s ease, transform 0.38s ease;
+    transition: opacity 0.35s ease, transform 0.35s ease;
   }
   .start-screen.fade-out {
     opacity: 0;
     transform: scale(1.03);
     pointer-events: none;
   }
-  .start-bg-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(28px);
-    pointer-events: none;
-    opacity: 0.45;
-  }
-  .start-bg-orb.orb1 {
-    width: 240px; height: 240px;
-    top: -40px; left: -40px;
-    background: #38bdf8;
-    animation: orbFloat 6s ease-in-out infinite alternate;
-  }
-  .start-bg-orb.orb2 {
-    width: 260px; height: 260px;
-    bottom: -50px; right: -50px;
-    background: #a855f7;
-    animation: orbFloat 7s ease-in-out infinite alternate-reverse;
-  }
-  @keyframes orbFloat {
-    0%   { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(18px, 14px) scale(1.12); }
-  }
-  .start-top-area {
-    flex: 1 1 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    padding-bottom: 18px;
-    z-index: 2;
-    text-align: center;
-  }
-  .start-badge {
-    display: inline-block;
-    background: rgba(15, 23, 42, 0.72);
-    border: 1.5px solid rgba(125, 211, 252, 0.72);
-    color: #bae6fd;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 1.4px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
-  .start-title {
-    margin: 0;
-    font-size: clamp(28px, 7.8vw, 40px);
-    font-weight: 900;
-    letter-spacing: 1px;
-    line-height: 1.15;
-    background: linear-gradient(180deg, #ffffff 0%, #fef08a 52%, #f59e0b 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.75));
-  }
-  .start-sub {
-    margin-top: 8px;
-    font-size: 12px;
-    font-weight: 800;
-    color: #e0f2fe;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
-  }
-  .start-center-area {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 3;
-    padding: 8px 0;
-  }
   .start-tap-btn {
     padding: 13px 34px;
     border-radius: 999px;
     border: 2px solid #fef08a;
-    background: linear-gradient(135deg, rgba(2, 132, 199, 0.92), rgba(126, 34, 206, 0.92));
+    background: rgba(15, 23, 42, 0.78);
     color: #ffffff;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 900;
     letter-spacing: 1.5px;
-    box-shadow: 0 0 28px rgba(56, 189, 248, 0.65), 0 8px 20px rgba(0, 0, 0, 0.5);
-    animation: tapPulse 1.4s ease-in-out infinite alternate;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 0 26px rgba(56, 189, 248, 0.65), 0 8px 22px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    animation: tapPulse 1.35s ease-in-out infinite alternate;
   }
   @keyframes tapPulse {
-    0%   { transform: scale(0.97); opacity: 0.88; box-shadow: 0 0 16px rgba(56, 189, 248, 0.5); }
-    100% { transform: scale(1.05); opacity: 1; box-shadow: 0 0 34px rgba(250, 204, 21, 0.85); }
-  }
-  .start-bottom-area {
-    flex: 1 1 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding-top: 18px;
-    z-index: 2;
-    gap: 10px;
-  }
-  .start-monsters-row {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 14px;
-  }
-  .start-mon-sprite {
-    width: 52px;
-    height: 52px;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.65));
-    animation: startMonBob 2s ease-in-out infinite alternate;
-  }
-  .start-mon-sprite:nth-child(2) { animation-delay: 0.35s; width: 60px; height: 60px; }
-  .start-mon-sprite:nth-child(3) { animation-delay: 0.7s; }
-  @keyframes startMonBob {
-    0%   { transform: translateY(0); }
-    100% { transform: translateY(-6px); }
-  }
-  .start-footer-hint {
-    font-size: 10.5px;
-    font-weight: 800;
-    color: rgba(203, 213, 225, 0.85);
-    letter-spacing: 0.4px;
+    0%   { transform: scale(0.96); opacity: 0.88; box-shadow: 0 0 16px rgba(56, 189, 248, 0.55); }
+    100% { transform: scale(1.05); opacity: 1; box-shadow: 0 0 34px rgba(250, 204, 21, 0.90); }
   }
 
   .game-wrapper {
@@ -450,6 +348,7 @@
   .interact-prompt.board { background: linear-gradient(135deg, #b45309, #78350f); }
   .interact-prompt.revive { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); }
   .interact-prompt.guide { background: linear-gradient(135deg, #16a34a, #15803d); }
+  .interact-prompt.fountain { background: linear-gradient(135deg, #06b6d4, #0284c7); }
   @keyframes promptFloat {
     0%   { transform: translate(-50%, 0) scale(1); }
     100% { transform: translate(-50%, -4px) scale(1.03); }
@@ -1099,22 +998,10 @@
 </style>
 </head>
 <body>
- <!-- スタート画面 -->
-<div id="startScreen" class="start-screen" onclick="startGameFromTitle()">
-  <div class="start-bg-orb orb1"></div>
-  <div class="start-bg-orb orb2"></div>
-  <div class="start-top-area">
-    <div class="start-badge">MONSTER BREEDING &amp; HD-2D RPG</div>
-    <h1 class="start-title">Mix Monster Lab</h1>
-    <div class="start-sub">水都エルディアと10の未知なる大陸へ</div>
-  </div>
-  <div class="start-center-area">
-    <div class="start-tap-btn">Tap to start</div>
-  </div>
-  <div class="start-bottom-area">
-    <div class="start-monsters-row" id="startMonstersRow"></div>
-    <div class="start-footer-hint">画面のどこかをタップして冒険を始めよう</div>
-  </div>
+
+<!-- スタート画面 -->
+<div id="startScreen" class="start-screen" onclick="startGameFromTitle()" ontouchend="event.preventDefault(); startGameFromTitle();">
+  <div class="start-tap-btn">Tap to start</div>
 </div>
 
 <div class="game-wrapper" id="gameWrapper">
@@ -1124,7 +1011,7 @@
 
     <div class="area-badge" id="areaBannerWrap">
       <span class="zone-tag" id="zoneTag">SAFE</span>
-      <span id="areaBanner">🏰 水都エルディア・中央広場</span>
+      <span id="areaBanner">🏰 水都エルディア・エルディア城広場</span>
     </div>
 
     <div class="log-pill-overlay" id="logBox">Mix Monster Labへようこそ！北の港から冒険船で出発しよう！</div>
@@ -1172,7 +1059,6 @@
 </div>
 
 <div class="toast-overlay" id="toastOverlay"></div>
-
 <!-- ⚔️ パーティー確認モーダル -->
 <div id="partyModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
@@ -1270,7 +1156,7 @@
     </div>
     <div class="guide-section">
       <div class="guide-title">💧 2. 回復の泉とパーティー</div>
-      都市に戻ってもHPは自動回復しません。中央広場の「<b>💧 回復の泉</b>」に近づくとHPが回復します！<br>
+      都市に戻ってもHPは自動回復しません。エルディア城南側の「<b>💧 回復の泉</b>」の○に立つと主人公と仲間のHPが全回復します！<br>
       パーティーは最低1体、最大3体まで連れて行け、<b>主人公のHPと攻撃力はパーティーの平均の半分</b>になります。
     </div>
     <div class="guide-section">
@@ -1526,7 +1412,7 @@ function initTwemoji() {
     muts.forEach(m => { if (m.target) parseEl(m.target); });
   });
   obs.observe(document.body, { childList: true, subtree: true });
-  ['🧪', '📦', '💧', '⚓', '⛵', '📚', '🏆', '⛪', '🪧', '🪙'].forEach(getTwemojiImage);
+  ['🧪', '📦', '💧', '⚓', '⛵', '📚', '🏆', '⛪', '🪧', '🪙', '🏰'].forEach(getTwemojiImage);
 }
 
 function roundRectPath(c, x, y, w, h, r) {
@@ -1781,10 +1667,11 @@ function startGameFromTitle() {
   const scr = document.getElementById('startScreen');
   if (scr) {
     scr.classList.add('fade-out');
-    setTimeout(() => scr.classList.add('hidden'), 390);
+    setTimeout(() => scr.classList.add('hidden'), 360);
   }
 }
- const BGM_TRACKS = {
+
+const BGM_TRACKS = {
   town: {
     stepMs: 250, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
     melody: [
@@ -2129,8 +2016,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { once: true, pa
 window.addEventListener('keydown', unlockAudioOnFirstInput, { once: true, passive: true });
 
 loadAudioSettings();
-
-// ==========================================
+ // ==========================================
 // 全100種モンスター図鑑データ（No.1〜No.100）
 // ==========================================
 const MONSTER_SPECS = {
@@ -2597,7 +2483,8 @@ function isTownLandTile(wx, wy) {
   return wx >= 4 && wx <= 39 && wy >= 4 && wy <= 39;
 }
 
-const townFountain = { x: 22.0, y: 22.0, r: 2.3 };
+const townCastle   = { x: 22.0, y: 20.2, r: 2.35, label: '🏰 エルディア城' };
+const townFountain = { x: 22.0, y: 26.6, r: 1.90, tx: 22.0,  ty: 29.0,  label: '💧 回復の泉' };
 const townGate     = { x: 21.5, y: -1.1, tx: 21.5,  ty: 1.65,  label: '⚓ エルディア港' };
 const townMixLab   = { x: 13.5, y: 14.5, tx: 14.00, ty: 15.50, label: '🧪 ミックスラボ' };
 const townStorage  = { x: 30.5, y: 14.5, tx: 31.20, ty: 15.30, label: '📦 預かり所' };
@@ -2634,45 +2521,40 @@ const townTrees = [
 
 const townLamps = [
   { x: 18.5, y: 7.5 },  { x: 25.5, y: 7.5 },
-  { x: 18.5, y: 17.5 }, { x: 25.5, y: 17.5 },
-  { x: 18.5, y: 26.5 }, { x: 25.5, y: 26.5 },
+  { x: 18.5, y: 16.8 }, { x: 25.5, y: 16.8 },
+  { x: 18.5, y: 29.2 }, { x: 25.5, y: 29.2 },
   { x: 12.2, y: 19.2 }, { x: 31.8, y: 19.2 },
   { x: 12.2, y: 24.8 }, { x: 31.8, y: 24.8 },
   { x: 19.4, y: 3.6 },  { x: 24.6, y: 3.6 }
 ];
 
 const townBenches = [
-  { x: 19.2, y: 20.5 }, { x: 19.2, y: 23.5 },
-  { x: 24.8, y: 23.5 }, { x: 22.0, y: 18.8 }
+  { x: 18.5, y: 20.2 }, { x: 25.5, y: 20.2 },
+  { x: 18.6, y: 26.6 }, { x: 25.4, y: 26.6 }
 ];
 
 const townPlanters = [
-  { x: 18.0, y: 19.2 }, { x: 26.0, y: 24.8 },
-  { x: 16.2, y: 23.8 }, { x: 20.2, y: 25.5 }, { x: 23.8, y: 25.5 }
+  { x: 18.0, y: 18.0 }, { x: 26.0, y: 24.5 },
+  { x: 16.2, y: 23.8 }, { x: 19.6, y: 28.8 }, { x: 24.4, y: 28.8 }
 ];
 
 const townFlags = [
   { x: 18.4, y: 5.0,  col: '#ef4444' }, { x: 25.6, y: 5.0,  col: '#3b82f6' },
   { x: 18.4, y: 16.0, col: '#f59e0b' }, { x: 25.6, y: 16.0, col: '#10b981' },
-  { x: 16.8, y: 22.0, col: '#8b5cf6' }, { x: 27.2, y: 22.0, col: '#06b6d4' }
-];
-
-const townBoats = [
-  { axis: 'y', fixed: 10.0, min: 7.0,  max: 34.0, dir: 1,  t: 0.2, col: '#0284c7' },
-  { axis: 'y', fixed: 34.0, min: 7.0,  max: 34.0, dir: -1, t: 0.7, col: '#d97706' },
-  { axis: 'x', fixed: 36.0, min: 13.0, max: 31.0, dir: 1,  t: 0.4, col: '#059669' }
+  { x: 19.0, y: 22.2, col: '#8b5cf6' }, { x: 25.0, y: 22.2, col: '#06b6d4' }
 ];
 
 const townNpcs = [
-  { col: '#38bdf8', hair: '#92400e', sx: 20.4, sy: 25.2, x: 20.4, y: 25.2, chat: '中央の泉は旅人の傷を癒やす聖水ですよ。', t: 0.5 },
+  { col: '#38bdf8', hair: '#92400e', sx: 19.6, sy: 27.8, x: 19.6, y: 27.8, chat: '回復の泉の○に立つと仲間もみんな全回復するわ！', t: 0.5 },
   { col: '#c084fc', hair: '#facc15', sx: 16.8, sy: 17.6, x: 16.8, y: 17.6, chat: 'ミックスラボの配合には手数料がかかるわね。', t: 1.8 },
   { col: '#4ade80', hair: '#047857', sx: 14.8, sy: 18.2, x: 14.8, y: 18.2, chat: '図書館の書物には魔物の生態がぎっしり！', t: 3.1 },
-  { col: '#facc15', hair: '#fef08a', sx: 24.4, sy: 21.8, x: 24.4, y: 21.8, chat: '魂の神殿では倒れた棺を蘇らせられるわ。', t: 4.4 },
+  { col: '#facc15', hair: '#fef08a', sx: 25.4, sy: 22.8, x: 25.4, y: 22.8, chat: 'エルディア城の南にある泉は旅人の癒やしの場だよ。', t: 4.4 },
   { col: '#f43f5e', hair: '#1e293b', sx: 21.6, sy: 8.6,  x: 21.6, y: 8.6,  chat: '北の港には新しい大陸へ向かう船が停まっているぞ。', t: 2.3 },
   { col: '#fb923c', hair: '#78350f', sx: 27.5, sy: 12.2, x: 27.5, y: 12.2, chat: '虹色に輝く珍しい魔物の噂を聞いたかい？', t: 5.2 },
   { col: '#0284c7', hair: '#fef08a', sx: 23.2, sy: 2.9,  x: 23.2, y: 2.9,  isStatic: true, isSailor: true, chat: '出航の準備は万端だ！船に乗るなら港へどうぞ！', t: 0 }
 ];
- const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 79.8, label: '⚓ 帰還の港' };
+
+const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 79.8, label: '⚓ 帰還の港' };
 
 const BASE_FIELD_FEATURES = {
   0: {
@@ -2808,8 +2690,7 @@ Object.keys(BASE_FIELD_FEATURES).forEach(k => {
     props: (src.props || []).map(pr => ({ x: pr.x * 2, y: pr.y * 2, kind: pr.kind }))
   };
 });
-
-let nextUid = 1;
+ let nextUid = 1;
 function createHench(type, lvOverride = null, isMixBorn = false, isShiny = false, isLocked = false) {
   const spec = MONSTER_SPECS[type];
   const lv = Math.min(MONSTER_MAX_LV, Math.max(1, lvOverride || spec.baseLv));
@@ -2824,14 +2705,14 @@ function createHench(type, lvOverride = null, isMixBorn = false, isShiny = false
     isLocked: Boolean(isLocked),
     bobOffset: Math.random() * 6, atkCd: 0,
     wx: player ? player.x : 22.0,
-    wy: player ? player.y : 27.5,
+    wy: player ? player.y : 31.2,
     lungeTimer: 0,
     dead: false
   };
 }
 
 const player = {
-  x: 22.0, y: 27.5, targetX: 22.0, targetY: 27.5,
+  x: 22.0, y: 31.2, targetX: 22.0, targetY: 31.2,
   dir: 4, walkFrame: 0, attackTimer: 0,
   lv: 1, exp: 0, nextExp: getPlayerNextExp(1), hp: 18, maxHp: 18, atk: 4
 };
@@ -2909,6 +2790,7 @@ let nearbyPromptId = null;
 let isMixingAnim = false;
 let fieldSessionId = 0;
 let confirmCallback = null;
+let fountainHealCooldown = 0;
 
 function syncPlayerStatsFromParty(healToFull = false) {
   if (!party || party.length === 0) return;
@@ -3000,6 +2882,7 @@ function isBlocked(nx, ny) {
     if (!onPier && (nx < 4.3 || nx > ms.w - 4.3 || ny < 4.3 || ny > ms.h - 4.3)) return true;
     const tx = Math.floor(nx), ty = Math.floor(ny);
     if (isTownCanalTile(tx, ty)) return true;
+    if (Math.hypot(nx - townCastle.x, ny - townCastle.y) < townCastle.r) return true;
     if (Math.hypot(nx - townFountain.x, ny - townFountain.y) < townFountain.r) return true;
     if (Math.hypot(nx - townMixLab.x, ny - townMixLab.y) < 0.95) return true;
     if (Math.hypot(nx - townStorage.x, ny - townStorage.y) < 0.95) return true;
@@ -3191,7 +3074,7 @@ function enterTown(fromField = false, customMsg = null) {
   pendingFacility = null;
   clearPlayerPath();
   player.x = fromField ? 21.5 : 22.0;
-  player.y = fromField ? 4.8 : 27.5;
+  player.y = fromField ? 4.8 : 31.2;
   player.targetX = player.x;
   player.targetY = player.y;
   syncPlayerStatsFromParty(false);
@@ -3211,11 +3094,11 @@ function enterTown(fromField = false, customMsg = null) {
   renderAllUI();
   startBgmForCurrentZone();
   if (fromField) playSe('gate');
-  showZoneBanner('🏰 水都エルディア・冒険者中央広場');
+  showZoneBanner('🏰 水都エルディア・エルディア城広場');
   if (customMsg) {
     setLog(customMsg);
   } else {
-    setLog(fromField ? '⛵ 船で水都エルディアに帰港！HP回復は「💧 回復の泉」へ、棺の復活は「⛪ 魂の神殿」へ！' : '🏰 Mix Monster Labへようこそ！北の港から船で冒険へ！');
+    setLog(fromField ? '⛵ 船で水都エルディアに帰港！HP回復は城南の「💧 回復の泉」の○へ、棺の復活は「⛪ 魂の神殿」へ！' : '🏰 Mix Monster Labへようこそ！北の港から船で冒険へ！');
   }
 }
 
@@ -3267,7 +3150,7 @@ function updateZoneUI() {
   const isTown = currentZone === 'town';
   const bannerEl = document.getElementById('areaBanner');
   if (bannerEl) {
-    bannerEl.textContent = isTown ? '🏰 水都エルディア・冒険者広場' : `STG${currentAreaIdx + 1}: ${AREAS[currentAreaIdx].name}`;
+    bannerEl.textContent = isTown ? '🏰 水都エルディア・エルディア城広場' : `STG${currentAreaIdx + 1}: ${AREAS[currentAreaIdx].name}`;
   }
   const tag = document.getElementById('zoneTag');
   if (tag) {
@@ -3845,7 +3728,7 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-     }
+                      }
  function buildMonsterPixels(p, type, frame) {
   const f = frame ? 1 : 0;
   const cx = 16;
@@ -4804,7 +4687,7 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
       p.shadeEll(cx, by - 12 + bob, 6, 4, '#fef9c3', '#fde047', '#ca8a04', false);
       p.fiercePair(cx, by - 13 + bob, 2, '#38bdf8', '#713f12');
       break;
-   }
+  }
     case 'sahagin': {
       outlineCol = '#134e4a';
       p.line(cx + 8, by, cx + 8, by - 18 + bob, '#cbd5e1');
@@ -5528,20 +5411,6 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   return img;
 }
 
-function initStartScreenPortraits() {
-  const row = document.getElementById('startMonstersRow');
-  if (!row) return;
-  row.innerHTML = '';
-  [
-    { type: 'slime', shiny: false },
-    { type: 'dragon', shiny: true },
-    { type: 'rabbit', shiny: false }
-  ].forEach(item => {
-    const img = createPortraitImg(item.type, 56, item.shiny, false, 'start-mon-sprite');
-    row.appendChild(img);
-  });
-}
-
 // ==========================================
 // UI & 施設モーダル制御（確認・ロック・ソート・拡張・復活・ランキング・データ管理）
 // ==========================================
@@ -5731,6 +5600,47 @@ function confirmResetSaveData() {
   );
 }
 
+function healAtFountain(instant = false) {
+  let healedAny = false;
+  let hasDead = false;
+  if (player.hp < player.maxHp) {
+    player.hp = instant ? player.maxHp : Math.min(player.maxHp, player.hp + Math.max(1.5, player.maxHp * 0.08));
+    healedAny = true;
+  }
+  party.forEach(m => {
+    if (m.dead || m.hp <= 0) {
+      hasDead = true;
+      return;
+    }
+    if (m.hp < m.maxHp) {
+      m.hp = instant ? m.maxHp : Math.min(m.maxHp, m.hp + Math.max(1.5, m.maxHp * 0.08));
+      healedAny = true;
+    }
+  });
+  box.forEach(m => {
+    if (!m.dead && m.hp > 0 && m.hp < m.maxHp) {
+      m.hp = instant ? m.maxHp : Math.min(m.maxHp, m.hp + Math.max(1.5, m.maxHp * 0.08));
+      healedAny = true;
+    }
+  });
+  if (healedAny) {
+    if (instant || fountainHealCooldown <= 0) {
+      playSe('heal');
+      effects.push({ x: player.x, y: player.y, text: '💧HP全回復！', color: '#68d391', life: 28 });
+      if (instant) {
+        showOverlayToast('💧 回復の泉で主人公と仲間が全回復した！');
+        setLog(hasDead ? '💧 生きている仲間のHPを回復！（※棺の仲間は「⛪ 魂の神殿」で復活できます）' : '💧 回復の泉の聖水で主人公と仲間のHPが全回復した！');
+      }
+      fountainHealCooldown = 22;
+    }
+    saveGame();
+    renderAllUI();
+  } else if (instant) {
+    playSe('ui');
+    showOverlayToast(hasDead ? '⛪ 棺の仲間は魂の神殿で復活させよう！' : '💧 すでにみんなHP満タンです！');
+  }
+}
+
 function walkToFacility(which) {
   if (currentZone !== 'town') return;
   const mapObj = {
@@ -5740,7 +5650,8 @@ function walkToFacility(which) {
     library: townLibrary,
     revive: townRevive,
     guide: townGuide,
-    board: townBoard
+    board: townBoard,
+    fountain: townFountain
   }[which];
   if (!mapObj) return;
   pendingFacility = which;
@@ -5753,6 +5664,10 @@ function walkToFacility(which) {
 function triggerPromptAction() {
   playSe('ui');
   if (currentZone === 'town') {
+    if (nearbyPromptId === 'fountain') {
+      healAtFountain(true);
+      return;
+    }
     if (['gate', 'mix', 'storage', 'library', 'revive', 'guide', 'board'].includes(nearbyPromptId)) {
       openFacilityModal(nearbyPromptId);
     }
@@ -5763,6 +5678,10 @@ function triggerPromptAction() {
 
 function openFacilityModal(which) {
   pendingFacility = null;
+  if (which === 'fountain') {
+    healAtFountain(true);
+    return;
+  }
   if (which === 'library') {
     activeModal = 'zukan';
     renderZukanModal();
@@ -6909,7 +6828,7 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-         }
+ }
  let targetMonster = null;
 let clickMarker = null;
 const keys = {};
@@ -6976,13 +6895,14 @@ function handlePointer(clientX, clientY) {
 
   if (currentZone === 'town') {
     const facs = [
-      { id: 'gate',    obj: townGate,    r: 58 },
-      { id: 'mix',     obj: townMixLab,  r: 48 },
-      { id: 'storage', obj: townStorage, r: 48 },
-      { id: 'library', obj: townLibrary, r: 48 },
-      { id: 'revive',  obj: townRevive,  r: 48 },
-      { id: 'guide',   obj: townGuide,   r: 44 },
-      { id: 'board',   obj: townBoard,   r: 42 }
+      { id: 'gate',     obj: townGate,     r: 58 },
+      { id: 'fountain', obj: townFountain, r: 52 },
+      { id: 'mix',      obj: townMixLab,   r: 48 },
+      { id: 'storage',  obj: townStorage,  r: 48 },
+      { id: 'library',  obj: townLibrary,  r: 48 },
+      { id: 'revive',   obj: townRevive,   r: 48 },
+      { id: 'guide',    obj: townGuide,    r: 44 },
+      { id: 'board',    obj: townBoard,    r: 42 }
     ];
     for (let f of facs) {
       const fp = worldToScreen(f.obj.x, f.obj.y);
@@ -7182,6 +7102,8 @@ function updateInteractPrompt() {
   if (currentZone === 'town' && !activeModal && !isTitleActive) {
     if (Math.hypot(player.x - townGate.tx, player.y - townGate.ty) <= 1.8) {
       nextId = 'gate'; label = '⚓ 港から冒険船で出航する'; cls = '';
+    } else if (Math.hypot(player.x - townFountain.tx, player.y - townFountain.ty) <= 1.75 || Math.hypot(player.x - townFountain.x, player.y - townFountain.y) < townFountain.r + 1.4) {
+      nextId = 'fountain'; label = '💧 回復の泉でみんなを癒やす'; cls = 'fountain';
     } else if (Math.hypot(player.x - townMixLab.tx, player.y - townMixLab.ty) <= 1.6) {
       nextId = 'mix'; label = '🧪 ミックスラボに入る'; cls = 'mix';
     } else if (Math.hypot(player.x - townStorage.tx, player.y - townStorage.ty) <= 1.6) {
@@ -7214,13 +7136,7 @@ function updateInteractPrompt() {
 }
 
 function update() {
-  if (currentZone === 'town') {
-    townBoats.forEach(b => {
-      b.t += 0.0014 * b.dir;
-      if (b.t >= 1) { b.t = 1; b.dir = -1; }
-      else if (b.t <= 0) { b.t = 0; b.dir = 1; }
-    });
-  }
+  if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive) return;
 
   const ms = getMapSize();
@@ -7491,34 +7407,20 @@ function update() {
       npc.y = npc.sy + Math.sin(npc.t * 0.8) * 0.9;
     });
 
-    if (Math.hypot(player.x - townFountain.x, player.y - townFountain.y) < townFountain.r + 1.1) {
-      let healed = false;
-      if (player.hp < player.maxHp) {
-        player.hp = Math.min(player.maxHp, player.hp + Math.max(1.2, player.maxHp * 0.045));
-        healed = true;
-      }
-      party.forEach(m => {
-        if (!m.dead && m.hp > 0 && m.hp < m.maxHp) {
-          m.hp = Math.min(m.maxHp, m.hp + Math.max(1.2, m.maxHp * 0.045));
-          healed = true;
-        }
-      });
-      if (healed && Math.random() < 0.09) {
-        playSe('heal');
-        effects.push({ x: player.x, y: player.y, text: '💧+HP回復', color: '#68d391', life: 24 });
-        saveGame();
-        renderAllUI();
-      }
+    if (Math.hypot(player.x - townFountain.tx, player.y - townFountain.ty) <= 1.75 ||
+        Math.hypot(player.x - townFountain.x, player.y - townFountain.y) < townFountain.r + 1.45) {
+      healAtFountain(false);
     }
 
     const triggers = [
-      { id: 'gate',    x: townGate.tx,    y: townGate.ty,    r: 1.05 },
-      { id: 'mix',     x: townMixLab.tx,  y: townMixLab.ty,  r: 0.95 },
-      { id: 'storage', x: townStorage.tx, y: townStorage.ty, r: 0.95 },
-      { id: 'library', x: townLibrary.tx, y: townLibrary.ty, r: 0.95 },
-      { id: 'revive',  x: townRevive.tx,  y: townRevive.ty,  r: 0.95 },
-      { id: 'guide',   x: townGuide.tx,   y: townGuide.ty,   r: 0.90 },
-      { id: 'board',   x: townBoard.tx,   y: townBoard.ty,   r: 0.85 }
+      { id: 'gate',     x: townGate.tx,     y: townGate.ty,     r: 1.05 },
+      { id: 'fountain', x: townFountain.tx, y: townFountain.ty, r: 1.05 },
+      { id: 'mix',      x: townMixLab.tx,   y: townMixLab.ty,   r: 0.95 },
+      { id: 'storage',  x: townStorage.tx,  y: townStorage.ty,  r: 0.95 },
+      { id: 'library',  x: townLibrary.tx,  y: townLibrary.ty,  r: 0.95 },
+      { id: 'revive',   x: townRevive.tx,   y: townRevive.ty,   r: 0.95 },
+      { id: 'guide',    x: townGuide.tx,    y: townGuide.ty,    r: 0.90 },
+      { id: 'board',    x: townBoard.tx,    y: townBoard.ty,    r: 0.85 }
     ];
     let nowInside = null;
     for (let t of triggers) {
@@ -7527,7 +7429,7 @@ function update() {
         break;
       }
     }
-    if (pendingFacility && Math.hypot(player.x - player.targetX, player.y - player.targetY) < 0.4) {
+    if (pendingFacility && Math.hypot(player.x - player.targetX, player.y - player.targetY) < 0.45) {
       const f = pendingFacility;
       pendingFacility = null;
       insideTriggerId = f;
@@ -7535,8 +7437,12 @@ function update() {
       openFacilityModal(f);
     } else if (nowInside && nowInside !== insideTriggerId) {
       insideTriggerId = nowInside;
-      playSe('ui');
-      openFacilityModal(nowInside);
+      if (nowInside === 'fountain') {
+        healAtFountain(true);
+      } else {
+        playSe('ui');
+        openFacilityModal(nowInside);
+      }
     } else if (!nowInside) {
       insideTriggerId = null;
     }
@@ -8104,7 +8010,7 @@ function drawMapBase() {
           continue;
         }
 
-        const inPlaza = (wx >= 17 && wx <= 26 && wy >= 17 && wy <= 26);
+        const inPlaza = (wx >= 17 && wx <= 26 && wy >= 17 && wy <= 29);
         const isMainRoad = (wx >= 19 && wx <= 24 && wy >= 4 && wy <= 37) || (Math.abs(wy - 21.5) <= 2.5 && wx >= 6 && wx <= 37);
         if (inPlaza) {
           drawIsoPixelTile(wx, wy, 'plaza');
@@ -8116,7 +8022,7 @@ function drawMapBase() {
       }
     }
 
-    const pc = worldToScreen(townFountain.x, townFountain.y);
+    const pc = worldToScreen(townCastle.x, townCastle.y);
     const px0 = Math.round(pc.x), py0 = Math.round(pc.y + 4);
     ctx.save();
     for (let deg = 0; deg < 360; deg += 10) {
@@ -8254,7 +8160,7 @@ function drawCityWalls() {
     drawCityWallSegment(4, wy, 4, wy + 1);
     drawCityWallSegment(ms.w - 4, wy, ms.w - 4, wy + 1);
   }
- }
+       }
  function drawFacilityIconBadge(x, y, kind) {
   const t = Date.now() * 0.004;
   const by = Math.round(y + Math.sin(t) * 2.5);
@@ -8262,6 +8168,7 @@ function drawCityWalls() {
     mix:      { bg: '#7e22ce', border: '#fde047', emoji: '🧪' },
     storage:  { bg: '#0284c7', border: '#bae6fd', emoji: '📦' },
     fountain: { bg: '#0ea5e9', border: '#e0f2fe', emoji: '💧' },
+    castle:   { bg: '#1d4ed8', border: '#fde047', emoji: '🏰' },
     gate:     { bg: '#0284c7', border: '#fde68a', emoji: '⚓' },
     library:  { bg: '#4338ca', border: '#fde047', emoji: '📚' },
     revive:   { bg: '#1d4ed8', border: '#7dd3fc', emoji: '⛪' },
@@ -8391,6 +8298,86 @@ function drawTownHouse(h) {
       ctx.fillRect(cx + Math.round(Math.sin(t + s) * 3), cy - lift, 4, 4);
     }
   }
+}
+
+function getTownCastlePixelSprite() {
+  const key = 'fac_eldia_castle_v1';
+  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
+  const p = new PixelCanvas(88, 86);
+  const cx = 44, by = 78;
+
+  // 石造りの基壇
+  p.shadeRect(cx - 33, by - 7, 66, 7, '#f8fafc', '#cbd5e1', '#64748b');
+  p.rect(cx - 35, by - 2, 70, 2, '#475569');
+
+  // 城壁・左右ウィング
+  p.shadeRect(cx - 28, by - 27, 56, 20, '#ffffff', '#e2e8f0', '#94a3b8');
+  for (let bx = -28; bx <= 24; bx += 6) {
+    p.rect(cx + bx, by - 30, 4, 3, '#cbd5e1');
+  }
+
+  // 左右の尖塔
+  [-24, 24].forEach(ox => {
+    p.shadeRect(cx + ox - 7, by - 44, 14, 37, '#ffffff', '#cbd5e1', '#64748b');
+    p.tri(cx + ox - 9, by - 44, cx + ox, by - 61, cx + ox + 9, by - 44, '#0284c7');
+    p.tri(cx + ox, by - 61, cx + ox + 9, by - 44, cx + ox, by - 44, '#1e3a8a');
+    p.rect(cx + ox - 8, by - 45, 16, 2, '#facc15');
+    p.rect(cx + ox - 1, by - 67, 2, 6, '#facc15');
+    p.tri(cx + ox + 1, by - 67, cx + ox + 7, by - 65, cx + ox + 1, by - 63, '#ef4444');
+    p.rect(cx + ox - 2, by - 35, 4, 6, '#38bdf8');
+  });
+
+  // 中央主塔（王城本丸）
+  p.shadeRect(cx - 14, by - 53, 28, 46, '#ffffff', '#f1f5f9', '#94a3b8');
+  p.tri(cx - 16, by - 53, cx, by - 75, cx + 16, by - 53, '#38bdf8');
+  p.tri(cx, by - 75, cx + 16, by - 53, cx, by - 53, '#1d4ed8');
+  p.rect(cx - 15, by - 54, 30, 2, '#fde047');
+  p.rect(cx - 1, by - 82, 2, 7, '#fde047');
+  p.tri(cx + 1, by - 82, cx + 9, by - 79, cx + 1, by - 76, '#f59e0b');
+
+  // 王家の紋章クリスタル＆バルコニー
+  p.ell(cx, by - 43, 5, 5, '#38bdf8');
+  p.ell(cx, by - 43, 3, 3, '#fef08a');
+  p.shadeRect(cx - 9, by - 31, 18, 4, '#f8fafc', '#cbd5e1', '#64748b');
+
+  // 正面の大城門
+  p.shadeRect(cx - 8, by - 21, 16, 21, '#fde68a', '#b45309', '#451a03');
+  p.shadeRect(cx - 6, by - 19, 12, 19, '#92400e', '#78350f', '#451a03');
+  p.line(cx, by - 19, cx, by - 1, '#451a03');
+  p.rect(cx - 5, by - 13, 10, 2, '#facc15');
+  p.dot(cx - 2, by - 8, '#fde047');
+  p.dot(cx + 2, by - 8, '#fde047');
+
+  // 正面両脇の青フラッグ
+  p.rect(cx - 14, by - 21, 3, 10, '#0284c7');
+  p.rect(cx + 11, by - 21, 3, 10, '#0284c7');
+
+  p.applyOutline('#0f172a');
+  const cv = p.toCanvas();
+  PX_SPRITE_CACHE.set(key, cv);
+  return cv;
+}
+
+function drawTownCastle() {
+  const p = worldToScreen(townCastle.x, townCastle.y);
+  const t = Date.now() * 0.004;
+
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.30)';
+  ctx.beginPath();
+  ctx.ellipse(Math.round(p.x + 6), Math.round(p.y + 12), 68, 28, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  drawPixelSprite(ctx, getTownCastlePixelSprite(), p.x, p.y + 14, 1.72, 0.5, 0.90);
+
+  const cryY = Math.round(p.y - 68 + Math.sin(t) * 2);
+  const g = ctx.createRadialGradient(p.x, cryY, 2, p.x, cryY, 16);
+  g.addColorStop(0, 'rgba(254, 249, 195, 0.85)');
+  g.addColorStop(1, 'rgba(56, 189, 248, 0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(p.x, cryY, 16, 0, Math.PI * 2); ctx.fill();
+
+  drawFacilityIconBadge(p.x, p.y - 134, 'castle');
+  drawLabelPill(p.x, p.y - 154, '🏰 エルディア城', 'rgba(30, 58, 138, 0.92)');
 }
 
 function getMixLabPixelSprite() {
@@ -8734,28 +8721,6 @@ function drawPortAndShip(portObj, isReturnPort) {
   );
 }
 
-function getTownBoatCoords(b) {
-  const pos = b.min + (b.max - b.min) * b.t;
-  return b.axis === 'y' ? { x: b.fixed, y: pos } : { x: pos, y: b.fixed };
-}
-
-function drawTownBoat(b) {
-  const c = getTownBoatCoords(b);
-  if (isTownCanalBridgeTile(Math.floor(c.x), Math.floor(c.y))) return;
-  const p = worldToScreen(c.x, c.y);
-  const rx = Math.round(p.x), ry = Math.round(p.y + 6 + Math.sin(Date.now() * 0.004 + b.fixed) * 1.5);
-  ctx.fillStyle = 'rgba(224, 242, 254, 0.42)';
-  ctx.beginPath(); ctx.ellipse(rx, ry + 3, 14, 6, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#78350f';
-  ctx.beginPath(); ctx.ellipse(rx, ry, 11, 5, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#d97706';
-  ctx.fillRect(rx - 7, ry - 3, 14, 3);
-  ctx.fillStyle = b.col || '#0284c7';
-  ctx.fillRect(rx - 4, ry - 6, 8, 3);
-  ctx.fillStyle = '#fef08a';
-  ctx.fillRect(rx - 1, ry - 8, 2, 2);
-}
-
 function drawTownFlag(fl) {
   const p = worldToScreen(fl.x, fl.y);
   const rx = Math.round(p.x), ry = Math.round(p.y);
@@ -8866,7 +8831,15 @@ function drawTownPlanter(pl) {
 
 function drawTownFountain() {
   const p = worldToScreen(townFountain.x, townFountain.y);
+  const matP = worldToScreen(townFountain.tx, townFountain.ty);
   const t = Date.now() * 0.004;
+
+  ctx.save();
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.95)'; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 18 + Math.sin(t) * 1.4, 9 + Math.sin(t) * 0.7, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(224, 242, 254, 0.88)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 11.5, 5.8, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
 
   const key = 'fac_fountain_v2';
   if (!PX_SPRITE_CACHE.has(key)) {
@@ -8883,22 +8856,22 @@ function drawTownFountain() {
     fp.applyOutline('#1e293b');
     PX_SPRITE_CACHE.set(key, fp.toCanvas());
   }
-  drawPixelSprite(ctx, PX_SPRITE_CACHE.get(key), p.x, p.y + 42, 1.75, 0.5, 0.88);
+  drawPixelSprite(ctx, PX_SPRITE_CACHE.get(key), p.x, p.y + 42, 1.55, 0.5, 0.88);
 
-  const rWave = Math.round((t % 1) * 32);
+  const rWave = Math.round((t % 1) * 26);
   ctx.strokeStyle = 'rgba(224, 242, 254, 0.75)'; ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 16 + rWave, 8 + Math.round(rWave * 0.45), 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 14 + rWave, 7 + Math.round(rWave * 0.45), 0, 0, Math.PI * 2); ctx.stroke();
 
   for (let i = 0; i < 6; i++) {
     const ang = t * 2 + (i * Math.PI / 3);
-    const sx = Math.round(p.x + Math.cos(ang) * 12);
-    const sy = Math.round(p.y - 40 + Math.abs(Math.sin(t * 3 + i)) * 12);
+    const sx = Math.round(p.x + Math.cos(ang) * 11);
+    const sy = Math.round(p.y - 34 + Math.abs(Math.sin(t * 3 + i)) * 10);
     ctx.fillStyle = '#e0f2fe';
     ctx.fillRect(sx, sy, 3, 3);
   }
 
-  drawFacilityIconBadge(p.x, p.y - 62, 'fountain');
-  drawLabelPill(p.x, p.y - 82, '💧 回復の泉（HP回復）', 'rgba(2, 132, 199, 0.90)');
+  drawFacilityIconBadge(p.x, p.y - 58, 'fountain');
+  drawLabelPill(p.x, p.y - 78, '💧 回復の泉（HP回復）', 'rgba(2, 132, 199, 0.90)');
 }
 
 function getTreePixelSprite(kind) {
@@ -9028,7 +9001,7 @@ function drawFieldPillar(pl) {
     ctx.fillRect(Math.round(p.x - 2), cy - 4, 4, 8);
     ctx.fillRect(Math.round(p.x - 4), cy - 2, 8, 4);
   }
-     }
+}
  function getStagePropPixelSprite(kind) {
   const key = `sprop_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
@@ -9553,13 +9526,14 @@ function drawMinimap() {
     mCtx.fillRect(ox + 20 * scale, oy + 35 * scale, 4 * scale, 2 * scale);
 
     drawDot(townGate.tx, townGate.ty, '#10b981', 2.8);
+    drawDot(townCastle.x, townCastle.y, '#93c5fd', 3.4);
     drawDot(townMixLab.x, townMixLab.y, '#c084fc', 2.8);
     drawDot(townStorage.x, townStorage.y, '#38bdf8', 2.8);
     drawDot(townLibrary.x, townLibrary.y, '#818cf8', 2.8);
     drawDot(townRevive.x, townRevive.y, '#38bdf8', 2.8);
     drawDot(townGuide.x, townGuide.y, '#4ade80', 2.5);
     drawDot(townBoard.x, townBoard.y, '#facc15', 2.5);
-    drawDot(townFountain.x, townFountain.y, '#60a5fa', 2.5);
+    drawDot(townFountain.x, townFountain.y, '#38bdf8', 2.6);
   } else {
     const bgShape = getFieldMinimapCanvas(currentAreaIdx, w, h);
     mCtx.drawImage(bgShape, 0, 0, w, h);
@@ -9623,6 +9597,7 @@ function draw() {
   let renderList = [{ depth: player.x + player.y, fn: drawPlayer }];
 
   if (isTown) {
+    renderList.push({ depth: townCastle.x + townCastle.y, fn: drawTownCastle });
     renderList.push({ depth: townFountain.x + townFountain.y, fn: drawTownFountain });
     renderList.push({ depth: townGate.x + townGate.y, fn: () => drawPortAndShip(townGate, false) });
     renderList.push({ depth: townMixLab.x + townMixLab.y, fn: drawMixBuilding });
@@ -9631,10 +9606,6 @@ function draw() {
     renderList.push({ depth: townRevive.x + townRevive.y, fn: drawReviveBuilding });
     renderList.push({ depth: townGuide.x + townGuide.y, fn: drawGuideBuilding });
     renderList.push({ depth: townBoard.x + townBoard.y, fn: drawBoardObject });
-    townBoats.forEach(b => {
-      const bc = getTownBoatCoords(b);
-      renderList.push({ depth: bc.x + bc.y - 0.3, fn: () => drawTownBoat(b) });
-    });
     townHouses.forEach(h => renderList.push({ depth: h.x + h.y, fn: () => drawTownHouse(h) }));
     townTrees.forEach(t => renderList.push({ depth: t.x + t.y, fn: () => drawTree(t) }));
     townLamps.forEach(l => renderList.push({ depth: l.x + l.y, fn: () => drawLamp(l) }));
@@ -9743,7 +9714,6 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
-initStartScreenPortraits();
 syncViewportLayout();
 loadGame();
 syncAudioUI();
