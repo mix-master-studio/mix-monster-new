@@ -6,9 +6,11 @@
 <title>Mix Monster Lab｜モンスター配合RPG</title>
 <link rel="icon" type="image/jpeg" href="アイコン.jpg">
 <link rel="apple-touch-icon" href="アイコン.jpg">
+<link rel="preload" as="image" href="スタート画面.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js" crossorigin="anonymous" defer onload="if(typeof initTwemoji==='function') initTwemoji();"></script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -46,7 +48,7 @@
     overflow: hidden;
     overscroll-behavior: none;
     touch-action: none;
-    z-index: 3000;
+    z-index: 9000;
     background-color: #0b1120;
     background-image: url('スタート画面.jpg');
     background-size: cover;
@@ -96,6 +98,10 @@
     overflow: hidden;
     box-shadow: 0 0 42px rgba(0, 0, 0, 0.65);
     touch-action: manipulation;
+  }
+  .game-wrapper.title-hidden {
+    visibility: hidden;
+    pointer-events: none;
   }
   .canvas-box {
     position: relative;
@@ -835,6 +841,29 @@
     padding: 9px 10px;
     margin-bottom: 10px;
   }
+  .board-quota-banner {
+    background: #fef2f2;
+    border: 1.5px solid #f87171;
+    color: #991b1b;
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+  .board-quota-banner.warn {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #92400e;
+  }
+  .rank-cd-hint {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #475569;
+    margin: -3px 0 8px;
+    line-height: 1.35;
+  }
   .rank-name-row {
     display: flex;
     gap: 6px;
@@ -911,7 +940,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
- .audio-ctrl-box {
+  .audio-ctrl-box {
     background: #f0f9ff;
     border: 1.5px solid #7dd3fc;
     border-radius: 12px;
@@ -1012,7 +1041,7 @@
   <div class="start-tap-btn">Tap to start</div>
 </div>
 
-<div class="game-wrapper" id="gameWrapper">
+<div class="game-wrapper title-hidden" id="gameWrapper">
   <div class="canvas-box" id="canvasBox">
     <canvas id="gameCanvas" width="540" height="580"></canvas>
     <div class="atmosphere-overlay atmo-town" id="atmoOverlay"></div>
@@ -1079,7 +1108,6 @@
     <button class="btn btn-gate" style="width:100%;" id="partyReturnBtn" onclick="closeFacilityModal(); returnToTown();">⛵ 船で水都へ戻る</button>
   </div>
 </div>
-
 <!-- 🧪 ミックスラボモーダル（モンスター一覧のみ縦スクロール） -->
 <div id="mixModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card fixed-list-modal">
@@ -1177,7 +1205,7 @@
     <div class="guide-section">
       <div class="guide-title">🧪 4. ミックスラボと 🏆ランキング</div>
       「<b>🧪 ミックスラボ</b>」では2体のモンスターとお金（誕生No.が高いほど上昇）で新種を配合できます（誕生したモンスターは<b>Lv.1</b>になります）。野生＆配合ともに <b>0.5%で「🌈色違い」</b>が出現！<br>
-      「<b>🏆 ランキング掲示板</b>」ではプレイヤー名と自慢の3体を設定して、主人公の最高レベルをライバルたちと競えます！
+      「<b>🏆 ランキング掲示板</b>」ではプレイヤー名を設定して、現在の主人公LvとパーティーをTOP50のランキングへ公開できます！
     </div>
   </div>
 </div>
@@ -1205,30 +1233,29 @@
     <div class="zukan-grid" id="zukanGrid"></div>
   </div>
 </div>
+
 <!-- 🏆 ランキング掲示板モーダル -->
 <div id="boardModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
-      <div class="modal-title">🏆 主人公最高Lvランキング掲示板</div>
+      <div class="modal-title">🏆 主人公Lvランキング掲示板</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
     <div class="board-my-score-card" id="boardMyScoreCard"></div>
     <div class="board-setup-box">
-      <div class="panel-title"><span>✏️ プレイヤー名設定</span><span style="color:#0284c7;">最大16文字</span></div>
+      <div class="panel-title"><span>✏️ プレイヤー名設定</span><span style="color:#0284c7;">最大16文字・週1回</span></div>
       <div class="rank-name-row">
         <input type="text" id="rankingNameInput" class="rank-name-input" maxlength="16" placeholder="プレイヤー名を入力">
-        <button class="btn btn-swap" style="padding:6px 12px; font-size:11px; flex-shrink:0;" onclick="saveRankingPlayerName()">💾 保存</button>
+        <button class="btn btn-swap" id="rankingNameSaveBtn" style="padding:6px 12px; font-size:11px; flex-shrink:0;" onclick="saveRankingPlayerName()">💾 保存</button>
       </div>
-      <div class="panel-title">
-        <span>🐾 公開パーティー設定（3体まで）</span>
-        <button class="expand-box-btn" onclick="setShowcaseFromCurrentParty()">⚔️ 現パーティーを設定</button>
-      </div>
-      <div class="party-slots" id="boardShowcasePreview"></div>
-      <div style="font-size:9.5px; color:#475569; font-weight:700; margin-bottom:4px;">タップして公開するモンスターを3体まで選択できます：</div>
-      <div class="box-grid" id="boardShowcasePicker" style="max-height:142px;"></div>
-      <button class="btn btn-mix" style="width:100%;" onclick="publishToRankingBoard()">🏆 最高Lvとパーティーをランキングに公開！</button>
+      <div class="rank-cd-hint" id="rankingNameCdHint"></div>
+      <button class="btn btn-mix" id="publishRankingBtn" style="width:100%;" onclick="publishToRankingBoard()">🏆 Lvとパーティーをランキングに公開！</button>
     </div>
-    <div class="panel-title"><span>👑 主人公 最高レベルランキング（ライバル比較）</span><span style="color:#d97706;">TOP RANKING</span></div>
+    <div class="panel-title">
+      <span>👑 主人公 レベルランキング（TOP 50）</span>
+      <button class="expand-box-btn" id="refreshRankingBtn" onclick="manualRefreshRankingBoard()">🔄 更新</button>
+    </div>
+    <div id="boardQuotaBanner" class="board-quota-banner hidden"></div>
     <div id="boardRankingList"></div>
   </div>
 </div>
@@ -1319,6 +1346,28 @@ const BASE_BOX_CAPACITY = 36;
 const MAX_BOX_CAPACITY = 180;
 const BOX_EXPAND_STEP = 6;
 const GAME_FONT_FAMILY = '"M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif';
+
+// ==========================================
+// Mix Monster Lab 専用 Firebase Firestore REST API 設定 & 負荷対策定数
+// ==========================================
+const firebaseConfig = {
+  apiKey: "AIzaSyAb7K2rQOfNtpPtTiS8MwyQDaIVxGb-C2c",
+  authDomain: "mix-monster-lab.firebaseapp.com",
+  projectId: "mix-monster-lab",
+  storageBucket: "mix-monster-lab.firebasestorage.app",
+  messagingSenderId: "619228549728",
+  appId: "1:619228549728:web:52f5dea8c7d3625c1d2905"
+};
+const FIRESTORE_DOC_BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
+const RANKING_COLLECTION = 'rankings';
+const RANKING_UID_KEY = 'mml_rk_uid_v1';
+const RANKING_CACHE_KEY = 'mml_rk_cache_v1';
+const RANKING_NAME_CD_KEY = 'mml_rk_name_cd_v1';
+const RANKING_CACHE_TTL_MS = 60 * 60 * 1000;
+const RANKING_REFRESH_CD_MS = 15 * 1000;
+const RANKING_NAME_CD_MS = 7 * 24 * 60 * 60 * 1000;
+const RANKING_FETCH_LIMIT = 50;
+const RANKING_DISPLAY_LIMIT = 50;
 
 let isTitleActive = true;
 let viewW = 540, viewH = 580, canvasDpr = 1;
@@ -1615,8 +1664,6 @@ function initTwemoji() {
   obs.observe(document.body, { childList: true, subtree: true, characterData: true });
 }
 
-preloadAllGameEmojis();
-
 function roundRectPath(c, x, y, w, h, r) {
   const rad = Math.min(r, w / 2, h / 2);
   c.beginPath();
@@ -1654,8 +1701,9 @@ function screenToWorld(sx, sy) {
     x: (dx / (TILE_W / 2) + dy / (TILE_H / 2)) / 2,
     y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2
   };
- }
- // ==========================================
+}
+
+// ==========================================
 // Web Audio API ステージ別長尺BGM（全曲三角波） & SE シンセエンジン
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v1';
@@ -1862,17 +1910,28 @@ function playNoiseBurst(dur, filterFreq, vol, targetGain, delay = 0) {
 function startGameFromTitle() {
   if (!isTitleActive) return;
   isTitleActive = false;
+  const wrap = document.getElementById('gameWrapper');
+  if (wrap) wrap.classList.remove('title-hidden');
+  syncViewportLayout();
+  initTwemoji();
+  draw();
   ensureAudioContext();
-  startBgmForCurrentZone();
-  playSe('get');
+  if (audioState.ctx && audioState.ctx.state === 'running') {
+    startBgmForCurrentZone();
+    playSe('get');
+  } else if (audioState.ctx) {
+    audioState.ctx.resume().then(() => {
+      startBgmForCurrentZone();
+      playSe('get');
+    }).catch(() => {});
+  }
   const scr = document.getElementById('startScreen');
   if (scr) {
     scr.classList.add('fade-out');
     setTimeout(() => scr.classList.add('hidden'), 360);
   }
 }
-
-const BGM_TRACKS = {
+ const BGM_TRACKS = {
   town: {
     stepMs: 250, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
     melody: [
@@ -2217,6 +2276,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { once: true, pa
 window.addEventListener('keydown', unlockAudioOnFirstInput, { once: true, passive: true });
 
 loadAudioSettings();
+
 // ==========================================
 // 全100種モンスター図鑑データ（No.1〜No.100）
 // ==========================================
@@ -2374,7 +2434,8 @@ function getMonsterNextExp(lv) {
 function getMonsterGoldDrop(type) {
   const spec = MONSTER_SPECS[type];
   const no = spec ? spec.no : 1;
-  return Math.max(8, Math.round(8 + no * 11 + Math.pow(no, 1.32) * 1.4));
+  const baseGold = Math.max(8, Math.round(8 + no * 11 + Math.pow(no, 1.32) * 1.4));
+  return Math.max(4, Math.floor(baseGold / 2));
 }
 
 function getMixCost(resultType) {
@@ -2524,8 +2585,9 @@ function isFieldRoadTile(areaIdx, wx, wy) {
   const curveX = 21.5 + Math.sin(sy * 0.25) * 1.8;
   const curveY = 21.5 + Math.cos(sx * 0.22) * 1.8;
   return (Math.abs(sx - curveX) <= 1.0 && sy >= 6 && sy <= 40) || (Math.abs(sy - curveY) <= 0.95 && sx >= 7 && sx <= 36);
-   }
- const MIX_TABLE = {
+}
+
+const MIX_TABLE = {
   'slime+slime': 'kingslime',
   'goblin+goblin': 'orc',
   'frog+bee': 'spider',
@@ -2653,9 +2715,8 @@ function getMonsterDropRate(type) {
   if (no >= 51) return 0;
   if (no <= 1) return 0.05;
   return 0.05 * Math.pow(0.02, (no - 1) / 49);
-}
-
-const TOWN_MAP = { w: 44, h: 44 };
+     }
+ const TOWN_MAP = { w: 44, h: 44 };
 const FIELD_MAP = { w: 88, h: 88 };
 
 function isTownCanalBridgeTile(wx, wy) {
@@ -2932,67 +2993,20 @@ resetPathHistory();
 
 let gold = 0;
 let boxCapacity = BASE_BOX_CAPACITY;
-let party = [createHench('slime', 1, false, false, false)];
+let party = [createHench('slime', 10, false, false, false)];
 let box = [];
 let discovered = ['slime'];
 let shinyDiscovered = [];
 let playerName = 'エルディアの冒険者';
 let bestPlayerLv = 1;
-let rankingShowcaseUids = [party[0].uid];
 let publishedRanking = null;
 
-const RANKING_RIVALS = [
-  {
-    id: 'rival_1',
-    name: '星詠みのミレイ',
-    bestLv: 240,
-    party: [
-      { type: 'seraph', lv: 92, isShiny: true, isMixBorn: true },
-      { type: 'odin', lv: 96, isShiny: false, isMixBorn: true },
-      { type: 'genesis', lv: 100, isShiny: false, isMixBorn: true }
-    ]
-  },
-  {
-    id: 'rival_2',
-    name: '紅蓮のカイザー',
-    bestLv: 135,
-    party: [
-      { type: 'dragon', lv: 68, isShiny: false, isMixBorn: true },
-      { type: 'bahamut', lv: 76, isShiny: false, isMixBorn: true },
-      { type: 'golddragon', lv: 82, isShiny: true, isMixBorn: true }
-    ]
-  },
-  {
-    id: 'rival_3',
-    name: '蒼穹のヴァルキリア',
-    bestLv: 75,
-    party: [
-      { type: 'valkyrie', lv: 52, isShiny: false, isMixBorn: true },
-      { type: 'thunderbird', lv: 56, isShiny: false, isMixBorn: true },
-      { type: 'pegasus', lv: 54, isShiny: true, isMixBorn: true }
-    ]
-  },
-  {
-    id: 'rival_4',
-    name: '水都の守護者レオ',
-    bestLv: 32,
-    party: [
-      { type: 'kingslime', lv: 28, isShiny: false, isMixBorn: true },
-      { type: 'kraken', lv: 30, isShiny: false, isMixBorn: false },
-      { type: 'leviathan', lv: 34, isShiny: false, isMixBorn: true }
-    ]
-  },
-  {
-    id: 'rival_5',
-    name: '草原の駆け出しレン',
-    bestLv: 12,
-    party: [
-      { type: 'rabbit', lv: 10, isShiny: false, isMixBorn: false },
-      { type: 'fox', lv: 12, isShiny: false, isMixBorn: true },
-      { type: 'golem', lv: 11, isShiny: false, isMixBorn: false }
-    ]
-  }
-];
+// Firebase ランキング状態管理
+let rkMemoryCache = null;
+let rkInflightFetch = null;
+let rkIsSubmitting = false;
+let rkLastManualRefreshAt = 0;
+let rkRefreshTimerId = null;
 
 let mixSelectedUids = [];
 let mixSort = { key: 'uid', dir: 'asc' };
@@ -3226,7 +3240,7 @@ function findGridPath(startX, startY, goalX, goalY) {
     for (let i = 0; i < 8; i++) {
       const dx = dirs[i][0], dy = dirs[i][1];
       const nx = cx + dx, ny = cy + dy;
-      if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+      if (nx < 0 || nx >= w || ny >= h) continue;
       const nIdx = ny * w + nx;
       if (visited[nIdx]) continue;
       if (isBlocked(nx + 0.5, ny + 0.5)) continue;
@@ -3441,7 +3455,7 @@ function buildSavePayload() {
     playerLv: player.lv, playerExp: player.exp, playerNextExp: player.nextExp,
     playerHp: player.hp, playerMaxHp: player.maxHp, playerAtk: player.atk,
     party, box, discovered, shinyDiscovered, killCount, mixCount, currentAreaIdx,
-    playerName, bestPlayerLv, rankingShowcaseUids, publishedRanking
+    playerName, bestPlayerLv, publishedRanking
   };
 }
 
@@ -3474,9 +3488,6 @@ function applySaveDataObject(d) {
     playerName = d.playerName.trim().slice(0, 16);
   }
   bestPlayerLv = Math.max(player.lv, typeof d.bestPlayerLv === 'number' ? Math.min(PLAYER_MAX_LV, Math.max(1, d.bestPlayerLv)) : 1);
-  if (Array.isArray(d.rankingShowcaseUids)) {
-    rankingShowcaseUids = d.rankingShowcaseUids.filter(id => typeof id === 'number').slice(0, 3);
-  }
   if (d.publishedRanking && typeof d.publishedRanking === 'object') {
     publishedRanking = d.publishedRanking;
   } else {
@@ -3485,7 +3496,7 @@ function applySaveDataObject(d) {
   if (party.length === 0 && box.length > 0) {
     party.push(box.shift());
   } else if (party.length === 0 && box.length === 0) {
-    party = [createHench('slime', 1, false, false, false)];
+    party = [createHench('slime', 10, false, false, false)];
   }
   party.forEach(m => {
     m.isShiny = Boolean(m.isShiny);
@@ -3512,11 +3523,6 @@ function applySaveDataObject(d) {
     if (m.dead) m.hp = 0;
     if (typeof m.atkCd !== 'number') m.atkCd = 0;
   });
-  const ownedUids = new Set([...party.map(m => m.uid), ...box.map(m => m.uid)]);
-  rankingShowcaseUids = rankingShowcaseUids.filter(uid => ownedUids.has(uid)).slice(0, 3);
-  if (rankingShowcaseUids.length === 0) {
-    rankingShowcaseUids = party.slice(0, 3).map(m => m.uid);
-  }
   syncPlayerStatsFromParty(false);
   if (typeof d.playerHp === 'number') {
     player.hp = Math.min(player.maxHp, Math.max(1, d.playerHp));
@@ -3532,8 +3538,9 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
-      }
- // ==========================================
+}
+
+// ==========================================
 // HD-2D ピクセルアートエンジン（多階調・1px輪郭線・棺＆色違い対応）
 // ==========================================
 const PX_SPRITE_CACHE = new Map();
@@ -3971,9 +3978,8 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-}
-
-function buildMonsterPixels(p, type, frame) {
+ }
+ function buildMonsterPixels(p, type, frame) {
   const f = frame ? 1 : 0;
   const cx = 16;
   const by = 27;
@@ -4598,7 +4604,8 @@ function buildMonsterPixels(p, type, frame) {
       p.shadeEll(cx + 1, by - 12 + bob, 5, 4, '#faf5ff', '#e9d5ff', '#c084fc', false);
       p.eyePair(cx + 1, by - 12 + bob, 2, '#c084fc', '#581c87', '#f0abfc', 2);
       break;
-  }
+    }
+
     case 'hydras': {
       outlineCol = '#064e3b';
       p.tri(cx - 4, by - 4, cx - 14, by - 5 + f, cx - 4, by - 1, '#065f46');
@@ -4763,8 +4770,7 @@ function buildMonsterPixels(p, type, frame) {
       pxCrown(p, cx, by - 20 + bob);
       p.fiercePair(cx, by - 16 + bob, 2, '#38bdf8', '#78350f');
       break;
-    }
-
+       }
     case 'mushroom': {
       outlineCol = '#3b0764';
       pxFeet(p, cx, by, 3, '#fde68a', '#d97706', f);
@@ -5653,9 +5659,8 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   img.alt = '';
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
-}
-
-// ==========================================
+            }
+ // ==========================================
 // UI & 施設モーダル制御（確認・ロック・ソート・拡張・復活・ランキング・データ管理）
 // ==========================================
 function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
@@ -5726,6 +5731,7 @@ function openBoardModal() {
   renderBoardModal();
   const modal = document.getElementById('boardModal');
   if (modal) modal.classList.remove('hidden');
+  ensureRankingLoadedOnOpen();
 }
 
 function openDataModal() {
@@ -5820,13 +5826,12 @@ function confirmResetSaveData() {
       nextUid = 1;
       gold = 0;
       boxCapacity = BASE_BOX_CAPACITY;
-      party = [createHench('slime', 1, false, false, false)];
+      party = [createHench('slime', 10, false, false, false)];
       box = [];
       discovered = ['slime'];
       shinyDiscovered = [];
       playerName = 'エルディアの冒険者';
       bestPlayerLv = 1;
-      rankingShowcaseUids = [party[0].uid];
       publishedRanking = null;
       killCount = 0;
       mixCount = 0;
@@ -5842,8 +5847,9 @@ function confirmResetSaveData() {
       showOverlayToast('🗑️ セーブデータを初期化しました');
     }
   );
- }
- function healAtFountain(instant = false) {
+}
+
+function healAtFountain(instant = false) {
   let healedAny = false;
   let hasDead = false;
   if (player.hp < player.maxHp) {
@@ -5940,6 +5946,7 @@ function openFacilityModal(which) {
     renderBoardModal();
     const modal = document.getElementById('boardModal');
     if (modal) modal.classList.remove('hidden');
+    ensureRankingLoadedOnOpen();
     return;
   }
   activeModal = which;
@@ -5982,6 +5989,10 @@ function closeFacilityModal() {
   closeImportModal();
   if (activeModal) playSe('close');
   activeModal = null;
+  if (rkRefreshTimerId) {
+    clearInterval(rkRefreshTimerId);
+    rkRefreshTimerId = null;
+  }
   ['partyModal', 'mixModal', 'storageModal', 'reviveModal', 'guideModal', 'gateModal', 'zukanModal', 'boardModal', 'dataModal'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
@@ -6310,9 +6321,6 @@ function executeMixInModal() {
       party.push(promoted);
     }
   }
-  const ownedUids = new Set([...party.map(m => m.uid), ...box.map(m => m.uid)]);
-  rankingShowcaseUids = rankingShowcaseUids.filter(id => ownedUids.has(id));
-  if (rankingShowcaseUids.length === 0 && party.length > 0) rankingShowcaseUids = [party[0].uid];
   mixSelectedUids = [];
   syncPlayerStatsFromParty(false);
   saveGame();
@@ -6585,7 +6593,6 @@ function renderStorageModal() {
             if (realIdx === -1) return;
             playSe('close');
             box.splice(realIdx, 1);
-            rankingShowcaseUids = rankingShowcaseUids.filter(id => id !== m.uid);
             setLog(`🍃 No.${spec.no} ${spec.name} を野生に逃がしました。`);
             saveGame(); renderStorageModal(); renderAllUI();
           }
@@ -6597,7 +6604,7 @@ function renderStorageModal() {
     });
     bGrid.appendChild(frag);
   }
-     }
+ }
  function renderReviveModal() {
   const goldEl = document.getElementById('reviveGoldText');
   if (goldEl) goldEl.textContent = `${gold.toLocaleString()} G`;
@@ -6789,7 +6796,363 @@ function renderZukanModal() {
   zGrid.appendChild(frag);
 }
 
-function saveRankingPlayerName() {
+// ==========================================
+// Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
+// ==========================================
+let rkLastErrorType = null;
+let rkIsLoading = false;
+
+const NG_WORD_LIST = [
+  'ちんこ', 'ちんぽ', 'まんこ', 'おめこ', 'せくす', 'せっくす', 'sex', 'fuck', 'shit', 'bitch', 'asshole', 'nigger',
+  '死ね', 'しね', '殺す', 'ころす', 'キチガイ', 'きちがい', '池沼', 'ちしょう', 'ガイジ', 'がいじ',
+  'かす', 'ごみ', 'ぶす', 'ばか', 'あほ', 'くそ', 'うんこ', 'ちんちん', 'おっぱい', 'エロ', 'えろ', 'アダルト',
+  'porn', 'hentai', 'nazi', 'rape', 'kill', 'suicide', '自殺', 'じさつ', '薬物', '麻薬'
+];
+
+function containsNgWord(rawName) {
+  const norm = String(rawName || '').toLowerCase().replace(/[\s\u3000_\-・.。、!！?？]/g, '');
+  if (!norm) return false;
+  return NG_WORD_LIST.some(w => norm.includes(w.toLowerCase()));
+}
+
+function getOrCreateRankingUid() {
+  const validRe = /^u_[a-zA-Z0-9_-]{6,60}$/;
+  try {
+    const saved = localStorage.getItem(RANKING_UID_KEY);
+    if (saved && validRe.test(saved)) return saved;
+  } catch (e) {}
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
+  let rand = '';
+  for (let i = 0; i < 12; i++) {
+    rand += chars[Math.floor(Math.random() * chars.length)];
+  }
+  const tsPart = Date.now().toString(36);
+  const uid = (`u_${tsPart}${rand}`).slice(0, 24);
+  try {
+    localStorage.setItem(RANKING_UID_KEY, uid);
+  } catch (e) {}
+  return uid;
+}
+
+function getNameChangeCooldownLeftMs() {
+  try {
+    const raw = localStorage.getItem(RANKING_NAME_CD_KEY);
+    if (!raw) return 0;
+    const lastTs = parseInt(raw, 10);
+    if (!Number.isFinite(lastTs) || lastTs <= 0) return 0;
+    return Math.max(0, (lastTs + RANKING_NAME_CD_MS) - Date.now());
+  } catch (e) {
+    return 0;
+  }
+}
+
+function formatCooldownDuration(ms) {
+  const totalSec = Math.max(1, Math.ceil(ms / 1000));
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  if (days > 0) return `${days}日${hours}時間`;
+  if (hours > 0) return `${hours}時間${mins}分`;
+  return `${Math.max(1, mins)}分`;
+}
+
+function isFirebaseQuotaError(status, errText) {
+  if (status === 429 || status === 403) return true;
+  const txt = String(errText || '').toLowerCase();
+  return txt.includes('quota') || txt.includes('resource_exhausted') || txt.includes('too many');
+}
+
+function normalizeRankingEntry(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const uid = String(raw.uid || '').trim();
+  const name = String(raw.name || 'エルディアの冒険者').trim().slice(0, 16) || 'エルディアの冒険者';
+  const bestLv = Math.max(1, Math.min(PLAYER_MAX_LV, parseInt(raw.bestLv, 10) || 1));
+  const updatedAt = parseInt(raw.updatedAt, 10) || 0;
+  const rawParty = Array.isArray(raw.party) ? raw.party : [];
+  const normParty = rawParty
+    .filter(pm => pm && MONSTER_SPECS[pm.type])
+    .slice(0, 3)
+    .map(pm => ({
+      type: String(pm.type),
+      lv: Math.max(1, Math.min(MONSTER_MAX_LV, parseInt(pm.lv, 10) || 1)),
+      isShiny: Boolean(pm.isShiny),
+      isMixBorn: Boolean(pm.isMixBorn)
+    }));
+  if (!uid || normParty.length === 0) return null;
+  return { uid, name, bestLv, party: normParty, updatedAt };
+}
+
+function sortAndTrimRankingEntries(entries) {
+  const list = Array.isArray(entries) ? entries.map(normalizeRankingEntry).filter(Boolean) : [];
+  list.sort((a, b) => {
+    if (b.bestLv !== a.bestLv) return b.bestLv - a.bestLv;
+    return (b.updatedAt || 0) - (a.updatedAt || 0);
+  });
+  return list.slice(0, RANKING_DISPLAY_LIMIT);
+}
+
+function loadRankingCache() {
+  if (rkMemoryCache && Array.isArray(rkMemoryCache.entries)) {
+    return rkMemoryCache;
+  }
+  try {
+    const raw = localStorage.getItem(RANKING_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.entries)) return null;
+    const cleaned = {
+      fetchedAt: Number(parsed.fetchedAt) || 0,
+      entries: sortAndTrimRankingEntries(parsed.entries)
+    };
+    rkMemoryCache = cleaned;
+    return cleaned;
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveRankingCache(entries, fetchedAt = Date.now()) {
+  const cleaned = {
+    fetchedAt,
+    entries: sortAndTrimRankingEntries(entries)
+  };
+  rkMemoryCache = cleaned;
+  try {
+    localStorage.setItem(RANKING_CACHE_KEY, JSON.stringify(cleaned));
+  } catch (e) {}
+  return cleaned;
+}
+
+function isRankingCacheFresh(cacheObj) {
+  if (!cacheObj || typeof cacheObj.fetchedAt !== 'number' || cacheObj.fetchedAt <= 0) return false;
+  return (Date.now() - cacheObj.fetchedAt) < RANKING_CACHE_TTL_MS;
+}
+
+function patchLocalRankingCache(newEntry) {
+  const norm = normalizeRankingEntry(newEntry);
+  if (!norm) return;
+  const existing = loadRankingCache();
+  const baseList = existing ? existing.entries.slice() : [];
+  const idx = baseList.findIndex(e => e.uid === norm.uid);
+  if (idx >= 0) baseList[idx] = norm;
+  else baseList.push(norm);
+  const keepTime = (existing && existing.fetchedAt > 0) ? existing.fetchedAt : Date.now();
+  saveRankingCache(baseList, keepTime);
+}
+
+function decodeFirestoreDoc(doc) {
+  if (!doc || !doc.fields) return null;
+  const f = doc.fields;
+  const docName = String(doc.name || '');
+  const fallbackUid = docName ? docName.split('/').pop() : '';
+  const uid = (f.uid && f.uid.stringValue) ? f.uid.stringValue : fallbackUid;
+  const name = (f.name && f.name.stringValue) ? f.name.stringValue : '冒険者';
+  const bestLv = f.bestLv ? parseInt(f.bestLv.integerValue || f.bestLv.doubleValue || '1', 10) : 1;
+  const updatedAt = f.updatedAt ? parseInt(f.updatedAt.integerValue || '0', 10) : 0;
+  const arrVals = (f.party && f.party.arrayValue && Array.isArray(f.party.arrayValue.values)) ? f.party.arrayValue.values : [];
+  const partyList = arrVals.map(v => {
+    const mf = (v && v.mapValue && v.mapValue.fields) ? v.mapValue.fields : null;
+    if (!mf) return null;
+    return {
+      type: mf.type ? mf.type.stringValue : '',
+      lv: mf.lv ? parseInt(mf.lv.integerValue || '1', 10) : 1,
+      isShiny: mf.isShiny ? Boolean(mf.isShiny.booleanValue) : false,
+      isMixBorn: mf.isMixBorn ? Boolean(mf.isMixBorn.booleanValue) : false
+    };
+  }).filter(Boolean);
+  return normalizeRankingEntry({ uid, name, bestLv, party: partyList, updatedAt });
+}
+
+function fetchRankingsFromFirestore(forceRefresh = false) {
+  const existingCache = loadRankingCache();
+  if (!forceRefresh && existingCache && isRankingCacheFresh(existingCache)) {
+    rkLastErrorType = null;
+    return Promise.resolve({ entries: existingCache.entries, fromCache: true });
+  }
+  if (rkInflightFetch) {
+    return rkInflightFetch;
+  }
+
+  rkIsLoading = true;
+  rkLastErrorType = null;
+  if (activeModal === 'board') renderBoardModal();
+
+  const url = `${FIRESTORE_DOC_BASE}:runQuery?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
+  const body = {
+    structuredQuery: {
+      from: [{ collectionId: RANKING_COLLECTION }],
+      orderBy: [{ field: { fieldPath: 'bestLv' }, direction: 'DESCENDING' }],
+      limit: RANKING_FETCH_LIMIT
+    }
+  };
+
+  rkInflightFetch = fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  })
+    .then(async res => {
+      const text = await res.text();
+      if (!res.ok) {
+        const err = new Error(text || `HTTP ${res.status}`);
+        err.status = res.status;
+        err.errText = text;
+        throw err;
+      }
+      const rows = JSON.parse(text);
+      const parsedEntries = [];
+      if (Array.isArray(rows)) {
+        rows.forEach(r => {
+          if (r && r.document) {
+            const dec = decodeFirestoreDoc(r.document);
+            if (dec) parsedEntries.push(dec);
+          }
+        });
+      }
+      const saved = saveRankingCache(parsedEntries, Date.now());
+      rkLastErrorType = null;
+      return { entries: saved.entries, fromCache: false };
+    })
+    .catch(err => {
+      const st = err && err.status ? err.status : 0;
+      const msg = (err && (err.errText || err.message)) ? String(err.errText || err.message) : '';
+      if (isFirebaseQuotaError(st, msg)) {
+        rkLastErrorType = 'quota';
+      } else {
+        rkLastErrorType = 'network';
+      }
+      const fallback = loadRankingCache();
+      return { entries: fallback ? fallback.entries : [], fromCache: true, errorType: rkLastErrorType };
+    })
+    .finally(() => {
+      rkIsLoading = false;
+      rkInflightFetch = null;
+      if (activeModal === 'board') renderBoardModal();
+    });
+
+  return rkInflightFetch;
+}
+
+function ensureRankingLoadedOnOpen() {
+  const cache = loadRankingCache();
+  if (!cache || !isRankingCacheFresh(cache)) {
+    fetchRankingsFromFirestore(false);
+  }
+  if (!rkRefreshTimerId) {
+    rkRefreshTimerId = setInterval(() => {
+      if (activeModal !== 'board') {
+        clearInterval(rkRefreshTimerId);
+        rkRefreshTimerId = null;
+        return;
+      }
+      updateRefreshBtnCooldownUI();
+    }, 500);
+  }
+}
+
+function updateRefreshBtnCooldownUI() {
+  const btn = document.getElementById('refreshRankingBtn');
+  if (!btn) return;
+  const elapsed = Date.now() - rkLastManualRefreshAt;
+  const remMs = Math.max(0, RANKING_REFRESH_CD_MS - elapsed);
+  if (rkIsLoading) {
+    btn.disabled = true;
+    btn.textContent = '🔄 読込中';
+  } else if (remMs > 0) {
+    btn.disabled = true;
+    btn.textContent = `🔄 ${Math.ceil(remMs / 1000)}s`;
+  } else {
+    btn.disabled = false;
+    btn.textContent = '🔄 更新';
+  }
+}
+
+function manualRefreshRankingBoard() {
+  const elapsed = Date.now() - rkLastManualRefreshAt;
+  if (elapsed < RANKING_REFRESH_CD_MS) {
+    const sec = Math.ceil((RANKING_REFRESH_CD_MS - elapsed) / 1000);
+    playSe('close');
+    showOverlayToast(`⏳ 更新はあと ${sec} 秒待ってから押してください`);
+    return;
+  }
+  if (rkIsLoading) return;
+  playSe('ui');
+  rkLastManualRefreshAt = Date.now();
+  updateRefreshBtnCooldownUI();
+  fetchRankingsFromFirestore(true).then(res => {
+    if (res && res.errorType === 'quota') {
+      showOverlayToast('⚠️ 読み込み上限に達しました（日本時間17時頃復帰）');
+    } else if (res && res.errorType === 'network') {
+      showOverlayToast('⚠️ ランキングの取得に失敗しました');
+    } else {
+      showOverlayToast('🔄 ランキングを最新化しました！');
+    }
+  });
+}
+
+async function patchRankingToFirestore(entry) {
+  const uid = getOrCreateRankingUid();
+  const safeName = String(entry.name || 'エルディアの冒険者').trim().slice(0, 16) || 'エルディアの冒険者';
+  const lvInt = Math.max(1, Math.min(PLAYER_MAX_LV, parseInt(entry.bestLv, 10) || 1));
+  const nowTs = Date.now();
+  const normParty = (Array.isArray(entry.party) ? entry.party : [])
+    .filter(pm => pm && MONSTER_SPECS[pm.type])
+    .slice(0, 3)
+    .map(pm => ({
+      type: String(pm.type),
+      lv: Math.max(1, Math.min(MONSTER_MAX_LV, parseInt(pm.lv, 10) || 1)),
+      isShiny: Boolean(pm.isShiny),
+      isMixBorn: Boolean(pm.isMixBorn)
+    }));
+  if (normParty.length === 0) throw new Error('EMPTY_PARTY');
+
+  const payload = {
+    fields: {
+      uid: { stringValue: uid },
+      name: { stringValue: safeName },
+      bestLv: { integerValue: String(lvInt) },
+      party: {
+        arrayValue: {
+          values: normParty.map(pm => ({
+            mapValue: {
+              fields: {
+                type: { stringValue: pm.type },
+                lv: { integerValue: String(pm.lv) },
+                isShiny: { booleanValue: pm.isShiny },
+                isMixBorn: { booleanValue: pm.isMixBorn }
+              }
+            }
+          }))
+        }
+      },
+      updatedAt: { integerValue: String(nowTs) }
+    }
+  };
+
+  const url = `${FIRESTORE_DOC_BASE}/${RANKING_COLLECTION}/${encodeURIComponent(uid)}?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
+  const res = await fetch(url, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const text = await res.text();
+  if (!res.ok) {
+    const err = new Error(text || `HTTP ${res.status}`);
+    err.status = res.status;
+    err.errText = text;
+    throw err;
+  }
+  return { uid, name: safeName, bestLv: lvInt, party: normParty, updatedAt: nowTs };
+}
+
+async function saveRankingPlayerName() {
+  if (rkIsSubmitting) return;
+  const cdLeft = getNameChangeCooldownLeftMs();
+  if (cdLeft > 0) {
+    playSe('close');
+    showOverlayToast(`⏳ 名前変更は1週間に1回までです（あと ${formatCooldownDuration(cdLeft)}）`);
+    return;
+  }
   const inp = document.getElementById('rankingNameInput');
   if (!inp) return;
   const cleaned = inp.value.trim().slice(0, 16);
@@ -6798,141 +7161,195 @@ function saveRankingPlayerName() {
     showOverlayToast('⚠️ プレイヤー名を入力してください');
     return;
   }
-  playerName = cleaned;
-  if (publishedRanking) {
-    publishedRanking.name = playerName;
-  }
-  playSe('ui');
-  saveGame();
-  showOverlayToast(`✏️ プレイヤー名を「${playerName}」に保存しました！`);
-  renderBoardModal();
-}
-
-function setShowcaseFromCurrentParty() {
-  rankingShowcaseUids = party.slice(0, 3).map(m => m.uid);
-  playSe('ui');
-  saveGame();
-  showOverlayToast('⚔️ 現在のパーティーを公開枠にセットしました！');
-  renderBoardModal();
-}
-
-function toggleRankingShowcaseUid(uid) {
-  playSe('ui');
-  if (rankingShowcaseUids.includes(uid)) {
-    rankingShowcaseUids = rankingShowcaseUids.filter(id => id !== uid);
-  } else {
-    if (rankingShowcaseUids.length >= 3) rankingShowcaseUids.shift();
-    rankingShowcaseUids.push(uid);
-  }
-  saveGame();
-  renderBoardModal();
-}
-
-function publishToRankingBoard() {
-  syncBestPlayerLv();
-  const inp = document.getElementById('rankingNameInput');
-  if (inp && inp.value.trim()) {
-    playerName = inp.value.trim().slice(0, 16);
-  }
-  const chosen = rankingShowcaseUids.map(uid => findHenchLoc(uid)).filter(Boolean).map(loc => loc.mon);
-  const finalMons = (chosen.length > 0 ? chosen : party).slice(0, 3);
-  if (finalMons.length === 0) {
-    playSe('close');
-    showOverlayToast('⚠️ 公開するモンスターを1体以上選んでください');
+  if (containsNgWord(cleaned)) {
+    playSe('mixFail');
+    showOverlayToast('⚠️ 使用できない言葉が含まれています');
     return;
   }
-  publishedRanking = {
-    id: 'me',
-    name: playerName || 'エルディアの冒険者',
-    bestLv: bestPlayerLv,
-    party: finalMons.map(m => ({
-      type: m.type,
-      lv: m.lv,
-      isShiny: Boolean(m.isShiny),
-      isMixBorn: Boolean(m.isMixBorn)
-    }))
-  };
-  playSe('get');
-  saveGame();
-  showOverlayToast(`🏆 ${publishedRanking.name} (最高Lv.${publishedRanking.bestLv}) を公開しました！`);
-  setLog(`🏆 ランキング掲示板に「${publishedRanking.name} (最高Lv.${publishedRanking.bestLv})」と自慢のパーティーを公開した！`);
-  renderBoardModal();
+
+  playerName = cleaned;
+  try {
+    localStorage.setItem(RANKING_NAME_CD_KEY, String(Date.now()));
+  } catch (e) {}
+
+  if (publishedRanking) {
+    rkIsSubmitting = true;
+    if (activeModal === 'board') renderBoardModal();
+    try {
+      const updated = await patchRankingToFirestore({
+        name: playerName,
+        bestLv: publishedRanking.bestLv,
+        party: publishedRanking.party
+      });
+      publishedRanking = updated;
+      patchLocalRankingCache(updated);
+      rkLastErrorType = null;
+      playSe('ui');
+      saveGame();
+      showOverlayToast(`✏️ プレイヤー名を「${playerName}」に変更しランキングへ反映しました！`);
+    } catch (err) {
+      const st = err && err.status ? err.status : 0;
+      const msg = (err && (err.errText || err.message)) ? String(err.errText || err.message) : '';
+      publishedRanking.name = playerName;
+      patchLocalRankingCache(publishedRanking);
+      saveGame();
+      if (isFirebaseQuotaError(st, msg)) {
+        rkLastErrorType = 'quota';
+        showOverlayToast('⚠️ サーバー上限のためローカル名のみ更新（17時頃復帰）');
+      } else {
+        showOverlayToast(`✏️ 名前を「${playerName}」に保存しました（通信エラー時は次回公開時に反映）`);
+      }
+    } finally {
+      rkIsSubmitting = false;
+      if (activeModal === 'board') renderBoardModal();
+    }
+  } else {
+    playSe('ui');
+    saveGame();
+    showOverlayToast(`✏️ プレイヤー名を「${playerName}」に保存しました！`);
+    if (activeModal === 'board') renderBoardModal();
+  }
+}
+
+async function publishToRankingBoard() {
+  if (rkIsSubmitting) return;
+  syncBestPlayerLv();
+  const inp = document.getElementById('rankingNameInput');
+  const typedName = inp ? inp.value.trim().slice(0, 16) : '';
+  if (typedName && typedName !== playerName) {
+    if (containsNgWord(typedName)) {
+      playSe('mixFail');
+      showOverlayToast('⚠️ 使用できない言葉が含まれています');
+      return;
+    }
+    const cdLeft = getNameChangeCooldownLeftMs();
+    if (cdLeft > 0) {
+      playSe('close');
+      showOverlayToast(`⏳ 名前変更は週1回まで（あと ${formatCooldownDuration(cdLeft)}）のため現在の名前で公開します`);
+      if (inp) inp.value = playerName;
+    } else {
+      playerName = typedName;
+      try { localStorage.setItem(RANKING_NAME_CD_KEY, String(Date.now())); } catch (e) {}
+    }
+  }
+
+  const curParty = party.slice(0, 3);
+  if (curParty.length === 0) {
+    playSe('close');
+    showOverlayToast('⚠️ 公開するにはパーティーに1体以上のモンスターが必要です');
+    return;
+  }
+
+  rkIsSubmitting = true;
+  if (activeModal === 'board') renderBoardModal();
+
+  try {
+    const savedDoc = await patchRankingToFirestore({
+      name: playerName || 'エルディアの冒険者',
+      bestLv: player.lv,
+      party: curParty.map(m => ({
+        type: m.type,
+        lv: m.lv,
+        isShiny: Boolean(m.isShiny),
+        isMixBorn: Boolean(m.isMixBorn)
+      }))
+    });
+    publishedRanking = savedDoc;
+    patchLocalRankingCache(savedDoc);
+    rkLastErrorType = null;
+    playSe('get');
+    saveGame();
+    showOverlayToast(`🏆 ${savedDoc.name} (Lv.${savedDoc.bestLv}) をランキングに公開しました！`);
+    setLog(`🏆 ランキング掲示板に「${savedDoc.name} (Lv.${savedDoc.bestLv})」と現在のパーティーを公開した！`);
+  } catch (err) {
+    const st = err && err.status ? err.status : 0;
+    const msg = (err && (err.errText || err.message)) ? String(err.errText || err.message) : '';
+    playSe('mixFail');
+    if (isFirebaseQuotaError(st, msg)) {
+      rkLastErrorType = 'quota';
+      showOverlayToast('⚠️ サーバーの上限に達しました。日本時間17時頃に再度お試しください。');
+    } else {
+      showOverlayToast('❌ ランキングへの送信に失敗しました。通信環境をご確認ください。');
+    }
+  } finally {
+    rkIsSubmitting = false;
+    if (activeModal === 'board') renderBoardModal();
+  }
 }
 
 function renderBoardModal() {
   syncBestPlayerLv();
   const myCard = document.getElementById('boardMyScoreCard');
   const nameInp = document.getElementById('rankingNameInput');
-  const prevEl = document.getElementById('boardShowcasePreview');
-  const pickEl = document.getElementById('boardShowcasePicker');
+  const nameSaveBtn = document.getElementById('rankingNameSaveBtn');
+  const cdHint = document.getElementById('rankingNameCdHint');
+  const pubBtn = document.getElementById('publishRankingBtn');
+  const quotaBanner = document.getElementById('boardQuotaBanner');
   const list = document.getElementById('boardRankingList');
   if (!myCard || !list) return;
 
-  if (nameInp) nameInp.value = playerName;
+  if (nameInp && document.activeElement !== nameInp) {
+    nameInp.value = playerName;
+  }
+
+  const cdLeftMs = getNameChangeCooldownLeftMs();
+  if (nameSaveBtn) {
+    nameSaveBtn.disabled = rkIsSubmitting || cdLeftMs > 0;
+  }
+  if (cdHint) {
+    if (cdLeftMs > 0) {
+      cdHint.textContent = `⏳ 名前の再変更まであと ${formatCooldownDuration(cdLeftMs)}（NGワード不可）`;
+      cdHint.style.color = '#d97706';
+    } else {
+      cdHint.textContent = '※プレイヤー名の変更は1週間に1回まで・NGワードは使用不可です。';
+      cdHint.style.color = '#475569';
+    }
+  }
+  if (pubBtn) {
+    pubBtn.disabled = rkIsSubmitting;
+    pubBtn.textContent = rkIsSubmitting ? '⏳ ランキングへ送信中…' : '🏆 Lvとパーティーをランキングに公開！';
+  }
+  updateRefreshBtnCooldownUI();
 
   myCard.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center;">` +
-    `<div><div style="font-size:10px; color:#fde047; font-weight:900;">👑 ${playerName} の主人公最高レベル</div>` +
-    `<div style="font-size:20px; font-weight:900; color:#ffffff; margin-top:2px;">最高 Lv.${bestPlayerLv} <span style="font-size:11px; color:#bae6fd;">(現在 Lv.${player.lv})</span></div></div>` +
+    `<div><div style="font-size:10px; color:#fde047; font-weight:900;">👑 ${playerName} の現在の状態</div>` +
+    `<div style="font-size:20px; font-weight:900; color:#ffffff; margin-top:2px;">現在 Lv.${player.lv}</div></div>` +
     `<div style="text-align:right; font-size:10px; color:#cbd5e1; line-height:1.45;">${publishedRanking ? `公開中：Lv.${publishedRanking.bestLv}` : '未公開'}<br>討伐 ${killCount}体 / 図鑑 ${discovered.length}種</div></div>`;
 
-  const ownedUids = new Set([...party.map(m => m.uid), ...box.map(m => m.uid)]);
-  rankingShowcaseUids = rankingShowcaseUids.filter(uid => ownedUids.has(uid)).slice(0, 3);
+  const cacheObj = loadRankingCache();
+  const entries = cacheObj ? cacheObj.entries.slice(0, RANKING_DISPLAY_LIMIT) : [];
+  const myUid = getOrCreateRankingUid();
 
-  if (prevEl) {
-    prevEl.innerHTML = '';
-    for (let i = 0; i < 3; i++) {
-      const uid = rankingShowcaseUids[i];
-      const loc = uid ? findHenchLoc(uid) : null;
-      if (loc) {
-        const m = loc.mon;
-        const spec = MONSTER_SPECS[m.type];
-        const slot = document.createElement('div');
-        slot.className = 'slot party-slot' + (m.isShiny ? ' shiny-slot' : '');
-        slot.appendChild(createPortraitImg(m.type, 46, m.isShiny, m.dead));
-        const txt = document.createElement('div');
-        txt.innerHTML = `${m.isShiny ? '<div class="shiny-tag">🌈色違い</div>' : ''}<div class="name">No.${spec.no} ${spec.name}</div><div class="lv">Lv.${m.lv}</div>`;
-        slot.appendChild(txt);
-        slot.onclick = () => toggleRankingShowcaseUid(m.uid);
-        prevEl.appendChild(slot);
-      } else {
-        const emp = document.createElement('div');
-        emp.className = 'slot empty';
-        emp.style.minHeight = '76px';
-        emp.innerHTML = `<div class="name" style="color:#94a3b8;">枠${i + 1}</div><div class="meta">下から選択</div>`;
-        prevEl.appendChild(emp);
-      }
+  if (quotaBanner) {
+    if (rkLastErrorType === 'quota' && entries.length > 0) {
+      quotaBanner.className = 'board-quota-banner warn';
+      quotaBanner.textContent = '⚠️ 読込上限到達のため前回取得データを表示中（日本時間17時頃に自動復帰します）';
+    } else if (rkLastErrorType === 'network' && entries.length > 0) {
+      quotaBanner.className = 'board-quota-banner warn';
+      quotaBanner.textContent = '⚠️ 通信エラーのため前回キャッシュデータを表示中です。';
+    } else {
+      quotaBanner.className = 'board-quota-banner hidden';
+      quotaBanner.textContent = '';
     }
   }
 
-  if (pickEl) {
-    pickEl.innerHTML = '';
-    const allOwned = [...party.map(m => ({ m, p: true })), ...box.map(m => ({ m, p: false }))];
-    const frag = document.createDocumentFragment();
-    allOwned.forEach(({ m, p }) => {
-      const spec = MONSTER_SPECS[m.type];
-      const isSel = rankingShowcaseUids.includes(m.uid);
-      const div = document.createElement('div');
-      div.className = 'slot' + (p ? ' party-slot' : '') + (m.isShiny ? ' shiny-slot' : '') + (isSel ? ' selected' : '');
-      div.appendChild(createPortraitImg(m.type, 44, m.isShiny, m.dead));
-      const info = document.createElement('div');
-      info.innerHTML = `<div class="name">${p ? '[パ]' : '[箱]'}${spec.name}</div><div class="lv">Lv.${m.lv}</div>`;
-      div.appendChild(info);
-      div.onclick = () => toggleRankingShowcaseUid(m.uid);
-      frag.appendChild(div);
-    });
-    pickEl.appendChild(frag);
-  }
-
-  const entries = [...RANKING_RIVALS];
-  if (publishedRanking) {
-    entries.push(publishedRanking);
-  }
-  entries.sort((a, b) => b.bestLv - a.bestLv);
-
   list.innerHTML = '';
+  if (rkIsLoading && entries.length === 0) {
+    list.innerHTML = `<div style="text-align:center; padding:22px 10px; font-size:11.5px; color:#475569; font-weight:800;">📡 ランキングを読み込んでいます…</div>`;
+    return;
+  }
+  if (rkLastErrorType === 'quota' && entries.length === 0) {
+    list.innerHTML = `<div class="board-quota-banner">⚠️ アクセス集中によりサーバーの1日の読み込み上限に達しました。日本時間17時頃に復帰しますので、17時以降に再度お試しください。</div>`;
+    return;
+  }
+  if (entries.length === 0) {
+    list.innerHTML = `<div style="text-align:center; padding:20px 10px; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:12px; font-size:11px; color:#64748b; font-weight:800;">🏆 まだランキングデータがありません。<br>「Lvとパーティーをランキングに公開！」から一番乗りで登録しよう！</div>`;
+    return;
+  }
+
   entries.forEach((entry, idx) => {
     const rank = idx + 1;
-    const isMe = entry.id === 'me';
+    const isMe = entry.uid === myUid;
     const row = document.createElement('div');
     row.className = 'board-row' + (rank === 1 ? ' top1' : '') + (isMe ? ' is-me' : '');
 
@@ -6940,8 +7357,8 @@ function renderBoardModal() {
     head.className = 'board-row-head';
     head.innerHTML = `<div style="display:flex; align-items:center;"><span class="board-rank-badge">${rank}</span>` +
       `<div><div style="font-size:12px; font-weight:900; color:#0f172a;">${entry.name}${isMe ? ' <span style="color:#0284c7; font-size:10px;">(あなた)</span>' : ''}</div>` +
-      `<div style="font-size:9.5px; color:#64748b;">公開パーティー ${entry.party.length}体</div></div></div>` +
-      `<div style="color:#d97706; font-size:13px; font-weight:900;">最高 Lv.${entry.bestLv}</div>`;
+      `<div style="font-size:9.5px; color:#64748b;">パーティー ${entry.party.length}体</div></div></div>` +
+      `<div style="color:#d97706; font-size:13px; font-weight:900;">Lv.${entry.bestLv}</div>`;
     row.appendChild(head);
 
     const pRow = document.createElement('div');
@@ -7090,9 +7507,8 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-}
-
-let targetMonster = null;
+ }
+ let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
@@ -7310,7 +7726,8 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
     wildMonsters = wildMonsters.filter(m => m !== mon);
     if (targetMonster === mon) targetMonster = null;
     killCount++;
-    awardExp(mon.exp);
+    const gainExp = Math.max(1, Math.round(mon.exp / 100));
+    awardExp(gainExp);
 
     const coinAmt = getMonsterGoldDrop(mon.type);
     droppedCoins.push({
@@ -7327,7 +7744,7 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
       setLog(`✨ ${mon.isShiny ? '🌈色違い ' : ''}No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} と 🪙${coinAmt}G がドロップ！`);
     } else {
       playSe('kill');
-      setLog(`💥 No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} を討伐！(+${mon.exp}EXP / 🪙${coinAmt}Gドロップ)`);
+      setLog(`💥 No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} を討伐！(+${gainExp}EXP / 🪙${coinAmt}Gドロップ)`);
     }
     saveGame();
     renderAllUI();
@@ -7401,8 +7818,9 @@ function updateInteractPrompt() {
     btn.className = 'interact-prompt hidden';
     btn.dataset.label = '';
   }
-     }
- function update() {
+}
+
+function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive) return;
 
@@ -8027,9 +8445,8 @@ function drawIsoPixelTile(wx, wy, kind, oy = 0) {
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(tile, Math.round(p.x - TILE_W / 2), Math.round(p.y + oy), TILE_W, TILE_H);
   ctx.restore();
-}
-
-function drawWaterBackground() {
+ }
+ function drawWaterBackground() {
   const g = ctx.createLinearGradient(0, 0, 0, viewH);
   g.addColorStop(0, '#0a465c');
   g.addColorStop(0.35, '#0e7490');
@@ -8480,8 +8897,9 @@ function drawCityWalls() {
     drawCityWallSegment(4, wy, 4, wy + 1);
     drawCityWallSegment(ms.w - 4, wy, ms.w - 4, wy + 1);
   }
- }
- function drawFacilityIconBadge(x, y, kind) {
+}
+
+function drawFacilityIconBadge(x, y, kind) {
   const t = Date.now() * 0.004;
   const by = Math.round(y + Math.sin(t) * 2.5);
   const styles = {
@@ -9318,7 +9736,7 @@ function drawFieldPillar(pl) {
     ctx.fillRect(Math.round(p.x - 2), cy - 4, 4, 8);
     ctx.fillRect(Math.round(p.x - 4), cy - 2, 8, 4);
   }
-                        }
+ }
  function getStagePropPixelSprite(kind) {
   const key = `sprop_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
@@ -10027,8 +10445,10 @@ function draw() {
 }
 
 function loop() {
-  update();
-  draw();
+  if (!isTitleActive) {
+    update();
+    draw();
+  }
   requestAnimationFrame(loop);
 }
 
@@ -10036,7 +10456,6 @@ syncViewportLayout();
 loadGame();
 syncAudioUI();
 enterTown(false);
-initTwemoji();
 loop();
 </script>
   <div style="position: fixed; bottom: 0; left: 0; width: 100%; height: 50px; display: flex; justify-content: center; align-items: center; z-index: 9999; background: rgba(0,0,0,0.6);">
