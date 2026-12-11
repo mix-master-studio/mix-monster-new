@@ -6,6 +6,9 @@
 <title>Mix Monster Lab｜モンスター配合RPG</title>
 <link rel="icon" type="image/jpeg" href="アイコン.jpg">
 <link rel="apple-touch-icon" href="アイコン.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js" crossorigin="anonymous" defer onload="if(typeof initTwemoji==='function') initTwemoji();"></script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -17,28 +20,28 @@
     overflow: hidden;
     overscroll-behavior: none;
     background: #0b1120;
-    font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #1e293b;
     touch-action: manipulation;
   }
   img.emoji {
-    height: 1em;
-    width: 1em;
-    margin: 0 0.08em;
+    height: 1em !important;
+    width: 1em !important;
+    margin: 0 0.06em;
     vertical-align: -0.14em;
     display: inline-block;
     pointer-events: none;
     user-select: none;
   }
 
-  /* ===== スタート画面（背景画像＋中央Tap to start文字のみ・広告より上で完結） ===== */
+  /* ===== スタート画面（ゲーム本体と同じmax-width:540px中央配置・広告より上で完結） ===== */
   .start-screen {
     position: fixed;
     top: 0;
-    left: 0;
-    right: 0;
-    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
     width: 100%;
+    max-width: 540px;
     height: calc(100dvh - 50px);
     overflow: hidden;
     overscroll-behavior: none;
@@ -49,6 +52,7 @@
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
+    box-shadow: 0 0 42px rgba(0, 0, 0, 0.65);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -58,7 +62,7 @@
   }
   .start-screen.fade-out {
     opacity: 0;
-    transform: scale(1.03);
+    transform: translateX(-50%) scale(1.03);
     pointer-events: none;
   }
   .start-tap-btn {
@@ -651,10 +655,13 @@
     color: #b45309;
   }
   .shiny-tag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
     background: linear-gradient(90deg, #ec4899, #eab308, #22c55e, #3b82f6, #a855f7);
     color: #ffffff;
     font-size: 8px;
+    line-height: 1.25;
     font-weight: 900;
     padding: 1px 5px;
     border-radius: 999px;
@@ -891,7 +898,7 @@
     border-color: #e879f9;
     background: linear-gradient(135deg, #fdf4ff, #fef9c3);
   }
-  .board-party-chip img {
+  .board-party-chip img:not(.emoji) {
     width: 26px; height: 26px; flex-shrink: 0;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
@@ -904,8 +911,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-
-  .audio-ctrl-box {
+ .audio-ctrl-box {
     background: #f0f9ff;
     border: 1.5px solid #7dd3fc;
     border-radius: 12px;
@@ -1086,7 +1092,7 @@
       <span style="font-size:10px;">✨ 0.5%で色違い！誕生はLv.1</span>
     </div>
     <p style="font-size:10px; color:#475569; margin:0 0 6px; line-height:1.38;">
-      2体とお金で配合します！<b>🔒鍵を付けた子は選べません。</b>失敗すると2体と費用は失われます。
+      2体とお金で配合します！誕生No.が高いほど費用が上昇します。<b>🔒鍵を付けた子は選べません。</b>失敗すると2体と費用は失われます。
     </p>
     <div id="mixCountWarn" class="mix-preview mix-fail-banner hidden">⚠️ 最低1体手元に残すため、配合には合計3体以上のモンスターが必要です！</div>
     <div id="mixSuspenseStage" class="mix-suspense-stage hidden">
@@ -1137,9 +1143,9 @@
     </div>
     <div class="gold-bar-pill">
       <span>💰 所持ゴールド：<b id="reviveGoldText">0 G</b></span>
-      <span style="font-size:10px;">Lvが高いほど復活費用が上昇</span>
+      <span style="font-size:10px;">Lv・No.が高いほど復活費用が上昇</span>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 9px;">回復の泉では戦闘不能の棺は復活しません。聖なる祈りとお金で仲間の魂を呼び戻します！</p>
+    <p style="font-size:11px; color:#475569; margin:0 0 9px;">回復の泉では戦闘不能の棺は復活しません。聖なる祈りとお金で仲間の魂を呼び戻します！（LvとモンスターNo.が高いほど費用が高くなります）</p>
     <div id="reviveList"></div>
     <button class="btn btn-heal" id="reviveAllBtn" style="width:100%; margin-top:4px;" onclick="reviveAllMonsters()">✨ 全員をまとめて復活させる</button>
   </div>
@@ -1154,7 +1160,8 @@
     </div>
     <div class="guide-section">
       <div class="guide-title">⚓ 1. 港と冒険船での出発</div>
-      北の「<b>⚓ エルディア港</b>」の海上に停泊する冒険船から全10ステージへ出航できます！各エリアにも港と船があるので、いつでも水都へ帰還できます。
+      北の「<b>⚓ エルディア港</b>」の海上に停泊する冒険船から全10ステージへ出航できます！各エリアにも港と船があるので、いつでも水都へ帰還できます。<br>
+      Stage 1（No.1〜10）からStage 10（No.91〜100）まで順番に出現します。
     </div>
     <div class="guide-section">
       <div class="guide-title">💧 2. 回復の泉とパーティー</div>
@@ -1162,14 +1169,15 @@
       パーティーは最低1体、最大3体まで連れて行け、<b>主人公のHPと攻撃力はパーティーの平均の半分</b>になります。
     </div>
     <div class="guide-section">
-      <div class="guide-title">⚰️ 3. 棺からの復活・預かり拡張</div>
-      ・モンスターは倒れると<b>見た目が棺（ひつぎ）</b>になり、経験値が半減します。都市の「<b>⛪ 魂の神殿</b>」でお金を使って復活させると元の姿に戻ります！<br>
+      <div class="guide-title">⚰️ 3. 棺からの復活・ドロップ率・預かり拡張</div>
+      ・モンスターは倒れると<b>見た目が棺（ひつぎ）</b>になり、経験値が半減します。都市の「<b>⛪ 魂の神殿</b>」でお金（Lv・No.が高いほど上昇）を使って復活させると元の姿に戻ります！<br>
+      ・野生ドロップは<b>No.1（5%）〜No.50（0.1%）</b>でNo.が上がるほど低くなり、<b>No.51〜はドロップしません（配合限定）</b>。<br>
       ・「<b>📦 預かり所</b>」ではお金を払って枠を拡張できます。大切な仲間には<b>🔒鍵</b>をかけて保護しましょう！
     </div>
     <div class="guide-section">
       <div class="guide-title">🧪 4. ミックスラボと 🏆ランキング</div>
-      「<b>🧪 ミックスラボ</b>」では2体のモンスターとお金で新種を配合できます（誕生したモンスターは<b>Lv.1</b>になります）。野生＆配合ともに <b>0.5%で「🌈色違い」</b>が出現！<br>
-      「<b>🏆 ランキング掲示板</b>」ではプレイヤー名と自慢の3体を設定して、主人公の最高レベルを競って公開できます！
+      「<b>🧪 ミックスラボ</b>」では2体のモンスターとお金（誕生No.が高いほど上昇）で新種を配合できます（誕生したモンスターは<b>Lv.1</b>になります）。野生＆配合ともに <b>0.5%で「🌈色違い」</b>が出現！<br>
+      「<b>🏆 ランキング掲示板</b>」ではプレイヤー名と自慢の3体を設定して、主人公の最高レベルをライバルたちと競えます！
     </div>
   </div>
 </div>
@@ -1193,7 +1201,7 @@
       <div class="modal-title">📚 王立図書館 — 図鑑 <span id="zukanHeaderCount" style="color:#0284c7; font-size:12px;">1/100種</span></div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:10.5px; color:#475569; margin:0 0 8px;">全100種のモンスター図鑑です。色違いを仲間にすると図鑑にも🌈マークが記録されます！</p>
+    <p style="font-size:10.5px; color:#475569; margin:0 0 8px;">全100種のモンスター図鑑です。No.1〜50は野生ドロップあり（5%〜0.1%）、No.51〜100は配合限定！色違いを仲間にすると🌈マークが記録されます。</p>
     <div class="zukan-grid" id="zukanGrid"></div>
   </div>
 </div>
@@ -1220,7 +1228,7 @@
       <div class="box-grid" id="boardShowcasePicker" style="max-height:142px;"></div>
       <button class="btn btn-mix" style="width:100%;" onclick="publishToRankingBoard()">🏆 最高Lvとパーティーをランキングに公開！</button>
     </div>
-    <div class="panel-title"><span>👑 主人公 最高レベルランキング</span><span style="color:#d97706;">TOP RANKING</span></div>
+    <div class="panel-title"><span>👑 主人公 最高レベルランキング（ライバル比較）</span><span style="color:#d97706;">TOP RANKING</span></div>
     <div id="boardRankingList"></div>
   </div>
 </div>
@@ -1310,6 +1318,7 @@ const SHINY_RATE = 0.005;
 const BASE_BOX_CAPACITY = 36;
 const MAX_BOX_CAPACITY = 180;
 const BOX_EXPAND_STEP = 6;
+const GAME_FONT_FAMILY = '"M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif';
 
 let isTitleActive = true;
 let viewW = 540, viewH = 580, canvasDpr = 1;
@@ -1337,17 +1346,29 @@ function resizeGameCanvas() {
 
 function syncViewportLayout() {
   const wrap = document.getElementById('gameWrapper');
+  const startScr = document.getElementById('startScreen');
   const vv = window.visualViewport;
-  if (wrap && vv) {
+  if (vv) {
     const w = Math.min(540, Math.floor(vv.width));
     const h = Math.max(230, Math.floor(vv.height) - 50);
     const leftOffset = Math.floor(vv.offsetLeft + Math.max(0, (vv.width - w) / 2));
-    wrap.style.width = `${w}px`;
-    wrap.style.maxWidth = '540px';
-    wrap.style.height = `${h}px`;
-    wrap.style.top = `${Math.floor(vv.offsetTop)}px`;
-    wrap.style.left = `${leftOffset}px`;
-    wrap.style.transform = 'none';
+    const topOffset = Math.floor(vv.offsetTop);
+    if (wrap) {
+      wrap.style.width = `${w}px`;
+      wrap.style.maxWidth = '540px';
+      wrap.style.height = `${h}px`;
+      wrap.style.top = `${topOffset}px`;
+      wrap.style.left = `${leftOffset}px`;
+      wrap.style.transform = 'none';
+    }
+    if (startScr) {
+      startScr.style.width = `${w}px`;
+      startScr.style.maxWidth = '540px';
+      startScr.style.height = `${h}px`;
+      startScr.style.top = `${topOffset}px`;
+      startScr.style.left = `${leftOffset}px`;
+      startScr.style.transform = 'none';
+    }
   }
   resizeGameCanvas();
 }
@@ -1359,11 +1380,24 @@ if (window.visualViewport) {
 }
 
 // ==========================================
-// UI用 Twemoji (CC-BY 4.0) 統一描画
+// UI・Canvas共通 Twemoji (SVG) 統一描画＆プリロード＆軽量Observer
 // ==========================================
 let twemojiReady = false;
 let isParsingTwemoji = false;
 const EMOJI_IMG_CACHE = {};
+const EMOJI_SEG_CACHE = new Map();
+const EMOJI_DETECT_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u200d\ufe0f]/u;
+const PRELOAD_EMOJIS = [
+  '🏰', '🌿', '🏛️', '❄️', '🔥', '🌌', '🍄', '⚡', '🌊', '🩸',
+  '✨', '⚓', '⛵', '💧', '🧪', '📦', '📚', '⛪', '🪧', '🏆',
+  '🪙', '⚔️', '🐾', '📖', '⚙️', '🔄', '🔍', '🔊', '🔇', '🔒',
+  '🔓', '🧬', '🌈', '⚰️', '❓', '💡', '✏️', '👑', '🎵', '🎶',
+  '🔔', '📊', '💾', '📂', '🗑️', '⚠️', '💥', '💓', '⚗️', '🆙',
+  '⬆️', '💀', '🍃', '➕', '🗡️', '💫', '💰', '🎉'
+];
+const graphemeSegmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
+  ? new Intl.Segmenter('ja', { granularity: 'grapheme' })
+  : null;
 
 function getTwemojiUrl(emojiStr) {
   if (!emojiStr) return '';
@@ -1399,22 +1433,189 @@ function getTwemojiImage(emojiStr) {
   return img;
 }
 
+function preloadAllGameEmojis() {
+  PRELOAD_EMOJIS.forEach(em => getTwemojiImage(em));
+}
+
+function splitEmojiSegments(str) {
+  if (!str) return [];
+  const cached = EMOJI_SEG_CACHE.get(str);
+  if (cached) return cached;
+
+  const rawParts = [];
+  if (graphemeSegmenter) {
+    for (const { segment } of graphemeSegmenter.segment(str)) {
+      const isEm = EMOJI_DETECT_RE.test(segment) && !/^[\u3000-\u30FF\u4E00-\u9FFF\uFF00-\uFFEF0-9A-Za-z\s\p{P}]$/u.test(segment);
+      if (isEm) {
+        getTwemojiImage(segment);
+        rawParts.push({ text: segment, isEmoji: true });
+      } else {
+        if (rawParts.length > 0 && !rawParts[rawParts.length - 1].isEmoji) {
+          rawParts[rawParts.length - 1].text += segment;
+        } else {
+          rawParts.push({ text: segment, isEmoji: false });
+        }
+      }
+    }
+  } else {
+    const re = /([\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}][\uFE0F\u200D\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]*)/gu;
+    let last = 0;
+    let m;
+    while ((m = re.exec(str)) !== null) {
+      if (m.index > last) rawParts.push({ text: str.slice(last, m.index), isEmoji: false });
+      getTwemojiImage(m[0]);
+      rawParts.push({ text: m[0], isEmoji: true });
+      last = m.index + m[0].length;
+    }
+    if (last < str.length) rawParts.push({ text: str.slice(last), isEmoji: false });
+  }
+
+  if (EMOJI_SEG_CACHE.size > 400) EMOJI_SEG_CACHE.clear();
+  EMOJI_SEG_CACHE.set(str, rawParts);
+  return rawParts;
+}
+
+function measureRichTextWidth(c, text, fontStr, emojiSize) {
+  c.save();
+  c.font = fontStr;
+  const segs = splitEmojiSegments(text);
+  let totalW = 0;
+  const emGap = Math.max(1, Math.round(emojiSize * 0.14));
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i];
+    if (seg.isEmoji) {
+      totalW += emojiSize + emGap;
+    } else {
+      totalW += c.measureText(seg.text).width;
+    }
+  }
+  c.restore();
+  return totalW;
+}
+
+function drawRichText(c, text, x, y, opts = {}) {
+  const fontStr = opts.font || `900 12px ${GAME_FONT_FAMILY}`;
+  const emojiSize = opts.emojiSize || 12;
+  const fillStyle = opts.fillStyle || '#ffffff';
+  const strokeStyle = opts.strokeStyle || null;
+  const lineWidth = opts.lineWidth || 0;
+  const align = opts.align || 'center';
+
+  c.save();
+  c.font = fontStr;
+  c.textAlign = 'left';
+  c.textBaseline = 'middle';
+
+  const segs = splitEmojiSegments(text);
+  const emGap = Math.max(1, Math.round(emojiSize * 0.14));
+  let totalW = 0;
+  const widths = segs.map(seg => {
+    const w = seg.isEmoji ? (emojiSize + emGap) : c.measureText(seg.text).width;
+    totalW += w;
+    return w;
+  });
+
+  let curX = align === 'center' ? (x - totalW / 2) : (align === 'right' ? (x - totalW) : x);
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i];
+    const w = widths[i];
+    if (seg.isEmoji) {
+      const img = getTwemojiImage(seg.text);
+      const ix = curX + emGap * 0.5;
+      const iy = y - emojiSize * 0.52;
+      if (img && img.loaded) {
+        try {
+          c.drawImage(img, ix, iy, emojiSize, emojiSize);
+        } catch (e) {}
+      } else {
+        if (strokeStyle && lineWidth > 0) {
+          c.lineWidth = lineWidth;
+          c.strokeStyle = strokeStyle;
+          c.strokeText(seg.text, ix, y);
+        }
+        c.fillStyle = fillStyle;
+        c.fillText(seg.text, ix, y);
+      }
+    } else {
+      if (strokeStyle && lineWidth > 0) {
+        c.lineWidth = lineWidth;
+        c.strokeStyle = strokeStyle;
+        c.lineJoin = 'round';
+        c.strokeText(seg.text, curX, y);
+      }
+      c.fillStyle = fillStyle;
+      c.fillText(seg.text, curX, y);
+    }
+    curX += w;
+  }
+  c.restore();
+}
+
 function initTwemoji() {
+  preloadAllGameEmojis();
   if (typeof twemoji === 'undefined' || twemojiReady) return;
   twemojiReady = true;
-  const parseEl = (el) => {
+
+  const parseElSafe = (el) => {
     if (!el || isParsingTwemoji) return;
+    if (el.nodeType === Node.TEXT_NODE) el = el.parentElement;
+    if (!el || el.nodeType !== Node.ELEMENT_NODE) return;
+    if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') return;
+    if (!EMOJI_DETECT_RE.test(el.textContent || '')) return;
     isParsingTwemoji = true;
     try { twemoji.parse(el, { folder: 'svg', ext: '.svg' }); } catch (e) {}
     isParsingTwemoji = false;
   };
-  parseEl(document.body);
+
+  parseElSafe(document.body);
+
+  const pendingTargets = new Set();
+  let rafScheduled = false;
+  const flushTargets = () => {
+    rafScheduled = false;
+    const targets = Array.from(pendingTargets);
+    pendingTargets.clear();
+    targets.forEach(parseElSafe);
+  };
+
   const obs = new MutationObserver(muts => {
-    muts.forEach(m => { if (m.target) parseEl(m.target); });
+    if (isParsingTwemoji) return;
+    let added = false;
+    for (let i = 0; i < muts.length; i++) {
+      const m = muts[i];
+      if (m.type === 'characterData') {
+        const p = m.target && m.target.parentElement;
+        if (p && EMOJI_DETECT_RE.test(m.target.nodeValue || '')) {
+          pendingTargets.add(p);
+          added = true;
+        }
+      } else if (m.type === 'childList' && m.addedNodes && m.addedNodes.length > 0) {
+        for (let j = 0; j < m.addedNodes.length; j++) {
+          const n = m.addedNodes[j];
+          if (n.nodeType === Node.ELEMENT_NODE) {
+            if (n.tagName === 'IMG' && n.classList && n.classList.contains('emoji')) continue;
+            if (EMOJI_DETECT_RE.test(n.textContent || '')) {
+              pendingTargets.add(n);
+              added = true;
+            }
+          } else if (n.nodeType === Node.TEXT_NODE) {
+            if (EMOJI_DETECT_RE.test(n.nodeValue || '') && m.target) {
+              pendingTargets.add(m.target);
+              added = true;
+            }
+          }
+        }
+      }
+    }
+    if (added && !rafScheduled) {
+      rafScheduled = true;
+      requestAnimationFrame(flushTargets);
+    }
   });
-  obs.observe(document.body, { childList: true, subtree: true });
-  ['🧪', '📦', '💧', '⚓', '⛵', '📚', '🏆', '⛪', '🪧', '🪙', '🏰'].forEach(getTwemojiImage);
+  obs.observe(document.body, { childList: true, subtree: true, characterData: true });
 }
+
+preloadAllGameEmojis();
 
 function roundRectPath(c, x, y, w, h, r) {
   const rad = Math.min(r, w / 2, h / 2);
@@ -1453,9 +1654,8 @@ function screenToWorld(sx, sy) {
     x: (dx / (TILE_W / 2) + dy / (TILE_H / 2)) / 2,
     y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2
   };
-}
-
-// ==========================================
+ }
+ // ==========================================
 // Web Audio API ステージ別長尺BGM（全曲三角波） & SE シンセエンジン
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v1';
@@ -2017,110 +2217,110 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { once: true, pa
 window.addEventListener('keydown', unlockAudioOnFirstInput, { once: true, passive: true });
 
 loadAudioSettings();
- // ==========================================
+// ==========================================
 // 全100種モンスター図鑑データ（No.1〜No.100）
 // ==========================================
 const MONSTER_SPECS = {
   slime:       { no: 1,   name: 'ぷるぷるスライム',     race: '水系',   hp: 36,    atk: 7,    exp: 12,     baseLv: 1,   color: '#38bdf8', dark: '#0369a1', scale: 1.00, recipe: 'ステージ1：エメラルド草原で出現' },
   rabbit:      { no: 2,   name: 'ツノウサギ',           race: '獣系',   hp: 44,    atk: 9,    exp: 16,     baseLv: 1,   color: '#f9a8d4', dark: '#be185d', scale: 1.04, recipe: 'ステージ1：エメラルド草原で出現' },
   goblin:      { no: 3,   name: '森のゴブリン',         race: '自然系', hp: 56,    atk: 12,   exp: 22,     baseLv: 2,   color: '#4ade80', dark: '#166534', scale: 1.06, recipe: 'ステージ1：エメラルド草原で出現' },
-  bat:         { no: 4,   name: 'シャドウバット',       race: '悪魔系', hp: 64,    atk: 14,   exp: 28,     baseLv: 2,   color: '#a78bfa', dark: '#5b21b6', scale: 1.04, recipe: 'ステージ1・2で出現' },
+  bat:         { no: 4,   name: 'シャドウバット',       race: '悪魔系', hp: 64,    atk: 14,   exp: 28,     baseLv: 2,   color: '#a78bfa', dark: '#5b21b6', scale: 1.04, recipe: 'ステージ1：エメラルド草原で出現' },
   frog:        { no: 5,   name: 'ポイズンフロッグ',     race: '水系',   hp: 76,    atk: 16,   exp: 35,     baseLv: 3,   color: '#34d399', dark: '#065f46', scale: 1.08, recipe: 'ステージ1：エメラルド草原で出現' },
   bee:         { no: 6,   name: 'キラービー',           race: '虫系',   hp: 74,    atk: 19,   exp: 42,     baseLv: 4,   color: '#facc15', dark: '#a16207', scale: 1.04, recipe: 'ステージ1：エメラルド草原で出現' },
-  spider:      { no: 7,   name: 'ヴェノムスパイダー',   race: '虫系',   hp: 96,    atk: 22,   exp: 58,     baseLv: 5,   color: '#818cf8', dark: '#312e81', scale: 1.12, recipe: 'ステージ2：古代遺跡 / No.5×No.6' },
-  crab:        { no: 8,   name: 'アイアンクラブ',       race: '水系',   hp: 118,   atk: 21,   exp: 70,     baseLv: 6,   color: '#fb7185', dark: '#9f1239', scale: 1.20, recipe: 'ステージ2：古代遺跡 / No.1×No.5' },
-  fox:         { no: 9,   name: 'ファイアフォックス',   race: '獣系',   hp: 110,   atk: 26,   exp: 85,     baseLv: 7,   color: '#fb923c', dark: '#9a3412', scale: 1.14, recipe: 'ステージ2：古代遺跡 / No.2×No.3' },
-  golem:       { no: 10,  name: 'ロックゴーレム',       race: '鉄系',   hp: 155,   atk: 25,   exp: 105,    baseLv: 8,   color: '#94a3b8', dark: '#334155', scale: 1.38, recipe: 'ステージ2：古代遺跡 / No.1×No.3' },
-  kingslime:   { no: 11,  name: 'キングスライム',       race: '水系',   hp: 180,   atk: 29,   exp: 130,    baseLv: 9,   color: '#3b82f6', dark: '#1e3a8a', scale: 1.34, recipe: '配合：No.1×No.1' },
-  orc:         { no: 12,  name: 'ゴブリンロード',       race: '自然系', hp: 205,   atk: 34,   exp: 160,    baseLv: 10,  color: '#16a34a', dark: '#14532d', scale: 1.34, recipe: '配合：No.3×No.3' },
-  scorpion:    { no: 13,  name: 'デススコーピオン',     race: '虫系',   hp: 235,   atk: 40,   exp: 210,    baseLv: 12,  color: '#c084fc', dark: '#581c87', scale: 1.24, recipe: 'ステージ3：蒼氷の雪原 / No.6×No.7' },
-  penguin:     { no: 14,  name: 'フロストペンギン',     race: '鳥系',   hp: 260,   atk: 38,   exp: 245,    baseLv: 13,  color: '#38bdf8', dark: '#075985', scale: 1.16, recipe: 'ステージ3：蒼氷の雪原で出現' },
-  wolf:        { no: 15,  name: 'シルバーウルフ',       race: '獣系',   hp: 280,   atk: 45,   exp: 290,    baseLv: 14,  color: '#cbd5e1', dark: '#475569', scale: 1.26, recipe: 'ステージ3：蒼氷の雪原 / No.4×No.9' },
-  kraken:      { no: 16,  name: '深海クラーケン',       race: '水系',   hp: 320,   atk: 46,   exp: 340,    baseLv: 16,  color: '#06b6d4', dark: '#155e75', scale: 1.36, recipe: 'ステージ3：蒼氷の雪原 / No.8×No.11' },
-  polarbear:   { no: 17,  name: 'アイスグリズリー',     race: '獣系',   hp: 375,   atk: 52,   exp: 410,    baseLv: 18,  color: '#7dd3fc', dark: '#0369a1', scale: 1.42, recipe: '配合：No.10×No.14' },
-  ghost:       { no: 18,  name: 'ファントムロード',     race: '謎系',   hp: 350,   atk: 58,   exp: 460,    baseLv: 19,  color: '#a855f7', dark: '#4c1d95', scale: 1.24, recipe: '配合：No.4×No.13' },
-  tiger:       { no: 19,  name: 'ブレイズタイガー',     race: '獣系',   hp: 430,   atk: 68,   exp: 580,    baseLv: 22,  color: '#f97316', dark: '#9a3412', scale: 1.30, recipe: 'ステージ4：黒曜火山 / No.9×No.15' },
-  trex:        { no: 20,  name: 'ティラノレックス',     race: '竜系',   hp: 510,   atk: 74,   exp: 690,    baseLv: 24,  color: '#22c55e', dark: '#14532d', scale: 1.44, recipe: 'ステージ4：黒曜火山 / No.10×No.12' },
-  knight:      { no: 21,  name: 'フレイムナイト',       race: '鉄系',   hp: 540,   atk: 82,   exp: 800,    baseLv: 26,  color: '#ef4444', dark: '#7f1d1d', scale: 1.26, recipe: 'ステージ4：黒曜火山 / No.12×No.17' },
-  dragon:      { no: 22,  name: 'レッドドラゴン',       race: '竜系',   hp: 620,   atk: 92,   exp: 950,    baseLv: 28,  color: '#dc2626', dark: '#7f1d1d', scale: 1.46, recipe: 'ステージ4：黒曜火山 / No.19×No.20' },
-  cerberus:    { no: 23,  name: 'ヘルケルベロス',       race: '悪魔系', hp: 690,   atk: 102,  exp: 1120,   baseLv: 30,  color: '#ea580c', dark: '#7c2d12', scale: 1.40, recipe: '配合：No.15×No.19' },
-  phoenix:     { no: 24,  name: '不死鳥フェニックス',   race: '鳥系',   hp: 750,   atk: 112,  exp: 1300,   baseLv: 32,  color: '#f59e0b', dark: '#92400e', scale: 1.40, recipe: '配合：No.18×No.22' },
-  medusa:      { no: 25,  name: 'サンダーメデューサ',   race: '謎系',   hp: 840,   atk: 124,  exp: 1550,   baseLv: 35,  color: '#a855f7', dark: '#581c87', scale: 1.28, recipe: 'ステージ5：天空神殿 / No.13×No.18' },
-  unicorn:     { no: 26,  name: '聖獣ユニコーン',       race: '獣系',   hp: 920,   atk: 136,  exp: 1800,   baseLv: 37,  color: '#f472b6', dark: '#9d174d', scale: 1.32, recipe: 'ステージ5：天空神殿 / No.14×No.21' },
-  vampire:     { no: 27,  name: '真祖ヴァンパイア',     race: '悪魔系', hp: 1020,  atk: 148,  exp: 2100,   baseLv: 39,  color: '#be123c', dark: '#4c0519', scale: 1.30, recipe: 'ステージ5：天空神殿 / No.18×No.23' },
-  devil:       { no: 28,  name: 'カオスデビル',         race: '悪魔系', hp: 1180,  atk: 165,  exp: 2450,   baseLv: 42,  color: '#7e22ce', dark: '#3b0764', scale: 1.40, recipe: '配合：No.23×No.27' },
-  chaosdragon: { no: 29,  name: 'カオスドラゴン',       race: '竜系',   hp: 1380,  atk: 188,  exp: 2900,   baseLv: 45,  color: '#9333ea', dark: '#1e1b4b', scale: 1.48, recipe: '配合：No.22×No.28' },
-  seraph:      { no: 30,  name: 'セラフィムスター',     race: '神聖系', hp: 1620,  atk: 215,  exp: 3500,   baseLv: 48,  color: '#facc15', dark: '#b45309', scale: 1.44, recipe: '配合：No.24×No.29 または No.26×No.29' },
-  treant:      { no: 31,  name: 'エンシェントトレント', race: '自然系', hp: 145,   atk: 24,   exp: 98,     baseLv: 7,   color: '#22c55e', dark: '#14532d', scale: 1.44, recipe: 'ステージ1：エメラルド草原 / No.3×No.10' },
-  mimic:       { no: 32,  name: 'トレジャーミミック',   race: '謎系',   hp: 165,   atk: 30,   exp: 120,    baseLv: 8,   color: '#f59e0b', dark: '#78350f', scale: 1.16, recipe: 'ステージ2：古代遺跡 / No.8×No.10' },
-  yeti:        { no: 33,  name: 'ビッグイエティ',       race: '獣系',   hp: 355,   atk: 54,   exp: 380,    baseLv: 17,  color: '#e0f2fe', dark: '#0369a1', scale: 1.46, recipe: 'ステージ3：蒼氷の雪原 / No.14×No.17' },
-  frostwyrm:   { no: 34,  name: 'フロストワイバーン',   race: '竜系',   hp: 420,   atk: 64,   exp: 510,    baseLv: 20,  color: '#38bdf8', dark: '#075985', scale: 1.46, recipe: 'ステージ3：蒼氷の雪原 / No.16×No.33' },
+  spider:      { no: 7,   name: 'ヴェノムスパイダー',   race: '虫系',   hp: 96,    atk: 22,   exp: 58,     baseLv: 5,   color: '#818cf8', dark: '#312e81', scale: 1.12, recipe: 'ステージ1：エメラルド草原 / No.5×No.6' },
+  crab:        { no: 8,   name: 'アイアンクラブ',       race: '水系',   hp: 118,   atk: 21,   exp: 70,     baseLv: 6,   color: '#fb7185', dark: '#9f1239', scale: 1.20, recipe: 'ステージ1：エメラルド草原 / No.1×No.5' },
+  fox:         { no: 9,   name: 'ファイアフォックス',   race: '獣系',   hp: 110,   atk: 26,   exp: 85,     baseLv: 7,   color: '#fb923c', dark: '#9a3412', scale: 1.14, recipe: 'ステージ1：エメラルド草原 / No.2×No.3' },
+  golem:       { no: 10,  name: 'ロックゴーレム',       race: '鉄系',   hp: 155,   atk: 25,   exp: 105,    baseLv: 8,   color: '#94a3b8', dark: '#334155', scale: 1.38, recipe: 'ステージ1：エメラルド草原 / No.1×No.3' },
+  kingslime:   { no: 11,  name: 'キングスライム',       race: '水系',   hp: 180,   atk: 29,   exp: 130,    baseLv: 9,   color: '#3b82f6', dark: '#1e3a8a', scale: 1.34, recipe: 'ステージ2：古代遺跡 / No.1×No.1' },
+  orc:         { no: 12,  name: 'ゴブリンロード',       race: '自然系', hp: 205,   atk: 34,   exp: 160,    baseLv: 10,  color: '#16a34a', dark: '#14532d', scale: 1.34, recipe: 'ステージ2：古代遺跡 / No.3×No.3' },
+  scorpion:    { no: 13,  name: 'デススコーピオン',     race: '虫系',   hp: 235,   atk: 40,   exp: 210,    baseLv: 12,  color: '#c084fc', dark: '#581c87', scale: 1.24, recipe: 'ステージ2：古代遺跡 / No.6×No.7' },
+  penguin:     { no: 14,  name: 'フロストペンギン',     race: '鳥系',   hp: 260,   atk: 38,   exp: 245,    baseLv: 13,  color: '#38bdf8', dark: '#075985', scale: 1.16, recipe: 'ステージ2：古代遺跡で出現' },
+  wolf:        { no: 15,  name: 'シルバーウルフ',       race: '獣系',   hp: 280,   atk: 45,   exp: 290,    baseLv: 14,  color: '#cbd5e1', dark: '#475569', scale: 1.26, recipe: 'ステージ2：古代遺跡 / No.4×No.9' },
+  kraken:      { no: 16,  name: '深海クラーケン',       race: '水系',   hp: 320,   atk: 46,   exp: 340,    baseLv: 16,  color: '#06b6d4', dark: '#155e75', scale: 1.36, recipe: 'ステージ2：古代遺跡 / No.8×No.11' },
+  polarbear:   { no: 17,  name: 'アイスグリズリー',     race: '獣系',   hp: 375,   atk: 52,   exp: 410,    baseLv: 18,  color: '#7dd3fc', dark: '#0369a1', scale: 1.42, recipe: 'ステージ2：古代遺跡 / No.10×No.14' },
+  ghost:       { no: 18,  name: 'ファントムロード',     race: '謎系',   hp: 350,   atk: 58,   exp: 460,    baseLv: 19,  color: '#a855f7', dark: '#4c1d95', scale: 1.24, recipe: 'ステージ2：古代遺跡 / No.4×No.13' },
+  tiger:       { no: 19,  name: 'ブレイズタイガー',     race: '獣系',   hp: 430,   atk: 68,   exp: 580,    baseLv: 22,  color: '#f97316', dark: '#9a3412', scale: 1.30, recipe: 'ステージ2：古代遺跡 / No.9×No.15' },
+  trex:        { no: 20,  name: 'ティラノレックス',     race: '竜系',   hp: 510,   atk: 74,   exp: 690,    baseLv: 24,  color: '#22c55e', dark: '#14532d', scale: 1.44, recipe: 'ステージ2：古代遺跡 / No.10×No.12' },
+  knight:      { no: 21,  name: 'フレイムナイト',       race: '鉄系',   hp: 540,   atk: 82,   exp: 800,    baseLv: 26,  color: '#ef4444', dark: '#7f1d1d', scale: 1.26, recipe: 'ステージ3：蒼氷の雪原 / No.12×No.17' },
+  dragon:      { no: 22,  name: 'レッドドラゴン',       race: '竜系',   hp: 620,   atk: 92,   exp: 950,    baseLv: 28,  color: '#dc2626', dark: '#7f1d1d', scale: 1.46, recipe: 'ステージ3：蒼氷の雪原 / No.19×No.20' },
+  cerberus:    { no: 23,  name: 'ヘルケルベロス',       race: '悪魔系', hp: 690,   atk: 102,  exp: 1120,   baseLv: 30,  color: '#ea580c', dark: '#7c2d12', scale: 1.40, recipe: 'ステージ3：蒼氷の雪原 / No.15×No.19' },
+  phoenix:     { no: 24,  name: '不死鳥フェニックス',   race: '鳥系',   hp: 750,   atk: 112,  exp: 1300,   baseLv: 32,  color: '#f59e0b', dark: '#92400e', scale: 1.40, recipe: 'ステージ3：蒼氷の雪原 / No.18×No.22' },
+  medusa:      { no: 25,  name: 'サンダーメデューサ',   race: '謎系',   hp: 840,   atk: 124,  exp: 1550,   baseLv: 35,  color: '#a855f7', dark: '#581c87', scale: 1.28, recipe: 'ステージ3：蒼氷の雪原 / No.13×No.18' },
+  unicorn:     { no: 26,  name: '聖獣ユニコーン',       race: '獣系',   hp: 920,   atk: 136,  exp: 1800,   baseLv: 37,  color: '#f472b6', dark: '#9d174d', scale: 1.32, recipe: 'ステージ3：蒼氷の雪原 / No.14×No.21' },
+  vampire:     { no: 27,  name: '真祖ヴァンパイア',     race: '悪魔系', hp: 1020,  atk: 148,  exp: 2100,   baseLv: 39,  color: '#be123c', dark: '#4c0519', scale: 1.30, recipe: 'ステージ3：蒼氷の雪原 / No.18×No.23' },
+  devil:       { no: 28,  name: 'カオスデビル',         race: '悪魔系', hp: 1180,  atk: 165,  exp: 2450,   baseLv: 42,  color: '#7e22ce', dark: '#3b0764', scale: 1.40, recipe: 'ステージ3：蒼氷の雪原 / No.23×No.27' },
+  chaosdragon: { no: 29,  name: 'カオスドラゴン',       race: '竜系',   hp: 1380,  atk: 188,  exp: 2900,   baseLv: 45,  color: '#9333ea', dark: '#1e1b4b', scale: 1.48, recipe: 'ステージ3：蒼氷の雪原 / No.22×No.28' },
+  seraph:      { no: 30,  name: 'セラフィムスター',     race: '神聖系', hp: 1620,  atk: 215,  exp: 3500,   baseLv: 48,  color: '#facc15', dark: '#b45309', scale: 1.44, recipe: 'ステージ3：蒼氷の雪原 / No.24×No.29' },
+  treant:      { no: 31,  name: 'エンシェントトレント', race: '自然系', hp: 145,   atk: 24,   exp: 98,     baseLv: 7,   color: '#22c55e', dark: '#14532d', scale: 1.44, recipe: 'ステージ4：黒曜火山 / No.3×No.10' },
+  mimic:       { no: 32,  name: 'トレジャーミミック',   race: '謎系',   hp: 165,   atk: 30,   exp: 120,    baseLv: 8,   color: '#f59e0b', dark: '#78350f', scale: 1.16, recipe: 'ステージ4：黒曜火山 / No.8×No.10' },
+  yeti:        { no: 33,  name: 'ビッグイエティ',       race: '獣系',   hp: 355,   atk: 54,   exp: 380,    baseLv: 17,  color: '#e0f2fe', dark: '#0369a1', scale: 1.46, recipe: 'ステージ4：黒曜火山 / No.14×No.17' },
+  frostwyrm:   { no: 34,  name: 'フロストワイバーン',   race: '竜系',   hp: 420,   atk: 64,   exp: 510,    baseLv: 20,  color: '#38bdf8', dark: '#075985', scale: 1.46, recipe: 'ステージ4：黒曜火山 / No.16×No.33' },
   magma:       { no: 35,  name: 'マグマジャイアント',   race: '鉄系',   hp: 590,   atk: 88,   exp: 880,    baseLv: 27,  color: '#ea580c', dark: '#7c2d12', scale: 1.50, recipe: 'ステージ4：黒曜火山 / No.10×No.21' },
   basilisk:    { no: 36,  name: 'ヘルバジリスク',       race: '竜系',   hp: 650,   atk: 96,   exp: 1020,   baseLv: 29,  color: '#84cc16', dark: '#365314', scale: 1.36, recipe: 'ステージ4：黒曜火山 / No.20×No.22' },
-  valkyrie:    { no: 37,  name: 'スターヴァルキリー',   race: '神聖系', hp: 890,   atk: 130,  exp: 1680,   baseLv: 36,  color: '#38bdf8', dark: '#1e3a8a', scale: 1.24, recipe: 'ステージ5：天空神殿 / No.21×No.26' },
-  pegasus:     { no: 38,  name: 'ギャラクシーペガサス', race: '獣系',   hp: 980,   atk: 144,  exp: 1980,   baseLv: 38,  color: '#c084fc', dark: '#581c87', scale: 1.36, recipe: '配合：No.24×No.26' },
-  hydras:      { no: 39,  name: 'ヴェノムヒュドラ',     race: '竜系',   hp: 1120,  atk: 158,  exp: 2300,   baseLv: 41,  color: '#10b981', dark: '#064e3b', scale: 1.48, recipe: '配合：No.23×No.36' },
-  behemoth:    { no: 40,  name: 'アースベヒーモス',     race: '獣系',   hp: 1280,  atk: 174,  exp: 2650,   baseLv: 43,  color: '#d97706', dark: '#78350f', scale: 1.52, recipe: '配合：No.20×No.35' },
+  valkyrie:    { no: 37,  name: 'スターヴァルキリー',   race: '神聖系', hp: 890,   atk: 130,  exp: 1680,   baseLv: 36,  color: '#38bdf8', dark: '#1e3a8a', scale: 1.24, recipe: 'ステージ4：黒曜火山 / No.21×No.26' },
+  pegasus:     { no: 38,  name: 'ギャラクシーペガサス', race: '獣系',   hp: 980,   atk: 144,  exp: 1980,   baseLv: 38,  color: '#c084fc', dark: '#581c87', scale: 1.36, recipe: 'ステージ4：黒曜火山 / No.24×No.26' },
+  hydras:      { no: 39,  name: 'ヴェノムヒュドラ',     race: '竜系',   hp: 1120,  atk: 158,  exp: 2300,   baseLv: 41,  color: '#10b981', dark: '#064e3b', scale: 1.48, recipe: 'ステージ4：黒曜火山 / No.23×No.36' },
+  behemoth:    { no: 40,  name: 'アースベヒーモス',     race: '獣系',   hp: 1280,  atk: 174,  exp: 2650,   baseLv: 43,  color: '#d97706', dark: '#78350f', scale: 1.52, recipe: 'ステージ4：黒曜火山 / No.20×No.35' },
   lich:        { no: 41,  name: 'アークリッチ',         race: '謎系',   hp: 1240,  atk: 182,  exp: 2800,   baseLv: 44,  color: '#6366f1', dark: '#312e81', scale: 1.28, recipe: 'ステージ5：天空神殿 / No.18×No.27' },
-  siren:       { no: 42,  name: 'アクアセイレーン',     race: '水系',   hp: 1340,  atk: 192,  exp: 3050,   baseLv: 45,  color: '#2dd4bf', dark: '#115e59', scale: 1.24, recipe: '配合：No.16×No.38' },
+  siren:       { no: 42,  name: 'アクアセイレーン',     race: '水系',   hp: 1340,  atk: 192,  exp: 3050,   baseLv: 45,  color: '#2dd4bf', dark: '#115e59', scale: 1.24, recipe: 'ステージ5：天空神殿 / No.16×No.38' },
   thunderbird: { no: 43,  name: 'サンダーバード',       race: '鳥系',   hp: 1460,  atk: 204,  exp: 3300,   baseLv: 47,  color: '#fde047', dark: '#a16207', scale: 1.42, recipe: 'ステージ5：天空神殿 / No.24×No.25' },
-  leviathan:   { no: 44,  name: 'リヴァイアサン',       race: '水系',   hp: 1580,  atk: 214,  exp: 3550,   baseLv: 48,  color: '#0284c7', dark: '#0c4a6e', scale: 1.52, recipe: '配合：No.34×No.42' },
-  titan:       { no: 45,  name: 'アイアンタイタン',     race: '鉄系',   hp: 1740,  atk: 226,  exp: 3850,   baseLv: 50,  color: '#cbd5e1', dark: '#334155', scale: 1.54, recipe: '配合：No.35×No.40' },
-  bahamut:     { no: 46,  name: 'バハムート',           race: '竜系',   hp: 1900,  atk: 244,  exp: 4200,   baseLv: 52,  color: '#64748b', dark: '#1e293b', scale: 1.54, recipe: '配合：No.29×No.44' },
-  fenrir:      { no: 47,  name: '蒼炎狼フェンリル',     race: '獣系',   hp: 2050,  atk: 262,  exp: 4600,   baseLv: 54,  color: '#38bdf8', dark: '#1e3a8a', scale: 1.46, recipe: '配合：No.15×No.43' },
-  lucifer:     { no: 48,  name: '堕天ルシファー',       race: '悪魔系', hp: 2220,  atk: 280,  exp: 5000,   baseLv: 56,  color: '#a855f7', dark: '#3b0764', scale: 1.42, recipe: '配合：No.28×No.41' },
-  chronos:     { no: 49,  name: 'クロノスギア',         race: '謎系',   hp: 2420,  atk: 302,  exp: 5500,   baseLv: 58,  color: '#f59e0b', dark: '#78350f', scale: 1.50, recipe: '配合：No.45×No.46' },
-  odin:        { no: 50,  name: '星皇オーディン・ゼロ', race: '神聖系', hp: 2700,  atk: 330,  exp: 6200,   baseLv: 60,  color: '#fde047', dark: '#92400e', scale: 1.54, recipe: '配合：No.30×No.49 または No.47×No.48' },
-  mushroom:    { no: 51,  name: 'ポイズンマッシュ',     race: '自然系', hp: 2900,  atk: 350,  exp: 6800,   baseLv: 61,  color: '#c084fc', dark: '#581c87', scale: 1.16, recipe: 'ステージ6：幻惑樹海で出現' },
-  mantis:      { no: 52,  name: 'シザーマンティス',     race: '虫系',   hp: 3100,  atk: 380,  exp: 7500,   baseLv: 62,  color: '#4ade80', dark: '#14532d', scale: 1.32, recipe: 'ステージ6：幻惑樹海 / No.6×No.51' },
-  dryad:       { no: 53,  name: '森精ドライアド',       race: '自然系', hp: 3350,  atk: 405,  exp: 8300,   baseLv: 64,  color: '#34d399', dark: '#065f46', scale: 1.24, recipe: 'ステージ6：幻惑樹海 / No.31×No.51' },
-  werewolf:    { no: 54,  name: 'ブラッドウルフ',       race: '獣系',   hp: 3650,  atk: 440,  exp: 9200,   baseLv: 66,  color: '#e11d48', dark: '#4c0519', scale: 1.36, recipe: 'ステージ6：幻惑樹海 / No.15×No.52' },
-  alraune:     { no: 55,  name: 'アルラウネ',           race: '自然系', hp: 3950,  atk: 470,  exp: 10200,  baseLv: 68,  color: '#f472b6', dark: '#831843', scale: 1.32, recipe: 'ステージ6：幻惑樹海 / No.51×No.53' },
-  mossgolem:   { no: 56,  name: 'モスジャイアント',     race: '鉄系',   hp: 4400,  atk: 500,  exp: 11400,  baseLv: 70,  color: '#65a30d', dark: '#365314', scale: 1.54, recipe: 'ステージ6：幻惑樹海 / No.10×No.53' },
-  griffin:     { no: 57,  name: 'スカイグリフォン',     race: '鳥系',   hp: 4900,  atk: 550,  exp: 13200,  baseLv: 72,  color: '#fbbf24', dark: '#92400e', scale: 1.44, recipe: 'ステージ7：雷鳴の浮遊大陸 / No.19×No.24' },
-  harpy:       { no: 58,  name: 'ストームハーピー',     race: '鳥系',   hp: 5200,  atk: 590,  exp: 14800,  baseLv: 74,  color: '#38bdf8', dark: '#075985', scale: 1.28, recipe: 'ステージ7：雷鳴の浮遊大陸 / No.43×No.53' },
-  raijin:      { no: 59,  name: 'ライジンゴースト',     race: '謎系',   hp: 5600,  atk: 640,  exp: 16500,  baseLv: 76,  color: '#facc15', dark: '#713f12', scale: 1.36, recipe: 'ステージ7：雷鳴の浮遊大陸 / No.18×No.43' },
-  wyvern:      { no: 60,  name: 'サンダーワイバーン',   race: '竜系',   hp: 6100,  atk: 690,  exp: 18500,  baseLv: 78,  color: '#fde047', dark: '#854d0e', scale: 1.50, recipe: 'ステージ7：雷鳴の浮遊大陸 / No.34×No.59' },
-  garuda:      { no: 61,  name: 'ガルーダ',             race: '鳥系',   hp: 6600,  atk: 740,  exp: 20500,  baseLv: 80,  color: '#fb923c', dark: '#9a3412', scale: 1.46, recipe: 'ステージ7：雷鳴の浮遊大陸 / No.24×No.57' },
-  thunderlion: { no: 62,  name: 'サンダーレオ',         race: '獣系',   hp: 7100,  atk: 790,  exp: 22800,  baseLv: 82,  color: '#eab308', dark: '#713f12', scale: 1.48, recipe: 'ステージ7：雷鳴の浮遊大陸 / No.54×No.60' },
-  sahagin:     { no: 63,  name: 'サハギンソルジャー',   race: '水系',   hp: 7800,  atk: 850,  exp: 25500,  baseLv: 84,  color: '#2dd4bf', dark: '#0f766e', scale: 1.28, recipe: 'ステージ8：海底神殿で出現' },
-  jellyfish:   { no: 64,  name: 'エレクトロクラゲ',     race: '水系',   hp: 8300,  atk: 910,  exp: 28200,  baseLv: 86,  color: '#67e8f9', dark: '#0e7490', scale: 1.24, recipe: 'ステージ8：海底神殿 / No.59×No.63' },
-  shark:       { no: 65,  name: 'アビスシャーク',       race: '水系',   hp: 9000,  atk: 980,  exp: 31500,  baseLv: 88,  color: '#0284c7', dark: '#082f49', scale: 1.46, recipe: 'ステージ8：海底神殿 / No.16×No.63' },
-  nautilus:    { no: 66,  name: 'エンシェントシェル',   race: '水系',   hp: 9800,  atk: 1040, exp: 35000,  baseLv: 90,  color: '#fb7185', dark: '#881337', scale: 1.40, recipe: 'ステージ8：海底神殿 / No.8×No.64' },
-  poseidon:    { no: 67,  name: '海王ポセイドン',       race: '神聖系', hp: 10800, atk: 1120, exp: 39000,  baseLv: 92,  color: '#38bdf8', dark: '#1e3a8a', scale: 1.48, recipe: 'ステージ8：海底神殿 / No.42×No.63' },
-  charybdis:   { no: 68,  name: '深海カリュブディス',   race: '竜系',   hp: 11800, atk: 1200, exp: 43500,  baseLv: 94,  color: '#0369a1', dark: '#082f49', scale: 1.56, recipe: 'ステージ8：海底神殿 / No.44×No.65' },
-  gargoyle:    { no: 69,  name: 'ストーンガーゴイル',   race: '悪魔系', hp: 13000, atk: 1320, exp: 49000,  baseLv: 96,  color: '#64748b', dark: '#1e293b', scale: 1.38, recipe: 'ステージ9：紅月城塞 / No.10×No.28' },
-  succubus:    { no: 70,  name: 'ナイトサキュバス',     race: '悪魔系', hp: 14000, atk: 1420, exp: 54000,  baseLv: 98,  color: '#f43f5e', dark: '#4c0519', scale: 1.26, recipe: 'ステージ9：紅月城塞 / No.27×No.58' },
-  dullahan:    { no: 71,  name: '首なし騎士デュラハン', race: '謎系',   hp: 15200, atk: 1540, exp: 60000,  baseLv: 100, color: '#818cf8', dark: '#1e1b4b', scale: 1.42, recipe: 'ステージ9：紅月城塞 / No.21×No.41' },
-  baphomet:    { no: 72,  name: '黒山羊バフォメット',   race: '悪魔系', hp: 16600, atk: 1680, exp: 67000,  baseLv: 102, color: '#9333ea', dark: '#2e1065', scale: 1.48, recipe: 'ステージ9：紅月城塞 / No.28×No.69' },
-  deathknight: { no: 73,  name: 'デスナイト',           race: '鉄系',   hp: 18200, atk: 1820, exp: 74000,  baseLv: 104, color: '#475569', dark: '#0f172a', scale: 1.46, recipe: 'ステージ9：紅月城塞 / No.21×No.71' },
-  belial:      { no: 74,  name: '紅蓮公ベリアル',       race: '悪魔系', hp: 19800, atk: 1980, exp: 82000,  baseLv: 106, color: '#dc2626', dark: '#450a0a', scale: 1.50, recipe: 'ステージ9：紅月城塞 / No.23×No.72' },
-  asmodeus:    { no: 75,  name: '魔王アスモデウス',     race: '悪魔系', hp: 22000, atk: 2150, exp: 92000,  baseLv: 108, color: '#be123c', dark: '#2e1065', scale: 1.54, recipe: '配合：No.48×No.74' },
-  angel:       { no: 76,  name: 'ホーリーエンジェル',   race: '神聖系', hp: 24500, atk: 2350, exp: 104000, baseLv: 110, color: '#fef08a', dark: '#b45309', scale: 1.32, recipe: 'ステージ10：光の聖域で出現' },
-  sunslime:    { no: 77,  name: 'サンライトスライム',   race: '水系',   hp: 26500, atk: 2520, exp: 116000, baseLv: 112, color: '#fde047', dark: '#ca8a04', scale: 1.24, recipe: 'ステージ10：光の聖域 / No.11×No.76' },
-  archmage:    { no: 78,  name: '星詠みアークメイジ',   race: '謎系',   hp: 28800, atk: 2740, exp: 130000, baseLv: 114, color: '#38bdf8', dark: '#1e3a8a', scale: 1.32, recipe: 'ステージ10：光の聖域 / No.41×No.76' },
-  golddragon:  { no: 79,  name: 'ゴールデンドラゴン',   race: '竜系',   hp: 32000, atk: 2980, exp: 146000, baseLv: 116, color: '#facc15', dark: '#92400e', scale: 1.54, recipe: 'ステージ10：光の聖域 / No.22×No.77' },
-  kirin:       { no: 80,  name: '聖獣キリン',           race: '獣系',   hp: 34500, atk: 3220, exp: 162000, baseLv: 118, color: '#fef9c3', dark: '#d97706', scale: 1.46, recipe: 'ステージ10：光の聖域 / No.26×No.62' },
-  raphael:     { no: 81,  name: '癒天使ラファエル',     race: '神聖系', hp: 38000, atk: 3480, exp: 180000, baseLv: 120, color: '#6ee7b7', dark: '#047857', scale: 1.44, recipe: '配合：No.53×No.76' },
-  gabriel:     { no: 82,  name: '水天使ガブリエル',     race: '神聖系', hp: 41000, atk: 3740, exp: 198000, baseLv: 122, color: '#7dd3fc', dark: '#0369a1', scale: 1.44, recipe: '配合：No.67×No.76' },
-  michael:     { no: 83,  name: '熾天使ミカエル',       race: '神聖系', hp: 45000, atk: 4050, exp: 220000, baseLv: 125, color: '#fbbf24', dark: '#b45309', scale: 1.48, recipe: '配合：No.30×No.79' },
-  uriel:       { no: 84,  name: '炎天使ウリエル',       race: '神聖系', hp: 48000, atk: 4320, exp: 242000, baseLv: 127, color: '#fb923c', dark: '#9a3412', scale: 1.48, recipe: '配合：No.24×No.83' },
-  meteor:      { no: 85,  name: 'メテオゴーレム',       race: '鉄系',   hp: 53000, atk: 4650, exp: 268000, baseLv: 130, color: '#f97316', dark: '#450a0a', scale: 1.58, recipe: 'ステージ10：光の聖域 / No.45×No.56' },
-  celestialfox:{ no: 86,  name: '九尾の天狐',           race: '獣系',   hp: 57000, atk: 5000, exp: 296000, baseLv: 132, color: '#fef08a', dark: '#b45309', scale: 1.44, recipe: '配合：No.9×No.80' },
-  valkyrielord:{ no: 87,  name: '蒼穹の戦乙女',         race: '神聖系', hp: 62000, atk: 5400, exp: 325000, baseLv: 135, color: '#60a5fa', dark: '#1e3a8a', scale: 1.38, recipe: '配合：No.37×No.83' },
-  starwhale:   { no: 88,  name: '星海クジラ',           race: '水系',   hp: 68000, atk: 5800, exp: 360000, baseLv: 138, color: '#818cf8', dark: '#1e1b4b', scale: 1.60, recipe: '配合：No.68×No.78' },
-  primalrex:   { no: 89,  name: 'ギガノトザウルス',     race: '竜系',   hp: 74000, atk: 6250, exp: 395000, baseLv: 140, color: '#ef4444', dark: '#450a0a', scale: 1.60, recipe: '配合：No.20×No.79' },
-  voidwalker:  { no: 90,  name: 'ヴォイドファントム',   race: '謎系',   hp: 80000, atk: 6750, exp: 435000, baseLv: 143, color: '#a855f7', dark: '#0f172a', scale: 1.44, recipe: '配合：No.48×No.78' },
-  solarphoenix:{ no: 91,  name: '太陽神鳥ラー',         race: '鳥系',   hp: 88000, atk: 7300, exp: 480000, baseLv: 146, color: '#fde047', dark: '#b45309', scale: 1.54, recipe: '配合：No.61×No.84' },
-  abysskraken: { no: 92,  name: '深淵のクトゥルフ',     race: '謎系',   hp: 96000, atk: 7900, exp: 530000, baseLv: 150, color: '#2dd4bf', dark: '#042f2e', scale: 1.58, recipe: '配合：No.68×No.90' },
-  mechadragon: { no: 93,  name: '機甲龍ゼータ',         race: '鉄系',   hp: 105000,atk: 8500, exp: 585000, baseLv: 154, color: '#38bdf8', dark: '#1e293b', scale: 1.60, recipe: '配合：No.46×No.85' },
-  kaguya:      { no: 94,  name: '月姫カグヤ',           race: '神聖系', hp: 114000,atk: 9200, exp: 640000, baseLv: 158, color: '#fbcfe8', dark: '#9d174d', scale: 1.36, recipe: '配合：No.81×No.86' },
-  worldtree:   { no: 95,  name: '世界樹ユグドラシル',   race: '自然系', hp: 126000,atk: 9900, exp: 700000, baseLv: 162, color: '#4ade80', dark: '#064e3b', scale: 1.62, recipe: '配合：No.55×No.81' },
-  amaterasu:   { no: 96,  name: '天照アマテラス',       race: '神聖系', hp: 140000,atk: 10800,exp: 780000, baseLv: 168, color: '#fef08a', dark: '#d97706', scale: 1.50, recipe: '配合：No.91×No.94' },
-  susanoo:     { no: 97,  name: '嵐神スサノオ',         race: '神聖系', hp: 154000,atk: 11800,exp: 860000, baseLv: 174, color: '#38bdf8', dark: '#1e3a8a', scale: 1.54, recipe: '配合：No.87×No.92' },
-  tsukuyomi:   { no: 98,  name: '月神ツクヨミ',         race: '謎系',   hp: 170000,atk: 12800,exp: 950000, baseLv: 180, color: '#c084fc', dark: '#312e81', scale: 1.50, recipe: '配合：No.90×No.94' },
-  ouroboros:   { no: 99,  name: '永劫竜ウロボロス',     race: '竜系',   hp: 195000,atk: 14200,exp: 1100000,baseLv: 190, color: '#fbbf24', dark: '#581c87', scale: 1.64, recipe: '配合：No.49×No.93' },
-  genesis:     { no: 100, name: '創世神ジェネシス',     race: '神聖系', hp: 240000,atk: 16800,exp: 1400000,baseLv: 200, color: '#ffffff', dark: '#eab308', scale: 1.68, recipe: '配合：No.96×No.99 または No.50×No.98' }
+  leviathan:   { no: 44,  name: 'リヴァイアサン',       race: '水系',   hp: 1580,  atk: 214,  exp: 3550,   baseLv: 48,  color: '#0284c7', dark: '#0c4a6e', scale: 1.52, recipe: 'ステージ5：天空神殿 / No.34×No.42' },
+  titan:       { no: 45,  name: 'アイアンタイタン',     race: '鉄系',   hp: 1740,  atk: 226,  exp: 3850,   baseLv: 50,  color: '#cbd5e1', dark: '#334155', scale: 1.54, recipe: 'ステージ5：天空神殿 / No.35×No.40' },
+  bahamut:     { no: 46,  name: 'バハムート',           race: '竜系',   hp: 1900,  atk: 244,  exp: 4200,   baseLv: 52,  color: '#64748b', dark: '#1e293b', scale: 1.54, recipe: 'ステージ5：天空神殿 / No.29×No.44' },
+  fenrir:      { no: 47,  name: '蒼炎狼フェンリル',     race: '獣系',   hp: 2050,  atk: 262,  exp: 4600,   baseLv: 54,  color: '#38bdf8', dark: '#1e3a8a', scale: 1.46, recipe: 'ステージ5：天空神殿 / No.15×No.43' },
+  lucifer:     { no: 48,  name: '堕天ルシファー',       race: '悪魔系', hp: 2220,  atk: 280,  exp: 5000,   baseLv: 56,  color: '#a855f7', dark: '#3b0764', scale: 1.42, recipe: 'ステージ5：天空神殿 / No.28×No.41' },
+  chronos:     { no: 49,  name: 'クロノスギア',         race: '謎系',   hp: 2420,  atk: 302,  exp: 5500,   baseLv: 58,  color: '#f59e0b', dark: '#78350f', scale: 1.50, recipe: 'ステージ5：天空神殿 / No.45×No.46' },
+  odin:        { no: 50,  name: '星皇オーディン・ゼロ', race: '神聖系', hp: 2700,  atk: 330,  exp: 6200,   baseLv: 60,  color: '#fde047', dark: '#92400e', scale: 1.54, recipe: 'ステージ5：天空神殿 / No.30×No.49' },
+  mushroom:    { no: 51,  name: 'ポイズンマッシュ',     race: '自然系', hp: 2900,  atk: 350,  exp: 6800,   baseLv: 61,  color: '#c084fc', dark: '#581c87', scale: 1.16, recipe: '配合限定(STG6出現)：No.31×No.49 等' },
+  mantis:      { no: 52,  name: 'シザーマンティス',     race: '虫系',   hp: 3100,  atk: 380,  exp: 7500,   baseLv: 62,  color: '#4ade80', dark: '#14532d', scale: 1.32, recipe: '配合限定(STG6出現)：No.6×No.51' },
+  dryad:       { no: 53,  name: '森精ドライアド',       race: '自然系', hp: 3350,  atk: 405,  exp: 8300,   baseLv: 64,  color: '#34d399', dark: '#065f46', scale: 1.24, recipe: '配合限定(STG6出現)：No.31×No.51' },
+  werewolf:    { no: 54,  name: 'ブラッドウルフ',       race: '獣系',   hp: 3650,  atk: 440,  exp: 9200,   baseLv: 66,  color: '#e11d48', dark: '#4c0519', scale: 1.36, recipe: '配合限定(STG6出現)：No.15×No.52' },
+  alraune:     { no: 55,  name: 'アルラウネ',           race: '自然系', hp: 3950,  atk: 470,  exp: 10200,  baseLv: 68,  color: '#f472b6', dark: '#831843', scale: 1.32, recipe: '配合限定(STG6出現)：No.51×No.53' },
+  mossgolem:   { no: 56,  name: 'モスジャイアント',     race: '鉄系',   hp: 4400,  atk: 500,  exp: 11400,  baseLv: 70,  color: '#65a30d', dark: '#365314', scale: 1.54, recipe: '配合限定(STG6出現)：No.10×No.53' },
+  griffin:     { no: 57,  name: 'スカイグリフォン',     race: '鳥系',   hp: 4900,  atk: 550,  exp: 13200,  baseLv: 72,  color: '#fbbf24', dark: '#92400e', scale: 1.44, recipe: '配合限定(STG6出現)：No.19×No.24' },
+  harpy:       { no: 58,  name: 'ストームハーピー',     race: '鳥系',   hp: 5200,  atk: 590,  exp: 14800,  baseLv: 74,  color: '#38bdf8', dark: '#075985', scale: 1.28, recipe: '配合限定(STG6出現)：No.43×No.53' },
+  raijin:      { no: 59,  name: 'ライジンゴースト',     race: '謎系',   hp: 5600,  atk: 640,  exp: 16500,  baseLv: 76,  color: '#facc15', dark: '#713f12', scale: 1.36, recipe: '配合限定(STG6出現)：No.18×No.43' },
+  wyvern:      { no: 60,  name: 'サンダーワイバーン',   race: '竜系',   hp: 6100,  atk: 690,  exp: 18500,  baseLv: 78,  color: '#fde047', dark: '#854d0e', scale: 1.50, recipe: '配合限定(STG6出現)：No.34×No.59' },
+  garuda:      { no: 61,  name: 'ガルーダ',             race: '鳥系',   hp: 6600,  atk: 740,  exp: 20500,  baseLv: 80,  color: '#fb923c', dark: '#9a3412', scale: 1.46, recipe: '配合限定(STG7出現)：No.24×No.57' },
+  thunderlion: { no: 62,  name: 'サンダーレオ',         race: '獣系',   hp: 7100,  atk: 790,  exp: 22800,  baseLv: 82,  color: '#eab308', dark: '#713f12', scale: 1.48, recipe: '配合限定(STG7出現)：No.54×No.60' },
+  sahagin:     { no: 63,  name: 'サハギンソルジャー',   race: '水系',   hp: 7800,  atk: 850,  exp: 25500,  baseLv: 84,  color: '#2dd4bf', dark: '#0f766e', scale: 1.28, recipe: '配合限定(STG7出現)：No.44×No.61 等' },
+  jellyfish:   { no: 64,  name: 'エレクトロクラゲ',     race: '水系',   hp: 8300,  atk: 910,  exp: 28200,  baseLv: 86,  color: '#67e8f9', dark: '#0e7490', scale: 1.24, recipe: '配合限定(STG7出現)：No.59×No.63' },
+  shark:       { no: 65,  name: 'アビスシャーク',       race: '水系',   hp: 9000,  atk: 980,  exp: 31500,  baseLv: 88,  color: '#0284c7', dark: '#082f49', scale: 1.46, recipe: '配合限定(STG7出現)：No.16×No.63' },
+  nautilus:    { no: 66,  name: 'エンシェントシェル',   race: '水系',   hp: 9800,  atk: 1040, exp: 35000,  baseLv: 90,  color: '#fb7185', dark: '#881337', scale: 1.40, recipe: '配合限定(STG7出現)：No.8×No.64' },
+  poseidon:    { no: 67,  name: '海王ポセイドン',       race: '神聖系', hp: 10800, atk: 1120, exp: 39000,  baseLv: 92,  color: '#38bdf8', dark: '#1e3a8a', scale: 1.48, recipe: '配合限定(STG7出現)：No.42×No.63' },
+  charybdis:   { no: 68,  name: '深海カリュブディス',   race: '竜系',   hp: 11800, atk: 1200, exp: 43500,  baseLv: 94,  color: '#0369a1', dark: '#082f49', scale: 1.56, recipe: '配合限定(STG7出現)：No.44×No.65' },
+  gargoyle:    { no: 69,  name: 'ストーンガーゴイル',   race: '悪魔系', hp: 13000, atk: 1320, exp: 49000,  baseLv: 96,  color: '#64748b', dark: '#1e293b', scale: 1.38, recipe: '配合限定(STG7出現)：No.10×No.28' },
+  succubus:    { no: 70,  name: 'ナイトサキュバス',     race: '悪魔系', hp: 14000, atk: 1420, exp: 54000,  baseLv: 98,  color: '#f43f5e', dark: '#4c0519', scale: 1.26, recipe: '配合限定(STG7出現)：No.27×No.58' },
+  dullahan:    { no: 71,  name: '首なし騎士デュラハン', race: '謎系',   hp: 15200, atk: 1540, exp: 60000,  baseLv: 100, color: '#818cf8', dark: '#1e1b4b', scale: 1.42, recipe: '配合限定(STG8出現)：No.21×No.41' },
+  baphomet:    { no: 72,  name: '黒山羊バフォメット',   race: '悪魔系', hp: 16600, atk: 1680, exp: 67000,  baseLv: 102, color: '#9333ea', dark: '#2e1065', scale: 1.48, recipe: '配合限定(STG8出現)：No.28×No.69' },
+  deathknight: { no: 73,  name: 'デスナイト',           race: '鉄系',   hp: 18200, atk: 1820, exp: 74000,  baseLv: 104, color: '#475569', dark: '#0f172a', scale: 1.46, recipe: '配合限定(STG8出現)：No.21×No.71' },
+  belial:      { no: 74,  name: '紅蓮公ベリアル',       race: '悪魔系', hp: 19800, atk: 1980, exp: 82000,  baseLv: 106, color: '#dc2626', dark: '#450a0a', scale: 1.50, recipe: '配合限定(STG8出現)：No.23×No.72' },
+  asmodeus:    { no: 75,  name: '魔王アスモデウス',     race: '悪魔系', hp: 22000, atk: 2150, exp: 92000,  baseLv: 108, color: '#be123c', dark: '#2e1065', scale: 1.54, recipe: '配合限定(STG8出現)：No.48×No.74' },
+  angel:       { no: 76,  name: 'ホーリーエンジェル',   race: '神聖系', hp: 24500, atk: 2350, exp: 104000, baseLv: 110, color: '#fef08a', dark: '#b45309', scale: 1.32, recipe: '配合限定(STG8出現)：No.30×No.75 等' },
+  sunslime:    { no: 77,  name: 'サンライトスライム',   race: '水系',   hp: 26500, atk: 2520, exp: 116000, baseLv: 112, color: '#fde047', dark: '#ca8a04', scale: 1.24, recipe: '配合限定(STG8出現)：No.11×No.76' },
+  archmage:    { no: 78,  name: '星詠みアークメイジ',   race: '謎系',   hp: 28800, atk: 2740, exp: 130000, baseLv: 114, color: '#38bdf8', dark: '#1e3a8a', scale: 1.32, recipe: '配合限定(STG8出現)：No.41×No.76' },
+  golddragon:  { no: 79,  name: 'ゴールデンドラゴン',   race: '竜系',   hp: 32000, atk: 2980, exp: 146000, baseLv: 116, color: '#facc15', dark: '#92400e', scale: 1.54, recipe: '配合限定(STG8出現)：No.22×No.77' },
+  kirin:       { no: 80,  name: '聖獣キリン',           race: '獣系',   hp: 34500, atk: 3220, exp: 162000, baseLv: 118, color: '#fef9c3', dark: '#d97706', scale: 1.46, recipe: '配合限定(STG8出現)：No.26×No.62' },
+  raphael:     { no: 81,  name: '癒天使ラファエル',     race: '神聖系', hp: 38000, atk: 3480, exp: 180000, baseLv: 120, color: '#6ee7b7', dark: '#047857', scale: 1.44, recipe: '配合限定(STG9出現)：No.53×No.76' },
+  gabriel:     { no: 82,  name: '水天使ガブリエル',     race: '神聖系', hp: 41000, atk: 3740, exp: 198000, baseLv: 122, color: '#7dd3fc', dark: '#0369a1', scale: 1.44, recipe: '配合限定(STG9出現)：No.67×No.76' },
+  michael:     { no: 83,  name: '熾天使ミカエル',       race: '神聖系', hp: 45000, atk: 4050, exp: 220000, baseLv: 125, color: '#fbbf24', dark: '#b45309', scale: 1.48, recipe: '配合限定(STG9出現)：No.30×No.79' },
+  uriel:       { no: 84,  name: '炎天使ウリエル',       race: '神聖系', hp: 48000, atk: 4320, exp: 242000, baseLv: 127, color: '#fb923c', dark: '#9a3412', scale: 1.48, recipe: '配合限定(STG9出現)：No.24×No.83' },
+  meteor:      { no: 85,  name: 'メテオゴーレム',       race: '鉄系',   hp: 53000, atk: 4650, exp: 268000, baseLv: 130, color: '#f97316', dark: '#450a0a', scale: 1.58, recipe: '配合限定(STG9出現)：No.45×No.56' },
+  celestialfox:{ no: 86,  name: '九尾の天狐',           race: '獣系',   hp: 57000, atk: 5000, exp: 296000, baseLv: 132, color: '#fef08a', dark: '#b45309', scale: 1.44, recipe: '配合限定(STG9出現)：No.9×No.80' },
+  valkyrielord:{ no: 87,  name: '蒼穹の戦乙女',         race: '神聖系', hp: 62000, atk: 5400, exp: 325000, baseLv: 135, color: '#60a5fa', dark: '#1e3a8a', scale: 1.38, recipe: '配合限定(STG9出現)：No.37×No.83' },
+  starwhale:   { no: 88,  name: '星海クジラ',           race: '水系',   hp: 68000, atk: 5800, exp: 360000, baseLv: 138, color: '#818cf8', dark: '#1e1b4b', scale: 1.60, recipe: '配合限定(STG9出現)：No.68×No.78' },
+  primalrex:   { no: 89,  name: 'ギガノトザウルス',     race: '竜系',   hp: 74000, atk: 6250, exp: 395000, baseLv: 140, color: '#ef4444', dark: '#450a0a', scale: 1.60, recipe: '配合限定(STG9出現)：No.20×No.79' },
+  voidwalker:  { no: 90,  name: 'ヴォイドファントム',   race: '謎系',   hp: 80000, atk: 6750, exp: 435000, baseLv: 143, color: '#a855f7', dark: '#0f172a', scale: 1.44, recipe: '配合限定(STG9出現)：No.48×No.78' },
+  solarphoenix:{ no: 91,  name: '太陽神鳥ラー',         race: '鳥系',   hp: 88000, atk: 7300, exp: 480000, baseLv: 146, color: '#fde047', dark: '#b45309', scale: 1.54, recipe: '配合限定(STG10出現)：No.61×No.84' },
+  abysskraken: { no: 92,  name: '深淵のクトゥルフ',     race: '謎系',   hp: 96000, atk: 7900, exp: 530000, baseLv: 150, color: '#2dd4bf', dark: '#042f2e', scale: 1.58, recipe: '配合限定(STG10出現)：No.68×No.90' },
+  mechadragon: { no: 93,  name: '機甲龍ゼータ',         race: '鉄系',   hp: 105000,atk: 8500, exp: 585000, baseLv: 154, color: '#38bdf8', dark: '#1e293b', scale: 1.60, recipe: '配合限定(STG10出現)：No.46×No.85' },
+  kaguya:      { no: 94,  name: '月姫カグヤ',           race: '神聖系', hp: 114000,atk: 9200, exp: 640000, baseLv: 158, color: '#fbcfe8', dark: '#9d174d', scale: 1.36, recipe: '配合限定(STG10出現)：No.81×No.86' },
+  worldtree:   { no: 95,  name: '世界樹ユグドラシル',   race: '自然系', hp: 126000,atk: 9900, exp: 700000, baseLv: 162, color: '#4ade80', dark: '#064e3b', scale: 1.62, recipe: '配合限定(STG10出現)：No.55×No.81' },
+  amaterasu:   { no: 96,  name: '天照アマテラス',       race: '神聖系', hp: 140000,atk: 10800,exp: 780000, baseLv: 168, color: '#fef08a', dark: '#d97706', scale: 1.50, recipe: '配合限定(STG10出現)：No.91×No.94' },
+  susanoo:     { no: 97,  name: '嵐神スサノオ',         race: '神聖系', hp: 154000,atk: 11800,exp: 860000, baseLv: 174, color: '#38bdf8', dark: '#1e3a8a', scale: 1.54, recipe: '配合限定(STG10出現)：No.87×No.92' },
+  tsukuyomi:   { no: 98,  name: '月神ツクヨミ',         race: '謎系',   hp: 170000,atk: 12800,exp: 950000, baseLv: 180, color: '#c084fc', dark: '#312e81', scale: 1.50, recipe: '配合限定(STG10出現)：No.90×No.94' },
+  ouroboros:   { no: 99,  name: '永劫竜ウロボロス',     race: '竜系',   hp: 195000,atk: 14200,exp: 1100000,baseLv: 190, color: '#fbbf24', dark: '#581c87', scale: 1.64, recipe: '配合限定(STG10出現)：No.49×No.93' },
+  genesis:     { no: 100, name: '創世神ジェネシス',     race: '神聖系', hp: 240000,atk: 16800,exp: 1400000,baseLv: 200, color: '#ffffff', dark: '#eab308', scale: 1.68, recipe: '配合限定(STG10出現)：No.96×No.99 または No.50×No.98' }
 };
 
 Object.values(MONSTER_SPECS).forEach(s => {
@@ -2180,31 +2380,32 @@ function getMonsterGoldDrop(type) {
 function getMixCost(resultType) {
   const spec = MONSTER_SPECS[resultType];
   const no = spec ? spec.no : 1;
-  return Math.max(50, Math.round(30 + Math.pow(no, 1.42) * 12));
+  return Math.max(50, Math.round(40 + no * 35 + Math.pow(no, 1.65) * 10));
 }
 
 function getReviveCost(mon) {
   if (!mon) return 0;
   const spec = MONSTER_SPECS[mon.type];
   const no = spec ? spec.no : 1;
-  return Math.max(25, Math.round(mon.lv * 32 + Math.pow(mon.lv, 1.32) * 6 + no * 8));
+  return Math.max(30, Math.round((mon.lv * 35 + Math.pow(mon.lv, 1.4) * 8) * (1 + (no - 1) * 0.08) + Math.pow(no, 1.35) * 18));
 }
 
 function getBoxExpandCost() {
   const expands = Math.max(0, Math.floor((boxCapacity - BASE_BOX_CAPACITY) / BOX_EXPAND_STEP));
   return Math.round((500 * Math.pow(1.6, expands)) / 50) * 50;
 }
- const AREAS = [
-  { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,   skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee', 'treant'] },
-  { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 6,   skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['bat', 'spider', 'crab', 'fox', 'golem', 'mimic'] },
-  { id: 2, name: '❄️ 蒼氷の雪原',           reqLv: 14,  skyTop: '#0c2340', skyBot: '#1e3a8a', tileA: '#7dd3fc', tileB: '#38bdf8', roadA: '#f0f9ff', roadB: '#e0f2fe', pool: ['scorpion', 'penguin', 'wolf', 'kraken', 'yeti', 'frostwyrm'] },
-  { id: 3, name: '🔥 紅蓮の黒曜火山',       reqLv: 25,  skyTop: '#230707', skyBot: '#5c1916', tileA: '#57363b', tileB: '#43282d', roadA: '#9a3412', roadB: '#7c2d12', pool: ['tiger', 'trex', 'knight', 'dragon', 'magma', 'basilisk'] },
-  { id: 4, name: '🌌 星屑の天空神殿',       reqLv: 40,  skyTop: '#1e1b4b', skyBot: '#312e81', tileA: '#4338ca', tileB: '#3730a3', roadA: '#ddd6fe', roadB: '#c4b5fd', pool: ['medusa', 'unicorn', 'vampire', 'valkyrie', 'lich', 'thunderbird'] },
-  { id: 5, name: '🍄 紫霧の幻惑樹海',       reqLv: 60,  skyTop: '#1a0b2e', skyBot: '#3b0764', tileA: '#4c1d95', tileB: '#2e1065', roadA: '#86efac', roadB: '#4ade80', pool: ['mushroom', 'mantis', 'dryad', 'werewolf', 'alraune', 'mossgolem'] },
-  { id: 6, name: '⚡ 雷鳴の浮遊大陸',       reqLv: 90,  skyTop: '#0f172a', skyBot: '#1e40af', tileA: '#2563eb', tileB: '#1d4ed8', roadA: '#fef08a', roadB: '#fde047', pool: ['griffin', 'harpy', 'raijin', 'wyvern', 'garuda', 'thunderlion'] },
-  { id: 7, name: '🌊 深淵の海底神殿',       reqLv: 130, skyTop: '#020617', skyBot: '#083344', tileA: '#0e7490', tileB: '#155e75', roadA: '#a5f3fc', roadB: '#67e8f9', pool: ['sahagin', 'jellyfish', 'shark', 'nautilus', 'poseidon', 'charybdis'] },
-  { id: 8, name: '🩸 魔界の紅月城塞',       reqLv: 180, skyTop: '#1c040d', skyBot: '#4c0519', tileA: '#881337', tileB: '#4c0519', roadA: '#fda4af', roadB: '#fb7185', pool: ['gargoyle', 'succubus', 'dullahan', 'baphomet', 'deathknight', 'belial'] },
-  { id: 9, name: '✨ 創世の光の聖域',       reqLv: 250, skyTop: '#2e2405', skyBot: '#713f12', tileA: '#eab308', tileB: '#ca8a04', roadA: '#fefce8', roadB: '#fef08a', pool: ['angel', 'sunslime', 'archmage', 'golddragon', 'kirin', 'meteor'] }
+
+const AREAS = [
+  { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,   skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee', 'spider', 'crab', 'fox', 'golem'] },
+  { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 6,   skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['kingslime', 'orc', 'scorpion', 'penguin', 'wolf', 'kraken', 'polarbear', 'ghost', 'tiger', 'trex'] },
+  { id: 2, name: '❄️ 蒼氷の雪原',           reqLv: 14,  skyTop: '#0c2340', skyBot: '#1e3a8a', tileA: '#7dd3fc', tileB: '#38bdf8', roadA: '#f0f9ff', roadB: '#e0f2fe', pool: ['knight', 'dragon', 'cerberus', 'phoenix', 'medusa', 'unicorn', 'vampire', 'devil', 'chaosdragon', 'seraph'] },
+  { id: 3, name: '🔥 紅蓮の黒曜火山',       reqLv: 25,  skyTop: '#230707', skyBot: '#5c1916', tileA: '#57363b', tileB: '#43282d', roadA: '#9a3412', roadB: '#7c2d12', pool: ['treant', 'mimic', 'yeti', 'frostwyrm', 'magma', 'basilisk', 'valkyrie', 'pegasus', 'hydras', 'behemoth'] },
+  { id: 4, name: '🌌 星屑の天空神殿',       reqLv: 40,  skyTop: '#1e1b4b', skyBot: '#312e81', tileA: '#4338ca', tileB: '#3730a3', roadA: '#ddd6fe', roadB: '#c4b5fd', pool: ['lich', 'siren', 'thunderbird', 'leviathan', 'titan', 'bahamut', 'fenrir', 'lucifer', 'chronos', 'odin'] },
+  { id: 5, name: '🍄 紫霧の幻惑樹海',       reqLv: 60,  skyTop: '#1a0b2e', skyBot: '#3b0764', tileA: '#4c1d95', tileB: '#2e1065', roadA: '#86efac', roadB: '#4ade80', pool: ['mushroom', 'mantis', 'dryad', 'werewolf', 'alraune', 'mossgolem', 'griffin', 'harpy', 'raijin', 'wyvern'] },
+  { id: 6, name: '⚡ 雷鳴の浮遊大陸',       reqLv: 90,  skyTop: '#0f172a', skyBot: '#1e40af', tileA: '#2563eb', tileB: '#1d4ed8', roadA: '#fef08a', roadB: '#fde047', pool: ['garuda', 'thunderlion', 'sahagin', 'jellyfish', 'shark', 'nautilus', 'poseidon', 'charybdis', 'gargoyle', 'succubus'] },
+  { id: 7, name: '🌊 深淵の海底神殿',       reqLv: 130, skyTop: '#020617', skyBot: '#083344', tileA: '#0e7490', tileB: '#155e75', roadA: '#a5f3fc', roadB: '#67e8f9', pool: ['dullahan', 'baphomet', 'deathknight', 'belial', 'asmodeus', 'angel', 'sunslime', 'archmage', 'golddragon', 'kirin'] },
+  { id: 8, name: '🩸 魔界の紅月城塞',       reqLv: 180, skyTop: '#1c040d', skyBot: '#4c0519', tileA: '#881337', tileB: '#4c0519', roadA: '#fda4af', roadB: '#fb7185', pool: ['raphael', 'gabriel', 'michael', 'uriel', 'meteor', 'celestialfox', 'valkyrielord', 'starwhale', 'primalrex', 'voidwalker'] },
+  { id: 9, name: '✨ 創世の光の聖域',       reqLv: 250, skyTop: '#2e2405', skyBot: '#713f12', tileA: '#eab308', tileB: '#ca8a04', roadA: '#fefce8', roadB: '#fef08a', pool: ['solarphoenix', 'abysskraken', 'mechadragon', 'kaguya', 'worldtree', 'amaterasu', 'susanoo', 'tsukuyomi', 'ouroboros', 'genesis'] }
 ];
 
 function isFieldPierTile(wx, wy) {
@@ -2323,9 +2524,8 @@ function isFieldRoadTile(areaIdx, wx, wy) {
   const curveX = 21.5 + Math.sin(sy * 0.25) * 1.8;
   const curveY = 21.5 + Math.cos(sx * 0.22) * 1.8;
   return (Math.abs(sx - curveX) <= 1.0 && sy >= 6 && sy <= 40) || (Math.abs(sy - curveY) <= 0.95 && sx >= 7 && sx <= 36);
-}
-
-const MIX_TABLE = {
+   }
+ const MIX_TABLE = {
   'slime+slime': 'kingslime',
   'goblin+goblin': 'orc',
   'frog+bee': 'spider',
@@ -2371,6 +2571,7 @@ const MIX_TABLE = {
   'titan+bahamut': 'chronos',
   'seraph+chronos': 'odin',
   'fenrir+lucifer': 'odin',
+  'treant+chronos': 'mushroom',
   'bee+mushroom': 'mantis',
   'treant+mushroom': 'dryad',
   'wolf+mantis': 'werewolf',
@@ -2382,6 +2583,7 @@ const MIX_TABLE = {
   'frostwyrm+raijin': 'wyvern',
   'phoenix+griffin': 'garuda',
   'werewolf+wyvern': 'thunderlion',
+  'leviathan+garuda': 'sahagin',
   'raijin+sahagin': 'jellyfish',
   'kraken+sahagin': 'shark',
   'crab+jellyfish': 'nautilus',
@@ -2394,6 +2596,7 @@ const MIX_TABLE = {
   'knight+dullahan': 'deathknight',
   'cerberus+baphomet': 'belial',
   'lucifer+belial': 'asmodeus',
+  'seraph+asmodeus': 'angel',
   'kingslime+angel': 'sunslime',
   'lich+angel': 'archmage',
   'dragon+sunslime': 'golddragon',
@@ -2447,7 +2650,9 @@ function getMixSuccessRate(resultType) {
 function getMonsterDropRate(type) {
   const spec = MONSTER_SPECS[type];
   const no = spec ? spec.no : 1;
-  return 0.05 * Math.pow(0.5, no - 1);
+  if (no >= 51) return 0;
+  if (no <= 1) return 0.05;
+  return 0.05 * Math.pow(0.02, (no - 1) / 49);
 }
 
 const TOWN_MAP = { w: 44, h: 44 };
@@ -2690,7 +2895,8 @@ Object.keys(BASE_FIELD_FEATURES).forEach(k => {
     props: (src.props || []).map(pr => ({ x: pr.x * 2, y: pr.y * 2, kind: pr.kind }))
   };
 });
- let nextUid = 1;
+
+let nextUid = 1;
 function createHench(type, lvOverride = null, isMixBorn = false, isShiny = false, isLocked = false) {
   const spec = MONSTER_SPECS[type];
   const lv = Math.min(MONSTER_MAX_LV, Math.max(1, lvOverride || spec.baseLv));
@@ -2739,31 +2945,51 @@ const RANKING_RIVALS = [
   {
     id: 'rival_1',
     name: '星詠みのミレイ',
-    bestLv: 180,
+    bestLv: 240,
     party: [
-      { type: 'seraph', lv: 88, isShiny: true, isMixBorn: true },
-      { type: 'odin', lv: 92, isShiny: false, isMixBorn: true },
-      { type: 'genesis', lv: 95, isShiny: false, isMixBorn: true }
+      { type: 'seraph', lv: 92, isShiny: true, isMixBorn: true },
+      { type: 'odin', lv: 96, isShiny: false, isMixBorn: true },
+      { type: 'genesis', lv: 100, isShiny: false, isMixBorn: true }
     ]
   },
   {
     id: 'rival_2',
     name: '紅蓮のカイザー',
-    bestLv: 95,
+    bestLv: 135,
     party: [
-      { type: 'dragon', lv: 65, isShiny: false, isMixBorn: true },
-      { type: 'bahamut', lv: 74, isShiny: false, isMixBorn: true },
-      { type: 'golddragon', lv: 78, isShiny: true, isMixBorn: false }
+      { type: 'dragon', lv: 68, isShiny: false, isMixBorn: true },
+      { type: 'bahamut', lv: 76, isShiny: false, isMixBorn: true },
+      { type: 'golddragon', lv: 82, isShiny: true, isMixBorn: true }
     ]
   },
   {
     id: 'rival_3',
+    name: '蒼穹のヴァルキリア',
+    bestLv: 75,
+    party: [
+      { type: 'valkyrie', lv: 52, isShiny: false, isMixBorn: true },
+      { type: 'thunderbird', lv: 56, isShiny: false, isMixBorn: true },
+      { type: 'pegasus', lv: 54, isShiny: true, isMixBorn: true }
+    ]
+  },
+  {
+    id: 'rival_4',
     name: '水都の守護者レオ',
     bestLv: 32,
     party: [
       { type: 'kingslime', lv: 28, isShiny: false, isMixBorn: true },
       { type: 'kraken', lv: 30, isShiny: false, isMixBorn: false },
       { type: 'leviathan', lv: 34, isShiny: false, isMixBorn: true }
+    ]
+  },
+  {
+    id: 'rival_5',
+    name: '草原の駆け出しレン',
+    bestLv: 12,
+    party: [
+      { type: 'rabbit', lv: 10, isShiny: false, isMixBorn: false },
+      { type: 'fox', lv: 12, isShiny: false, isMixBorn: true },
+      { type: 'golem', lv: 11, isShiny: false, isMixBorn: false }
     ]
   }
 ];
@@ -2791,6 +3017,9 @@ let isMixingAnim = false;
 let fieldSessionId = 0;
 let confirmCallback = null;
 let fountainHealCooldown = 0;
+let stuckFrames = 0;
+let lastProgressX = player.x;
+let lastProgressY = player.y;
 
 function syncPlayerStatsFromParty(healToFull = false) {
   if (!party || party.length === 0) return;
@@ -3072,11 +3301,14 @@ function enterTown(fromField = false, customMsg = null) {
   slashEffects = [];
   stepParticles = [];
   pendingFacility = null;
+  stuckFrames = 0;
   clearPlayerPath();
   player.x = fromField ? 21.5 : 22.0;
   player.y = fromField ? 4.8 : 31.2;
   player.targetX = player.x;
   player.targetY = player.y;
+  lastProgressX = player.x;
+  lastProgressY = player.y;
   syncPlayerStatsFromParty(false);
   if (player.hp <= 0) {
     player.hp = Math.max(1, Math.round(player.maxHp * 0.25));
@@ -3085,6 +3317,9 @@ function enterTown(fromField = false, customMsg = null) {
     m.wx = player.x;
     m.wy = player.y;
     m.lungeTimer = 0;
+    m.atkCd = 0;
+    m.dead = Boolean(m.dead) || m.hp <= 0;
+    if (m.dead) m.hp = 0;
   });
   insideTriggerId = fromField ? 'gate' : null;
   resetPathHistory();
@@ -3113,17 +3348,23 @@ function enterField(areaIdx) {
   slashEffects = [];
   stepParticles = [];
   pendingFacility = null;
+  stuckFrames = 0;
   clearPlayerPath();
   closeFacilityModal();
   player.x = 43.0;
   player.y = 75.5;
   player.targetX = player.x;
   player.targetY = player.y;
+  lastProgressX = player.x;
+  lastProgressY = player.y;
   syncPlayerStatsFromParty(false);
   party.forEach(m => {
     m.wx = player.x;
     m.wy = player.y;
     m.lungeTimer = 0;
+    m.atkCd = 0;
+    m.dead = Boolean(m.dead) || m.hp <= 0;
+    if (m.dead) m.hp = 0;
   });
   insideTriggerId = 'returnGate';
   resetPathHistory();
@@ -3172,6 +3413,7 @@ function updateZoneUI() {
 function toggleAutoHunt() {
   if (currentZone !== 'field') return;
   autoHunt = !autoHunt;
+  stuckFrames = 0;
   clearPlayerPath();
   playSe('ui');
   updateZoneUI();
@@ -3252,11 +3494,12 @@ function applySaveDataObject(d) {
     m.lv = Math.min(MONSTER_MAX_LV, Math.max(1, m.lv || 1));
     m.nextExp = getMonsterNextExp(m.lv);
     m.exp = m.lv >= MONSTER_MAX_LV ? 0 : Math.min(Math.max(0, m.exp || 0), Math.max(0, m.nextExp - 1));
-    m.dead = Boolean(m.dead) && m.hp <= 0;
-    if (!m.dead && m.hp <= 0) m.hp = m.maxHp;
+    m.dead = Boolean(m.dead) || m.hp <= 0;
+    if (m.dead) m.hp = 0;
     if (typeof m.wx !== 'number') m.wx = player.x;
     if (typeof m.wy !== 'number') m.wy = player.y;
     if (typeof m.lungeTimer !== 'number') m.lungeTimer = 0;
+    if (typeof m.atkCd !== 'number') m.atkCd = 0;
   });
   box.forEach(m => {
     m.isShiny = Boolean(m.isShiny);
@@ -3265,8 +3508,9 @@ function applySaveDataObject(d) {
     m.lv = Math.min(MONSTER_MAX_LV, Math.max(1, m.lv || 1));
     m.nextExp = getMonsterNextExp(m.lv);
     m.exp = m.lv >= MONSTER_MAX_LV ? 0 : Math.min(Math.max(0, m.exp || 0), Math.max(0, m.nextExp - 1));
-    m.dead = Boolean(m.dead) && m.hp <= 0;
-    if (!m.dead && m.hp <= 0) m.hp = m.maxHp;
+    m.dead = Boolean(m.dead) || m.hp <= 0;
+    if (m.dead) m.hp = 0;
+    if (typeof m.atkCd !== 'number') m.atkCd = 0;
   });
   const ownedUids = new Set([...party.map(m => m.uid), ...box.map(m => m.uid)]);
   rankingShowcaseUids = rankingShowcaseUids.filter(uid => ownedUids.has(uid)).slice(0, 3);
@@ -3288,7 +3532,7 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
- }
+      }
  // ==========================================
 // HD-2D ピクセルアートエンジン（多階調・1px輪郭線・棺＆色違い対応）
 // ==========================================
@@ -3728,6 +3972,7 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
 }
+
 function buildMonsterPixels(p, type, frame) {
   const f = frame ? 1 : 0;
   const cx = 16;
@@ -4353,7 +4598,7 @@ function buildMonsterPixels(p, type, frame) {
       p.shadeEll(cx + 1, by - 12 + bob, 5, 4, '#faf5ff', '#e9d5ff', '#c084fc', false);
       p.eyePair(cx + 1, by - 12 + bob, 2, '#c084fc', '#581c87', '#f0abfc', 2);
       break;
-}
+  }
     case 'hydras': {
       outlineCol = '#064e3b';
       p.tri(cx - 4, by - 4, cx - 14, by - 5 + f, cx - 4, by - 1, '#065f46');
@@ -4686,6 +4931,7 @@ function buildMonsterPixels(p, type, frame) {
       p.fiercePair(cx, by - 13 + bob, 2, '#38bdf8', '#713f12');
       break;
     }
+
     case 'sahagin': {
       outlineCol = '#134e4a';
       p.line(cx + 8, by, cx + 8, by - 18 + bob, '#cbd5e1');
@@ -5407,8 +5653,9 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   img.alt = '';
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
- }
- // ==========================================
+}
+
+// ==========================================
 // UI & 施設モーダル制御（確認・ロック・ソート・拡張・復活・ランキング・データ管理）
 // ==========================================
 function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
@@ -5595,9 +5842,8 @@ function confirmResetSaveData() {
       showOverlayToast('🗑️ セーブデータを初期化しました');
     }
   );
-}
-
-function healAtFountain(instant = false) {
+ }
+ function healAtFountain(instant = false) {
   let healedAny = false;
   let hasDead = false;
   if (player.hp < player.maxHp) {
@@ -5606,6 +5852,8 @@ function healAtFountain(instant = false) {
   }
   party.forEach(m => {
     if (m.dead || m.hp <= 0) {
+      m.dead = true;
+      m.hp = 0;
       hasDead = true;
       return;
     }
@@ -5654,6 +5902,7 @@ function walkToFacility(which) {
   pendingFacility = which;
   player.targetX = mapObj.tx;
   player.targetY = mapObj.ty;
+  stuckFrames = 0;
   clearPlayerPath();
   setLog(`${mapObj.label} へ歩いています…`);
 }
@@ -6054,6 +6303,10 @@ function executeMixInModal() {
       const promoted = box.shift();
       promoted.wx = player.x;
       promoted.wy = player.y;
+      promoted.atkCd = 0;
+      promoted.lungeTimer = 0;
+      promoted.dead = Boolean(promoted.dead) || promoted.hp <= 0;
+      if (promoted.dead) promoted.hp = 0;
       party.push(promoted);
     }
   }
@@ -6250,6 +6503,8 @@ function renderStorageModal() {
         if (box.length >= boxCapacity) return;
         playSe('ui');
         party.splice(i, 1);
+        m.atkCd = 0;
+        m.lungeTimer = 0;
         box.push(m);
         syncPlayerStatsFromParty(false);
         setLog(`📦 No.${spec.no} ${spec.name} を預かり所へ預けました。`);
@@ -6297,6 +6552,9 @@ function renderStorageModal() {
         m.wx = player.x;
         m.wy = player.y;
         m.lungeTimer = 0;
+        m.atkCd = 0;
+        m.dead = Boolean(m.dead) || m.hp <= 0;
+        if (m.dead) m.hp = 0;
         party.push(m);
         syncPlayerStatsFromParty(false);
         setLog(`⚔️ No.${spec.no} ${spec.name} をパーティーに加えました！`);
@@ -6339,7 +6597,7 @@ function renderStorageModal() {
     });
     bGrid.appendChild(frag);
   }
-}
+     }
  function renderReviveModal() {
   const goldEl = document.getElementById('reviveGoldText');
   if (goldEl) goldEl.textContent = `${gold.toLocaleString()} G`;
@@ -6418,6 +6676,8 @@ function reviveOneMonster(uid) {
   gold -= cost;
   m.dead = false;
   m.hp = m.maxHp;
+  m.atkCd = 0;
+  m.lungeTimer = 0;
   syncPlayerStatsFromParty(false);
   playSe('revive');
   const spec = MONSTER_SPECS[m.type];
@@ -6445,6 +6705,8 @@ function reviveAllMonsters() {
   deadList.forEach(m => {
     m.dead = false;
     m.hp = m.maxHp;
+    m.atkCd = 0;
+    m.lungeTimer = 0;
   });
   syncPlayerStatsFromParty(false);
   playSe('revive');
@@ -6481,10 +6743,10 @@ function renderGateModal() {
 }
 
 function formatDropRatePct(rate) {
+  if (rate <= 0) return 'なし(配合限定)';
   const pct = rate * 100;
-  if (pct >= 0.01) return pct.toFixed(4).replace(/\.?0+$/, '') + '%';
-  if (pct >= 0.0001) return pct.toFixed(6).replace(/\.?0+$/, '') + '%';
-  return pct.toExponential(2) + '%';
+  if (pct >= 0.01) return pct.toFixed(3).replace(/\.?0+$/, '') + '%';
+  return pct.toFixed(4).replace(/\.?0+$/, '') + '%';
 }
 
 function renderZukanModal() {
@@ -6537,6 +6799,9 @@ function saveRankingPlayerName() {
     return;
   }
   playerName = cleaned;
+  if (publishedRanking) {
+    publishedRanking.name = playerName;
+  }
   playSe('ui');
   saveGame();
   showOverlayToast(`✏️ プレイヤー名を「${playerName}」に保存しました！`);
@@ -6623,7 +6888,7 @@ function renderBoardModal() {
         const spec = MONSTER_SPECS[m.type];
         const slot = document.createElement('div');
         slot.className = 'slot party-slot' + (m.isShiny ? ' shiny-slot' : '');
-        slot.appendChild(createPortraitImg(m.type, 46, m.isShiny, false));
+        slot.appendChild(createPortraitImg(m.type, 46, m.isShiny, m.dead));
         const txt = document.createElement('div');
         txt.innerHTML = `${m.isShiny ? '<div class="shiny-tag">🌈色違い</div>' : ''}<div class="name">No.${spec.no} ${spec.name}</div><div class="lv">Lv.${m.lv}</div>`;
         slot.appendChild(txt);
@@ -6648,7 +6913,7 @@ function renderBoardModal() {
       const isSel = rankingShowcaseUids.includes(m.uid);
       const div = document.createElement('div');
       div.className = 'slot' + (p ? ' party-slot' : '') + (m.isShiny ? ' shiny-slot' : '') + (isSel ? ' selected' : '');
-      div.appendChild(createPortraitImg(m.type, 44, m.isShiny, false));
+      div.appendChild(createPortraitImg(m.type, 44, m.isShiny, m.dead));
       const info = document.createElement('div');
       info.innerHTML = `<div class="name">${p ? '[パ]' : '[箱]'}${spec.name}</div><div class="lv">Lv.${m.lv}</div>`;
       div.appendChild(info);
@@ -6826,6 +7091,7 @@ function renderAllUI() {
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
 }
+
 let targetMonster = null;
 let clickMarker = null;
 const keys = {};
@@ -6919,6 +7185,7 @@ function handlePointer(clientX, clientY) {
       pendingFacility = 'returnGate';
       player.targetX = fieldReturnPort.tx;
       player.targetY = fieldReturnPort.ty;
+      stuckFrames = 0;
       clearPlayerPath();
       clickMarker = { x: fieldReturnPort.tx, y: fieldReturnPort.ty, alpha: 1.0 };
       setLog('⚓ 水都エルディアへ戻る港へ向かっています…');
@@ -6938,6 +7205,7 @@ function handlePointer(clientX, clientY) {
       targetMonster = clickedMon;
       clickMarker = null;
       pendingFacility = null;
+      stuckFrames = 0;
       clearPlayerPath();
       setLog(`⚔️ ${clickedMon.isShiny ? '🌈色違い ' : ''}No.${MONSTER_SPECS[clickedMon.type].no} ${MONSTER_SPECS[clickedMon.type].name} を攻撃ターゲット！`);
       return;
@@ -6951,6 +7219,7 @@ function handlePointer(clientX, clientY) {
     pendingFacility = null;
     player.targetX = wPos.x;
     player.targetY = wPos.y;
+    stuckFrames = 0;
     clearPlayerPath();
     clickMarker = { x: wPos.x, y: wPos.y, alpha: 1.0 };
   }
@@ -7015,6 +7284,8 @@ function killPartyMate(mate) {
   if (!mate || mate.dead) return;
   mate.hp = 0;
   mate.dead = true;
+  mate.atkCd = 0;
+  mate.lungeTimer = 0;
   mate.exp = Math.floor(mate.exp * 0.5);
   const spec = MONSTER_SPECS[mate.type];
   playSe('hurt');
@@ -7050,7 +7321,7 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
     });
 
     const dropChance = getMonsterDropRate(mon.type);
-    if (Math.random() < dropChance) {
+    if (dropChance > 0 && Math.random() < dropChance) {
       playSe('drop');
       droppedItems.push({ type: mon.type, isShiny: Boolean(mon.isShiny), x: mon.x, y: mon.y, phase: 0 });
       setLog(`✨ ${mon.isShiny ? '🌈色違い ' : ''}No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} と 🪙${coinAmt}G がドロップ！`);
@@ -7130,7 +7401,7 @@ function updateInteractPrompt() {
     btn.className = 'interact-prompt hidden';
     btn.dataset.label = '';
   }
-                   }
+     }
  function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive) return;
@@ -7150,6 +7421,7 @@ function updateInteractPrompt() {
   if (usingKeys) {
     targetMonster = null;
     pendingFacility = null;
+    stuckFrames = 0;
     clearPlayerPath();
     const len = Math.hypot(kx, ky);
     player.targetX = Math.max(0.4, Math.min(ms.w - 0.4, player.x + (kx / len) * 0.6));
@@ -7192,6 +7464,7 @@ function updateInteractPrompt() {
   if (currentZone === 'field' && targetMonster) {
     if (!wildMonsters.includes(targetMonster)) {
       targetMonster = null;
+      stuckFrames = 0;
       clearPlayerPath();
     } else {
       const mDist = Math.hypot(targetMonster.x - player.x, targetMonster.y - player.y);
@@ -7201,10 +7474,11 @@ function updateInteractPrompt() {
       } else {
         player.targetX = player.x;
         player.targetY = player.y;
+        stuckFrames = 0;
         clearPlayerPath();
         player.dir = getDirection8(targetMonster.x - player.x, targetMonster.y - player.y);
         if (player.attackTimer <= 0) {
-          player.attackTimer = 44;
+          player.attackTimer = 60;
           playSe('slash');
           const tRef = targetMonster;
           slashEffects.push({
@@ -7230,10 +7504,15 @@ function updateInteractPrompt() {
     const formPos = pathHistory[histIdx] || { x: player.x, y: player.y };
 
     if (mate.dead || mate.hp <= 0) {
+      mate.dead = true;
+      mate.hp = 0;
       const fdx = formPos.x - mate.wx;
       const fdy = formPos.y - mate.wy;
       const fdist = Math.hypot(fdx, fdy);
-      if (fdist > 0.15) {
+      if (fdist > 6.8) {
+        mate.wx = formPos.x;
+        mate.wy = formPos.y;
+      } else if (fdist > 0.15) {
         const fStep = Math.min(fdist, mateSpeed / 60);
         mate.wx += (fdx / fdist) * fStep;
         mate.wy += (fdy / fdist) * fStep;
@@ -7338,9 +7617,17 @@ function updateInteractPrompt() {
           playerPath = [];
           pathGoalKey = gKey;
           pathRecalcCd = 18;
-          if (autoHunt && targetMonster) {
-            targetMonster.skipUntil = nowMs + 5000;
-            targetMonster = null;
+          if (autoHunt) {
+            if (targetMonster) {
+              targetMonster.skipUntil = nowMs + 5000;
+              targetMonster = null;
+            }
+            droppedCoins.forEach(c => {
+              if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
+            });
+            droppedItems.forEach(c => {
+              if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
+            });
           }
         }
       }
@@ -7354,7 +7641,16 @@ function updateInteractPrompt() {
     }
 
     const moved = tryMovePlayer(moveDx, moveDy, step);
-    if (moved) {
+    const actualProg = Math.hypot(player.x - lastProgressX, player.y - lastProgressY);
+    if (actualProg > 0.02) {
+      stuckFrames = 0;
+      lastProgressX = player.x;
+      lastProgressY = player.y;
+    } else {
+      stuckFrames++;
+    }
+
+    if (moved && actualProg > 0.005) {
       pathHistory.unshift({ x: player.x, y: player.y });
       if (pathHistory.length > 90) pathHistory.pop();
       player.dir = getDirection8(moveDx, moveDy);
@@ -7369,22 +7665,38 @@ function updateInteractPrompt() {
     } else {
       player.walkFrame = 0;
       if (!usingKeys) {
-        const retry = findGridPath(player.x, player.y, player.targetX, player.targetY);
-        if (retry && retry.length > 0) {
-          playerPath = retry;
-        } else if (!pendingFacility) {
-          if (autoHunt && targetMonster) {
-            targetMonster.skipUntil = nowMs + 5000;
-            targetMonster = null;
+        if (stuckFrames === 16) {
+          const retry = findGridPath(player.x, player.y, player.targetX, player.targetY);
+          if (retry && retry.length > 0) {
+            playerPath = retry;
+          }
+        } else if (stuckFrames >= 38) {
+          stuckFrames = 0;
+          if (autoHunt) {
+            if (targetMonster) {
+              targetMonster.skipUntil = nowMs + 5000;
+              targetMonster = null;
+            }
+            droppedCoins.forEach(c => {
+              if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
+            });
+            droppedItems.forEach(c => {
+              if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
+            });
           }
           clearPlayerPath();
-          player.targetX = player.x;
-          player.targetY = player.y;
+          if (!pendingFacility) {
+            player.targetX = player.x;
+            player.targetY = player.y;
+          }
         }
       }
     }
   } else {
     player.walkFrame = 0;
+    stuckFrames = 0;
+    lastProgressX = player.x;
+    lastProgressY = player.y;
     clearPlayerPath();
   }
 
@@ -7399,8 +7711,12 @@ function updateInteractPrompt() {
         return;
       }
       npc.t += 0.018;
-      npc.x = npc.sx + Math.cos(npc.t) * 1.1;
-      npc.y = npc.sy + Math.sin(npc.t * 0.8) * 0.9;
+      const nx = npc.sx + Math.cos(npc.t) * 1.1;
+      const ny = npc.sy + Math.sin(npc.t * 0.8) * 0.9;
+      if (!isBlocked(nx, ny)) {
+        npc.x = nx;
+        npc.y = ny;
+      }
     });
 
     if (Math.hypot(player.x - townFountain.tx, player.y - townFountain.ty) <= 1.75 ||
@@ -7530,9 +7846,17 @@ function updateInteractPrompt() {
         const vDist = Math.hypot(vx - m.x, vy - m.y);
         if (vDist > 1.25 && vDist < 9.5) {
           const mStep = 2.8 / 60;
-          const nx = m.x + ((vx - m.x) / vDist) * mStep;
-          const ny = m.y + ((vy - m.y) / vDist) * mStep;
-          if (!isBlocked(nx, ny)) { m.x = nx; m.y = ny; }
+          const dx = ((vx - m.x) / vDist) * mStep;
+          const dy = ((vy - m.y) / vDist) * mStep;
+          const nx = m.x + dx;
+          const ny = m.y + dy;
+          if (!isBlocked(nx, ny)) {
+            m.x = nx; m.y = ny;
+          } else if (!isBlocked(nx, m.y)) {
+            m.x = nx;
+          } else if (!isBlocked(m.x, ny)) {
+            m.y = ny;
+          }
         }
         if (vDist <= 1.65 && m.atkCd <= 0) {
           m.atkCd = Math.max(24, 78 - Math.floor(spec.no * 0.5)) * 2;
@@ -8186,7 +8510,7 @@ function drawCityWalls() {
   if (img && img.loaded) {
     try { ctx.drawImage(img, x - 7.5, by - 7.5, 15, 15); } catch (e) {}
   } else {
-    ctx.font = '12px sans-serif';
+    ctx.font = `12px ${GAME_FONT_FAMILY}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffffff';
@@ -8197,11 +8521,13 @@ function drawCityWalls() {
 
 function drawLabelPill(x, y, text, bgColor) {
   ctx.save();
-  ctx.font = '900 10.5px "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif';
+  const fontStr = `900 10.5px ${GAME_FONT_FAMILY}`;
+  const emojiSize = 11.5;
   const rx = Math.round(x);
   const ry = Math.round(y);
-  const padX = 8;
-  const w = Math.ceil(ctx.measureText(text).width) + padX * 2;
+  const padX = 9;
+  const textW = measureRichTextWidth(ctx, text, fontStr, emojiSize);
+  const w = Math.ceil(textW) + padX * 2;
   const h = 20;
 
   ctx.fillStyle = bgColor || 'rgba(15, 23, 42, 0.88)';
@@ -8211,10 +8537,12 @@ function drawLabelPill(x, y, text, bgColor) {
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = '#ffffff';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(text, rx, ry + 0.5);
+  drawRichText(ctx, text, rx, ry + 0.5, {
+    font: fontStr,
+    emojiSize: emojiSize,
+    fillStyle: '#ffffff',
+    align: 'center'
+  });
   ctx.restore();
 }
 
@@ -8302,17 +8630,14 @@ function getTownCastlePixelSprite() {
   const p = new PixelCanvas(88, 86);
   const cx = 44, by = 78;
 
-  // 石造りの基壇
   p.shadeRect(cx - 33, by - 7, 66, 7, '#f8fafc', '#cbd5e1', '#64748b');
   p.rect(cx - 35, by - 2, 70, 2, '#475569');
 
-  // 城壁・左右ウィング
   p.shadeRect(cx - 28, by - 27, 56, 20, '#ffffff', '#e2e8f0', '#94a3b8');
   for (let bx = -28; bx <= 24; bx += 6) {
     p.rect(cx + bx, by - 30, 4, 3, '#cbd5e1');
   }
 
-  // 左右の尖塔
   [-24, 24].forEach(ox => {
     p.shadeRect(cx + ox - 7, by - 44, 14, 37, '#ffffff', '#cbd5e1', '#64748b');
     p.tri(cx + ox - 9, by - 44, cx + ox, by - 61, cx + ox + 9, by - 44, '#0284c7');
@@ -8323,7 +8648,6 @@ function getTownCastlePixelSprite() {
     p.rect(cx + ox - 2, by - 35, 4, 6, '#38bdf8');
   });
 
-  // 中央主塔（王城本丸）
   p.shadeRect(cx - 14, by - 53, 28, 46, '#ffffff', '#f1f5f9', '#94a3b8');
   p.tri(cx - 16, by - 53, cx, by - 75, cx + 16, by - 53, '#38bdf8');
   p.tri(cx, by - 75, cx + 16, by - 53, cx, by - 53, '#1d4ed8');
@@ -8331,12 +8655,10 @@ function getTownCastlePixelSprite() {
   p.rect(cx - 1, by - 82, 2, 7, '#fde047');
   p.tri(cx + 1, by - 82, cx + 9, by - 79, cx + 1, by - 76, '#f59e0b');
 
-  // 王家の紋章クリスタル＆バルコニー
   p.ell(cx, by - 43, 5, 5, '#38bdf8');
   p.ell(cx, by - 43, 3, 3, '#fef08a');
   p.shadeRect(cx - 9, by - 31, 18, 4, '#f8fafc', '#cbd5e1', '#64748b');
 
-  // 正面の大城門
   p.shadeRect(cx - 8, by - 21, 16, 21, '#fde68a', '#b45309', '#451a03');
   p.shadeRect(cx - 6, by - 19, 12, 19, '#92400e', '#78350f', '#451a03');
   p.line(cx, by - 19, cx, by - 1, '#451a03');
@@ -8344,7 +8666,6 @@ function getTownCastlePixelSprite() {
   p.dot(cx - 2, by - 8, '#fde047');
   p.dot(cx + 2, by - 8, '#fde047');
 
-  // 正面両脇の青フラッグ
   p.rect(cx - 14, by - 21, 3, 10, '#0284c7');
   p.rect(cx + 11, by - 21, 3, 10, '#0284c7');
 
@@ -8775,7 +9096,7 @@ function drawTownNpc(npc) {
   const chatPhase = Math.floor((Date.now() * 0.0004 + npc.sx) % (npc.isSailor ? 3 : 4));
   if (chatPhase === 0) {
     ctx.save();
-    ctx.font = '800 9px "Hiragino Maru Gothic ProN", sans-serif';
+    ctx.font = `800 9px ${GAME_FONT_FAMILY}`;
     ctx.textAlign = 'center';
     const cw = Math.ceil(ctx.measureText(npc.chat).width) + 12;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
@@ -8919,8 +9240,9 @@ function drawTree(t) {
     else if (currentAreaIdx === 4 || currentAreaIdx === 6 || currentAreaIdx === 9) kind = 'sky';
   }
   drawPixelSprite(ctx, getTreePixelSprite(kind), p.x, p.y + 9, 1.65, 0.5, 0.92);
-                 }
- function getRockPixelSprite(areaIdx) {
+}
+
+function getRockPixelSprite(areaIdx) {
   const key = `rock_${areaIdx}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(28, 24);
@@ -8996,8 +9318,8 @@ function drawFieldPillar(pl) {
     ctx.fillRect(Math.round(p.x - 2), cy - 4, 4, 8);
     ctx.fillRect(Math.round(p.x - 4), cy - 2, 8, 4);
   }
-}
-function getStagePropPixelSprite(kind) {
+                        }
+ function getStagePropPixelSprite(kind) {
   const key = `sprop_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
 
@@ -9380,7 +9702,7 @@ function drawPlayer() {
   const p = worldToScreen(player.x, player.y);
   const isMoving = Math.hypot(player.targetX - player.x, player.targetY - player.y) > 0.08 && player.walkFrame > 0;
   const frame = isMoving ? (Math.floor(player.walkFrame * 1.4) % 2) : 0;
-  const swinging = player.attackTimer > 34;
+  const swinging = player.attackTimer > 50;
 
   ctx.fillStyle = 'rgba(15,23,42,0.34)';
   ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 14, 7, 0, 0, Math.PI * 2); ctx.fill();
@@ -9678,14 +10000,15 @@ function draw() {
   effects.forEach(ef => {
     const ep = worldToScreen(ef.x, ef.y);
     const tx = Math.round(ep.x);
-    const ty = Math.round(ep.y - 34 - (45 - ef.life) * 0.4);
-    ctx.font = '900 13px "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = '#0f172a';
-    ctx.strokeText(ef.text, tx, ty);
-    ctx.fillStyle = ef.color;
-    ctx.fillText(ef.text, tx, ty);
+    const ty = Math.round(ep.y - 36 - (45 - ef.life) * 0.4);
+    drawRichText(ctx, ef.text, tx, ty, {
+      font: `900 13px ${GAME_FONT_FAMILY}`,
+      emojiSize: 13.5,
+      fillStyle: ef.color,
+      strokeStyle: '#0f172a',
+      lineWidth: 3,
+      align: 'center'
+    });
   });
 
   ctx.restore();
