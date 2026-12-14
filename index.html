@@ -1868,9 +1868,23 @@ function screenToWorld(sx, sy) {
 }
 
 // ==========================================
-// Web Audio API ステージ別長尺BGM（全曲三角波） & SE シンセエンジン
+// MP3 BGM（水都＆全10ステージ）＋ Web Audio API SE・フォールバックエンジン
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v1';
+const BGM_MP3_FILES = {
+  town:  'BGM水都エルディア.mp3',
+  area0: 'BGMそよ風のエメラルド草原.mp3',
+  area1: 'BGM翡翠の古代遺跡.mp3',
+  area2: 'BGM蒼氷の雪原.mp3',
+  area3: 'BGM紅蓮の黒曜火山.mp3',
+  area4: 'BGM星屑の天空神殿.mp3',
+  area5: 'BGM紫霧の幻惑樹海.mp3',
+  area6: 'BGM雷鳴の浮遊大陸.mp3',
+  area7: 'BGM深淵の海底神殿.mp3',
+  area8: 'BGM魔界の紅月城塞.mp3',
+  area9: 'BGM創世の光の聖域.mp3'
+};
+
 const audioState = {
   ctx: null,
   bgmGain: null,
@@ -1882,8 +1896,45 @@ const audioState = {
   bgmTimer: null,
   bgmStep: 0,
   currentTrack: null,
-  bgmDucked: false
+  bgmDucked: false,
+  bgmAudios: {},
+  bgmNeedRetry: false
 };
+
+function getBgmEffectiveVolRatio() {
+  if (audioState.bgmMuted || audioState.bgmDucked) return 0;
+  return Math.max(0, Math.min(1, audioState.bgmVol / 100));
+}
+
+function getOrCreateBgmAudio(trackKey) {
+  if (audioState.bgmAudios[trackKey]) return audioState.bgmAudios[trackKey];
+  const fileName = BGM_MP3_FILES[trackKey];
+  if (!fileName) return null;
+  const audio = new Audio(encodeURI(fileName));
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.volume = getBgmEffectiveVolRatio();
+  audio._mp3Failed = false;
+  audio.addEventListener('error', () => {
+    audio._mp3Failed = true;
+    if (audioState.currentTrack === trackKey && !isTitleActive && !audioState.bgmMuted && audioState.bgmVol > 0) {
+      startSynthBgmLoop(trackKey);
+    }
+  });
+  audioState.bgmAudios[trackKey] = audio;
+  return audio;
+}
+
+function pauseAllMp3Bgm(resetTime = false) {
+  Object.keys(audioState.bgmAudios).forEach(k => {
+    const au = audioState.bgmAudios[k];
+    if (!au) return;
+    try {
+      if (!au.paused) au.pause();
+      if (resetTime) au.currentTime = 0;
+    } catch (e) {}
+  });
+}
 
 function loadAudioSettings() {
   try {
@@ -1926,12 +1977,29 @@ function ensureAudioContext() {
 }
 
 function applyAudioVolumes() {
+  const mp3Vol = getBgmEffectiveVolRatio();
   const effectiveBgm = (audioState.bgmMuted || audioState.bgmDucked) ? 0 : (audioState.bgmVol / 100) * 0.24;
   const effectiveSe = audioState.seMuted ? 0 : (audioState.seVol / 100) * 0.36;
   if (audioState.ctx && audioState.bgmGain && audioState.seGain) {
     const now = audioState.ctx.currentTime;
     audioState.bgmGain.gain.setTargetAtTime(effectiveBgm, now, 0.04);
     audioState.seGain.gain.setTargetAtTime(effectiveSe, now, 0.02);
+  }
+  if (audioState.currentTrack) {
+    const curAudio = audioState.bgmAudios[audioState.currentTrack];
+    if (curAudio && !curAudio._mp3Failed) {
+      curAudio.volume = mp3Vol;
+      if (audioState.bgmMuted || audioState.bgmVol <= 0 || document.hidden || isTitleActive) {
+        if (!curAudio.paused) {
+          try { curAudio.pause(); } catch (e) {}
+        }
+      } else if (curAudio.paused && !audioState.bgmTimer) {
+        const p = curAudio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => { audioState.bgmNeedRetry = true; });
+        }
+      }
+    }
   }
   syncAudioUI();
 }
@@ -2070,8 +2138,7 @@ function playNoiseBurst(dur, filterFreq, vol, targetGain, delay = 0) {
   src.start(t0);
   src.stop(t0 + dur + 0.02);
 }
-
-function startGameFromTitle() {
+ function startGameFromTitle() {
   if (!isTitleActive) return;
   isTitleActive = false;
   const wrap = document.getElementById('gameWrapper');
@@ -2082,12 +2149,11 @@ function startGameFromTitle() {
   if (typeof preloadInitialMonsterGifs === 'function') preloadInitialMonsterGifs();
   draw();
   ensureAudioContext();
+  startBgmForCurrentZone();
   if (audioState.ctx && audioState.ctx.state === 'running') {
-    startBgmForCurrentZone();
     playSe('get');
   } else if (audioState.ctx) {
     audioState.ctx.resume().then(() => {
-      startBgmForCurrentZone();
       playSe('get');
     }).catch(() => {});
   }
@@ -2097,7 +2163,8 @@ function startGameFromTitle() {
     setTimeout(() => scr.classList.add('hidden'), 360);
   }
 }
- const BGM_TRACKS = {
+
+const BGM_TRACKS = {
   town: {
     stepMs: 250, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
     melody: [
@@ -2298,17 +2365,19 @@ function startGameFromTitle() {
   }
 };
 
-function startBgmTrack(trackKey) {
+function startSynthBgmLoop(trackKey) {
   if (!audioState.ctx) return;
-  if (audioState.currentTrack === trackKey && audioState.bgmTimer) return;
-  stopBgm();
+  if (audioState.bgmTimer) {
+    clearInterval(audioState.bgmTimer);
+    audioState.bgmTimer = null;
+  }
   const track = BGM_TRACKS[trackKey];
   if (!track) return;
   audioState.currentTrack = trackKey;
   audioState.bgmStep = 0;
 
   audioState.bgmTimer = setInterval(() => {
-    if (document.hidden || audioState.bgmMuted || audioState.bgmVol <= 0 || audioState.bgmDucked) return;
+    if (document.hidden || audioState.bgmMuted || audioState.bgmVol <= 0 || audioState.bgmDucked || isTitleActive) return;
     if (!audioState.ctx || audioState.ctx.state !== 'running') return;
     const idx = audioState.bgmStep % track.melody.length;
     const mNote = track.melody[idx];
@@ -2329,16 +2398,72 @@ function startBgmTrack(trackKey) {
   }, track.stepMs);
 }
 
+function startBgmTrack(trackKey) {
+  if (isTitleActive || !trackKey) return;
+  const mp3File = BGM_MP3_FILES[trackKey];
+  if (audioState.currentTrack === trackKey) {
+    const existingAu = audioState.bgmAudios[trackKey];
+    if (existingAu && !existingAu._mp3Failed) {
+      existingAu.volume = getBgmEffectiveVolRatio();
+      if (!document.hidden && !audioState.bgmMuted && audioState.bgmVol > 0 && existingAu.paused) {
+        const p = existingAu.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => { audioState.bgmNeedRetry = false; })
+           .catch(err => {
+             if (existingAu._mp3Failed || existingAu.error || (err && err.name === 'NotSupportedError')) {
+               existingAu._mp3Failed = true;
+               if (audioState.currentTrack === trackKey) startSynthBgmLoop(trackKey);
+             } else {
+               audioState.bgmNeedRetry = true;
+             }
+           });
+        }
+      }
+      return;
+    }
+    if (audioState.bgmTimer) return;
+  }
+
+  stopBgm();
+  audioState.currentTrack = trackKey;
+  audioState.bgmNeedRetry = false;
+
+  if (mp3File) {
+    const au = getOrCreateBgmAudio(trackKey);
+    if (au && !au._mp3Failed) {
+      try { au.currentTime = 0; } catch (e) {}
+      au.volume = getBgmEffectiveVolRatio();
+      if (!document.hidden && !audioState.bgmMuted && audioState.bgmVol > 0) {
+        const p = au.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => { audioState.bgmNeedRetry = false; })
+           .catch(err => {
+             if (au._mp3Failed || au.error || (err && err.name === 'NotSupportedError')) {
+               au._mp3Failed = true;
+               if (audioState.currentTrack === trackKey) startSynthBgmLoop(trackKey);
+             } else {
+               audioState.bgmNeedRetry = true;
+             }
+           });
+        }
+      }
+      return;
+    }
+  }
+  startSynthBgmLoop(trackKey);
+}
+
 function stopBgm() {
   if (audioState.bgmTimer) {
     clearInterval(audioState.bgmTimer);
     audioState.bgmTimer = null;
   }
+  pauseAllMp3Bgm(true);
   audioState.currentTrack = null;
 }
 
 function startBgmForCurrentZone() {
-  if (!audioState.ctx) return;
+  if (isTitleActive) return;
   if (typeof currentZone !== 'undefined' && currentZone === 'field') {
     const key = 'area' + (typeof currentAreaIdx === 'number' ? Math.max(0, Math.min(9, currentAreaIdx)) : 0);
     startBgmTrack(key);
@@ -2434,14 +2559,26 @@ function playSe(type) {
   }
 }
 
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    pauseAllMp3Bgm(false);
+  } else if (!isTitleActive && !audioState.bgmMuted && audioState.bgmVol > 0) {
+    startBgmForCurrentZone();
+  }
+});
+
 function unlockAudioOnFirstInput() {
+  if (isTitleActive) return;
   ensureAudioContext();
-  startBgmForCurrentZone();
+  if (audioState.bgmNeedRetry || !audioState.currentTrack) {
+    startBgmForCurrentZone();
+  }
 }
-window.addEventListener('pointerdown', unlockAudioOnFirstInput, { once: true, passive: true });
-window.addEventListener('keydown', unlockAudioOnFirstInput, { once: true, passive: true });
+window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true });
+window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
+
 // ==========================================
 // 全100種モンスター図鑑データ（No.1〜No.100）
 // ==========================================
@@ -2917,7 +3054,7 @@ function isTownLandTile(wx, wy) {
 
 const townCastle   = { x: 22.0, y: 20.2, r: 2.35, tx: 22.85, ty: 21.05, label: '🏰 エルディア城' };
 const townFountain = { x: 22.0, y: 26.6, r: 1.90, tx: 22.0,  ty: 29.0,  label: '💧 回復の泉' };
-const townGate     = { x: 21.5, y: -1.1, tx: 21.5,  ty: 1.65,  label: '⚓ エルディア港' };
+const townGate     = { x: 22.0, y: -0.25, tx: 21.5, ty: 1.65,  label: '⚓ エルディア港' };
 const townMixLab   = { x: 13.5, y: 14.5, tx: 14.00, ty: 15.50, label: '🧪 ミックスラボ' };
 const townStorage  = { x: 30.5, y: 14.5, tx: 31.20, ty: 15.30, label: '📦 預かり所' };
 const townLibrary  = { x: 13.5, y: 28.5, tx: 14.25, ty: 29.25, label: '📚 王立図書館' };
@@ -2992,7 +3129,7 @@ const townNpcs = [
   { col: '#fbbf24', hair: '#92400e', sx: 20.5, sy: 37.8, x: 20.5, y: 37.8, chat: '南端の工房で音量調整や引継ぎ・コード入力ができるぞ！', t: 0.9 }
 ];
 
-const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 79.8, label: '⚓ 帰還の港' };
+const fieldReturnPort = { x: 43.5, y: 81.8, tx: 43.0, ty: 79.8, label: '⚓ 帰還の港' };
 
 const BASE_FIELD_FEATURES = {
   0: {
@@ -3465,11 +3602,23 @@ function spawnMonster(typeOverride = null) {
   }
   const spec = MONSTER_SPECS[type];
   const isShiny = Math.random() < SHINY_RATE;
+  const isHostile = Math.random() < 0.22;
+  const scaleFactor = Math.max(0.75, 1.35 - ((spec.scale || 1.0) - 1.0) * 0.7);
+  const wanderSpeed = Number((1.35 * scaleFactor * (0.85 + Math.random() * 0.35)).toFixed(2));
+  const chaseSpeed = Number((2.55 * scaleFactor * (0.90 + Math.random() * 0.20)).toFixed(2));
   if (typeof ensureMonsterGifLoaded === 'function') ensureMonsterGifLoaded(type);
   wildMonsters.push({
     type, x, y, sx: x, sy: y,
     hp: spec.hp, maxHp: spec.hp, atk: spec.atk, exp: spec.exp,
     isShiny,
+    isHostile,
+    hostileAlerted: false,
+    state: Math.random() < 0.5 ? 'idle' : 'wander',
+    stateTimer: 25 + Math.floor(Math.random() * 85),
+    wanderTx: x,
+    wanderTy: y,
+    wanderSpeed,
+    chaseSpeed,
     timer: Math.random() * 6, hurtTimer: 0,
     atkCd: Math.max(24, 78 - Math.floor(spec.no * 0.5)) * 2,
     isAggro: false,
@@ -3746,7 +3895,7 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
-       }
+   }
  // ==========================================
 // HD-2D 高精細ピクセルアートエンジン＆64x64 GIFモンスター／建物・船描画システム
 // ==========================================
@@ -4617,9 +4766,8 @@ function drawAssetGifOrFallback(assetKey, cx, cy, targetMaxSize, timerSec, fallb
   }
   if (fallbackFn) fallbackFn();
   return false;
-}
-
-function onMonsterGifReady(type) {
+   }
+ function onMonsterGifReady(type) {
   for (const key of PORTRAIT_URL_CACHE.keys()) {
     if (key.startsWith(`${type}_`)) PORTRAIT_URL_CACHE.delete(key);
   }
@@ -5014,8 +5162,9 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   }
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
- }
- // ==========================================
+}
+
+// ==========================================
 // UI & 施設モーダル制御（確認・ロック・特別スライム・ソート・拡張・復活・ランキング・設定工房）
 // ==========================================
 function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
@@ -5395,9 +5544,8 @@ function closeFacilityModal() {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
   });
-}
-
-function findHenchLoc(uid) {
+   }
+ function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
   if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
   const bIdx = box.findIndex(m => m.uid === uid);
@@ -6066,8 +6214,9 @@ function renderStorageModal() {
     });
     bGrid.appendChild(frag);
   }
- }
- function renderReviveModal() {
+}
+
+function renderReviveModal() {
   const goldEl = document.getElementById('reviveGoldText');
   if (goldEl) goldEl.textContent = `${gold.toLocaleString()} G`;
   const listEl = document.getElementById('reviveList');
@@ -6193,9 +6342,8 @@ function reviveAllMonsters() {
   saveGame();
   renderReviveModal();
   renderAllUI();
-}
-
-function renderGateModal() {
+  }
+ function renderGateModal() {
   const list = document.getElementById('gateAreaList');
   if (!list) return;
   list.innerHTML = '';
@@ -7846,12 +7994,35 @@ function update() {
     }
 
     for (let m of wildMonsters) {
-      m.timer += 0.024;
       if (m.hurtTimer > 0) m.hurtTimer--;
       if (m.atkCd > 0) m.atkCd--;
       const spec = MONSTER_SPECS[m.type];
 
+      if (!m.isAggro && m.isHostile) {
+        let nearDist = Math.hypot(player.x - m.x, player.y - m.y);
+        let nearTarget = { x: player.x, y: player.y, mate: null };
+        party.forEach(mt => {
+          if (mt.dead || mt.hp <= 0) return;
+          const d = Math.hypot(mt.wx - m.x, mt.wy - m.y);
+          if (d < nearDist) {
+            nearDist = d;
+            nearTarget = { x: mt.wx, y: mt.wy, mate: mt };
+          }
+        });
+        if (nearDist <= 4.6 && !isFieldPierTile(nearTarget.x, nearTarget.y)) {
+          m.isAggro = true;
+          if (nearTarget.mate && !m.firstAttackerUid) {
+            m.firstAttackerUid = nearTarget.mate.uid;
+          }
+          if (!m.hostileAlerted) {
+            m.hostileAlerted = true;
+            effects.push({ x: m.x, y: m.y, text: '💢', color: '#f87171', life: 24 });
+          }
+        }
+      }
+
       if (m.isAggro || targetMonster === m) {
+        m.timer += 0.030;
         let aggroMate = m.firstAttackerUid ? party.find(mt => mt.uid === m.firstAttackerUid && !mt.dead && mt.hp > 0) : null;
         if (!aggroMate) {
           aggroMate = party.find(mt => !mt.dead && mt.hp > 0) || null;
@@ -7860,17 +8031,25 @@ function update() {
         const vx = aggroMate ? aggroMate.wx : player.x;
         const vy = aggroMate ? aggroMate.wy : player.y;
         const vDist = Math.hypot(vx - m.x, vy - m.y);
-        if (vDist > 1.25 && vDist < 9.5) {
-          const mStep = 2.8 / 60;
+        if ((vDist >= 10.5 || isFieldPierTile(vx, vy)) && targetMonster !== m) {
+          m.isAggro = false;
+          m.hostileAlerted = false;
+          m.firstAttackerUid = null;
+          m.state = 'idle';
+          m.stateTimer = 40 + Math.floor(Math.random() * 70);
+          continue;
+        }
+        if (vDist > 1.25 && vDist < 10.5) {
+          const mStep = (m.chaseSpeed || 2.35) / 60;
           const dx = ((vx - m.x) / vDist) * mStep;
           const dy = ((vy - m.y) / vDist) * mStep;
           const nx = m.x + dx;
           const ny = m.y + dy;
-          if (!isBlocked(nx, ny)) {
+          if (!isBlocked(nx, ny) && !isFieldPierTile(nx, ny)) {
             m.x = nx; m.y = ny;
-          } else if (!isBlocked(nx, m.y)) {
+          } else if (!isBlocked(nx, m.y) && !isFieldPierTile(nx, m.y)) {
             m.x = nx;
-          } else if (!isBlocked(m.x, ny)) {
+          } else if (!isBlocked(m.x, ny) && !isFieldPierTile(m.x, ny)) {
             m.y = ny;
           }
         }
@@ -7902,10 +8081,54 @@ function update() {
           }
         }
       } else {
-        const range = spec.no >= 18 ? 1.5 : 0.9;
-        const nx = Math.max(4.5, Math.min(ms.w - 4.5, m.sx + Math.cos(m.timer) * range));
-        const ny = Math.max(4.5, Math.min(ms.h - 4.5, m.sy + Math.sin(m.timer * 1.2) * range));
-        if (!isBlocked(nx, ny) && !isFieldPierTile(nx, ny)) { m.x = nx; m.y = ny; }
+        m.timer += (m.state === 'wander' ? 0.028 : 0.014);
+        if (typeof m.stateTimer !== 'number') m.stateTimer = 40;
+        m.stateTimer--;
+        if (m.stateTimer <= 0) {
+          if (m.state === 'wander') {
+            m.state = 'idle';
+            m.stateTimer = 45 + Math.floor(Math.random() * 125);
+          } else {
+            if (Math.random() < 0.72) {
+              m.state = 'wander';
+              m.stateTimer = 55 + Math.floor(Math.random() * 110);
+              const homeDist = Math.hypot(m.x - m.sx, m.y - m.sy);
+              const baseAng = homeDist > 4.5
+                ? Math.atan2(m.sy - m.y, m.sx - m.x) + (Math.random() - 0.5) * 1.2
+                : Math.random() * Math.PI * 2;
+              const dist = 1.1 + Math.random() * 2.7;
+              m.wanderTx = Math.max(5.0, Math.min(ms.w - 5.0, m.x + Math.cos(baseAng) * dist));
+              m.wanderTy = Math.max(5.0, Math.min(ms.h - 7.5, m.y + Math.sin(baseAng) * dist));
+            } else {
+              m.state = 'idle';
+              m.stateTimer = 35 + Math.floor(Math.random() * 75);
+            }
+          }
+        }
+
+        if (m.state === 'wander') {
+          const wdx = m.wanderTx - m.x;
+          const wdy = m.wanderTy - m.y;
+          const wDist = Math.hypot(wdx, wdy);
+          if (wDist < 0.18) {
+            m.state = 'idle';
+            m.stateTimer = 45 + Math.floor(Math.random() * 110);
+          } else {
+            const wStep = (m.wanderSpeed || 1.35) / 60;
+            const nx = m.x + (wdx / wDist) * wStep;
+            const ny = m.y + (wdy / wDist) * wStep;
+            if (!isBlocked(nx, ny) && !isFieldPierTile(nx, ny)) {
+              m.x = nx; m.y = ny;
+            } else if (!isBlocked(nx, m.y) && !isFieldPierTile(nx, m.y)) {
+              m.x = nx;
+            } else if (!isBlocked(m.x, ny) && !isFieldPierTile(m.x, ny)) {
+              m.y = ny;
+            } else {
+              m.state = 'idle';
+              m.stateTimer = 25 + Math.floor(Math.random() * 55);
+            }
+          }
+        }
       }
     }
   }
@@ -8848,9 +9071,8 @@ function drawTownCastle() {
 
   drawFacilityIconBadge(p.x, p.y - 172, 'castle');
   drawLabelPill(p.x, p.y - 192, '🏰 エルディア城（冒険レコード）', 'rgba(30, 58, 138, 0.92)');
-}
-
-function getMixLabPixelSprite() {
+                                                       }
+ function getMixLabPixelSprite() {
   const key = 'fac_mixlab_hd_v2';
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(96, 96);
@@ -9140,8 +9362,9 @@ function drawBoardObject() {
 
   drawFacilityIconBadge(p.x, p.y - 54, 'board');
   drawLabelPill(p.x, p.y - 74, '🏆 ランキング掲示板', 'rgba(180, 83, 9, 0.92)');
- }
- function getSettingsPixelSprite() {
+}
+
+function getSettingsPixelSprite() {
   const key = 'fac_settings_hd_v2';
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(96, 96);
@@ -9584,9 +9807,8 @@ function drawFieldPillar(pl) {
     ctx.fillRect(Math.round(p.x - 2), cy - 4, 4, 8);
     ctx.fillRect(Math.round(p.x - 4), cy - 2, 8, 4);
   }
-}
-
-function getStagePropPixelSprite(kind) {
+             }
+ function getStagePropPixelSprite(kind) {
   const key = `sprop_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
 
@@ -10148,8 +10370,9 @@ function drawMinimap() {
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse + 0.9, 0, Math.PI * 2); mCtx.fill();
   mCtx.fillStyle = '#22c55e';
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
- }
- function draw() {
+}
+
+function draw() {
   ctx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, viewW, viewH);
