@@ -122,6 +122,29 @@
     image-rendering: crisp-edges;
   }
 
+  /* ===== ステージ出航時ロードオーバーレイ ===== */
+  .stage-loading-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    background: rgba(8, 28, 52, 0.68);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+  }
+  .stage-loading-pill {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(3, 105, 161, 0.92));
+    border: 2px solid #fde68a;
+    color: #fef08a;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 900;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+
   /* ===== HD-2D HTMLオーバーレイ＆CSSアニメーション（全10ステージ対応） ===== */
   .atmosphere-overlay {
     position: absolute;
@@ -131,9 +154,9 @@
     transition: background 0.6s ease, opacity 0.6s ease;
   }
   .atmosphere-overlay.atmo-town {
-    background: linear-gradient(125deg, rgba(254, 243, 199, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 50% 15%, rgba(186, 230, 253, 0.16) 0%, transparent 58%),
-                radial-gradient(ellipse at center, transparent 58%, rgba(8, 47, 73, 0.34) 100%);
+    background: linear-gradient(125deg, rgba(254, 249, 195, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 15%, rgba(125, 211, 252, 0.16) 0%, transparent 58%),
+                radial-gradient(ellipse at center, transparent 62%, rgba(2, 132, 199, 0.18) 100%);
     animation: atmoPulse 5s ease-in-out infinite alternate;
   }
   .atmosphere-overlay.atmo-area0 {
@@ -1184,6 +1207,10 @@
 
     <div class="zone-banner-overlay" id="zoneBannerOverlay"></div>
     <button class="interact-prompt hidden" id="interactPrompt" onclick="triggerPromptAction()"></button>
+
+    <div class="stage-loading-overlay hidden" id="stageLoadingOverlay">
+      <div class="stage-loading-pill" id="stageLoadingText">⛵ 出航準備中…</div>
+    </div>
   </div>
 
   <div class="bottom-dock">
@@ -1484,7 +1511,7 @@ const BASE_BOX_CAPACITY = 36;
 const MAX_BOX_CAPACITY = 180;
 const BOX_EXPAND_STEP = 6;
 const GAME_FONT_FAMILY = '"M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif';
- // ==========================================
+// ==========================================
 // Mix Monster Lab 専用 Firebase Firestore REST API 設定 & 負荷対策定数
 // ==========================================
 const firebaseConfig = {
@@ -2051,6 +2078,8 @@ function startGameFromTitle() {
   if (wrap) wrap.classList.remove('title-hidden');
   syncViewportLayout();
   initTwemoji();
+  if (typeof preloadTownAssetGifs === 'function') preloadTownAssetGifs();
+  if (typeof preloadInitialMonsterGifs === 'function') preloadInitialMonsterGifs();
   draw();
   ensureAudioContext();
   if (audioState.ctx && audioState.ctx.state === 'running') {
@@ -2068,7 +2097,7 @@ function startGameFromTitle() {
     setTimeout(() => scr.classList.add('hidden'), 360);
   }
 }
-const BGM_TRACKS = {
+ const BGM_TRACKS = {
   town: {
     stepMs: 250, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
     melody: [
@@ -2413,7 +2442,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { once: true, pa
 window.addEventListener('keydown', unlockAudioOnFirstInput, { once: true, passive: true });
 
 loadAudioSettings();
- // ==========================================
+// ==========================================
 // 全100種モンスター図鑑データ（No.1〜No.100）
 // ==========================================
 const MONSTER_SPECS = {
@@ -2852,9 +2881,8 @@ function getMonsterDropRate(type) {
   if (no >= 51) return 0;
   if (no <= 1) return 0.05;
   return 0.05 * Math.pow(0.02, (no - 1) / 49);
-}
-
-const TOWN_MAP = { w: 44, h: 44 };
+       }
+ const TOWN_MAP = { w: 44, h: 44 };
 const FIELD_MAP = { w: 88, h: 88 };
 
 function isTownCanalBridgeTile(wx, wy) {
@@ -2899,20 +2927,20 @@ const townBoard    = { x: 26.8, y: 18.2, tx: 27.40, ty: 18.80, label: '🏆 ラ�
 const townSettings = { x: 25.0, y: 38.0, tx: 23.60, ty: 37.60, label: '⚙️ 設定工房' };
 
 const townHouses = [
-  { x: 6.5,  y: 7.0,  kind: 'house', roof: '#b45309', wall: '#fef3c7', chimney: true },
-  { x: 13.5, y: 7.5,  kind: 'house', roof: '#991b1b', wall: '#fde68a', chimney: true },
-  { x: 17.0, y: 9.5,  kind: 'stall', roof: '#0284c7', wall: '#fef3c7', chimney: false },
-  { x: 27.0, y: 9.5,  kind: 'stall', roof: '#d97706', wall: '#fde68a', chimney: false },
-  { x: 30.5, y: 7.5,  kind: 'house', roof: '#0f766e', wall: '#fef3c7', chimney: true },
-  { x: 37.0, y: 7.5,  kind: 'house', roof: '#b45309', wall: '#fde68a', chimney: false },
-  { x: 6.5,  y: 15.0, kind: 'house', roof: '#991b1b', wall: '#fef3c7', chimney: true },
-  { x: 37.0, y: 15.0, kind: 'stall', roof: '#059669', wall: '#fef3c7', chimney: false },
-  { x: 6.5,  y: 27.5, kind: 'house', roof: '#0f766e', wall: '#fde68a', chimney: true },
-  { x: 6.5,  y: 34.5, kind: 'stall', roof: '#d97706', wall: '#fef3c7', chimney: false },
-  { x: 37.0, y: 27.5, kind: 'house', roof: '#b45309', wall: '#fde68a', chimney: false },
-  { x: 37.0, y: 34.5, kind: 'house', roof: '#0f766e', wall: '#fef3c7', chimney: true },
-  { x: 16.5, y: 38.0, kind: 'stall', roof: '#0284c7', wall: '#fde68a', chimney: false },
-  { x: 29.2, y: 38.0, kind: 'house', roof: '#b45309', wall: '#fef3c7', chimney: true }
+  { x: 6.5,  y: 7.0,  kind: 'house', variant: 'A', roof: '#b45309', wall: '#fef3c7', chimney: true },
+  { x: 13.5, y: 7.5,  kind: 'house', variant: 'B', roof: '#991b1b', wall: '#fde68a', chimney: true },
+  { x: 17.0, y: 9.5,  kind: 'stall', variant: 'A', roof: '#0284c7', wall: '#fef3c7', chimney: false },
+  { x: 27.0, y: 9.5,  kind: 'stall', variant: 'B', roof: '#d97706', wall: '#fde68a', chimney: false },
+  { x: 30.5, y: 7.5,  kind: 'house', variant: 'A', roof: '#0f766e', wall: '#fef3c7', chimney: true },
+  { x: 37.0, y: 7.5,  kind: 'house', variant: 'B', roof: '#b45309', wall: '#fde68a', chimney: false },
+  { x: 6.5,  y: 15.0, kind: 'house', variant: 'B', roof: '#991b1b', wall: '#fef3c7', chimney: true },
+  { x: 37.0, y: 15.0, kind: 'stall', variant: 'A', roof: '#059669', wall: '#fef3c7', chimney: false },
+  { x: 6.5,  y: 27.5, kind: 'house', variant: 'A', roof: '#0f766e', wall: '#fde68a', chimney: true },
+  { x: 6.5,  y: 34.5, kind: 'stall', variant: 'B', roof: '#d97706', wall: '#fef3c7', chimney: false },
+  { x: 37.0, y: 27.5, kind: 'house', variant: 'A', roof: '#b45309', wall: '#fde68a', chimney: false },
+  { x: 37.0, y: 34.5, kind: 'house', variant: 'B', roof: '#0f766e', wall: '#fef3c7', chimney: true },
+  { x: 16.5, y: 38.0, kind: 'stall', variant: 'A', roof: '#0284c7', wall: '#fde68a', chimney: false },
+  { x: 29.2, y: 38.0, kind: 'house', variant: 'B', roof: '#b45309', wall: '#fef3c7', chimney: true }
 ];
 
 const townTrees = [
@@ -3174,6 +3202,7 @@ let pendingFacility = null;
 let insideTriggerId = null;
 let nearbyPromptId = null;
 let isMixingAnim = false;
+let isEnteringField = false;
 let fieldSessionId = 0;
 let confirmCallback = null;
 let fountainHealCooldown = 0;
@@ -3201,7 +3230,8 @@ function syncPlayerStatsFromParty(healToFull = false) {
 }
 
 syncPlayerStatsFromParty(true);
- function initAmbientParticles() {
+
+function initAmbientParticles() {
   ambientParticles = [];
   for (let i = 0; i < 36; i++) {
     ambientParticles.push({
@@ -3488,6 +3518,7 @@ function enterTown(fromField = false, customMsg = null) {
     if (m.dead) m.hp = 0;
     if (typeof ensureMonsterGifLoaded === 'function') ensureMonsterGifLoaded(m.type);
   });
+  if (typeof preloadTownAssetGifs === 'function') preloadTownAssetGifs();
   insideTriggerId = fromField ? 'gate' : null;
   resetPathHistory();
   snapCameraToPlayer();
@@ -3504,7 +3535,25 @@ function enterTown(fromField = false, customMsg = null) {
   }
 }
 
-function enterField(areaIdx) {
+async function enterField(areaIdx) {
+  if (isEnteringField) return;
+  isEnteringField = true;
+  closeFacilityModal();
+
+  const loadOverlay = document.getElementById('stageLoadingOverlay');
+  const loadTxt = document.getElementById('stageLoadingText');
+  if (loadTxt) loadTxt.textContent = `⛵ Stage ${areaIdx + 1} へ出航中…`;
+  if (loadOverlay) loadOverlay.classList.remove('hidden');
+
+  try {
+    if (typeof preloadMonsterGifsForArea === 'function') {
+      await preloadMonsterGifsForArea(areaIdx, 2600);
+    }
+  } catch (e) {}
+
+  if (loadOverlay) loadOverlay.classList.add('hidden');
+  isEnteringField = false;
+
   currentAreaIdx = areaIdx;
   currentZone = 'field';
   fieldSessionId++;
@@ -3517,7 +3566,6 @@ function enterField(areaIdx) {
   pendingFacility = null;
   stuckFrames = 0;
   clearPlayerPath();
-  closeFacilityModal();
   player.x = 43.0;
   player.y = 75.5;
   player.targetX = player.x;
@@ -3537,11 +3585,6 @@ function enterField(areaIdx) {
     if (m.dead) m.hp = 0;
     if (typeof ensureMonsterGifLoaded === 'function') ensureMonsterGifLoaded(m.type);
   });
-  if (AREAS[areaIdx] && Array.isArray(AREAS[areaIdx].pool)) {
-    AREAS[areaIdx].pool.forEach(t => {
-      if (typeof ensureMonsterGifLoaded === 'function') ensureMonsterGifLoaded(t);
-    });
-  }
   insideTriggerId = 'returnGate';
   resetPathHistory();
   snapCameraToPlayer();
@@ -3703,14 +3746,14 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
-}
-
-// ==========================================
-// HD-2D 高精細ピクセルアートエンジン＆64x64 GIFモンスター描画システム
+       }
+ // ==========================================
+// HD-2D 高精細ピクセルアートエンジン＆64x64 GIFモンスター／建物・船描画システム
 // ==========================================
 const PX_SPRITE_CACHE = new Map();
 const PX_RGBA_CACHE = new Map();
 const PORTRAIT_URL_CACHE = new Map();
+const STATIC_EMPTY_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
 function hexToRgbaTuple(hex) {
   if (!hex) return null;
@@ -3979,8 +4022,9 @@ function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 
   targetCtx.imageSmoothingEnabled = false;
   targetCtx.drawImage(spriteCanvas, dx, dy, dw, dh);
   targetCtx.restore();
- }
- function getHeroPixelSprite(dir, frame, swinging) {
+}
+
+function getHeroPixelSprite(dir, frame, swinging) {
   const f = frame ? 1 : 0;
   const sw = swinging ? 1 : 0;
   const key = `hero_hd_${dir}_${f}_${sw}`;
@@ -3994,14 +4038,12 @@ function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 
   const sd = facingLeft ? -1 : 1;
   const shd = -sd;
 
-  // たなびく真紅のマント（背面に立体陰影とシワ）
   const capeSway = f === 1 ? -1 : 1;
   p.tri(cx, 17 + bob, cx - 12 + capeSway, 38 + bob, cx + 12 + capeSway, 38 + bob, '#7f1d1d');
   p.tri(cx, 18 + bob, cx - 9 + capeSway, 37 + bob, cx + 9 + capeSway, 37 + bob, '#b91c1c');
   p.tri(cx, 19 + bob, cx - 4 + capeSway, 36 + bob, cx + 5 + capeSway, 36 + bob, '#dc2626');
   p.line(cx - 10 + capeSway, 38 + bob, cx + 10 + capeSway, 38 + bob, '#450a0a');
 
-  // 足・重装ブーツ（左右交互に踏み出し＆折り返し）
   const stepL = f === 1 ? -2 : 0;
   const stepR = f === 1 ? 2 : 0;
   p.shadeRect(cx - 8, 35 + stepL, 5, 7, '#64748b', '#334155', '#1e293b');
@@ -4011,7 +4053,6 @@ function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 
   p.rect(cx + 3, 35 + stepR, 5, 2, '#64748b');
   p.rect(cx + 3, 40 + stepR, 6, 3, '#334155');
 
-  // 胴体（蒼騎士のチューニック＋銀胸当て＋金バックルベルト）
   p.shadeRect(cx - 8, 21 + bob, 16, 15, '#60a5fa', '#2563eb', '#1e3a8a');
   p.shadeRect(cx - 6, 22 + bob, 12, 8, '#f8fafc', '#cbd5e1', '#64748b');
   p.line(cx, 22 + bob, cx, 29 + bob, '#94a3b8');
@@ -4019,13 +4060,11 @@ function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 
   p.rect(cx - 2, 30 + bob, 4, 3, '#fde047');
   p.dot(cx, 31 + bob, '#b45309');
 
-  // 両肩当て（ポールダロン）
   p.shadeEll(cx - 8, 22 + bob, 3, 3, '#f8fafc', '#cbd5e1', '#64748b', false);
   p.shadeEll(cx + 8, 22 + bob, 3, 3, '#f8fafc', '#cbd5e1', '#64748b', false);
   p.dot(cx - 8, 22 + bob, '#facc15');
   p.dot(cx + 8, 22 + bob, '#facc15');
 
-  // 頭部・顔・表情
   p.shadeEll(cx, 15 + bob, 7, 6, '#fef3c7', '#fde68a', '#d97706', false);
   if (!facingBack) {
     const ex = (dir === 6 || dir === 7) ? 1 : ((dir === 1 || dir === 2) ? -1 : 0);
@@ -4034,7 +4073,6 @@ function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 
     p.rect(cx - 6, 12 + bob, 12, 8, '#475569');
   }
 
-  // 兜（銀ヘルメット＋金縁＋真紅の羽根飾り）
   p.tri(cx - 1, 8 + bob, cx - 6, 2 + bob, cx + 5, 3 + bob, '#dc2626');
   p.tri(cx, 7 + bob, cx - 4, 3 + bob, cx + 4, 4 + bob, '#ef4444');
   p.dot(cx + 3, 3 + bob, '#fca5a5');
@@ -4044,7 +4082,6 @@ function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 
   p.rect(cx - 1, 10 + bob, 2, 4, '#cbd5e1');
   p.dot(cx, 11 + bob, '#38bdf8');
 
-  // 左手：蒼と黄金十字紋章のナイトシールド
   const sx = cx + shd * 10;
   const sy = 27 + bob;
   p.shadeRect(sx - 4, sy - 6, 8, 10, '#60a5fa', '#0284c7', '#075985');
@@ -4055,7 +4092,6 @@ function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 
   p.line(sx - 3, sy - 1, sx + 3, sy - 1, '#fde047');
   p.dot(sx, sy - 1, '#ffffff');
 
-  // 右手：鋼のロングソード（斬撃時は前方に大きく振り抜く）
   const kx = cx + sd * 10;
   const ky = 27 + bob;
   if (sw) {
@@ -4089,21 +4125,18 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cx = 24;
   const fy = f === 1 ? -2 : 0;
 
-  // 棺外郭（六角形の重厚な木枠）
   p.tri(cx - 8, 10 + fy, cx + 8, 10 + fy, cx + 11, 20 + fy, '#451a03');
   p.tri(cx - 8, 10 + fy, cx + 11, 20 + fy, cx - 11, 20 + fy, '#451a03');
   p.rect(cx - 11, 20 + fy, 22, 12, '#451a03');
   p.tri(cx - 11, 32 + fy, cx + 11, 32 + fy, cx + 7, 40 + fy, '#290d12');
   p.tri(cx - 11, 32 + fy, cx + 7, 40 + fy, cx - 7, 40 + fy, '#290d12');
 
-  // 蓋板の木目・立体的ハイライト＆シェーディング
   p.shadeRect(cx - 6, 12 + fy, 12, 8, '#d97706', '#92400e', '#78350f');
   p.shadeRect(cx - 9, 20 + fy, 18, 11, '#f59e0b', '#b45309', '#78350f');
   p.shadeRect(cx - 6, 31 + fy, 12, 7, '#b45309', '#78350f', '#451a03');
   p.line(cx - 4, 13 + fy, cx - 4, 37 + fy, '#78350f');
   p.line(cx + 4, 13 + fy, cx + 4, 37 + fy, '#78350f');
 
-  // 黄金の縁取り金具＆鋲リベット
   p.rect(cx - 7, 11 + fy, 14, 2, '#fde047');
   p.rect(cx - 10, 19 + fy, 2, 13, '#f59e0b');
   p.rect(cx + 8, 19 + fy, 2, 13, '#f59e0b');
@@ -4113,13 +4146,11 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
     p.dot(cx + 7, ry + fy, '#fef9c3');
   });
 
-  // 中央の聖なる十字架＆魂宝石
   p.rect(cx - 1, 15 + fy, 3, 19, '#fde047');
   p.rect(cx - 6, 21 + fy, 13, 3, '#fde047');
   p.ell(cx, 22 + fy, 2, 2, sh ? '#e879f9' : '#38bdf8');
   p.dot(cx, 21 + fy, '#ffffff');
 
-  // 周囲を漂う幽魂の火の玉
   const soulCol = sh ? '#f472b6' : '#a855f7';
   const soulCol2 = sh ? '#38bdf8' : '#7dd3fc';
   p.ell(cx - 14, 16 + fy, 2, 3, soulCol);
@@ -4134,10 +4165,29 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
 }
 
 // ==========================================
-// 64×64 GIFモンスター完全デコーダ＆サイズ・色違い描画エンジン
+// 64×64 GIFモンスター＆建物・船GIFデコーダ／静止画ポートレートエンジン
 // ==========================================
 const MONSTER_GIF_CACHE = new Map();
 const MONSTER_GIF_IMG_FALLBACK = new Map();
+const ASSET_GIF_CACHE = new Map();
+const ASSET_GIF_IMG_FALLBACK = new Map();
+
+const TOWN_ASSET_GIFS = {
+  castle:   ['エルディア城.gif'],
+  mix:      ['ミックスラボ.gif'],
+  storage:  ['モンスター預かり所.gif'],
+  guide:    ['初心者案内所.gif'],
+  fountain: ['回復の泉.gif'],
+  stallA:   ['市場の屋台A.gif'],
+  stallB:   ['市場の屋台B.gif'],
+  library:  ['王立図書館.gif'],
+  shipA:    ['船A.gif'],
+  shipB:    ['船B.gif'],
+  houseA:   ['街の民家A.gif'],
+  houseB:   ['街の民家B.gif'],
+  settings: ['設定工房.gif'],
+  revive:   ['魂の神殿 (復活所) .gif', '魂の神殿（復活所）.gif', '魂の神殿（復活所） .gif', '魂の神殿(復活所).gif']
+};
 
 const MONSTER_DRAW_SIZE_OVERRIDE = {
   slime: 34,
@@ -4298,8 +4348,8 @@ function decodeGifBuffer(arrayBuffer) {
   const width = readU16();
   const height = readU16();
   const lsdPacked = bytes[pos++];
-  pos++; // bgColorIndex
-  pos++; // pixelAspectRatio
+  pos++;
+  pos++;
 
   let gct = null;
   if (lsdPacked & 0x80) {
@@ -4468,14 +4518,117 @@ function createRainbowFrameCanvas(srcCanvas, phase) {
   return outCv;
 }
 
+function ensureAssetGifLoaded(assetKey) {
+  const cands = TOWN_ASSET_GIFS[assetKey];
+  if (!cands || cands.length === 0) return;
+  const existing = ASSET_GIF_CACHE.get(assetKey);
+  if (existing && (existing.status === 'loading' || existing.status === 'ready' || existing.status === 'error')) {
+    return existing.promise;
+  }
+
+  const entry = { status: 'loading', url: encodeURI(cands[0]), data: null, promise: null };
+  ASSET_GIF_CACHE.set(assetKey, entry);
+
+  entry.promise = new Promise(resolve => {
+    const loadFb = (idx) => {
+      if (idx >= cands.length) {
+        resolve();
+        return;
+      }
+      const img = new Image();
+      img.loaded = false;
+      img.onload = () => {
+        img.loaded = true;
+        ASSET_GIF_IMG_FALLBACK.set(assetKey, img);
+        resolve();
+      };
+      img.onerror = () => loadFb(idx + 1);
+      img.src = encodeURI(cands[idx]);
+    };
+
+    const tryFetch = (idx) => {
+      if (idx >= cands.length) {
+        entry.status = 'error';
+        loadFb(0);
+        return;
+      }
+      const url = encodeURI(cands[idx]);
+      fetch(url)
+        .then(res => {
+          if (!res.ok) throw new Error(`HTTP_${res.status}`);
+          return res.arrayBuffer();
+        })
+        .then(buf => {
+          const decoded = decodeGifBuffer(buf);
+          if (!decoded || decoded.frames.length === 0) throw new Error('EMPTY_FRAMES');
+          entry.status = 'ready';
+          entry.url = url;
+          entry.data = decoded;
+          resolve();
+        })
+        .catch(() => tryFetch(idx + 1));
+    };
+    tryFetch(0);
+  });
+
+  return entry.promise;
+}
+
+function preloadTownAssetGifs() {
+  Object.keys(TOWN_ASSET_GIFS).forEach(k => ensureAssetGifLoaded(k));
+}
+
+function getAssetGifFrame(assetKey, timerSec) {
+  ensureAssetGifLoaded(assetKey);
+  const entry = ASSET_GIF_CACHE.get(assetKey);
+  if (entry && entry.status === 'ready' && entry.data) {
+    const gif = entry.data;
+    const tMs = Math.max(0, timerSec * 1000) % gif.totalDuration;
+    let fIdx = 0;
+    for (let i = 0; i < gif.cumTimes.length; i++) {
+      if (tMs < gif.cumTimes[i]) {
+        fIdx = i;
+        break;
+      }
+    }
+    const frameObj = gif.frames[fIdx] || gif.frames[0];
+    return frameObj ? frameObj.canvas : null;
+  }
+  const fb = ASSET_GIF_IMG_FALLBACK.get(assetKey);
+  if (fb && fb.loaded) return fb;
+  return null;
+}
+
+function drawAssetGifOrFallback(assetKey, cx, cy, targetMaxSize, timerSec, fallbackFn, anchorY = 0.90) {
+  const frame = getAssetGifFrame(assetKey, timerSec);
+  if (frame) {
+    const iw = frame.naturalWidth || frame.width || 64;
+    const ih = frame.naturalHeight || frame.height || 64;
+    const sc = targetMaxSize / Math.max(iw, ih);
+    const dw = Math.round(iw * sc);
+    const dh = Math.round(ih * sc);
+    const dx = Math.round(cx - dw * 0.5);
+    const dy = Math.round(cy - dh * anchorY);
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(frame, dx, dy, dw, dh);
+    ctx.restore();
+    return true;
+  }
+  if (fallbackFn) fallbackFn();
+  return false;
+}
+
 function onMonsterGifReady(type) {
   for (const key of PORTRAIT_URL_CACHE.keys()) {
     if (key.startsWith(`${type}_`)) PORTRAIT_URL_CACHE.delete(key);
   }
-  const imgs = document.querySelectorAll(`img[data-shiny-mon="${type}"]`);
+  const imgs = document.querySelectorAll(`img[data-static-mon="${type}"]`);
   imgs.forEach(img => {
     const sz = Number(img.dataset.portraitSize) || 56;
-    img.src = getPortraitDataUrl(type, sz, true, false);
+    const isSh = img.dataset.portraitShiny === 'true';
+    const isDd = img.dataset.portraitDead === 'true';
+    img.src = getPortraitDataUrl(type, sz, isSh, isDd);
   });
   const canvases = document.querySelectorAll(`canvas[data-portrait-mon="${type}"]`);
   canvases.forEach(cv => {
@@ -4486,56 +4639,114 @@ function onMonsterGifReady(type) {
   });
 }
 
-function loadMonsterFallbackImage(type, url) {
-  if (MONSTER_GIF_IMG_FALLBACK.has(type)) return MONSTER_GIF_IMG_FALLBACK.get(type);
+function loadMonsterFallbackImage(type, cands, onDone) {
+  if (MONSTER_GIF_IMG_FALLBACK.has(type)) {
+    const prev = MONSTER_GIF_IMG_FALLBACK.get(type);
+    if (prev && prev.loaded) {
+      if (onDone) onDone();
+      return prev;
+    }
+  }
   const img = new Image();
   img.loaded = false;
+  let idx = 0;
+  const tryLoad = () => {
+    if (idx >= cands.length) {
+      if (onDone) onDone();
+      return;
+    }
+    img.src = encodeURI(cands[idx]);
+  };
   img.onload = () => {
     img.loaded = true;
     onMonsterGifReady(type);
+    if (onDone) onDone();
   };
-  img.src = url;
+  img.onerror = () => {
+    idx++;
+    tryLoad();
+  };
   MONSTER_GIF_IMG_FALLBACK.set(type, img);
+  tryLoad();
   return img;
 }
 
 function ensureMonsterGifLoaded(type) {
-  if (!MONSTER_SPECS[type]) return;
+  if (!MONSTER_SPECS[type]) return Promise.resolve();
   const existing = MONSTER_GIF_CACHE.get(type);
-  if (existing && (existing.status === 'loading' || existing.status === 'ready' || existing.status === 'error')) {
-    return;
+  if (existing && existing.promise) {
+    return existing.promise;
   }
 
   const cands = getMonsterGifCandidates(type);
-  const entry = { status: 'loading', url: encodeURI(cands[0] || ''), data: null };
+  const entry = { status: 'loading', url: encodeURI(cands[0] || ''), data: null, promise: null };
   MONSTER_GIF_CACHE.set(type, entry);
 
-  const tryFetch = (idx) => {
-    if (idx >= cands.length) {
-      entry.status = 'error';
-      loadMonsterFallbackImage(type, entry.url);
-      return;
-    }
-    const url = encodeURI(cands[idx]);
-    fetch(url)
-      .then(res => {
-        if (!res.ok) throw new Error(`HTTP_${res.status}`);
-        return res.arrayBuffer();
-      })
-      .then(buf => {
-        const decoded = decodeGifBuffer(buf);
-        if (!decoded || decoded.frames.length === 0) throw new Error('EMPTY_FRAMES');
-        entry.status = 'ready';
-        entry.url = url;
-        entry.data = decoded;
-        onMonsterGifReady(type);
-      })
-      .catch(() => {
-        tryFetch(idx + 1);
-      });
-  };
+  entry.promise = new Promise(resolve => {
+    const tryFetch = (idx) => {
+      if (idx >= cands.length) {
+        entry.status = 'error';
+        loadMonsterFallbackImage(type, cands, resolve);
+        return;
+      }
+      const url = encodeURI(cands[idx]);
+      fetch(url)
+        .then(res => {
+          if (!res.ok) throw new Error(`HTTP_${res.status}`);
+          return res.arrayBuffer();
+        })
+        .then(buf => {
+          const decoded = decodeGifBuffer(buf);
+          if (!decoded || decoded.frames.length === 0) throw new Error('EMPTY_FRAMES');
+          entry.status = 'ready';
+          entry.url = url;
+          entry.data = decoded;
+          onMonsterGifReady(type);
+          resolve();
+        })
+        .catch(() => {
+          tryFetch(idx + 1);
+        });
+    };
+    tryFetch(0);
+  });
 
-  tryFetch(0);
+  return entry.promise;
+}
+
+function preloadMonsterGifsForArea(areaIdx, timeoutMs = 2600) {
+  const area = AREAS[areaIdx] || AREAS[0];
+  const types = new Set(area.pool || []);
+  party.forEach(m => { if (m && m.type) types.add(m.type); });
+  const promises = Array.from(types).map(t => ensureMonsterGifLoaded(t));
+  return Promise.race([
+    Promise.all(promises),
+    new Promise(res => setTimeout(res, timeoutMs))
+  ]);
+}
+
+function preloadInitialMonsterGifs() {
+  const queue = [];
+  const seen = new Set();
+  const addType = (t) => {
+    if (t && MONSTER_SPECS[t] && !seen.has(t)) {
+      seen.add(t);
+      queue.push(t);
+    }
+  };
+  party.forEach(m => addType(m.type));
+  AREAS.forEach(ar => (ar.pool || []).forEach(addType));
+
+  let cursor = 0;
+  const pump = () => {
+    if (cursor >= queue.length) return;
+    const batch = queue.slice(cursor, cursor + 6);
+    cursor += 6;
+    Promise.all(batch.map(t => ensureMonsterGifLoaded(t))).finally(() => {
+      if (cursor < queue.length) setTimeout(pump, 180);
+    });
+  };
+  pump();
 }
 
 function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
@@ -4569,18 +4780,6 @@ function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
     return frameObj.shinyCanvases[sp];
   }
   return frameObj.canvas;
-}
-
-function drawMonsterFallbackPlaceholder(c, type, drawSize, flashWhite) {
-  const spec = MONSTER_SPECS[type] || { color: '#38bdf8', dark: '#0369a1' };
-  const r = Math.max(10, Math.round(drawSize * 0.32));
-  const cy = -Math.round(r * 0.9);
-  c.save();
-  c.fillStyle = flashWhite ? '#ffffff' : spec.dark;
-  c.beginPath(); c.ellipse(0, cy, r + 2, Math.round(r * 0.85) + 2, 0, 0, Math.PI * 2); c.fill();
-  c.fillStyle = flashWhite ? '#ffffff' : spec.color;
-  c.beginPath(); c.ellipse(0, cy, r, Math.round(r * 0.85), 0, 0, Math.PI * 2); c.fill();
-  c.restore();
 }
 
 function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
@@ -4720,8 +4919,6 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false,
       const dy = Math.round(8 - drawSize * 0.94);
       c.drawImage(fbImg, dx, dy, drawSize, drawSize);
       c.restore();
-    } else {
-      drawMonsterFallbackPlaceholder(c, type, drawSize, flashWhite);
     }
   }
   c.restore();
@@ -4772,60 +4969,53 @@ function renderPortraitCanvas(canvasEl, type, cssSize = 56, isShiny = false, isD
     if (fbImg && fbImg.loaded) {
       const sz = Math.round(cssSize * 0.92);
       c.drawImage(fbImg, Math.round((cssSize - sz) / 2), Math.round(cssSize * 0.94 - sz * 0.94), sz, sz);
-    } else {
-      c.save();
-      c.translate(cssSize / 2, cssSize * 0.82);
-      drawMonsterFallbackPlaceholder(c, type, cssSize * 0.8, false);
-      c.restore();
     }
   }
 }
 
 let sharedPortraitCv = null;
 function getPortraitDataUrl(type, cssSize = 56, isShiny = false, isDead = false) {
-  if (!isDead && !isShiny) {
-    ensureMonsterGifLoaded(type);
-    return getMonsterGifUrl(type);
-  }
   const key = isDead
     ? `dead_${cssSize}_${isShiny ? 1 : 0}`
-    : `${type}_${cssSize}_1`;
+    : `${type}_${cssSize}_${isShiny ? 1 : 0}`;
   if (PORTRAIT_URL_CACHE.has(key)) return PORTRAIT_URL_CACHE.get(key);
-  if (!isDead && isShiny) {
+
+  if (!isDead) {
     ensureMonsterGifLoaded(type);
     const entry = MONSTER_GIF_CACHE.get(type);
-    if (!entry || entry.status !== 'ready') {
-      return getMonsterGifUrl(type);
+    const fbImg = MONSTER_GIF_IMG_FALLBACK.get(type);
+    const hasDecoded = Boolean(entry && entry.status === 'ready' && entry.data);
+    const hasFb = Boolean(fbImg && fbImg.loaded);
+    if (!hasDecoded && !hasFb) {
+      return STATIC_EMPTY_PNG;
     }
   }
+
   if (!sharedPortraitCv) sharedPortraitCv = document.createElement('canvas');
   renderPortraitCanvas(sharedPortraitCv, type, cssSize, isShiny, isDead);
-  const url = sharedPortraitCv.toDataURL('image/png');
-  PORTRAIT_URL_CACHE.set(key, url);
-  return url;
+  try {
+    const url = sharedPortraitCv.toDataURL('image/png');
+    PORTRAIT_URL_CACHE.set(key, url);
+    return url;
+  } catch (e) {
+    return STATIC_EMPTY_PNG;
+  }
 }
 
 function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, className = 'portrait-canvas') {
   const img = document.createElement('img');
   img.className = className;
   img.alt = '';
-  if (!isDead && isShiny) {
-    img.dataset.shinyMon = type;
+  if (!isDead) {
+    img.dataset.staticMon = type;
     img.dataset.portraitSize = String(cssSize);
-  }
-  if (!isDead && type === 'bee') {
-    img.onerror = () => {
-      if (!img.dataset.beeFallback) {
-        img.dataset.beeFallback = '1';
-        img.src = encodeURI('No.6 キラービー.gif');
-      }
-    };
+    img.dataset.portraitShiny = String(Boolean(isShiny));
+    img.dataset.portraitDead = 'false';
   }
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
-}
-
-// ==========================================
+ }
+ // ==========================================
 // UI & 施設モーダル制御（確認・ロック・特別スライム・ソート・拡張・復活・ランキング・設定工房）
 // ==========================================
 function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
@@ -4915,8 +5105,9 @@ function openDataModal() {
   renderDataModal();
   const modal = document.getElementById('dataModal');
   if (modal) modal.classList.remove('hidden');
- }
- function redeemGiftCode() {
+}
+
+function redeemGiftCode() {
   const inp = document.getElementById('giftCodeInput');
   if (!inp) return;
   const code = inp.value.trim();
@@ -6010,6 +6201,9 @@ function renderGateModal() {
   list.innerHTML = '';
   AREAS.forEach((ar, idx) => {
     const unlocked = player.lv >= ar.reqLv;
+    if (unlocked && typeof preloadMonsterGifsForArea === 'function') {
+      preloadMonsterGifsForArea(idx, 2000);
+    }
     const card = document.createElement('div');
     card.className = 'area-card';
     const poolNames = Array.from(new Set(ar.pool)).map(k => `No.${MONSTER_SPECS[k].no} ${MONSTER_SPECS[k].name}`).join('・');
@@ -6761,22 +6955,15 @@ function renderMateHudStrip() {
       miniImg.dataset.type = m.type;
       miniImg.dataset.shiny = shinyKey;
       miniImg.dataset.dead = deadKey;
-      if (m.isShiny && !m.dead) {
-        miniImg.dataset.shinyMon = m.type;
+      if (!m.dead) {
+        miniImg.dataset.staticMon = m.type;
         miniImg.dataset.portraitSize = '26';
+        miniImg.dataset.portraitShiny = shinyKey;
+        miniImg.dataset.portraitDead = 'false';
       } else {
-        delete miniImg.dataset.shinyMon;
+        delete miniImg.dataset.staticMon;
       }
-      if (!m.dead && m.type === 'bee') {
-        miniImg.onerror = () => {
-          if (!miniImg.dataset.beeFallback) {
-            miniImg.dataset.beeFallback = '1';
-            miniImg.src = encodeURI('No.6 キラービー.gif');
-          }
-        };
-      } else {
-        miniImg.onerror = null;
-      }
+      miniImg.onerror = null;
       miniImg.src = getPortraitDataUrl(m.type, 26, m.isShiny, m.dead);
     }
     const nameEl = card.querySelector('.mate-hud-name');
@@ -6835,7 +7022,7 @@ let isPinching = false;
 let lastTouchTapTime = 0;
 
 canvas.addEventListener('touchstart', e => {
-  if (isTitleActive) return;
+  if (isTitleActive || isEnteringField) return;
   ensureAudioContext();
   startBgmForCurrentZone();
   if (e.touches.length >= 2) {
@@ -6853,7 +7040,7 @@ canvas.addEventListener('touchstart', e => {
 }, { passive: false });
 
 canvas.addEventListener('touchmove', e => {
-  if (isTitleActive) return;
+  if (isTitleActive || isEnteringField) return;
   if (e.touches.length >= 2 && isPinching && touchDistanceStart > 0) {
     e.preventDefault();
     const dist = Math.hypot(
@@ -6873,14 +7060,14 @@ canvas.addEventListener('touchend', e => {
 }, { passive: true });
 
 canvas.addEventListener('wheel', e => {
-  if (isTitleActive) return;
+  if (isTitleActive || isEnteringField) return;
   e.preventDefault();
   const delta = e.deltaY < 0 ? 0.12 : -0.12;
   adjustZoom(delta);
 }, { passive: false });
 
 function handlePointer(clientX, clientY) {
-  if (activeModal || isTitleActive) return;
+  if (activeModal || isTitleActive || isEnteringField) return;
   const rect = canvas.getBoundingClientRect();
   const sx = (clientX - rect.left) * (viewW / rect.width);
   const sy = (clientY - rect.top) * (viewH / rect.height);
@@ -6962,7 +7149,7 @@ function handlePointer(clientX, clientY) {
 }
 
 canvas.addEventListener('mousedown', e => {
-  if (isTitleActive) return;
+  if (isTitleActive || isEnteringField) return;
   if (Date.now() - lastTouchTapTime < 450) return;
   if (e.button === 0) handlePointer(e.clientX, e.clientY);
 });
@@ -7104,7 +7291,7 @@ function updateInteractPrompt() {
   const btn = document.getElementById('interactPrompt');
   if (!btn) return;
   let nextId = null, label = '', cls = '';
-  if (currentZone === 'town' && !activeModal && !isTitleActive) {
+  if (currentZone === 'town' && !activeModal && !isTitleActive && !isEnteringField) {
     if (Math.hypot(player.x - townGate.tx, player.y - townGate.ty) <= 1.8) {
       nextId = 'gate'; label = '⚓ 港から冒険船で出航する'; cls = '';
     } else if (Math.hypot(player.x - townCastle.tx, player.y - townCastle.ty) <= 1.65) {
@@ -7126,7 +7313,7 @@ function updateInteractPrompt() {
     } else if (Math.hypot(player.x - townSettings.tx, player.y - townSettings.ty) <= 1.6) {
       nextId = 'settings'; label = '⚙️ 設定工房に入る'; cls = 'settings';
     }
-  } else if (currentZone === 'field' && !activeModal && !isTitleActive) {
+  } else if (currentZone === 'field' && !activeModal && !isTitleActive && !isEnteringField) {
     if (Math.hypot(player.x - fieldReturnPort.tx, player.y - fieldReturnPort.ty) <= 2.1) {
       nextId = 'returnGate'; label = '⛵ 船で水都エルディアへ戻る'; cls = '';
     }
@@ -7232,7 +7419,7 @@ function moveMateTowards(mate, goalX, goalY, step) {
 
 function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
-  if (activeModal || isTitleActive) return;
+  if (activeModal || isTitleActive || isEnteringField) return;
 
   const ms = getMapSize();
   const pSpeed = getPlayerMoveSpeed();
@@ -7774,7 +7961,7 @@ function getIsoPixelTile(kind, variant) {
     road:   { base: '#ebd8ab', hi: '#f6e9c8', shd: '#d4bd89', edge: '#b59960' },
     turf:   { base: '#dfcb9b', hi: '#ece0bc', shd: '#cbb380', edge: '#b89f6d', grass: '#86efac', grassD: '#22c55e' },
     pier:   { base: '#b45309', hi: '#d97706', shd: '#92400e', edge: '#451a03' },
-    canal:  { base: '#0ea5e9', hi: '#bae6fd', shd: '#0284c7', edge: '#475569' },
+    canal:  { base: '#06b6d4', hi: '#e0f2fe', shd: '#0284c7', edge: '#67e8f9' },
     canalBridge: { base: '#d97706', hi: '#fde68a', shd: '#92400e', edge: '#fef3c7' },
     area0:  { base: '#4ea86d', hi: '#74dc96', shd: '#358551', edge: '#27673d' },
     road0:  { base: '#e2cc97', hi: '#f5e6bf', shd: '#c9af76', edge: '#ad925a' },
@@ -7826,8 +8013,9 @@ function getIsoPixelTile(kind, variant) {
         else if (r > 0.83 && ((px + py) & 1) === 0) col = pal.grassD;
         if (v === 2 && Math.abs(px - 26) <= 1 && py === 14) col = '#ffffff';
       } else if (kind === 'canal') {
-        if ((py % 6 === 0) && Math.abs(px - 26 + ((py + v * 5) % 8) - 4) < 5) col = pal.hi;
-        else if ((py % 6 === 1) && r > 0.7) col = '#ffffff';
+        if ((py % 5 === 0) && Math.abs(px - 26 + ((py + v * 5) % 8) - 4) < 6) col = pal.hi;
+        else if ((py % 5 === 1) && r > 0.55) col = '#ffffff';
+        else if (r > 0.80) col = pal.edge;
       } else if (kind === 'area0' || kind === 'area5') {
         if (r > 0.88 && py > 4 && py < 26) {
           p.dot(px, py - 1, kind === 'area5' ? '#e879f9' : '#bbf7d0');
@@ -7880,14 +8068,25 @@ function drawIsoPixelTile(wx, wy, kind, oy = 0) {
 
 function drawWaterBackground() {
   const g = ctx.createLinearGradient(0, 0, 0, viewH);
-  g.addColorStop(0, '#0a465c');
-  g.addColorStop(0.35, '#0e7490');
-  g.addColorStop(1, '#114a60');
+  g.addColorStop(0, '#38bdf8');
+  g.addColorStop(0.16, '#0ea5e9');
+  g.addColorStop(0.42, '#06b6d4');
+  g.addColorStop(0.76, '#0284c7');
+  g.addColorStop(1, '#0369a1');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, viewW, viewH);
 
   ctx.save();
-  ctx.fillStyle = '#0c4a6e';
+  // 太陽の反射で輝く鮮やかなターコイズブルーの海面グラデーション
+  const sunGlow = ctx.createRadialGradient(viewW * 0.5, viewH * 0.14, 14, viewW * 0.5, viewH * 0.34, viewW * 0.75);
+  sunGlow.addColorStop(0, 'rgba(224, 242, 254, 0.55)');
+  sunGlow.addColorStop(0.45, 'rgba(103, 232, 249, 0.28)');
+  sunGlow.addColorStop(1, 'rgba(6, 182, 212, 0)');
+  ctx.fillStyle = sunGlow;
+  ctx.fillRect(0, 0, viewW, viewH);
+
+  // 遠くの爽やかな群青〜碧の島影
+  ctx.fillStyle = '#0284c7';
   const ridge = [0, 26, 56, 34, 92, 18, 134, 29, 180, 14, 240, 28, 310, 16, 380, 26, 460, 18, 540, 28];
   ctx.beginPath();
   ctx.moveTo(0, 74);
@@ -7899,38 +8098,61 @@ function drawWaterBackground() {
   ctx.fill();
 
   const t = Date.now() * 0.0005;
-  ctx.fillStyle = 'rgba(254, 249, 195, 0.22)';
-  for (let i = 0; i < 18; i++) {
-    const sx = Math.round(((i * 37 + Math.sin(t + i) * 14) % viewW) / 2) * 2;
-    const sy = Math.round((46 + (i % 4) * 8) / 2) * 2;
-    ctx.fillRect(sx, sy, 10, 2);
+  // 海面に揺れる光帯と星型の輝き
+  for (let i = 0; i < 24; i++) {
+    const sx = Math.round(((i * 33 + Math.sin(t * 1.4 + i) * 16) % viewW) / 2) * 2;
+    const sy = Math.round((44 + (i % 5) * 9) / 2) * 2;
+    ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 255, 255, 0.55)' : 'rgba(186, 230, 253, 0.42)';
+    ctx.fillRect(sx, sy, 12, 2);
+    if (i % 4 === 0 && Math.sin(t * 4 + i) > 0.2) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(sx + 5, sy - 2, 2, 6);
+      ctx.fillRect(sx + 3, sy, 6, 2);
+    }
   }
 
+  // 水平線を走る明るい白帆の遠景船
   [[0.14, 0.20, 1], [0.84, 0.78, -1], [0.22, 0.80, 1], [0.82, 0.24, -1]].forEach(([sx, sy, dir]) => {
     const bx = Math.round((((viewW * sx + t * 20 * dir + viewW * 2) % (viewW + 60)) - 30) / 2) * 2;
     const by = Math.round((viewH * sy) / 2) * 2;
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = 'rgba(224, 242, 254, 0.65)';
+    ctx.fillRect(bx - 12, by + 5, 24, 2);
+    ctx.fillStyle = '#78350f';
     ctx.fillRect(bx - 10, by, 20, 4);
     ctx.fillRect(bx - 6, by + 4, 12, 2);
-    ctx.fillStyle = '#e2e8f0';
+    ctx.fillStyle = '#ffffff';
     ctx.fillRect(bx, by - 12, 2, 12);
     ctx.fillRect(bx + (dir > 0 ? 2 : -8), by - 10, 8, 8);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(bx + (dir > 0 ? 2 : -8), by - 6, 8, 2);
   });
   ctx.restore();
 }
 
 function drawWaterRipples() {
-  const t = Date.now() * 0.0025;
-  ctx.fillStyle = 'rgba(224, 242, 254, 0.38)';
-  for (let i = 0; i < 48; i++) {
-    const wx = ((i * 3.1 + Math.sin(t + i) * 0.5) % 48) - 4;
-    const wy = ((i * 3.7 + Math.cos(t * 0.8 + i) * 0.5) % 48) - 4;
+  const t = Date.now() * 0.0028;
+  for (let i = 0; i < 64; i++) {
+    const wx = ((i * 2.9 + Math.sin(t + i) * 0.6) % 50) - 5;
+    const wy = ((i * 3.4 + Math.cos(t * 0.85 + i) * 0.6) % 50) - 5;
     const sp = worldToScreen(wx, wy);
     if (sp.x < -30 || sp.x > viewW + 30 || sp.y < -30 || sp.y > viewH + 30) continue;
     const rx = Math.round(sp.x / 2) * 2;
     const ry = Math.round(sp.y / 2) * 2;
-    ctx.fillRect(rx - 10, ry, 16, 2);
-    ctx.fillRect(rx - 4, ry - 2, 6, 2);
+
+    if (i % 3 === 0) {
+      ctx.fillStyle = 'rgba(103, 232, 249, 0.36)';
+      ctx.fillRect(rx - 14, ry - 2, 26, 4);
+    }
+    ctx.fillStyle = 'rgba(224, 242, 254, 0.65)';
+    ctx.fillRect(rx - 10, ry, 18, 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+    ctx.fillRect(rx - 4, ry - 2, 8, 2);
+
+    if (i % 5 === 0 && Math.sin(t * 2.2 + i) > 0.35) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(rx, ry - 4, 2, 6);
+      ctx.fillRect(rx - 2, ry - 2, 6, 2);
+    }
   }
 }
 
@@ -8092,6 +8314,13 @@ function drawTownCliffEdges(ms) {
   const t = Date.now() * 0.004;
 
   ctx.save();
+  // 海との境界に明るいエメラルド〜水色の白波エッジ
+  ctx.strokeStyle = 'rgba(224, 242, 254, 0.72)';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(pL.x, pL.y + depth); ctx.lineTo(pB.x, pB.y + depth); ctx.lineTo(pR.x, pR.y + depth);
+  ctx.stroke();
+
   ctx.fillStyle = '#9c8259';
   ctx.beginPath(); ctx.moveTo(pL.x, pL.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pB.x, pB.y + depth); ctx.lineTo(pL.x, pL.y + depth); ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#6f5a3d';
@@ -8105,10 +8334,11 @@ function drawTownCliffEdges(ms) {
     const vx = Math.round(pL.x + (pB.x - pL.x) * u);
     const vy = Math.round(pL.y + (pB.y - pL.y) * u);
     if (k % 2 === 0) {
-      ctx.fillStyle = '#0ea5e9';
+      ctx.fillStyle = '#22d3ee';
       ctx.fillRect(vx - 4, vy + 2, 8, depth - 2);
-      ctx.fillStyle = '#e0f2fe';
+      ctx.fillStyle = '#ffffff';
       ctx.fillRect(vx - 2, vy + 4 + Math.round(((t * 12 + k * 5) % (depth - 8))), 4, 5);
+      ctx.fillRect(vx - 6, vy + depth - 2, 12, 3);
     }
   }
   for (let k = 1; k <= 10; k++) {
@@ -8116,10 +8346,11 @@ function drawTownCliffEdges(ms) {
     const vx = Math.round(pB.x + (pR.x - pB.x) * u);
     const vy = Math.round(pB.y + (pR.y - pB.y) * u);
     if (k % 3 === 0) {
-      ctx.fillStyle = '#0284c7';
+      ctx.fillStyle = '#38bdf8';
       ctx.fillRect(vx - 3, vy + 2, 6, depth - 2);
-      ctx.fillStyle = '#bae6fd';
+      ctx.fillStyle = '#e0f2fe';
       ctx.fillRect(vx - 1, vy + 4 + Math.round(((t * 11 + k * 4) % (depth - 8))), 2, 4);
+      ctx.fillRect(vx - 4, vy + depth - 2, 8, 2);
     }
   }
   ctx.restore();
@@ -8172,7 +8403,7 @@ function drawMapBase() {
           ctx.fillStyle = '#475569';
           ctx.fillRect(rx - 14, ry - 8, 28, 2);
           if (((wx + wy + Math.floor(t * 2)) % 3) === 0) {
-            ctx.fillStyle = '#e0f2fe';
+            ctx.fillStyle = '#ffffff';
             ctx.fillRect(rx - 4, ry, 8, 2);
             ctx.fillRect(rx + 6, ry - 2, 2, 2);
           }
@@ -8437,7 +8668,6 @@ function getTownHousePixelSprite(h) {
   const cx = 39, by = 71;
   if (h.kind === 'stall') {
     pxIsoBuildingBase(p, cx, by, 21, 10, 13, 12, '#b45309', '#78350f', h.roof, '#334155', '#fef3c7', '#451a03');
-    // 日除けのストライプ布＆商品陳列
     p.shadeRect(cx - 14, by - 12, 28, 6, '#f59e0b', '#d97706', '#92400e');
     for (let sx = -12; sx <= 10; sx += 5) {
       p.rect(cx + sx, by - 12, 2, 6, '#fef3c7');
@@ -8447,11 +8677,9 @@ function getTownHousePixelSprite(h) {
     p.ell(cx + 7, by - 15, 2, 2, '#38bdf8');
   } else {
     pxIsoBuildingBase(p, cx, by, 26, 13, 21, 18, h.wall, '#dfc792', h.roof, '#334155', '#fde68a', '#451a03');
-    // 木枠玄関ドア＆真鍮ドアノブ
     p.shadeRect(cx - 12, by - 16, 8, 13, '#92400e', '#78350f', '#451a03');
     p.rect(cx - 11, by - 15, 6, 2, '#b45309');
     p.dot(cx - 5, by - 9, '#facc15');
-    // 格子窓と温かい灯り
     p.shadeRect(cx + 8, by - 20, 8, 8, '#78350f', '#451a03', '#290d12');
     p.rect(cx + 9, by - 19, 6, 6, '#fef08a');
     p.line(cx + 12, by - 19, cx + 12, by - 14, '#78350f');
@@ -8468,20 +8696,26 @@ function getTownHousePixelSprite(h) {
 }
 
 function drawTownHouse(h) {
-  const t = Date.now() * 0.004;
+  const t = Date.now() * 0.001;
   const p = worldToScreen(h.x, h.y);
   ctx.fillStyle = 'rgba(45, 27, 14, 0.25)';
   ctx.beginPath(); ctx.ellipse(Math.round(p.x + 6), Math.round(p.y + 9), 30, 14, 0, 0, Math.PI * 2); ctx.fill();
 
-  const sprite = getTownHousePixelSprite(h);
-  drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (48 / sprite.width), 0.5, 0.90);
+  const variant = h.variant === 'B' ? 'B' : 'A';
+  const assetKey = (h.kind === 'stall' ? 'stall' : 'house') + variant;
+  const targetSize = h.kind === 'stall' ? 78 : 88;
+  const drewGif = drawAssetGifOrFallback(assetKey, p.x, p.y + 12, targetSize, t + h.x * 0.3, () => {
+    const sprite = getTownHousePixelSprite(h);
+    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (48 / sprite.width), 0.5, 0.90);
+  }, 0.90);
 
-  if (h.chimney) {
+  if (!drewGif && h.chimney) {
+    const tSmoke = Date.now() * 0.004;
     const cx = Math.round(p.x - 16), cy = Math.round(p.y - 42);
     for (let s = 0; s < 3; s++) {
-      const lift = Math.round((t * 8 + s * 6) % 18);
+      const lift = Math.round((tSmoke * 8 + s * 6) % 18);
       ctx.fillStyle = `rgba(255, 255, 255, ${0.58 - lift / 36})`;
-      ctx.fillRect(cx + Math.round(Math.sin(t + s) * 3), cy - lift, 4, 4);
+      ctx.fillRect(cx + Math.round(Math.sin(tSmoke + s) * 3), cy - lift, 4, 4);
     }
   }
 }
@@ -8492,7 +8726,6 @@ function getTownCastlePixelSprite() {
   const p = new PixelCanvas(176, 164);
   const cx = 88, by = 152;
 
-  // 豪華な石造り基壇・階段段差＆金縁赤絨毯
   p.shadeRect(cx - 72, by - 14, 144, 14, '#f8fafc', '#cbd5e1', '#64748b');
   p.rect(cx - 75, by - 3, 150, 3, '#475569');
   for (let bx = -66; bx <= 66; bx += 11) {
@@ -8504,7 +8737,6 @@ function getTownCastlePixelSprite() {
   p.line(cx - 15, by - 8, cx + 15, by - 8, '#991b1b');
   p.line(cx - 15, by - 4, cx + 15, by - 4, '#991b1b');
 
-  // 左右の外郭角塔（石積み・矢狭間・旗）
   [-62, 62].forEach(ox => {
     p.shadeRect(cx + ox - 11, by - 67, 22, 53, '#f8fafc', '#cbd5e1', '#64748b');
     p.rect(cx + ox - 12, by - 69, 24, 3, '#fde047');
@@ -8516,7 +8748,6 @@ function getTownCastlePixelSprite() {
     p.rect(cx + ox - 2, by - 33, 4, 11, '#1e293b');
   });
 
-  // 城壁本体＆石レンガ目地＆狭間銃眼
   p.shadeRect(cx - 53, by - 55, 106, 41, '#ffffff', '#e2e8f0', '#94a3b8');
   for (let sy = by - 50; sy <= by - 18; sy += 7) {
     p.line(cx - 51, sy, cx + 51, sy, '#cbd5e1');
@@ -8526,7 +8757,6 @@ function getTownCastlePixelSprite() {
   }
   p.rect(cx - 53, by - 57, 106, 3, '#facc15');
 
-  // 左右の内側副塔（蒼尖塔屋根＆ステンド窓）
   [-39, 39].forEach(ox => {
     p.shadeRect(cx + ox - 12, by - 88, 24, 74, '#ffffff', '#cbd5e1', '#64748b');
     p.rect(cx + ox - 14, by - 90, 28, 3, '#fde047');
@@ -8539,11 +8769,9 @@ function getTownCastlePixelSprite() {
     p.rect(cx + ox - 3, by - 46, 6, 11, '#1e3a8a');
   });
 
-  // 中央主城（大天守）
   p.shadeRect(cx - 26, by - 103, 52, 89, '#ffffff', '#f1f5f9', '#94a3b8');
   p.rect(cx - 27, by - 105, 54, 3, '#fde047');
   p.rect(cx - 26, by - 67, 52, 3, '#cbd5e1');
-  // 尖塔大屋根＆王冠尖端
   p.tri(cx - 31, by - 105, cx, by - 146, cx + 31, by - 105, '#38bdf8');
   p.tri(cx, by - 146, cx + 31, by - 105, cx, by - 105, '#1d4ed8');
   p.line(cx - 28, by - 108, cx + 28, by - 108, '#fde047');
@@ -8551,7 +8779,6 @@ function getTownCastlePixelSprite() {
   p.tri(cx + 2, by - 158, cx + 19, by - 152, cx + 2, by - 146, '#f59e0b');
   p.ell(cx, by - 146, 4, 4, '#fde047');
 
-  // 中央ステンドグラス薔薇窓＆王室紋章
   p.ell(cx, by - 85, 11, 11, '#fde047');
   p.ell(cx, by - 85, 8, 8, '#0284c7');
   p.ell(cx, by - 85, 5, 5, '#bae6fd');
@@ -8559,7 +8786,6 @@ function getTownCastlePixelSprite() {
   p.dot(cx + 4, by - 85, '#4ade80');
   p.ell(cx, by - 85, 2, 2, '#fef08a');
 
-  // バルコニー＆アーチ城門（重厚な木扉と金鋲）
   p.shadeRect(cx - 17, by - 64, 34, 7, '#f8fafc', '#cbd5e1', '#64748b');
   p.shadeRect(cx - 15, by - 47, 30, 33, '#fde68a', '#b45309', '#451a03');
   p.shadeRect(cx - 12, by - 43, 24, 29, '#92400e', '#78350f', '#451a03');
@@ -8568,7 +8794,6 @@ function getTownCastlePixelSprite() {
   p.ell(cx - 5, by - 23, 2, 2, '#fde047');
   p.ell(cx + 5, by - 23, 2, 2, '#fde047');
 
-  // 青金バナー旗
   [-23, 20].forEach(ox => {
     p.rect(cx + ox, by - 47, 4, 22, '#0284c7');
     p.rect(cx + ox + 1, by - 44, 2, 13, '#fde047');
@@ -8597,28 +8822,32 @@ function drawTownCastle() {
   ctx.ellipse(Math.round(p.x + 6), Math.round(p.y + 13), 82, 33, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  const sprite = getTownCastlePixelSprite();
-  drawPixelSprite(ctx, sprite, p.x, p.y + 16, 1.66 * (116 / sprite.width), 0.5, 0.90);
+  const drewGif = drawAssetGifOrFallback('castle', p.x, p.y + 16, 190, Date.now() * 0.001, () => {
+    const sprite = getTownCastlePixelSprite();
+    drawPixelSprite(ctx, sprite, p.x, p.y + 16, 1.66 * (116 / sprite.width), 0.5, 0.90);
+  }, 0.90);
 
-  const cryY = Math.round(p.y - 84 + Math.sin(t) * 2.5);
-  const g = ctx.createRadialGradient(p.x, cryY, 2, p.x, cryY, 20);
-  g.addColorStop(0, 'rgba(254, 249, 195, 0.90)');
-  g.addColorStop(0.5, 'rgba(56, 189, 248, 0.45)');
-  g.addColorStop(1, 'rgba(56, 189, 248, 0)');
-  ctx.fillStyle = g;
-  ctx.beginPath(); ctx.arc(p.x, cryY, 20, 0, Math.PI * 2); ctx.fill();
+  if (!drewGif) {
+    const cryY = Math.round(p.y - 84 + Math.sin(t) * 2.5);
+    const g = ctx.createRadialGradient(p.x, cryY, 2, p.x, cryY, 20);
+    g.addColorStop(0, 'rgba(254, 249, 195, 0.90)');
+    g.addColorStop(0.5, 'rgba(56, 189, 248, 0.45)');
+    g.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(p.x, cryY, 20, 0, Math.PI * 2); ctx.fill();
 
-  [-26, 26].forEach((ox, idx) => {
-    const fx = Math.round(p.x + ox);
-    const fy = Math.round(p.y - 10 + Math.sin(t * 5 + idx) * 2);
-    ctx.fillStyle = '#fb923c';
-    ctx.fillRect(fx - 2, fy - 4, 4, 6);
-    ctx.fillStyle = '#fef08a';
-    ctx.fillRect(fx - 1, fy - 3, 2, 3);
-  });
+    [-26, 26].forEach((ox, idx) => {
+      const fx = Math.round(p.x + ox);
+      const fy = Math.round(p.y - 10 + Math.sin(t * 5 + idx) * 2);
+      ctx.fillStyle = '#fb923c';
+      ctx.fillRect(fx - 2, fy - 4, 4, 6);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(fx - 1, fy - 3, 2, 3);
+    });
+  }
 
-  drawFacilityIconBadge(p.x, p.y - 166, 'castle');
-  drawLabelPill(p.x, p.y - 186, '🏰 エルディア城（冒険レコード）', 'rgba(30, 58, 138, 0.92)');
+  drawFacilityIconBadge(p.x, p.y - 172, 'castle');
+  drawLabelPill(p.x, p.y - 192, '🏰 エルディア城（冒険レコード）', 'rgba(30, 58, 138, 0.92)');
 }
 
 function getMixLabPixelSprite() {
@@ -8626,22 +8855,18 @@ function getMixLabPixelSprite() {
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(96, 96);
   const cx = 45, by = 87;
-  // 石造り魔導実験室＆紫水晶ドーム
   p.shadeRect(cx - 29, by - 29, 45, 27, '#f1f5f9', '#cbd5e1', '#64748b');
   p.shadeEll(cx - 6, by - 34, 22, 16, '#c084fc', '#7e22ce', '#4c1d95', true);
   p.rect(cx - 8, by - 56, 5, 10, '#facc15');
   p.dot(cx - 6, by - 58, '#fde047');
-  // 実験扉＆魔法窓
   p.shadeRect(cx - 19, by - 19, 11, 18, '#a855f7', '#581c87', '#2e1065');
   p.dot(cx - 11, by - 11, '#fde047');
   p.ell(cx + 3, by - 16, 5, 5, '#c084fc');
   p.dot(cx + 2, by - 18, '#ffffff');
-  // 巨大ガラスフラスコと沸騰する霊薬
   p.shadeEll(cx + 26, by - 16, 13, 14, '#e0f2fe', '#7dd3fc', '#0284c7', true);
   p.shadeEll(cx + 26, by - 11, 10, 8, '#e879f9', '#a855f7', '#6b21a8', false);
   p.shadeRect(cx + 21, by - 45, 10, 18, '#e0f2fe', '#bae6fd', '#38bdf8');
   p.rect(cx + 19, by - 48, 13, 4, '#b45309');
-  // 連結パイプ＆魔導鍋
   p.line(cx + 14, by - 22, cx + 21, by - 22, '#facc15');
   p.shadeEll(cx - 30, by - 6, 8, 6, '#64748b', '#334155', '#0f172a', false);
   p.rect(cx - 35, by - 13, 11, 3, '#c084fc');
@@ -8664,24 +8889,28 @@ function drawMixBuilding() {
   ctx.restore();
 
   ctx.fillStyle = 'rgba(46, 16, 101, 0.28)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 42, 19, 0, 0, Math.PI * 2); ctx.fill();
-  const sprite = getMixLabPixelSprite();
-  drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
+  const drewGif = drawAssetGifOrFallback('mix', p.x, p.y + 12, 106, Date.now() * 0.001, () => {
+    const sprite = getMixLabPixelSprite();
+    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
+  }, 0.90);
 
-  const cryX = Math.round(p.x - 4), cryY = Math.round(p.y - 76 + Math.sin(t) * 3);
-  ctx.fillStyle = '#fde047';
-  ctx.fillRect(cryX - 3, cryY - 5, 6, 10);
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(cryX - 1, cryY - 7, 2, 14);
-  for (let b = 0; b < 3; b++) {
-    const byOff = Math.round(((t * 14 + b * 9) % 24));
-    ctx.fillStyle = b % 2 === 0 ? '#e879f9' : '#38bdf8';
-    ctx.fillRect(Math.round(p.x + 25 + Math.sin(t * 2 + b) * 3), Math.round(p.y - 42 - byOff), 3, 3);
+  if (!drewGif) {
+    const cryX = Math.round(p.x - 4), cryY = Math.round(p.y - 76 + Math.sin(t) * 3);
+    ctx.fillStyle = '#fde047';
+    ctx.fillRect(cryX - 3, cryY - 5, 6, 10);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(cryX - 1, cryY - 7, 2, 14);
+    for (let b = 0; b < 3; b++) {
+      const byOff = Math.round(((t * 14 + b * 9) % 24));
+      ctx.fillStyle = b % 2 === 0 ? '#e879f9' : '#38bdf8';
+      ctx.fillRect(Math.round(p.x + 25 + Math.sin(t * 2 + b) * 3), Math.round(p.y - 42 - byOff), 3, 3);
+    }
+    ctx.fillStyle = '#a855f7';
+    ctx.fillRect(Math.round(p.x - 32 + Math.cos(t * 2) * 2), Math.round(p.y - 12 - ((t * 8) % 12)), 4, 4);
   }
-  ctx.fillStyle = '#a855f7';
-  ctx.fillRect(Math.round(p.x - 32 + Math.cos(t * 2) * 2), Math.round(p.y - 12 - ((t * 8) % 12)), 4, 4);
 
-  drawFacilityIconBadge(p.x, p.y - 94, 'mix');
-  drawLabelPill(p.x, p.y - 114, '🧪 ミックスラボ', 'rgba(126, 34, 206, 0.92)');
+  drawFacilityIconBadge(p.x, p.y - 98, 'mix');
+  drawLabelPill(p.x, p.y - 118, '🧪 ミックスラボ', 'rgba(126, 34, 206, 0.92)');
 }
 
 function getStoragePixelSprite() {
@@ -8689,22 +8918,18 @@ function getStoragePixelSprite() {
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(96, 96);
   const cx = 48, by = 87;
-  // 木造倉庫と青瓦屋根
   p.shadeRect(cx - 32, by - 32, 61, 30, '#fde68a', '#d97706', '#78350f');
   p.tri(cx - 35, by - 32, cx - 2, by - 54, cx + 32, by - 32, '#0284c7');
   p.tri(cx - 29, by - 32, cx - 2, by - 50, cx + 26, by - 32, '#38bdf8');
   p.rect(cx - 35, by - 32, 67, 3, '#075985');
-  // 観音開き大扉
   p.shadeRect(cx - 16, by - 22, 26, 21, '#b45309', '#92400e', '#451a03');
   p.line(cx - 3, by - 22, cx - 3, by - 1, '#451a03');
   p.rect(cx - 14, by - 16, 22, 3, '#78350f');
-  // 荷揚げクレーン＆吊り宝箱
   p.rect(cx + 16, by - 54, 5, 22, '#78350f');
   p.rect(cx + 16, by - 56, 18, 3, '#92400e');
   p.line(cx + 32, by - 53, cx + 32, by - 38, '#cbd5e1');
   p.shadeRect(cx + 27, by - 38, 11, 10, '#fbbf24', '#d97706', '#78350f');
   p.dot(cx + 32, by - 33, '#fef08a');
-  // 木箱＆鉄帯木樽
   p.shadeRect(cx - 35, by - 14, 13, 13, '#fde047', '#d97706', '#78350f');
   p.shadeRect(cx - 27, by - 24, 10, 10, '#fef08a', '#f59e0b', '#92400e');
   p.shadeEll(cx + 21, by - 8, 8, 8, '#b45309', '#92400e', '#451a03', false);
@@ -8723,18 +8948,20 @@ function drawStorageBuilding() {
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 17, 8.5, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.fillStyle = 'rgba(12, 74, 110, 0.26)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 42, 19, 0, 0, Math.PI * 2); ctx.fill();
-  const sprite = getStoragePixelSprite();
-  drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
+  drawAssetGifOrFallback('storage', p.x, p.y + 12, 106, Date.now() * 0.001, () => {
+    const sprite = getStoragePixelSprite();
+    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
+  }, 0.90);
 
-  drawFacilityIconBadge(p.x, p.y - 84, 'storage');
-  drawLabelPill(p.x, p.y - 104, '📦 預かり所', 'rgba(3, 105, 161, 0.92)');
-       }
- function getLibraryPixelSprite() {
+  drawFacilityIconBadge(p.x, p.y - 96, 'storage');
+  drawLabelPill(p.x, p.y - 116, '📦 預かり所', 'rgba(3, 105, 161, 0.92)');
+}
+
+function getLibraryPixelSprite() {
   const key = 'fac_library_hd_v2';
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(96, 96);
   const cx = 48, by = 87;
-  // 大理石基壇＆柱列＆天文ドーム屋根
   p.shadeRect(cx - 34, by - 6, 68, 6, '#f8fafc', '#cbd5e1', '#64748b');
   p.shadeRect(cx - 29, by - 35, 58, 29, '#ffffff', '#e2e8f0', '#94a3b8');
   p.shadeEll(cx, by - 40, 26, 18, '#818cf8', '#4338ca', '#1e1b4b', true);
@@ -8746,7 +8973,6 @@ function drawStorageBuilding() {
   p.shadeRect(cx - 6, by - 22, 13, 16, '#4f46e5', '#312e81', '#1e1b4b');
   p.ell(cx, by - 27, 5, 5, '#38bdf8');
   p.dot(cx, by - 27, '#fef08a');
-  // 屋根上の開かれた黄金図鑑モニュメント
   p.rect(cx - 11, by - 64, 10, 8, '#fef9c3');
   p.rect(cx + 1, by - 64, 10, 8, '#fde047');
   p.rect(cx - 13, by - 56, 26, 3, '#b45309');
@@ -8765,16 +8991,20 @@ function drawLibraryBuilding() {
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 17, 8.5, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.fillStyle = 'rgba(30, 27, 75, 0.28)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 42, 19, 0, 0, Math.PI * 2); ctx.fill();
-  const sprite = getLibraryPixelSprite();
-  drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
+  const drewGif = drawAssetGifOrFallback('library', p.x, p.y + 12, 106, Date.now() * 0.001, () => {
+    const sprite = getLibraryPixelSprite();
+    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
+  }, 0.90);
 
-  const fy = Math.round(p.y - 66 + Math.sin(t) * 2.5);
-  ctx.fillStyle = '#fef08a';
-  ctx.fillRect(Math.round(p.x - 16), fy, 3, 3);
-  ctx.fillRect(Math.round(p.x + 14), fy - 3, 3, 3);
+  if (!drewGif) {
+    const fy = Math.round(p.y - 66 + Math.sin(t) * 2.5);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(Math.round(p.x - 16), fy, 3, 3);
+    ctx.fillRect(Math.round(p.x + 14), fy - 3, 3, 3);
+  }
 
-  drawFacilityIconBadge(p.x, p.y - 90, 'library');
-  drawLabelPill(p.x, p.y - 110, '📚 王立図書館（図鑑）', 'rgba(67, 56, 202, 0.92)');
+  drawFacilityIconBadge(p.x, p.y - 96, 'library');
+  drawLabelPill(p.x, p.y - 116, '📚 王立図書館（図鑑）', 'rgba(67, 56, 202, 0.92)');
 }
 
 function getRevivePixelSprite() {
@@ -8782,7 +9012,6 @@ function getRevivePixelSprite() {
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(96, 102);
   const cx = 48, by = 93;
-  // 白亜の神殿＆鐘楼尖塔＆十字架
   p.shadeRect(cx - 30, by - 32, 60, 30, '#ffffff', '#e0f2fe', '#94a3b8');
   p.tri(cx - 34, by - 32, cx - 16, by - 46, cx, by - 32, '#0284c7');
   p.tri(cx, by - 32, cx + 16, by - 46, cx + 34, by - 32, '#0369a1');
@@ -8791,7 +9020,6 @@ function getRevivePixelSprite() {
   p.tri(cx, by - 82, cx + 14, by - 58, cx, by - 58, '#0284c7');
   p.thickLine(cx, by - 91, cx, by - 82, 1.0, '#fde047');
   p.thickLine(cx - 5, by - 88, cx + 5, by - 88, 1.0, '#fde047');
-  // 薔薇窓＆聖光の門＆両脇の石碑
   p.ell(cx, by - 42, 6, 6, '#38bdf8');
   p.ell(cx, by - 42, 3, 3, '#fef08a');
   p.shadeRect(cx - 8, by - 22, 16, 21, '#38bdf8', '#0284c7', '#1e3a8a');
@@ -8815,17 +9043,21 @@ function drawReviveBuilding() {
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 11 + Math.sin(t * 2) * 1.5, 5.5 + Math.sin(t * 2) * 0.8, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.fillStyle = 'rgba(12, 74, 110, 0.28)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 42, 19, 0, 0, Math.PI * 2); ctx.fill();
-  const sprite = getRevivePixelSprite();
-  drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
+  const drewGif = drawAssetGifOrFallback('revive', p.x, p.y + 12, 108, Date.now() * 0.001, () => {
+    const sprite = getRevivePixelSprite();
+    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
+  }, 0.90);
 
-  [-21, 21].forEach((ox, idx) => {
-    const fx = Math.round(p.x + ox);
-    const fy = Math.round(p.y - 14 + Math.sin(t * 4 + idx) * 2);
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillRect(fx - 3, fy - 4, 6, 7);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(fx - 1, fy - 2, 2, 4);
-  });
+  if (!drewGif) {
+    [-21, 21].forEach((ox, idx) => {
+      const fx = Math.round(p.x + ox);
+      const fy = Math.round(p.y - 14 + Math.sin(t * 4 + idx) * 2);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(fx - 3, fy - 4, 6, 7);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(fx - 1, fy - 2, 2, 4);
+    });
+  }
 
   drawFacilityIconBadge(p.x, p.y - 102, 'revive');
   drawLabelPill(p.x, p.y - 122, '⛪ 魂の神殿（復活所）', 'rgba(29, 78, 216, 0.92)');
@@ -8836,7 +9068,6 @@ function getGuidePixelSprite() {
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(84, 88);
   const cx = 42, by = 80;
-  // 案内所の木製カウンター＋葉屋根＋「？」看板
   p.shadeRect(cx - 25, by - 24, 50, 22, '#fef3c7', '#d97706', '#78350f');
   p.rect(cx - 17, by - 19, 34, 10, '#1e293b');
   p.rect(cx - 20, by - 9, 40, 3, '#f59e0b');
@@ -8846,7 +9077,6 @@ function getGuidePixelSprite() {
   p.rect(cx - 29, by - 27, 58, 3, '#fde047');
   p.shadeRect(cx - 12, by - 61, 24, 24, '#fef08a', '#f59e0b', '#92400e');
   p.rect(cx - 9, by - 58, 18, 18, '#14532d');
-  // 大きな「？」記号
   p.rect(cx - 3, by - 56, 7, 3, '#fde047');
   p.rect(cx + 2, by - 53, 3, 4, '#fde047');
   p.rect(cx - 1, by - 49, 4, 3, '#fde047');
@@ -8866,17 +9096,19 @@ function drawGuideBuilding() {
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 15, 7.5, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.fillStyle = 'rgba(5, 46, 22, 0.25)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 4), Math.round(p.y + 8), 28, 13, 0, 0, Math.PI * 2); ctx.fill();
-  const sprite = getGuidePixelSprite();
-  drawPixelSprite(ctx, sprite, p.x, p.y + 10, 1.65 * (50 / sprite.width), 0.5, 0.90);
+  const drewGif = drawAssetGifOrFallback('guide', p.x, p.y + 10, 90, Date.now() * 0.001, () => {
+    const sprite = getGuidePixelSprite();
+    drawPixelSprite(ctx, sprite, p.x, p.y + 10, 1.65 * (50 / sprite.width), 0.5, 0.90);
+  }, 0.90);
 
-  if (Math.sin(t * 2) > 0) {
+  if (!drewGif && Math.sin(t * 2) > 0) {
     ctx.fillStyle = '#fde047';
     ctx.fillRect(Math.round(p.x - 15), Math.round(p.y - 54), 3, 3);
     ctx.fillRect(Math.round(p.x + 12), Math.round(p.y - 58), 3, 3);
   }
 
-  drawFacilityIconBadge(p.x, p.y - 74, 'guide');
-  drawLabelPill(p.x, p.y - 94, '🪧 初心者案内所', 'rgba(21, 128, 61, 0.92)');
+  drawFacilityIconBadge(p.x, p.y - 84, 'guide');
+  drawLabelPill(p.x, p.y - 104, '🪧 初心者案内所', 'rgba(21, 128, 61, 0.92)');
 }
 
 function drawBoardObject() {
@@ -8908,14 +9140,12 @@ function drawBoardObject() {
 
   drawFacilityIconBadge(p.x, p.y - 54, 'board');
   drawLabelPill(p.x, p.y - 74, '🏆 ランキング掲示板', 'rgba(180, 83, 9, 0.92)');
-}
-
-function getSettingsPixelSprite() {
+ }
+ function getSettingsPixelSprite() {
   const key = 'fac_settings_hd_v2';
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(96, 96);
   const cx = 48, by = 87;
-  // からくり設定工房
   p.shadeRect(cx - 29, by - 30, 58, 29, '#e2e8f0', '#94a3b8', '#475569');
   p.tri(cx - 32, by - 30, cx, by - 51, cx + 32, by - 30, '#334155');
   p.tri(cx - 26, by - 30, cx, by - 46, cx + 26, by - 30, '#64748b');
@@ -8923,7 +9153,6 @@ function getSettingsPixelSprite() {
   p.shadeRect(cx + 16, by - 54, 6, 19, '#94a3b8', '#475569', '#1e293b');
   p.shadeRect(cx - 10, by - 21, 19, 19, '#78350f', '#451a03', '#1e293b');
   p.dot(cx + 5, by - 11, '#fde047');
-  // 黄金大歯車＆蒼い魔導計器歯車
   p.ell(cx - 16, by - 42, 10, 10, '#facc15');
   for (let a = 0; a < 8; a++) {
     const ang = (a / 8) * Math.PI * 2;
@@ -8951,15 +9180,19 @@ function drawSettingsBuilding() {
 
   ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
   ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 40, 18, 0, 0, Math.PI * 2); ctx.fill();
-  const sprite = getSettingsPixelSprite();
-  drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
+  const drewGif = drawAssetGifOrFallback('settings', p.x, p.y + 12, 104, Date.now() * 0.001, () => {
+    const sprite = getSettingsPixelSprite();
+    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
+  }, 0.90);
 
-  const smY = Math.round((t * 10) % 16);
-  ctx.fillStyle = `rgba(226, 232, 240, ${0.65 - smY / 28})`;
-  ctx.fillRect(Math.round(p.x + 17 + Math.sin(t) * 2), Math.round(p.y - 46 - smY), 4, 4);
+  if (!drewGif) {
+    const smY = Math.round((t * 10) % 16);
+    ctx.fillStyle = `rgba(226, 232, 240, ${0.65 - smY / 28})`;
+    ctx.fillRect(Math.round(p.x + 17 + Math.sin(t) * 2), Math.round(p.y - 46 - smY), 4, 4);
+  }
 
-  drawFacilityIconBadge(p.x, p.y - 84, 'settings');
-  drawLabelPill(p.x, p.y - 104, '⚙️ 設定工房', 'rgba(51, 65, 85, 0.94)');
+  drawFacilityIconBadge(p.x, p.y - 96, 'settings');
+  drawLabelPill(p.x, p.y - 116, '⚙️ 設定工房', 'rgba(51, 65, 85, 0.94)');
 }
 
 function getShipPixelSprite(isReturnPort) {
@@ -8970,7 +9203,6 @@ function getShipPixelSprite(isReturnPort) {
   const cx = 52, by = 84;
   const sailAccent = isReturnPort ? '#38bdf8' : '#10b981';
 
-  // 帆船の木製船体＋船尾楼＋丸窓
   p.tri(cx - 39, by - 16, cx - 26, by, cx + 29, by, '#78350f');
   p.tri(cx + 29, by, cx + 42, by - 19, cx - 39, by - 16, '#92400e');
   p.shadeRect(cx - 29, by - 19, 58, 11, '#d97706', '#b45309', '#78350f');
@@ -8980,7 +9212,6 @@ function getShipPixelSprite(isReturnPort) {
     p.ell(cx + ox, by - 11, 2, 2, '#fef08a');
     p.dot(cx + ox, by - 11, '#ffffff');
   });
-  // マスト＆ロープ＆大帆＆旗
   p.rect(cx - 3, by - 80, 5, 61, '#78350f');
   p.rect(cx + 19, by - 64, 3, 45, '#78350f');
   p.line(cx - 3, by - 78, cx - 32, by - 29, '#cbd5e1');
@@ -9005,9 +9236,9 @@ function drawPortAndShip(portObj, isReturnPort) {
   const bobY = Math.round(Math.sin(t * 0.9) * 2.5);
 
   if (isReturnPort) {
-    ctx.fillStyle = '#0c4a6e';
-    ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 14), 76, 30, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#0284c7';
+    ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 14), 76, 30, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#22d3ee';
     ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 13), 62, 23, 0, 0, Math.PI * 2); ctx.fill();
   }
 
@@ -9018,14 +9249,17 @@ function drawPortAndShip(portObj, isReturnPort) {
   ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 11.5, 5.8, 0, 0, Math.PI * 2); ctx.stroke();
 
-  ctx.fillStyle = 'rgba(224, 242, 254, 0.45)';
+  ctx.fillStyle = 'rgba(224, 242, 254, 0.55)';
   ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 14), 48 + Math.sin(t) * 3, 17, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.52)';
   ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 14), 56 + Math.cos(t) * 3, 20, 0, 0, Math.PI * 2); ctx.stroke();
 
-  const sprite = getShipPixelSprite(isReturnPort);
-  drawPixelSprite(ctx, sprite, p.x, p.y + 14 + bobY, 1.65 * (64 / sprite.width), 0.5, 0.90);
+  const shipAssetKey = isReturnPort ? 'shipB' : 'shipA';
+  drawAssetGifOrFallback(shipAssetKey, p.x, p.y + 14 + bobY, 114, Date.now() * 0.001, () => {
+    const sprite = getShipPixelSprite(isReturnPort);
+    drawPixelSprite(ctx, sprite, p.x, p.y + 14 + bobY, 1.65 * (64 / sprite.width), 0.5, 0.90);
+  }, 0.90);
 
   const dockP = worldToScreen(portObj.tx - 1.3, portObj.ty + 0.2);
   ctx.fillStyle = '#92400e';
@@ -9033,10 +9267,10 @@ function drawPortAndShip(portObj, isReturnPort) {
   ctx.fillStyle = '#f59e0b';
   ctx.fillRect(Math.round(dockP.x - 4), Math.round(dockP.y - 3), 8, 6);
 
-  drawFacilityIconBadge(p.x, p.y - 96 + bobY, 'gate');
+  drawFacilityIconBadge(p.x, p.y - 104 + bobY, 'gate');
   drawLabelPill(
     p.x,
-    p.y - 116 + bobY,
+    p.y - 124 + bobY,
     isReturnPort ? '⛵ 帰還の港（水都へ）' : '⚓ エルディア港（冒険船）',
     isReturnPort ? 'rgba(2, 132, 199, 0.92)' : 'rgba(5, 150, 105, 0.92)'
   );
@@ -9066,10 +9300,8 @@ function getNpcPixelSprite(npc, frame) {
   const p = new PixelCanvas(44, 48);
   const cx = 22, by = 44;
   const bob = f === 1 ? -1 : 0;
-  // 足＆ブーツ
   p.shadeRect(cx - 6, by - 7 + f * 2, 4, 7, '#64748b', '#334155', '#1e293b');
   p.shadeRect(cx + 2, by - 7 - f * 2, 4, 7, '#475569', '#1e293b', '#0f172a');
-  // 衣装（服のシワ・ベルト・セーラー服スカーフ）
   p.shadeRect(cx - 7, by - 21 + bob, 14, 14, '#ffffff', npc.col, '#1e293b');
   p.line(cx - 4, by - 16 + bob, cx - 4, by - 9 + bob, '#1e293b');
   p.rect(cx - 7, by - 11 + bob, 14, 2, '#78350f');
@@ -9078,7 +9310,6 @@ function getNpcPixelSprite(npc, frame) {
     p.rect(cx - 7, by - 19 + bob, 14, 4, '#f8fafc');
     p.tri(cx - 3, by - 16 + bob, cx + 3, by - 16 + bob, cx, by - 12 + bob, '#ef4444');
   }
-  // 顔・髪型・水兵帽
   p.shadeEll(cx, by - 28 + bob, 7, 7, '#fef3c7', '#fde68a', '#d97706', false);
   p.rect(cx - 7, by - 35 + bob, 14, 5, npc.hair);
   if (npc.isSailor) {
@@ -9176,40 +9407,44 @@ function drawTownFountain() {
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 11.5, 5.8, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.restore();
 
-  const key = 'fac_fountain_hd_v2';
-  if (!PX_SPRITE_CACHE.has(key)) {
-    const fp = new PixelCanvas(140, 118);
-    const cx = 70, cy = 67;
-    fp.ell(cx, cy + 8, 65, 29, '#334155');
-    fp.shadeEll(cx, cy + 3, 62, 27, '#e2e8f0', '#cbd5e1', '#64748b', false);
-    fp.shadeEll(cx, cy, 60, 25, '#ffffff', '#e2e8f0', '#94a3b8', false);
-    fp.shadeEll(cx, cy, 51, 19, '#bae6fd', '#38bdf8', '#0284c7', true);
-    fp.shadeRect(cx - 8, cy - 30, 16, 30, '#f8fafc', '#cbd5e1', '#64748b');
-    fp.shadeEll(cx, cy - 21, 24, 10, '#ffffff', '#e2e8f0', '#94a3b8', false);
-    fp.ell(cx, cy - 21, 19, 6, '#38bdf8');
-    fp.shadeEll(cx, cy - 35, 13, 6, '#ffffff', '#f1f5f9', '#94a3b8', false);
-    fp.ell(cx, cy - 39, 4, 4, '#7dd3fc');
-    fp.dot(cx - 1, cy - 40, '#ffffff');
-    fp.applyOutline('#1e293b');
-    PX_SPRITE_CACHE.set(key, fp.toCanvas());
+  const drewGif = drawAssetGifOrFallback('fountain', p.x, p.y + 38, 136, Date.now() * 0.001, () => {
+    const key = 'fac_fountain_hd_v2';
+    if (!PX_SPRITE_CACHE.has(key)) {
+      const fp = new PixelCanvas(140, 118);
+      const cx = 70, cy = 67;
+      fp.ell(cx, cy + 8, 65, 29, '#334155');
+      fp.shadeEll(cx, cy + 3, 62, 27, '#e2e8f0', '#cbd5e1', '#64748b', false);
+      fp.shadeEll(cx, cy, 60, 25, '#ffffff', '#e2e8f0', '#94a3b8', false);
+      fp.shadeEll(cx, cy, 51, 19, '#bae6fd', '#38bdf8', '#0284c7', true);
+      fp.shadeRect(cx - 8, cy - 30, 16, 30, '#f8fafc', '#cbd5e1', '#64748b');
+      fp.shadeEll(cx, cy - 21, 24, 10, '#ffffff', '#e2e8f0', '#94a3b8', false);
+      fp.ell(cx, cy - 21, 19, 6, '#38bdf8');
+      fp.shadeEll(cx, cy - 35, 13, 6, '#ffffff', '#f1f5f9', '#94a3b8', false);
+      fp.ell(cx, cy - 39, 4, 4, '#7dd3fc');
+      fp.dot(cx - 1, cy - 40, '#ffffff');
+      fp.applyOutline('#1e293b');
+      PX_SPRITE_CACHE.set(key, fp.toCanvas());
+    }
+    const sprite = PX_SPRITE_CACHE.get(key);
+    drawPixelSprite(ctx, sprite, p.x, p.y + 42, 1.55 * (88 / sprite.width), 0.5, 0.88);
+  }, 0.85);
+
+  if (!drewGif) {
+    const rWave = Math.round((t % 1) * 26);
+    ctx.strokeStyle = 'rgba(224, 242, 254, 0.75)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 14 + rWave, 7 + Math.round(rWave * 0.45), 0, 0, Math.PI * 2); ctx.stroke();
+
+    for (let i = 0; i < 6; i++) {
+      const ang = t * 2 + (i * Math.PI / 3);
+      const sx = Math.round(p.x + Math.cos(ang) * 11);
+      const sy = Math.round(p.y - 34 + Math.abs(Math.sin(t * 3 + i)) * 10);
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fillRect(sx, sy, 3, 3);
+    }
   }
-  const sprite = PX_SPRITE_CACHE.get(key);
-  drawPixelSprite(ctx, sprite, p.x, p.y + 42, 1.55 * (88 / sprite.width), 0.5, 0.88);
 
-  const rWave = Math.round((t % 1) * 26);
-  ctx.strokeStyle = 'rgba(224, 242, 254, 0.75)'; ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 14 + rWave, 7 + Math.round(rWave * 0.45), 0, 0, Math.PI * 2); ctx.stroke();
-
-  for (let i = 0; i < 6; i++) {
-    const ang = t * 2 + (i * Math.PI / 3);
-    const sx = Math.round(p.x + Math.cos(ang) * 11);
-    const sy = Math.round(p.y - 34 + Math.abs(Math.sin(t * 3 + i)) * 10);
-    ctx.fillStyle = '#e0f2fe';
-    ctx.fillRect(sx, sy, 3, 3);
-  }
-
-  drawFacilityIconBadge(p.x, p.y - 58, 'fountain');
-  drawLabelPill(p.x, p.y - 78, '💧 回復の泉（HP回復）', 'rgba(2, 132, 199, 0.90)');
+  drawFacilityIconBadge(p.x, p.y - 74, 'fountain');
+  drawLabelPill(p.x, p.y - 94, '💧 回復の泉（HP回復）', 'rgba(2, 132, 199, 0.90)');
 }
 
 function getTreePixelSprite(kind) {
@@ -9218,7 +9453,6 @@ function getTreePixelSprite(kind) {
   const p = new PixelCanvas(52, 62);
   const cx = 26, by = 57;
 
-  // 木の根と縦筋のある幹
   p.shadeRect(cx - 4, by - 23, 8, 23, '#b45309', '#78350f', '#451a03');
   p.line(cx - 1, by - 21, cx - 1, by - 2, '#451a03');
   p.tri(cx - 4, by - 4, cx - 8, by, cx - 3, by, '#78350f');
@@ -9869,11 +10103,11 @@ function drawMinimap() {
   };
 
   if (isTown) {
-    mCtx.fillStyle = '#155e75';
+    mCtx.fillStyle = '#0284c7';
     mCtx.fillRect(0, 0, w, h);
     mCtx.fillStyle = '#dcc696';
     mCtx.fillRect(ox + 4 * scale, oy + 4 * scale, (ms.w - 8) * scale, (ms.h - 8) * scale);
-    mCtx.fillStyle = '#0ea5e9';
+    mCtx.fillStyle = '#22d3ee';
     mCtx.fillRect(ox + 9 * scale, oy + 5 * scale, 2 * scale, 32 * scale);
     mCtx.fillRect(ox + 33 * scale, oy + 5 * scale, 2 * scale, 32 * scale);
     mCtx.fillRect(ox + 11 * scale, oy + 35 * scale, 22 * scale, 2 * scale);
@@ -9914,9 +10148,8 @@ function drawMinimap() {
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse + 0.9, 0, Math.PI * 2); mCtx.fill();
   mCtx.fillStyle = '#22c55e';
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
-}
-
-function draw() {
+ }
+ function draw() {
   ctx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, viewW, viewH);
@@ -10084,6 +10317,8 @@ function loop() {
 syncViewportLayout();
 loadGame();
 syncAudioUI();
+preloadTownAssetGifs();
+preloadInitialMonsterGifs();
 enterTown(false);
 loop();
 </script>
