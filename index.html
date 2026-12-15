@@ -270,7 +270,7 @@
 
   .field-controls {
     position: absolute; top: 108px; right: 8px; z-index: 6;
-    display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
   }
   .zoom-row {
     display: flex; gap: 4px;
@@ -288,6 +288,11 @@
     transition: transform 0.12s ease;
     touch-action: manipulation;
   }
+  .mini-pill-btn.auto-hunt-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+    border-width: 2px;
+  }
   .mini-pill-btn:active { transform: scale(0.93); }
   .mini-pill-btn.active {
     background: linear-gradient(135deg, #f59e0b, #d97706);
@@ -297,6 +302,35 @@
   @keyframes btnGlowPulse {
     0%   { box-shadow: 0 0 6px rgba(245, 158, 11, 0.55); }
     100% { box-shadow: 0 0 16px rgba(250, 204, 21, 0.95); }
+  }
+
+  /* ===== 画面右下の図鑑数の上に配置するポーション使用ボタン ===== */
+  .potion-hud-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    z-index: 8;
+    border: 2px solid #67e8f9;
+    border-radius: 999px;
+    padding: 6px 11px;
+    background: linear-gradient(135deg, rgba(14, 116, 144, 0.94), rgba(15, 23, 42, 0.94));
+    color: #ecfeff;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .potion-hud-btn:active { transform: scale(0.94); }
+  .potion-hud-btn.empty {
+    border-color: #64748b;
+    background: rgba(15, 23, 42, 0.78);
+    color: #94a3b8;
   }
 
   .zone-banner-overlay {
@@ -363,12 +397,12 @@
     bottom: 10px; left: 50%;
     transform: translateX(-50%);
     z-index: 7;
-    padding: 8px 18px;
+    padding: 8px 16px;
     border-radius: 999px;
     border: 2px solid #fde68a;
     background: linear-gradient(135deg, #0284c7, #0369a1);
     color: #ffffff;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 900;
     cursor: pointer;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
@@ -385,6 +419,7 @@
   .interact-prompt.fountain { background: linear-gradient(135deg, #06b6d4, #0284c7); }
   .interact-prompt.castle { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
   .interact-prompt.settings { background: linear-gradient(135deg, #475569, #1e293b); }
+  .interact-prompt.potionshop { background: linear-gradient(135deg, #0891b2, #155e75); }
   @keyframes promptFloat {
     0%   { transform: translate(-50%, 0) scale(1); }
     100% { transform: translate(-50%, -4px) scale(1.03); }
@@ -664,6 +699,36 @@
     font-weight: 900;
     color: #92400e;
   }
+  .mix-weekend-banner {
+    background: linear-gradient(135deg, #ec4899 0%, #f59e0b 100%);
+    color: #ffffff;
+    border: 1.5px solid #fef08a;
+    border-radius: 10px;
+    padding: 5px 10px;
+    margin-bottom: 6px;
+    font-size: 10.5px;
+    font-weight: 900;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
+  }
+  .potion-shop-summary {
+    background: linear-gradient(135deg, #ecfeff, #cffafe);
+    border: 1.5px solid #06b6d4;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #0e7490;
+    line-height: 1.65;
+  }
+  .potion-buy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
   .expand-box-btn {
     border: 1.5px solid #f59e0b;
     background: linear-gradient(135deg, #fef3c7, #fde68a);
@@ -805,6 +870,7 @@
   .btn-mix { background: linear-gradient(135deg, #f59e0b, #d97706); }
   .btn-swap { background: linear-gradient(135deg, #38bdf8, #0284c7); }
   .btn-heal { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+  .btn-potion { background: linear-gradient(135deg, #06b6d4, #0891b2); }
   .btn-release { background: linear-gradient(135deg, #94a3b8, #64748b); }
   .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); }
   .mix-preview {
@@ -1202,11 +1268,12 @@
         <button class="mini-pill-btn" onclick="adjustZoom(0.15)" title="拡大">🔍+</button>
         <button class="mini-pill-btn" id="quickMuteBtn" onclick="toggleQuickMute()" title="音声オン/オフ">🔊</button>
       </div>
-      <button class="mini-pill-btn hidden" id="autoHuntBtn" onclick="toggleAutoHunt()">🔄 オート: OFF</button>
+      <button class="mini-pill-btn auto-hunt-btn hidden" id="autoHuntBtn" onclick="toggleAutoHunt()">🔄 オート: OFF</button>
     </div>
 
     <div class="zone-banner-overlay" id="zoneBannerOverlay"></div>
     <button class="interact-prompt hidden" id="interactPrompt" onclick="triggerPromptAction()"></button>
+    <button class="potion-hud-btn empty" id="potionUseBtn" onclick="usePotion()" title="HP割合が最も低い味方1体のHPを10%回復">🧪 0/99</button>
 
     <div class="stage-loading-overlay hidden" id="stageLoadingOverlay">
       <div class="stage-loading-pill" id="stageLoadingText">⛵ 出航準備中…</div>
@@ -1276,6 +1343,7 @@
       <div class="modal-title">🧪 ミックスラボ（配合施設）</div>
       <button class="modal-close" id="mixCloseBtn" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
+    <div id="mixWeekendBanner" class="mix-weekend-banner hidden">🎉 土日限定イベント開催中！配合成功率が +5% UP！！</div>
     <div class="gold-bar-pill">
       <span>💰 所持ゴールド：<b id="mixGoldText">0 G</b></span>
       <span style="font-size:10px;">✨ 0.5%で色違い！誕生はLv.1</span>
@@ -1340,6 +1408,32 @@
   </div>
 </div>
 
+<!-- ⚗️ ポーション屋モーダル -->
+<div id="potionShopModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title">⚗️ ポーション屋</div>
+      <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
+    </div>
+    <div class="gold-bar-pill">
+      <span>💰 所持ゴールド：<b id="potionShopGoldText">0 G</b></span>
+      <span>🧪 所持：<b id="potionShopOwnedText">0 / 99</b> 個</span>
+    </div>
+    <div class="potion-shop-summary">
+      <div>🧪 <b>回復ポーション</b>（1本 <b>100 G</b>）</div>
+      <div>・効果：プレイヤーと味方の中から<b>HP割合が最も低い1体のHPを10%回復</b></div>
+      <div>・本日の残り販売数：<b id="potionShopRemainText" style="font-size:12.5px;">50 / 50 本</b>（1日50本限定）</div>
+      <div id="potionShopSoldOutMsg" class="hidden" style="color:#dc2626; font-weight:900; margin-top:4px;">⚠️ 本日の分は売り切れました！また明日お越しください。</div>
+    </div>
+    <div class="potion-buy-grid">
+      <button class="btn btn-potion" id="buyPotion1Btn" onclick="buyPotions(1)">🧪 1本買う (100G)</button>
+      <button class="btn btn-potion" id="buyPotion5Btn" onclick="buyPotions(5)">🧪 5本買う (500G)</button>
+      <button class="btn btn-potion" id="buyPotion10Btn" onclick="buyPotions(10)">🧪 10本買う (1,000G)</button>
+      <button class="btn btn-gate" id="buyPotionMaxBtn" onclick="buyPotionsMax()">🧪 買えるだけ買う</button>
+    </div>
+  </div>
+</div>
+
 <!-- 🪧 初心者案内所（ガイド）モーダル（縦スクロールなし・1画面完結） -->
 <div id="guideModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card guide-no-scroll">
@@ -1353,13 +1447,13 @@
         北の「<b>⚓ エルディア港</b>」の冒険船から全10ステージ（STG1:No.1〜10 〜 STG10:No.91〜100）へ出航！各エリアの港からいつでも水都へ帰還できます。
       </div>
       <div class="guide-section">
-        <div class="guide-title">💧 2. 回復の泉とパーティー</div>
-        都市での自動回復はありません。城南の「<b>💧 回復の泉</b>」の○に立つとHPが全回復！パーティーは1〜3体編成でき、<b>プレイヤーのHPと攻撃力は平均の半分</b>になります。
+        <div class="guide-title">💧 2. 回復の泉・ポーション・パーティー</div>
+        城南の「<b>💧 回復の泉</b>」でHP全回復！また「<b>⚗️ ポーション屋</b>」で1日50本まで買えるポーション（ステージでも1%ドロップ）は右下の🧪ボタンでHP割合が最低の1体を10%回復！
       </div>
       <div class="guide-section">
-        <div class="guide-title">⚰️ 3. 棺復活・特別スライム・野生＆配合</div>
-        ・倒れると<b>棺</b>になり経験値が半減。復活は「<b>⛪ 魂の神殿</b>」へ！（⭐特別スライムLv.10は<b>配合・お別れ不可／復活無料</b>）<br>
-        ・野生ドロップは<b>No.1(5%)〜No.50(0.1%)</b>、<b>No.51〜100は配合限定</b>（0.5%で🌈色違い）！
+        <div class="guide-title">⚰️ 3. 棺復活・特別スライム・配合＆土日UP</div>
+        ・倒れると<b>棺</b>になり経験値が半減。復活は「<b>⛪ 魂の神殿</b>」へ！（⭐特別スライムLv.10は配合・お別れ不可／復活無料）<br>
+        ・野生ドロップは<b>No.1(5%)〜No.50(0.1%)</b>、<b>No.51〜100は配合限定</b>（0.5%で🌈色違い）！<b>土日は配合成功率+5%！</b>
       </div>
       <div class="guide-section">
         <div class="guide-title">🏰 4. エルディア城・図書館・設定工房</div>
@@ -1435,14 +1529,14 @@
       </div>
       <div class="vol-row">
         <span class="vol-label">🎶 BGM</span>
-        <input type="range" class="vol-slider" id="bgmVolSlider" min="0" max="100" value="10" oninput="setBgmVolume(this.value)">
-        <span class="vol-val" id="bgmVolText">10%</span>
+        <input type="range" class="vol-slider" id="bgmVolSlider" min="0" max="100" value="50" oninput="setBgmVolume(this.value)">
+        <span class="vol-val" id="bgmVolText">50%</span>
         <button class="vol-mini-btn" id="bgmMuteBtn" onclick="toggleBgmMute()">ON</button>
       </div>
       <div class="vol-row">
         <span class="vol-label">🔊 SE</span>
-        <input type="range" class="vol-slider" id="seVolSlider" min="0" max="100" value="100" oninput="setSeVolume(this.value)">
-        <span class="vol-val" id="seVolText">100%</span>
+        <input type="range" class="vol-slider" id="seVolSlider" min="0" max="100" value="50" oninput="setSeVolume(this.value)">
+        <span class="vol-val" id="seVolText">50%</span>
         <button class="vol-mini-btn" id="seMuteBtn" onclick="toggleSeMute()">ON</button>
       </div>
     </div>
@@ -1495,7 +1589,6 @@
     </div>
   </div>
 </div>
-
 <script>
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
@@ -1509,6 +1602,9 @@ const SHINY_RATE = 0.005;
 const BASE_BOX_CAPACITY = 36;
 const MAX_BOX_CAPACITY = 180;
 const BOX_EXPAND_STEP = 6;
+const MAX_POTIONS = 99;
+const POTION_SHOP_DAILY_LIMIT = 50;
+const POTION_PRICE = 100;
 const GAME_FONT_FAMILY = '"M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif';
 // ==========================================
 // Mix Monster Lab 専用 Firebase Firestore REST API 設定 & 負荷対策定数
@@ -1879,7 +1975,7 @@ function screenToWorld(sx, sy) {
 // ==========================================
 // MP3 BGM（水都＆全10ステージ）＋ Web Audio API SE・フォールバックエンジン
 // ==========================================
-const AUDIO_SAVE_KEY = 'eldia_audio_v2';
+const AUDIO_SAVE_KEY = 'eldia_audio_v3';
 const BGM_MP3_FILES = {
   town:  'BGM水都エルディア.mp3',
   area0: 'BGMそよ風のエメラルド草原.mp3',
@@ -1898,8 +1994,8 @@ const audioState = {
   ctx: null,
   bgmGain: null,
   seGain: null,
-  bgmVol: 10,
-  seVol: 100,
+  bgmVol: 50,
+  seVol: 50,
   bgmMuted: false,
   seMuted: false,
   bgmTimer: null,
@@ -1912,7 +2008,7 @@ const audioState = {
 
 function getBgmEffectiveVolRatio() {
   if (audioState.bgmMuted || audioState.bgmDucked) return 0;
-  return Math.max(0, Math.min(1, audioState.bgmVol / 100));
+  return Math.max(0, Math.min(1, (audioState.bgmVol / 100) * 0.3));
 }
 
 function cancelBgmFade(au) {
@@ -2028,8 +2124,8 @@ function ensureAudioContext() {
 
 function applyAudioVolumes() {
   const mp3Vol = getBgmEffectiveVolRatio();
-  const effectiveBgm = (audioState.bgmMuted || audioState.bgmDucked) ? 0 : (audioState.bgmVol / 100) * 0.22;
-  const effectiveSe = audioState.seMuted ? 0 : (audioState.seVol / 100) * 0.55;
+  const effectiveBgm = (audioState.bgmMuted || audioState.bgmDucked) ? 0 : (audioState.bgmVol / 100) * 0.22 * 0.3;
+  const effectiveSe = audioState.seMuted ? 0 : (audioState.seVol / 100) * 1.10;
   if (audioState.ctx && audioState.bgmGain && audioState.seGain) {
     const now = audioState.ctx.currentTime;
     audioState.bgmGain.gain.setTargetAtTime(effectiveBgm, now, 0.05);
@@ -2127,8 +2223,8 @@ function toggleQuickMute() {
   if (bothMuted) {
     audioState.bgmMuted = false;
     audioState.seMuted = false;
-    if (audioState.bgmVol === 0) audioState.bgmVol = 10;
-    if (audioState.seVol === 0) audioState.seVol = 100;
+    if (audioState.bgmVol === 0) audioState.bgmVol = 50;
+    if (audioState.seVol === 0) audioState.seVol = 50;
     showOverlayToast('🔊 サウンド ON');
   } else {
     audioState.bgmMuted = true;
@@ -2646,7 +2742,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true 
 window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
- // ==========================================
+// ==========================================
 // 全100種モンスター図鑑データ（No.1〜No.100）
 // ==========================================
 const MONSTER_SPECS = {
@@ -3056,6 +3152,11 @@ const MIX_TABLE = {
   'odin+tsukuyomi': 'genesis'
 };
 
+function isWeekendMixEvent() {
+  const day = new Date().getDay();
+  return day === 0 || day === 6;
+}
+
 function getMixResult(typeA, typeB) {
   const direct = `${typeA}+${typeB}`;
   const reverse = `${typeB}+${typeA}`;
@@ -3076,7 +3177,11 @@ function getMixResult(typeA, typeB) {
 function getMixSuccessRate(resultType) {
   const no = MONSTER_SPECS[resultType].no;
   const baseRate = 95 - (no - 1) * 0.80;
-  return Math.max(15, Math.min(95, Math.round(baseRate)));
+  let rate = Math.max(15, Math.min(95, Math.round(baseRate)));
+  if (isWeekendMixEvent()) {
+    rate = Math.min(100, rate + 5);
+  }
+  return rate;
 }
 
 function getMonsterDropRate(type) {
@@ -3086,8 +3191,7 @@ function getMonsterDropRate(type) {
   if (no <= 1) return 0.05;
   return 0.05 * Math.pow(0.02, (no - 1) / 49);
 }
-
-const TOWN_MAP = { w: 44, h: 44 };
+ const TOWN_MAP = { w: 44, h: 44 };
 const FIELD_MAP = { w: 88, h: 88 };
 
 function isTownCanalBridgeTile(wx, wy) {
@@ -3111,7 +3215,7 @@ function isTownCanalTile(wx, wy) {
 }
 
 function isTownBridgeTile(wx, wy) {
-  if (wy >= 1 && wy <= 3 && wx >= 19 && wx <= 24) return true;
+  if (wy >= 0 && wy <= 3 && wx >= 19 && wx <= 24) return true;
   return false;
 }
 
@@ -3120,22 +3224,22 @@ function isTownLandTile(wx, wy) {
   return wx >= 4 && wx <= 39 && wy >= 4 && wy <= 39;
 }
 
-const townCastle   = { x: 22.0, y: 20.2, r: 2.35, tx: 22.85, ty: 21.05, label: '🏰 エルディア城' };
-const townFountain = { x: 22.0, y: 26.6, r: 1.90, tx: 22.0,  ty: 29.0,  label: '💧 回復の泉' };
-const townGate     = { x: 21.5, y: -1.1, tx: 21.5,  ty: 1.65,  label: '⚓ エルディア港' };
-const townMixLab   = { x: 13.5, y: 14.5, tx: 14.00, ty: 15.50, label: '🧪 ミックスラボ' };
-const townStorage  = { x: 30.5, y: 14.5, tx: 31.20, ty: 15.30, label: '📦 預かり所' };
-const townLibrary  = { x: 13.5, y: 28.5, tx: 14.25, ty: 29.25, label: '📚 王立図書館' };
-const townRevive   = { x: 30.5, y: 28.5, tx: 31.25, ty: 29.25, label: '⛪ 魂の神殿（復活所）' };
-const townGuide    = { x: 17.2, y: 29.5, tx: 17.88, ty: 30.18, label: '🪧 初心者案内所' };
-const townBoard    = { x: 26.8, y: 18.2, tx: 27.40, ty: 18.80, label: '🏆 ランキング掲示板' };
-const townSettings = { x: 25.0, y: 38.0, tx: 23.60, ty: 37.60, label: '⚙️ 設定工房' };
+const townCastle     = { x: 22.0, y: 20.2, r: 2.35, tx: 22.85, ty: 21.05, label: '🏰 エルディア城' };
+const townFountain   = { x: 22.0, y: 26.6, r: 1.90, tx: 22.0,  ty: 29.0,  label: '💧 回復の泉' };
+const townGate       = { x: 21.5, y: -1.1, tx: 21.5,  ty: 0.95,  label: '⚓ エルディア港' };
+const townMixLab     = { x: 13.5, y: 14.5, tx: 14.00, ty: 15.50, label: '🧪 ミックスラボ' };
+const townStorage    = { x: 30.5, y: 14.5, tx: 31.20, ty: 15.30, label: '📦 預かり所' };
+const townLibrary    = { x: 13.5, y: 28.5, tx: 14.25, ty: 29.25, label: '📚 王立図書館' };
+const townRevive     = { x: 30.5, y: 28.5, tx: 31.25, ty: 29.25, label: '⛪ 魂の神殿（復活所）' };
+const townGuide      = { x: 17.2, y: 29.5, tx: 17.88, ty: 30.18, label: '🪧 初心者案内所' };
+const townBoard      = { x: 26.8, y: 18.2, tx: 27.40, ty: 18.80, label: '🏆 ランキング掲示板' };
+const townSettings   = { x: 25.0, y: 38.0, tx: 23.60, ty: 37.60, label: '⚙️ 設定工房' };
+const townPotionShop = { x: 27.0, y: 9.5,  tx: 26.20, ty: 10.60, label: '⚗️ ポーション屋' };
 
 const townHouses = [
   { x: 6.5,  y: 7.0,  kind: 'house', variant: 'A', roof: '#b45309', wall: '#fef3c7', chimney: true },
   { x: 13.5, y: 7.5,  kind: 'house', variant: 'B', roof: '#991b1b', wall: '#fde68a', chimney: true },
   { x: 17.0, y: 9.5,  kind: 'stall', variant: 'A', roof: '#0284c7', wall: '#fef3c7', chimney: false },
-  { x: 27.0, y: 9.5,  kind: 'stall', variant: 'B', roof: '#d97706', wall: '#fde68a', chimney: false },
   { x: 30.5, y: 7.5,  kind: 'house', variant: 'A', roof: '#0f766e', wall: '#fef3c7', chimney: true },
   { x: 37.0, y: 7.5,  kind: 'house', variant: 'B', roof: '#b45309', wall: '#fde68a', chimney: false },
   { x: 6.5,  y: 15.0, kind: 'house', variant: 'B', roof: '#991b1b', wall: '#fef3c7', chimney: true },
@@ -3188,8 +3292,8 @@ const townNpcs = [
   { col: '#4ade80', hair: '#047857', sx: 14.8, sy: 18.2, x: 14.8, y: 18.2, chat: '図書館の書物には魔物の生態がぎっしり！', t: 3.1 },
   { col: '#facc15', hair: '#fef08a', sx: 25.4, sy: 22.8, x: 25.4, y: 22.8, chat: 'エルディア城では冒険レコードを確認できるよ！', t: 4.4 },
   { col: '#f43f5e', hair: '#1e293b', sx: 21.6, sy: 8.6,  x: 21.6, y: 8.6,  chat: '北の港には新しい大陸へ向かう船が停まっているぞ。', t: 2.3 },
-  { col: '#fb923c', hair: '#78350f', sx: 27.5, sy: 12.2, x: 27.5, y: 12.2, chat: '虹色に輝く珍しい魔物の噂を聞いたかい？', t: 5.2 },
-  { col: '#0284c7', hair: '#fef08a', sx: 23.2, sy: 2.9,  x: 23.2, y: 2.9,  isStatic: true, isSailor: true, chat: '出航の準備は万端だ！船に乗るなら港へどうぞ！', t: 0 },
+  { col: '#fb923c', hair: '#78350f', sx: 27.5, sy: 12.2, x: 27.5, y: 12.2, chat: 'ポーション屋では1日50本まで買えるみたいだよ！', t: 5.2 },
+  { col: '#0284c7', hair: '#fef08a', sx: 23.2, sy: 2.4,  x: 23.2, y: 2.4,  isStatic: true, isSailor: true, chat: '出航の準備は万端だ！船に乗るなら港へどうぞ！', t: 0 },
   { col: '#34d399', hair: '#451a03', sx: 7.2,  sy: 18.5, x: 7.2,  y: 18.5, chat: '西の運河のほとりは静かで落ち着くなあ。', t: 1.2 },
   { col: '#60a5fa', hair: '#1e293b', sx: 7.2,  sy: 31.2, x: 7.2,  y: 31.2, chat: '水都の端までお散歩中だよ。', t: 3.7 },
   { col: '#f472b6', hair: '#78350f', sx: 36.5, sy: 19.2, x: 36.5, y: 19.2, chat: '東通りにも素敵なお店が増えないかしら♪', t: 2.5 },
@@ -3370,6 +3474,9 @@ function resetPathHistory() {
 resetPathHistory();
 
 let gold = 0;
+let potions = 0;
+let potionShopDate = '';
+let potionShopBought = 0;
 let boxCapacity = BASE_BOX_CAPACITY;
 let party = [createHench('slime', 10, false, false, false, true)];
 let box = [];
@@ -3392,7 +3499,9 @@ let mixSort = { key: 'uid', dir: 'asc' };
 let storageSort = { key: 'uid', dir: 'asc' };
 let droppedItems = [];
 let droppedCoins = [];
+let droppedPotions = [];
 let projectiles = [];
+let enemyProjectiles = [];
 let slashEffects = [];
 let effects = [];
 let ambientParticles = [];
@@ -3414,6 +3523,27 @@ let fountainHealCooldown = 0;
 let stuckFrames = 0;
 let lastProgressX = player.x;
 let lastProgressY = player.y;
+
+function getTodayDateKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function syncPotionShopDailyStock() {
+  const today = getTodayDateKey();
+  if (potionShopDate !== today) {
+    potionShopDate = today;
+    potionShopBought = 0;
+  }
+}
+
+function getRemainingPotionShopStock() {
+  syncPotionShopDailyStock();
+  return Math.max(0, POTION_SHOP_DAILY_LIMIT - potionShopBought);
+}
 
 function syncPlayerStatsFromParty(healToFull = false) {
   if (!party || party.length === 0) return;
@@ -3496,11 +3626,12 @@ function snapCameraToPlayer() {
   const raw = worldToScreenRaw(player.x, player.y);
   camX = raw.x;
   camY = raw.y;
-                }
- function isBlocked(nx, ny) {
+}
+
+function isBlocked(nx, ny) {
   const ms = getMapSize();
   if (currentZone === 'town') {
-    const onPier = (ny >= 1.2 && ny <= 4.3 && (nx >= 19.2 && nx <= 24.8));
+    const onPier = (ny >= 0.25 && ny <= 4.3 && (nx >= 19.2 && nx <= 24.8));
     if (!onPier && (nx < 4.3 || nx > ms.w - 4.3 || ny < 4.3 || ny > ms.h - 4.3)) return true;
     const tx = Math.floor(nx), ty = Math.floor(ny);
     if (isTownCanalTile(tx, ty)) return true;
@@ -3515,6 +3646,7 @@ function snapCameraToPlayer() {
     if (Math.hypot(nx - townGuide.x, ny - townGuide.y) < 0.80) return true;
     if (Math.hypot(nx - townBoard.x, ny - townBoard.y) < 0.70) return true;
     if (Math.hypot(nx - townSettings.x, ny - townSettings.y) < 0.95) return true;
+    if (Math.hypot(nx - townPotionShop.x, ny - townPotionShop.y) < 0.95) return true;
     for (let h of townHouses) {
       if (Math.hypot(nx - h.x, ny - h.y) < 1.05) return true;
     }
@@ -3706,7 +3838,9 @@ function enterTown(fromField = false, customMsg = null) {
   wildMonsters = [];
   droppedItems = [];
   droppedCoins = [];
+  droppedPotions = [];
   projectiles = [];
+  enemyProjectiles = [];
   slashEffects = [];
   stepParticles = [];
   pendingFacility = null;
@@ -3777,7 +3911,9 @@ async function enterField(areaIdx) {
   targetMonster = null;
   droppedItems = [];
   droppedCoins = [];
+  droppedPotions = [];
   projectiles = [];
+  enemyProjectiles = [];
   slashEffects = [];
   stepParticles = [];
   pendingFacility = null;
@@ -3813,7 +3949,7 @@ async function enterField(areaIdx) {
   renderAllUI();
   startBgmForCurrentZone();
   playSe('gate');
-  showZoneBanner(`Stage ${areaIdx + 1}: ${AREAS[areaIdx].name}（推奨Lv.${AREAS[areaIdx].reqLv}+）`);
+  showZoneBanner(`Stage ${areaIdx + 1}: ${AREAS[areaIdx].name}（推奨Lv.${AREAS[areaIdx].reqLv}以上）`);
   setLog(`⛵ 冒険船で航海し、Stage ${areaIdx + 1}『${AREAS[areaIdx].name}』の港に到着した！`);
   if (!isTitleActive) draw();
 }
@@ -3876,8 +4012,9 @@ function syncBestPlayerLv() {
 
 function buildSavePayload() {
   syncBestPlayerLv();
+  syncPotionShopDailyStock();
   return {
-    nextUid, gold, boxCapacity,
+    nextUid, gold, potions, potionShopDate, potionShopBought, boxCapacity,
     playerLv: player.lv, playerExp: player.exp, playerNextExp: player.nextExp,
     playerHp: player.hp, playerMaxHp: player.maxHp, playerAtk: player.atk,
     party, box, discovered, shinyDiscovered, killCount, mixCount, currentAreaIdx,
@@ -3895,6 +4032,10 @@ function applySaveDataObject(d) {
   if (!d || typeof d !== 'object') return false;
   if (typeof d.nextUid === 'number') nextUid = d.nextUid;
   if (typeof d.gold === 'number') gold = Math.max(0, Math.floor(d.gold));
+  potions = typeof d.potions === 'number' ? Math.max(0, Math.min(MAX_POTIONS, Math.floor(d.potions))) : 0;
+  potionShopDate = typeof d.potionShopDate === 'string' ? d.potionShopDate : '';
+  potionShopBought = typeof d.potionShopBought === 'number' ? Math.max(0, Math.min(POTION_SHOP_DAILY_LIMIT, Math.floor(d.potionShopBought))) : 0;
+  syncPotionShopDailyStock();
   if (typeof d.boxCapacity === 'number') {
     boxCapacity = Math.max(BASE_BOX_CAPACITY, Math.min(MAX_BOX_CAPACITY, Math.floor(d.boxCapacity)));
   }
@@ -4032,7 +4173,7 @@ class PixelCanvas {
   dot(x, y, hex) {
     if (!hex) return;
     const ix = Math.round(x), iy = Math.round(y);
-    if (ix < 0 || ix >= this.w || iy < 0 || iy >= this.h) return;
+    if (ix < 0 || x >= this.w || iy < 0 || iy >= this.h) return;
     const [r, g, b, a] = hexToRgbaTuple(hex);
     if (a === 0) return;
     const idx = (iy * this.w + ix) * 4;
@@ -5287,7 +5428,7 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
 }
 
 // ==========================================
-// UI & 施設モーダル制御（確認・ロック・特別スライム・ソート・拡張・復活・ランキング・設定工房）
+// UI & 施設モーダル制御（確認・ロック・特別スライム・ソート・拡張・復活・ポーション屋・ランキング・設定工房）
 // ==========================================
 function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
   const modal = document.getElementById('confirmModal');
@@ -5491,6 +5632,10 @@ function confirmResetSaveData() {
       try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
       nextUid = 1;
       gold = 0;
+      potions = 0;
+      potionShopDate = '';
+      potionShopBought = 0;
+      syncPotionShopDailyStock();
       boxCapacity = BASE_BOX_CAPACITY;
       party = [createHench('slime', 10, false, false, false, true)];
       box = [];
@@ -5513,6 +5658,139 @@ function confirmResetSaveData() {
       showOverlayToast('🗑️ セーブデータを初期化しました');
     }
   );
+}
+
+function usePotion() {
+  if (potions <= 0) {
+    playSe('close');
+    showOverlayToast('⚠️ ポーションを持っていません！（ポーション屋やステージで入手）');
+    return;
+  }
+  const candidates = [];
+  if (player.hp > 0 && player.hp < player.maxHp) {
+    candidates.push({
+      isPlayer: true,
+      ref: player,
+      name: 'プレイヤー',
+      ratio: player.hp / Math.max(1, player.maxHp),
+      wx: player.x,
+      wy: player.y
+    });
+  }
+  party.forEach(m => {
+    if (!m.dead && m.hp > 0 && m.hp < m.maxHp) {
+      candidates.push({
+        isPlayer: false,
+        ref: m,
+        name: MONSTER_SPECS[m.type].name,
+        ratio: m.hp / Math.max(1, m.maxHp),
+        wx: typeof m.wx === 'number' ? m.wx : player.x,
+        wy: typeof m.wy === 'number' ? m.wy : player.y
+      });
+    }
+  });
+
+  if (candidates.length === 0) {
+    playSe('ui');
+    showOverlayToast('💧 回復が必要な仲間がいません（全員HP満タンです）');
+    return;
+  }
+
+  candidates.sort((a, b) => a.ratio - b.ratio);
+  const target = candidates[0];
+  const healAmt = Math.max(1, Math.round(target.ref.maxHp * 0.10));
+  target.ref.hp = Math.min(target.ref.maxHp, target.ref.hp + healAmt);
+  potions--;
+  playSe('heal');
+  effects.push({ x: target.wx, y: target.wy, text: `🧪 +${healAmt}HP`, color: '#22d3ee', life: 36 });
+  showOverlayToast(`🧪 ポーション使用！${target.name}のHPが ${healAmt} 回復（残${potions}個）`);
+  setLog(`🧪 ポーションを使用し、HP割合が最も低かった「${target.name}」のHPを ${healAmt} 回復した！`);
+  saveGame();
+  renderAllUI();
+}
+
+function renderPotionShopModal() {
+  const remain = getRemainingPotionShopStock();
+  const goldEl = document.getElementById('potionShopGoldText');
+  const ownedEl = document.getElementById('potionShopOwnedText');
+  const remainEl = document.getElementById('potionShopRemainText');
+  const soldOutEl = document.getElementById('potionShopSoldOutMsg');
+  if (goldEl) goldEl.textContent = `${gold.toLocaleString()} G`;
+  if (ownedEl) ownedEl.textContent = `${potions} / ${MAX_POTIONS}`;
+  if (remainEl) {
+    remainEl.textContent = `${remain} / ${POTION_SHOP_DAILY_LIMIT} 本`;
+    remainEl.style.color = remain > 0 ? '#0369a1' : '#dc2626';
+  }
+  if (soldOutEl) soldOutEl.classList.toggle('hidden', remain > 0);
+
+  const space = Math.max(0, MAX_POTIONS - potions);
+  const maxAfford = Math.floor(gold / POTION_PRICE);
+  const maxBuyable = Math.min(remain, space, maxAfford);
+
+  const b1 = document.getElementById('buyPotion1Btn');
+  const b5 = document.getElementById('buyPotion5Btn');
+  const b10 = document.getElementById('buyPotion10Btn');
+  const bMax = document.getElementById('buyPotionMaxBtn');
+
+  if (b1) b1.disabled = remain < 1 || space < 1 || gold < POTION_PRICE;
+  if (b5) b5.disabled = remain < 5 || space < 5 || gold < POTION_PRICE * 5;
+  if (b10) b10.disabled = remain < 10 || space < 10 || gold < POTION_PRICE * 10;
+  if (bMax) {
+    bMax.disabled = maxBuyable <= 0;
+    if (remain <= 0) {
+      bMax.textContent = '🧪 本日売り切れ';
+    } else if (space <= 0) {
+      bMax.textContent = '🧪 所持上限99個';
+    } else if (maxBuyable <= 0) {
+      bMax.textContent = '🪙 ゴールド不足';
+    } else {
+      bMax.textContent = `🧪 ${maxBuyable}本まとめて買う (${(maxBuyable * POTION_PRICE).toLocaleString()}G)`;
+    }
+  }
+}
+
+function buyPotions(count) {
+  const remain = getRemainingPotionShopStock();
+  const space = Math.max(0, MAX_POTIONS - potions);
+  if (remain <= 0) {
+    playSe('close');
+    showOverlayToast('⚠️ 本日のポーションは売り切れました！また明日お越しください');
+    return;
+  }
+  if (space <= 0) {
+    playSe('close');
+    showOverlayToast('⚠️ ポーションは99個までしか持てません！');
+    return;
+  }
+  const maxAfford = Math.floor(gold / POTION_PRICE);
+  const actual = Math.min(count, remain, space, maxAfford);
+  if (actual <= 0) {
+    playSe('close');
+    showOverlayToast(`🪙 ゴールドが足りません！（1本 ${POTION_PRICE} G）`);
+    return;
+  }
+  const totalCost = actual * POTION_PRICE;
+  gold -= totalCost;
+  potions += actual;
+  potionShopBought += actual;
+  playSe('coin');
+  saveGame();
+  showOverlayToast(`🧪 ポーションを ${actual}本 購入した！（計 ${potions}/${MAX_POTIONS}個）`);
+  setLog(`⚗️ ポーション屋で ${totalCost.toLocaleString()} G を支払い、ポーションを ${actual}本 購入した！（本日残り ${getRemainingPotionShopStock()}本）`);
+  renderPotionShopModal();
+  renderAllUI();
+}
+
+function buyPotionsMax() {
+  const remain = getRemainingPotionShopStock();
+  const space = Math.max(0, MAX_POTIONS - potions);
+  const maxAfford = Math.floor(gold / POTION_PRICE);
+  const maxBuyable = Math.min(remain, space, maxAfford);
+  if (maxBuyable <= 0) {
+    buyPotions(1);
+    return;
+  }
+  buyPotions(maxBuyable);
 }
 
 function healAtFountain(instant = false) {
@@ -5570,7 +5848,8 @@ function walkToFacility(which) {
     guide: townGuide,
     board: townBoard,
     settings: townSettings,
-    fountain: townFountain
+    fountain: townFountain,
+    potionshop: townPotionShop
   }[which];
   if (!mapObj) return;
   pendingFacility = which;
@@ -5588,7 +5867,7 @@ function triggerPromptAction() {
       healAtFountain(true);
       return;
     }
-    if (['castle', 'gate', 'mix', 'storage', 'library', 'revive', 'guide', 'board', 'settings'].includes(nearbyPromptId)) {
+    if (['castle', 'gate', 'mix', 'storage', 'library', 'revive', 'guide', 'board', 'settings', 'potionshop'].includes(nearbyPromptId)) {
       openFacilityModal(nearbyPromptId);
     }
   } else if (nearbyPromptId === 'returnGate') {
@@ -5642,6 +5921,10 @@ function openFacilityModal(which) {
     renderReviveModal();
     const modal = document.getElementById('reviveModal');
     if (modal) modal.classList.remove('hidden');
+  } else if (which === 'potionshop') {
+    renderPotionShopModal();
+    const modal = document.getElementById('potionShopModal');
+    if (modal) modal.classList.remove('hidden');
   } else if (which === 'guide') {
     const modal = document.getElementById('guideModal');
     if (modal) modal.classList.remove('hidden');
@@ -5662,7 +5945,7 @@ function closeFacilityModal() {
     clearInterval(rkRefreshTimerId);
     rkRefreshTimerId = null;
   }
-  ['partyModal', 'castleModal', 'mixModal', 'storageModal', 'reviveModal', 'guideModal', 'gateModal', 'zukanModal', 'boardModal', 'dataModal'].forEach(id => {
+  ['partyModal', 'castleModal', 'mixModal', 'storageModal', 'reviveModal', 'potionShopModal', 'guideModal', 'gateModal', 'zukanModal', 'boardModal', 'dataModal'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
   });
@@ -5823,10 +6106,11 @@ function updateMixPreviewAndButton() {
       const resLv = 1;
       const known = discovered.includes(resType);
       const rateColor = rate >= 70 ? '#16a34a' : (rate >= 40 ? '#d97706' : '#dc2626');
+      const weekendTag = isWeekendMixEvent() ? ' <span style="color:#db2777;">(🎉土日+5%)</span>' : '';
       if (preview) {
         preview.innerHTML = `🧬 <b>No.${MONSTER_SPECS[a.mon.type].no} ${MONSTER_SPECS[a.mon.type].name}</b> × <b>No.${MONSTER_SPECS[b.mon.type].no} ${MONSTER_SPECS[b.mon.type].name}</b><br>` +
           `➡️ 誕生予測：<b style="color:#d97706;">No.${resSpec.no} ${known ? resSpec.name : '？？？'} (Lv.${resLv})</b><br>` +
-          `✨ 成功率：<b style="color:${rateColor}; font-size:12.5px;">${rate}%</b> ／ 🪙 費用：<b style="color:${canAfford ? '#b45309' : '#dc2626'}; font-size:12.5px;">${mixCost.toLocaleString()} G</b>` +
+          `✨ 成功率：<b style="color:${rateColor}; font-size:12.5px;">${rate}%</b>${weekendTag} ／ 🪙 費用：<b style="color:${canAfford ? '#b45309' : '#dc2626'}; font-size:12.5px;">${mixCost.toLocaleString()} G</b>` +
           (canAfford ? '' : '<br><span style="color:#dc2626;">※所持ゴールドが不足しています！</span>');
       }
       if (execBtn) {
@@ -5857,6 +6141,9 @@ function refreshMixGridSelectionClasses() {
 function renderMixModal() {
   const mixGoldEl = document.getElementById('mixGoldText');
   if (mixGoldEl) mixGoldEl.textContent = `${gold.toLocaleString()} G`;
+
+  const wkBanner = document.getElementById('mixWeekendBanner');
+  if (wkBanner) wkBanner.classList.toggle('hidden', !isWeekendMixEvent());
 
   renderSortBar('mixSortBar', mixSort, renderMixModal);
 
@@ -5967,7 +6254,7 @@ function confirmMixInModal() {
     `以下の2体を配合してよろしいですか？<br><br>` +
     `・${a.mon.isShiny ? '🌈' : ''}No.${specA.no} <b>${specA.name}</b> (Lv.${a.mon.lv})<br>` +
     `・${b.mon.isShiny ? '🌈' : ''}No.${specB.no} <b>${specB.name}</b> (Lv.${b.mon.lv})<br><br>` +
-    `➡️ 結果：<b>No.${resSpec.no} ${known ? resSpec.name : '？？？'} (Lv.1)</b>（成功率 <b>${rate}%</b>）<br>` +
+    `➡️ 結果：<b>No.${resSpec.no} ${known ? resSpec.name : '？？？'} (Lv.1)</b>（成功率 <b>${rate}%</b>${isWeekendMixEvent() ? ' 🎉土日+5%込' : ''}）<br>` +
     `🪙 費用：<b>${mixCost.toLocaleString()} G</b><br>` +
     `<span style="color:#dc2626; font-size:10.5px;">※配合すると選んだ2体と費用は失われます（失敗時も消滅します）。</span>`,
     '✨ 配合する！',
@@ -6481,7 +6768,7 @@ function renderGateModal() {
     const poolNames = Array.from(new Set(ar.pool)).map(k => `No.${MONSTER_SPECS[k].no} ${MONSTER_SPECS[k].name}`).join('・');
     card.innerHTML = `<div style="text-align:left;">` +
       `<div style="font-size:12.5px; font-weight:900; color:#1e293b;">Stage ${idx + 1}: ${ar.name}</div>` +
-      `<div style="font-size:10px; color:#475569; font-weight:700;">推奨Lv.${ar.reqLv}+ ／ 出現：${poolNames}</div>` +
+      `<div style="font-size:10px; color:#475569; font-weight:700;">推奨Lv.${ar.reqLv}以上 ／ 出現：${poolNames}</div>` +
       `</div>`;
     const btn = document.createElement('button');
     btn.className = 'btn btn-gate';
@@ -6572,7 +6859,7 @@ function renderZukanModal() {
     frag.appendChild(card);
   });
   zGrid.appendChild(frag);
-}
+ }
  // ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
@@ -7270,6 +7557,16 @@ function renderAllUI() {
   setHudTextIfChanged('partyCountText', `${party.length}/3`);
   setHudTextIfChanged('zukanCountText', `${discovered.length}/${Object.keys(MONSTER_SPECS).length}`);
 
+  const potBtn = document.getElementById('potionUseBtn');
+  if (potBtn) {
+    const potLabel = `🧪 ${potions}/${MAX_POTIONS}`;
+    if (potBtn.dataset.lastVal !== potLabel) {
+      potBtn.dataset.lastVal = potLabel;
+      potBtn.textContent = potLabel;
+    }
+    potBtn.classList.toggle('empty', potions <= 0);
+  }
+
   const pHpB = document.getElementById('pHpBar');
   const pExpB = document.getElementById('pExpBar');
   const hpW = `${Math.max(0, Math.min(100, (player.hp / player.maxHp) * 100))}%`;
@@ -7284,6 +7581,7 @@ function renderAllUI() {
   if (activeModal === 'mix') renderMixModal();
   if (activeModal === 'storage') renderStorageModal();
   if (activeModal === 'revive') renderReviveModal();
+  if (activeModal === 'potionshop') renderPotionShopModal();
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
@@ -7355,16 +7653,17 @@ function handlePointer(clientX, clientY) {
 
   if (currentZone === 'town') {
     const facs = [
-      { id: 'gate',     obj: townGate,     r: 58 },
-      { id: 'castle',   obj: townCastle,   r: 68 },
-      { id: 'fountain', obj: townFountain, r: 52 },
-      { id: 'mix',      obj: townMixLab,   r: 48 },
-      { id: 'storage',  obj: townStorage,  r: 48 },
-      { id: 'library',  obj: townLibrary,  r: 48 },
-      { id: 'revive',   obj: townRevive,   r: 48 },
-      { id: 'guide',    obj: townGuide,    r: 44 },
-      { id: 'board',    obj: townBoard,    r: 42 },
-      { id: 'settings', obj: townSettings, r: 48 }
+      { id: 'gate',       obj: townGate,       r: 58 },
+      { id: 'castle',     obj: townCastle,     r: 68 },
+      { id: 'fountain',   obj: townFountain,   r: 52 },
+      { id: 'mix',        obj: townMixLab,     r: 48 },
+      { id: 'storage',    obj: townStorage,    r: 48 },
+      { id: 'library',    obj: townLibrary,    r: 48 },
+      { id: 'revive',     obj: townRevive,     r: 48 },
+      { id: 'guide',      obj: townGuide,      r: 44 },
+      { id: 'board',      obj: townBoard,      r: 42 },
+      { id: 'settings',   obj: townSettings,   r: 48 },
+      { id: 'potionshop', obj: townPotionShop, r: 46 }
     ];
     for (let f of facs) {
       const fp = worldToScreen(f.obj.x, f.obj.y);
@@ -7443,9 +7742,8 @@ function getDirection8(dx, dy) {
   if (angle >= -157.5 && angle < -112.5) return 3;
   if (angle >= -112.5 && angle < -67.5) return 4;
   return 5;
-}
-
-function awardExp(expAmount) {
+ }
+ function awardExp(expAmount) {
   if (player.lv < PLAYER_MAX_LV) {
     player.exp += expAmount;
     let leveledUp = false;
@@ -7498,6 +7796,69 @@ function killPartyMate(mate) {
   renderAllUI();
 }
 
+function applyEnemyDamageToTarget(enemyAtk, targetMate) {
+  if (targetMate && party.includes(targetMate) && !targetMate.dead && targetMate.hp > 0) {
+    const dmg = Math.max(1, enemyAtk - Math.floor(targetMate.lv * 1.1));
+    targetMate.hp -= dmg;
+    playSe('hurt');
+    effects.push({ x: targetMate.wx, y: targetMate.wy, text: `-${dmg}`, color: '#fb7185', life: 28 });
+    if (targetMate.hp <= 0) {
+      killPartyMate(targetMate);
+    } else {
+      renderAllUI();
+    }
+    return false;
+  }
+  const dmg = Math.max(Math.ceil(enemyAtk * 0.35), Math.round(enemyAtk * (150 / (150 + player.lv * 0.5))));
+  player.hp -= dmg;
+  playSe('hurt');
+  effects.push({ x: player.x, y: player.y, text: `-${dmg}`, color: '#f87171', life: 28 });
+  if (player.hp <= 0) {
+    player.exp = Math.floor(player.exp * 0.5);
+    enterTown(true, '💀 倒れてしまった！経験値が半分になり、水都エルディアへ帰還した…回復の泉で癒やそう！');
+    saveGame();
+    showOverlayToast('💀 倒れた… 経験値が半分になりました');
+    return true;
+  }
+  renderAllUI();
+  return false;
+}
+
+function findNonOverlappingDropPos(baseX, baseY) {
+  const minDist = 0.85;
+  const isClear = (px, py) => {
+    if (isBlocked(px, py) || isFieldPierTile(px, py)) return false;
+    for (let i = 0; i < droppedCoins.length; i++) {
+      if (Math.hypot(droppedCoins[i].x - px, droppedCoins[i].y - py) < minDist) return false;
+    }
+    for (let i = 0; i < droppedItems.length; i++) {
+      if (Math.hypot(droppedItems[i].x - px, droppedItems[i].y - py) < minDist) return false;
+    }
+    for (let i = 0; i < droppedPotions.length; i++) {
+      if (Math.hypot(droppedPotions[i].x - px, droppedPotions[i].y - py) < minDist) return false;
+    }
+    return true;
+  };
+
+  if (isClear(baseX, baseY)) return { x: baseX, y: baseY };
+
+  const radii = [0.95, 1.45, 2.0, 2.6, 3.2];
+  for (let rIdx = 0; rIdx < radii.length; rIdx++) {
+    const rad = radii[rIdx];
+    const startAng = Math.random() * Math.PI * 2;
+    for (let k = 0; k < 12; k++) {
+      const ang = startAng + (k * Math.PI * 2) / 12;
+      const px = baseX + Math.cos(ang) * rad;
+      const py = baseY + Math.sin(ang) * rad;
+      if (isClear(px, py)) return { x: px, y: py };
+    }
+  }
+  return {
+    x: baseX + (Math.random() - 0.5) * 1.4,
+    y: baseY + (Math.random() - 0.5) * 1.4
+  };
+}
+
 function damageWildMonster(mon, dmg, color, attackerMate = null) {
   if (!wildMonsters.includes(mon)) return;
   mon.isAggro = true;
@@ -7516,18 +7877,34 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
     awardExp(gainExp);
 
     const coinAmt = getMonsterGoldDrop(mon.type);
+    const coinPos = findNonOverlappingDropPos(mon.x, mon.y);
     droppedCoins.push({
       amount: coinAmt,
-      x: mon.x + (Math.random() - 0.5) * 0.45,
-      y: mon.y + (Math.random() - 0.5) * 0.45,
+      x: coinPos.x,
+      y: coinPos.y,
       phase: Math.random() * 6
     });
 
     const dropChance = getMonsterDropRate(mon.type);
-    if (dropChance > 0 && Math.random() < dropChance) {
+    const gotMonDrop = dropChance > 0 && Math.random() < dropChance;
+    if (gotMonDrop) {
+      const monPos = findNonOverlappingDropPos(mon.x, mon.y);
+      droppedItems.push({ type: mon.type, isShiny: Boolean(mon.isShiny), x: monPos.x, y: monPos.y, phase: 0 });
+    }
+
+    const gotPotionDrop = Math.random() < 0.01;
+    if (gotPotionDrop) {
+      const potPos = findNonOverlappingDropPos(mon.x, mon.y);
+      droppedPotions.push({ x: potPos.x, y: potPos.y, phase: Math.random() * 6, warned: false });
+    }
+
+    if (gotMonDrop || gotPotionDrop) {
       playSe('drop');
-      droppedItems.push({ type: mon.type, isShiny: Boolean(mon.isShiny), x: mon.x, y: mon.y, phase: 0 });
-      setLog(`✨ ${mon.isShiny ? '🌈色違い ' : ''}No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} と 🪙${coinAmt}G がドロップ！`);
+      const parts = [];
+      if (gotMonDrop) parts.push(`${mon.isShiny ? '🌈色違い ' : ''}No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name}`);
+      if (gotPotionDrop) parts.push('🧪ポーション');
+      parts.push(`🪙${coinAmt}G`);
+      setLog(`✨ ${parts.join(' と ')} がドロップ！`);
     } else {
       playSe('kill');
       setLog(`💥 No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} を討伐！(+${gainExp}EXP / 🪙${coinAmt}Gドロップ)`);
@@ -7541,8 +7918,9 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
   } else {
     playSe('hit');
   }
- }
- function tryMovePlayer(dx, dy, step) {
+}
+
+function tryMovePlayer(dx, dy, step) {
   const len = Math.hypot(dx, dy) || 1;
   const nx = player.x + (dx / len) * step;
   const ny = player.y + (dy / len) * step;
@@ -7584,6 +7962,8 @@ function updateInteractPrompt() {
       nextId = 'library'; label = '📚 王立図書館で図鑑を見る'; cls = 'library';
     } else if (Math.hypot(player.x - townRevive.tx, player.y - townRevive.ty) <= 1.6) {
       nextId = 'revive'; label = '⛪ 魂の神殿（復活所）に入る'; cls = 'revive';
+    } else if (Math.hypot(player.x - townPotionShop.tx, player.y - townPotionShop.ty) <= 1.6) {
+      nextId = 'potionshop'; label = '⚗️ ポーション屋で買う'; cls = 'potionshop';
     } else if (Math.hypot(player.x - townGuide.tx, player.y - townGuide.ty) <= 1.55) {
       nextId = 'guide'; label = '🪧 初心者案内所を見る'; cls = 'guide';
     } else if (Math.hypot(player.x - townBoard.tx, player.y - townBoard.ty) <= 1.55) {
@@ -7723,6 +8103,7 @@ function update() {
     clickMarker = null;
   } else if (currentZone === 'field' && autoHunt && !targetMonster && !pendingFacility) {
     const validCoins = droppedCoins.filter(c => !(c.skipUntil && c.skipUntil > nowMs));
+    const validPotions = potions < MAX_POTIONS ? droppedPotions.filter(c => !(c.skipUntil && c.skipUntil > nowMs)) : [];
     const validItems = droppedItems.filter(c => !(c.skipUntil && c.skipUntil > nowMs));
     if (validCoins.length > 0) {
       let nearCoin = validCoins[0];
@@ -7733,6 +8114,15 @@ function update() {
       });
       player.targetX = nearCoin.x;
       player.targetY = nearCoin.y;
+    } else if (validPotions.length > 0) {
+      let nearPot = validPotions[0];
+      let minD = Math.hypot(nearPot.x - player.x, nearPot.y - player.y);
+      validPotions.forEach(c => {
+        const d = Math.hypot(c.x - player.x, c.y - player.y);
+        if (d < minD) { minD = d; nearPot = c; }
+      });
+      player.targetX = nearPot.x;
+      player.targetY = nearPot.y;
     } else if (validItems.length > 0 && (party.length < 3 || box.length < boxCapacity)) {
       let nearDrop = validItems[0];
       let minD = Math.hypot(nearDrop.x - player.x, nearDrop.y - player.y);
@@ -7918,6 +8308,9 @@ function update() {
             droppedCoins.forEach(c => {
               if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
             });
+            droppedPotions.forEach(c => {
+              if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
+            });
             droppedItems.forEach(c => {
               if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
             });
@@ -7973,6 +8366,9 @@ function update() {
             droppedCoins.forEach(c => {
               if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
             });
+            droppedPotions.forEach(c => {
+              if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
+            });
             droppedItems.forEach(c => {
               if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
             });
@@ -8018,16 +8414,17 @@ function update() {
     }
 
     const triggers = [
-      { id: 'gate',     x: townGate.tx,     y: townGate.ty,     r: 1.05 },
-      { id: 'castle',   x: townCastle.tx,   y: townCastle.ty,   r: 0.95 },
-      { id: 'fountain', x: townFountain.tx, y: townFountain.ty, r: 1.05 },
-      { id: 'mix',      x: townMixLab.tx,   y: townMixLab.ty,   r: 0.95 },
-      { id: 'storage',  x: townStorage.tx,  y: townStorage.ty,  r: 0.95 },
-      { id: 'library',  x: townLibrary.tx,  y: townLibrary.ty,  r: 0.95 },
-      { id: 'revive',   x: townRevive.tx,   y: townRevive.ty,   r: 0.95 },
-      { id: 'guide',    x: townGuide.tx,    y: townGuide.ty,    r: 0.90 },
-      { id: 'board',    x: townBoard.tx,    y: townBoard.ty,    r: 0.85 },
-      { id: 'settings', x: townSettings.tx, y: townSettings.ty, r: 0.95 }
+      { id: 'gate',       x: townGate.tx,       y: townGate.ty,       r: 1.05 },
+      { id: 'castle',     x: townCastle.tx,     y: townCastle.ty,     r: 0.95 },
+      { id: 'fountain',   x: townFountain.tx,   y: townFountain.ty,   r: 1.05 },
+      { id: 'mix',        x: townMixLab.tx,     y: townMixLab.ty,     r: 0.95 },
+      { id: 'storage',    x: townStorage.tx,    y: townStorage.ty,    r: 0.95 },
+      { id: 'library',    x: townLibrary.tx,    y: townLibrary.ty,    r: 0.95 },
+      { id: 'revive',     x: townRevive.tx,     y: townRevive.ty,     r: 0.95 },
+      { id: 'potionshop', x: townPotionShop.tx, y: townPotionShop.ty, r: 0.95 },
+      { id: 'guide',      x: townGuide.tx,      y: townGuide.ty,      r: 0.90 },
+      { id: 'board',      x: townBoard.tx,      y: townBoard.ty,      r: 0.85 },
+      { id: 'settings',   x: townSettings.tx,   y: townSettings.ty,   r: 0.95 }
     ];
     let nowInside = null;
     for (let t of triggers) {
@@ -8079,6 +8476,35 @@ function update() {
       }
     }
 
+    for (let i = enemyProjectiles.length - 1; i >= 0; i--) {
+      const pr = enemyProjectiles[i];
+      let tx, ty;
+      if (pr.targetMate && party.includes(pr.targetMate) && !pr.targetMate.dead && pr.targetMate.hp > 0) {
+        tx = pr.targetMate.wx;
+        ty = pr.targetMate.wy;
+      } else {
+        pr.targetMate = null;
+        tx = player.x;
+        ty = player.y;
+      }
+      if (isFieldPierTile(tx, ty)) {
+        enemyProjectiles.splice(i, 1);
+        continue;
+      }
+      const pdx = tx - pr.x, pdy = ty - pr.y;
+      const pdist = Math.hypot(pdx, pdy);
+      if (pdist < 0.34) {
+        enemyProjectiles.splice(i, 1);
+        const died = applyEnemyDamageToTarget(pr.atk, pr.targetMate);
+        if (died) return;
+      } else {
+        pr.x += (pdx / pdist) * 0.22;
+        pr.y += (pdy / pdist) * 0.22;
+        pr.life--;
+        if (pr.life <= 0) enemyProjectiles.splice(i, 1);
+      }
+    }
+
     for (let i = droppedCoins.length - 1; i >= 0; i--) {
       const c = droppedCoins[i];
       c.phase += 0.14;
@@ -8090,6 +8516,27 @@ function update() {
         droppedCoins.splice(i, 1);
         saveGame();
         renderAllUI();
+      }
+    }
+
+    for (let i = droppedPotions.length - 1; i >= 0; i--) {
+      const pItem = droppedPotions[i];
+      pItem.phase += 0.12;
+      const pd = Math.hypot(player.x - pItem.x, player.y - pItem.y);
+      if (pd < 1.15) {
+        if (potions < MAX_POTIONS) {
+          potions++;
+          playSe('get');
+          effects.push({ x: pItem.x, y: pItem.y, text: '🧪 +1ポーション', color: '#22d3ee', life: 40 });
+          showOverlayToast(`🧪 ポーションを拾った！（所持 ${potions}/${MAX_POTIONS}個）`);
+          setLog(`🧪 ドロップしたポーションを拾った！（現在 ${potions}/${MAX_POTIONS}個）`);
+          droppedPotions.splice(i, 1);
+          saveGame();
+          renderAllUI();
+        } else if (!pItem.warned) {
+          pItem.warned = true;
+          showOverlayToast('⚠️ ポーションは99個までしか持てません！');
+        }
       }
     }
 
@@ -8128,6 +8575,7 @@ function update() {
       if (m.hurtTimer > 0) m.hurtTimer--;
       if (m.atkCd > 0) m.atkCd--;
       const spec = MONSTER_SPECS[m.type];
+      const eRangeType = getAttackRangeType(m.type);
 
       if (!m.isAggro && m.isHostile) {
         let nearDist = Math.hypot(player.x - m.x, player.y - m.y);
@@ -8170,7 +8618,11 @@ function update() {
           m.stateTimer = 40 + Math.floor(Math.random() * 70);
           continue;
         }
-        if (vDist > 1.25 && vDist < 10.5) {
+
+        const stopDist = eRangeType === 'ranged' ? 4.3 : (eRangeType === 'mid' ? 2.55 : 1.25);
+        const atkRange = eRangeType === 'ranged' ? 4.8 : (eRangeType === 'mid' ? 2.95 : 1.65);
+
+        if (vDist > stopDist && vDist < 10.5) {
           const mStep = (m.chaseSpeed || 2.35) / 60;
           const dx = ((vx - m.x) / vDist) * mStep;
           const dy = ((vy - m.y) / vDist) * mStep;
@@ -8184,31 +8636,23 @@ function update() {
             m.y = ny;
           }
         }
-        if (vDist <= 1.65 && m.atkCd <= 0) {
+        if (vDist <= atkRange && m.atkCd <= 0 && !isFieldPierTile(vx, vy)) {
           m.atkCd = Math.max(24, 78 - Math.floor(spec.no * 0.5)) * 2;
-          if (aggroMate) {
-            const dmg = Math.max(1, m.atk - Math.floor(aggroMate.lv * 1.1));
-            aggroMate.hp -= dmg;
-            playSe('hurt');
-            effects.push({ x: aggroMate.wx, y: aggroMate.wy, text: `-${dmg}`, color: '#fb7185', life: 28 });
-            if (aggroMate.hp <= 0) {
-              killPartyMate(aggroMate);
-            } else {
-              renderAllUI();
-            }
+          if (eRangeType === 'melee') {
+            const died = applyEnemyDamageToTarget(m.atk, aggroMate);
+            if (died) return;
           } else {
-            const dmg = Math.max(Math.ceil(m.atk * 0.35), Math.round(m.atk * (150 / (150 + player.lv * 0.5))));
-            player.hp -= dmg;
-            playSe('hurt');
-            effects.push({ x: player.x, y: player.y, text: `-${dmg}`, color: '#f87171', life: 28 });
-            if (player.hp <= 0) {
-              player.exp = Math.floor(player.exp * 0.5);
-              enterTown(true, '💀 倒れてしまった！経験値が半分になり、水都エルディアへ帰還した…回復の泉で癒やそう！');
-              saveGame();
-              showOverlayToast('💀 倒れた… 経験値が半分になりました');
-              return;
-            }
-            renderAllUI();
+            playSe('magic');
+            enemyProjectiles.push({
+              x: m.x,
+              y: m.y,
+              targetMate: aggroMate,
+              atk: m.atk,
+              color: spec.color,
+              coreColor: eRangeType === 'ranged' ? '#fda4af' : '#fde047',
+              size: eRangeType === 'ranged' ? 6.0 : 5.0,
+              life: 160
+            });
           }
         }
       } else {
@@ -8292,9 +8736,8 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-}
-
-// ==========================================
+                    }
+ // ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・立体地形描画システム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -8596,8 +9039,9 @@ function drawFieldBackdrop() {
       ctx.fillRect(cx - 16, cy - 4, 32, 4);
     }
   }
-      }
- function getVisibleTileBounds(ms) {
+}
+
+function getVisibleTileBounds(ms) {
   const corners = [
     screenToWorld(0, 0),
     screenToWorld(viewW, 0),
@@ -8744,7 +9188,7 @@ function drawMapBase() {
             ctx.fillRect(Math.round(bp.x - 2), Math.round(bp.y + 8), 4, 12);
             ctx.fillStyle = '#d97706';
             ctx.fillRect(Math.round(bp.x - 2), Math.round(bp.y + 5), 4, 3);
-            if (wy === 1 || wy === 3) {
+            if (wy === 0 || wy === 3) {
               ctx.fillStyle = '#fef08a';
               ctx.fillRect(Math.round(bp.x - 1), Math.round(bp.y + 3), 2, 2);
             }
@@ -8934,16 +9378,17 @@ function drawFacilityIconBadge(x, y, kind) {
   const t = Date.now() * 0.004;
   const by = Math.round(y + Math.sin(t) * 2.5);
   const styles = {
-    mix:      { bg: '#7e22ce', border: '#fde047', emoji: '🧪' },
-    storage:  { bg: '#0284c7', border: '#bae6fd', emoji: '📦' },
-    fountain: { bg: '#0ea5e9', border: '#e0f2fe', emoji: '💧' },
-    castle:   { bg: '#1d4ed8', border: '#fde047', emoji: '🏰' },
-    gate:     { bg: '#0284c7', border: '#fde68a', emoji: '⚓' },
-    library:  { bg: '#4338ca', border: '#fde047', emoji: '📚' },
-    revive:   { bg: '#1d4ed8', border: '#7dd3fc', emoji: '⛪' },
-    guide:    { bg: '#15803d', border: '#fde047', emoji: '🪧' },
-    board:    { bg: '#b45309', border: '#fef08a', emoji: '🏆' },
-    settings: { bg: '#334155', border: '#94a3b8', emoji: '⚙️' }
+    mix:        { bg: '#7e22ce', border: '#fde047', emoji: '🧪' },
+    storage:    { bg: '#0284c7', border: '#bae6fd', emoji: '📦' },
+    fountain:   { bg: '#0ea5e9', border: '#e0f2fe', emoji: '💧' },
+    castle:     { bg: '#1d4ed8', border: '#fde047', emoji: '🏰' },
+    gate:       { bg: '#0284c7', border: '#fde68a', emoji: '⚓' },
+    library:    { bg: '#4338ca', border: '#fde047', emoji: '📚' },
+    revive:     { bg: '#1d4ed8', border: '#7dd3fc', emoji: '⛪' },
+    potionshop: { bg: '#0891b2', border: '#67e8f9', emoji: '⚗️' },
+    guide:      { bg: '#15803d', border: '#fde047', emoji: '🪧' },
+    board:      { bg: '#b45309', border: '#fef08a', emoji: '🏆' },
+    settings:   { bg: '#334155', border: '#94a3b8', emoji: '⚙️' }
   };
   const st = styles[kind] || styles.gate;
 
@@ -9086,6 +9531,28 @@ function drawTownHouse(h) {
       ctx.fillRect(cx + Math.round(Math.sin(tSmoke + s) * 3), cy - lift, 4, 4);
     }
   }
+}
+
+function drawPotionShopBuilding() {
+  const t = Date.now() * 0.001;
+  const p = worldToScreen(townPotionShop.x, townPotionShop.y);
+  const matP = worldToScreen(townPotionShop.tx, townPotionShop.ty);
+
+  ctx.strokeStyle = 'rgba(6, 182, 212, 0.94)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 16, 8, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(165, 243, 252, 0.85)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 10 + Math.sin(Date.now() * 0.004) * 1.2, 5 + Math.sin(Date.now() * 0.004) * 0.6, 0, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.fillStyle = 'rgba(8, 51, 68, 0.28)';
+  ctx.beginPath(); ctx.ellipse(Math.round(p.x + 6), Math.round(p.y + 9), 32, 15, 0, 0, Math.PI * 2); ctx.fill();
+
+  drawAssetGifOrFallback('stallB', p.x, p.y + 12, 84, t + townPotionShop.x * 0.3, () => {
+    const sprite = getTownHousePixelSprite({ kind: 'stall', roof: '#0284c7', wall: '#fef3c7', chimney: false });
+    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.72 * (48 / sprite.width), 0.5, 0.90);
+  }, 0.90);
+
+  drawFacilityIconBadge(p.x, p.y - 76, 'potionshop');
+  drawLabelPill(p.x, p.y - 96, '⚗️ ポーション屋', 'rgba(8, 145, 178, 0.94)');
 }
 
 function getTownCastlePixelSprite() {
@@ -9650,14 +10117,14 @@ function drawTownFlag(fl) {
 function getNpcPixelSprite(npc, frame) {
   const f = frame ? 1 : 0;
   const sTag = npc.isSailor ? 1 : 0;
-  const key = `npc_hd_${npc.col}_${npc.hair}_${sTag}_${f}`;
+  const key = `npc_hd_v2_${npc.col}_${npc.hair}_${sTag}_${f}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(44, 48);
   const cx = 22, by = 44;
   const bob = f === 1 ? -1 : 0;
-  p.shadeRect(cx - 6, by - 7 + f * 2, 4, 7, '#64748b', '#334155', '#1e293b');
-  p.shadeRect(cx + 2, by - 7 - f * 2, 4, 7, '#475569', '#1e293b', '#0f172a');
-  p.shadeRect(cx - 7, by - 21 + bob, 14, 14, '#ffffff', npc.col, '#1e293b');
+  p.shadeRect(cx - 6, by - 9 + f, 4, 9 - f, '#64748b', '#334155', '#1e293b');
+  p.shadeRect(cx + 2, by - 9 - f, 4, 8 + f, '#475569', '#1e293b', '#0f172a');
+  p.shadeRect(cx - 7, by - 22 + bob, 14, 15, '#ffffff', npc.col, '#1e293b');
   p.line(cx - 4, by - 16 + bob, cx - 4, by - 9 + bob, '#1e293b');
   p.rect(cx - 7, by - 11 + bob, 14, 2, '#78350f');
   p.dot(cx, by - 11 + bob, '#fde047');
@@ -10291,6 +10758,29 @@ function drawDropCoin(c) {
   ctx.fillRect(rx - 1, fy - 3, 2, 5);
 }
 
+function drawDropPotion(pItem) {
+  const p = worldToScreen(pItem.x, pItem.y);
+  const rx = Math.round(p.x);
+  const fy = Math.round(p.y - 8 + Math.sin(pItem.phase) * 3);
+  ctx.fillStyle = 'rgba(15,23,42,0.32)';
+  ctx.beginPath(); ctx.ellipse(rx, Math.round(p.y + 5), 7, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+  const g = ctx.createRadialGradient(rx, fy, 1, rx, fy, 13);
+  g.addColorStop(0, 'rgba(165, 243, 252, 0.9)');
+  g.addColorStop(1, 'rgba(6, 182, 212, 0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(rx, fy, 13, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#0e7490';
+  ctx.fillRect(rx - 5, fy - 2, 10, 8);
+  ctx.fillStyle = '#22d3ee';
+  ctx.fillRect(rx - 4, fy - 1, 8, 6);
+  ctx.fillStyle = '#a5f3fc';
+  ctx.fillRect(rx - 3, fy - 1, 3, 3);
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillRect(rx - 2, fy - 5, 4, 3);
+  ctx.fillStyle = '#b45309';
+  ctx.fillRect(rx - 2, fy - 7, 4, 2);
+}
+
 function drawDropItem(c) {
   const p = worldToScreen(c.x, c.y);
   const rx = Math.round(p.x);
@@ -10353,9 +10843,34 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   drawMonsterArt(ctx, type, p.x, p.y, shadowScale, timer, flash, isShiny, isDead);
 
   if (isWild && mObj) {
+    const spec = MONSTER_SPECS[type];
     const barW = Math.max(26, Math.round(drawSz * 0.62));
     const barY = Math.round(p.y - drawSz * 0.90 - 4);
     const barX = Math.round(p.x - barW / 2);
+    const labelY = barY - 7;
+    const nameLabel = `${mObj.isShiny ? '🌈' : ''}No.${spec.no} ${spec.name}`;
+    if (mObj.isShiny) {
+      drawRichText(ctx, nameLabel, Math.round(p.x), labelY, {
+        font: `900 8.5px ${GAME_FONT_FAMILY}`,
+        emojiSize: 9,
+        fillStyle: '#f9a8d4',
+        strokeStyle: '#0f172a',
+        lineWidth: 2.6,
+        align: 'center'
+      });
+    } else {
+      ctx.save();
+      ctx.font = `900 8.5px ${GAME_FONT_FAMILY}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 2.6;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#0f172a';
+      ctx.strokeText(nameLabel, Math.round(p.x), labelY);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(nameLabel, Math.round(p.x), labelY);
+      ctx.restore();
+    }
     ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(barX, barY, barW, 4.5);
     ctx.fillStyle = isShiny ? '#e879f9' : '#4ade80';
     ctx.fillRect(barX, barY, Math.round(barW * Math.max(0, mObj.hp / mObj.maxHp)), 4.5);
@@ -10402,7 +10917,8 @@ function drawGodRays() {
   ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(viewW * 0.45, 0); ctx.lineTo(viewW * 0.95, viewH); ctx.lineTo(viewW * 0.18, viewH); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
- const MINIMAP_SHAPE_CACHE = new Map();
+
+const MINIMAP_SHAPE_CACHE = new Map();
 const FRAME_RENDER_LIST = [];
 
 function getFieldMinimapCanvas(areaIdx, w, h) {
@@ -10439,7 +10955,7 @@ function getFieldMinimapCanvas(areaIdx, w, h) {
 }
 
 function getTownMinimapCanvas(w, h) {
-  const key = `mm_town_${w}_${h}`;
+  const key = `mm_town_v2_${w}_${h}`;
   if (MINIMAP_SHAPE_CACHE.has(key)) return MINIMAP_SHAPE_CACHE.get(key);
   const cv = document.createElement('canvas');
   cv.width = w;
@@ -10461,7 +10977,7 @@ function getTownMinimapCanvas(w, h) {
   c.fillRect(ox + 9 * scale, oy + 5 * scale, 8 * scale, 1 * scale);
   c.fillRect(ox + 27 * scale, oy + 5 * scale, 8 * scale, 1 * scale);
   c.fillStyle = '#d97706';
-  c.fillRect(ox + 19 * scale, oy + 1 * scale, 6 * scale, 3 * scale);
+  c.fillRect(ox + 19 * scale, oy + 0 * scale, 6 * scale, 4 * scale);
   c.fillRect(ox + 20 * scale, oy + 35 * scale, 4 * scale, 2 * scale);
 
   const drawStaticDot = (wx, wy, col, r) => {
@@ -10474,6 +10990,7 @@ function getTownMinimapCanvas(w, h) {
   drawStaticDot(townStorage.x, townStorage.y, '#38bdf8', 2.8);
   drawStaticDot(townLibrary.x, townLibrary.y, '#818cf8', 2.8);
   drawStaticDot(townRevive.x, townRevive.y, '#38bdf8', 2.8);
+  drawStaticDot(townPotionShop.x, townPotionShop.y, '#06b6d4', 2.5);
   drawStaticDot(townGuide.x, townGuide.y, '#4ade80', 2.5);
   drawStaticDot(townBoard.x, townBoard.y, '#facc15', 2.5);
   drawStaticDot(townFountain.x, townFountain.y, '#38bdf8', 2.6);
@@ -10516,6 +11033,11 @@ function drawMinimap() {
     for (let i = 0; i < droppedCoins.length; i++) {
       const c = droppedCoins[i];
       mCtx.fillRect(ox + c.x * scale - 1.0, oy + c.y * scale - 1.0, 2.0, 2.0);
+    }
+    mCtx.fillStyle = '#22d3ee';
+    for (let i = 0; i < droppedPotions.length; i++) {
+      const pt = droppedPotions[i];
+      mCtx.fillRect(ox + pt.x * scale - 1.2, oy + pt.y * scale - 1.2, 2.4, 2.4);
     }
     mCtx.fillStyle = '#facc15';
     for (let i = 0; i < droppedItems.length; i++) {
@@ -10580,6 +11102,7 @@ function draw() {
     renderList.push({ depth: townStorage.x + townStorage.y, fn: drawStorageBuilding });
     renderList.push({ depth: townLibrary.x + townLibrary.y, fn: drawLibraryBuilding });
     renderList.push({ depth: townRevive.x + townRevive.y, fn: drawReviveBuilding });
+    renderList.push({ depth: townPotionShop.x + townPotionShop.y, fn: drawPotionShopBuilding });
     renderList.push({ depth: townGuide.x + townGuide.y, fn: drawGuideBuilding });
     renderList.push({ depth: townBoard.x + townBoard.y, fn: drawBoardObject });
     renderList.push({ depth: townSettings.x + townSettings.y, fn: drawSettingsBuilding });
@@ -10602,6 +11125,7 @@ function draw() {
       }
     }
     for (let i = 0; i < droppedCoins.length; i++) { const c = droppedCoins[i]; renderList.push({ depth: c.x + c.y, fn: () => drawDropCoin(c) }); }
+    for (let i = 0; i < droppedPotions.length; i++) { const pt = droppedPotions[i]; renderList.push({ depth: pt.x + pt.y, fn: () => drawDropPotion(pt) }); }
     for (let i = 0; i < droppedItems.length; i++) { const c = droppedItems[i]; renderList.push({ depth: c.x + c.y, fn: () => drawDropItem(c) }); }
     for (let i = 0; i < wildMonsters.length; i++) { const m = wildMonsters[i]; renderList.push({ depth: m.x + m.y, fn: () => drawMonsterSprite(m.type, m.x, m.y, m.timer, true, m, null) }); }
   }
@@ -10664,6 +11188,18 @@ function draw() {
     g.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(sp.x, sp.y - 14, pr.size * 1.8, 0, Math.PI * 2); ctx.fill();
+  }
+
+  for (let i = 0; i < enemyProjectiles.length; i++) {
+    const pr = enemyProjectiles[i];
+    const sp = worldToScreen(pr.x, pr.y);
+    const g = ctx.createRadialGradient(sp.x, sp.y - 14, 1, sp.x, sp.y - 14, pr.size * 1.9);
+    g.addColorStop(0, pr.coreColor);
+    g.addColorStop(0.45, '#ef4444');
+    g.addColorStop(0.75, pr.color);
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(sp.x, sp.y - 14, pr.size * 1.9, 0, Math.PI * 2); ctx.fill();
   }
 
   for (let i = 0; i < effects.length; i++) {
