@@ -299,7 +299,7 @@
     100% { box-shadow: 0 0 16px rgba(250, 204, 21, 0.95); }
   }
 
-  /* ===== 画面右下アクションバー（船で水都へ戻る・オート・ポーション・全て同サイズ） ===== */
+  /* ===== 画面右下アクションバー（エルディア港・回復の泉・船で水都へ戻る・オート・ポーション・全て同サイズ） ===== */
   .hud-action-bar {
     position: absolute;
     bottom: 8px;
@@ -332,6 +332,16 @@
     color: #ffffff;
   }
   .hud-action-btn:active { transform: scale(0.94); }
+  .port-hud-btn {
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.94), rgba(15, 23, 42, 0.94));
+    border-color: #6ee7b7;
+    color: #ecfdf5;
+  }
+  .fountain-hud-btn {
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.94), rgba(15, 23, 42, 0.94));
+    border-color: #7dd3fc;
+    color: #f0f9ff;
+  }
   .return-ship-hud-btn {
     background: linear-gradient(135deg, rgba(2, 132, 199, 0.94), rgba(15, 23, 42, 0.94));
     border-color: #7dd3fc;
@@ -1298,9 +1308,11 @@
     <button class="interact-prompt hidden" id="interactPrompt" onclick="triggerPromptAction()"></button>
 
     <div class="hud-action-bar">
+      <button class="hud-action-btn port-hud-btn" id="portHudBtn" onclick="walkToTownHudTarget('gate')">⚓ エルディア港</button>
+      <button class="hud-action-btn fountain-hud-btn" id="fountainHudBtn" onclick="walkToTownHudTarget('fountain')">💧 回復の泉</button>
       <button class="hud-action-btn return-ship-hud-btn hidden" id="returnShipHudBtn" onclick="returnToTownWalk()">⛵ 水都へ戻る</button>
       <button class="hud-action-btn auto-hunt-btn hidden" id="autoHuntBtn" onclick="toggleAutoHunt()">🔄 オート:OFF</button>
-      <button class="hud-action-btn potion-hud-btn empty" id="potionUseBtn" onclick="usePotion()" title="HP割合が最も低い味方1体のHPを10%回復">🧪 0/99</button>
+      <button class="hud-action-btn potion-hud-btn empty" id="potionUseBtn" onclick="usePotion()" title="HP割合が最も低い味方1体のHPを20%回復">🧪 0/99</button>
     </div>
 
     <div class="stage-loading-overlay hidden" id="stageLoadingOverlay">
@@ -1339,7 +1351,7 @@
       <div class="modal-title">⚔️ パーティー（共闘メンバー）</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 8px; line-height:1.45;">No.1〜50は近距離、No.51〜75は中距離、No.76〜100は遠距離攻撃！<br>プレイヤーのHPと攻撃力はパーティーの平均の半分になります（最低1体必要）。<br>※倒れると見た目が棺になり経験値が半減します。復活は都市の「⛪ 魂の神殿」へ！</p>
+    <p style="font-size:11px; color:#475569; margin:0 0 8px; line-height:1.45;">No.1〜50は近距離、No.51〜75は中距離、No.76〜100は遠距離攻撃！<br>プレイヤーのHPと攻撃力はパーティーの平均の半分になります（最低1体必要）。<br>※倒れると見た目が棺になり経験値が5%減少します。復活は都市の「⛪ 魂の神殿」へ！</p>
     <div class="party-slots" id="partyModalSlots"></div>
   </div>
 </div>
@@ -1447,7 +1459,7 @@
     </div>
     <div class="potion-shop-summary">
       <div>🧪 <b>回復ポーション</b>（1本 <b>100 G</b>）</div>
-      <div>・効果：プレイヤーと味方の中から<b>HP割合が最も低い1体のHPを10%回復</b></div>
+      <div>・効果：プレイヤーと味方の中から<b>HP割合が最も低い1体のHPを20%回復</b></div>
       <div>・所持上限：<b>99個</b> まで購入・所持可能</div>
     </div>
     <div class="potion-buy-grid">
@@ -1473,11 +1485,11 @@
       </div>
       <div class="guide-section">
         <div class="guide-title">💧 2. 回復の泉・ポーション・パーティー</div>
-        城南の「<b>💧 回復の泉</b>」でHP全回復！また「<b>⚗️ ポーション屋</b>」で買えるポーション（ステージでも5%ドロップ）は右下の🧪ボタンでHP割合が最低の1体を10%回復！
+        城南の「<b>💧 回復の泉</b>」でHP全回復！また「<b>⚗️ ポーション屋</b>」で買えるポーション（ステージでも5%ドロップ）は右下の🧪ボタンでHP割合が最低の1体を20%回復！
       </div>
       <div class="guide-section">
         <div class="guide-title">⚰️ 3. 棺復活・色違い特典・配合＆土日UP</div>
-        ・倒れると<b>棺</b>になり経験値が半減。復活は「<b>⛪ 魂の神殿</b>」へ！（⭐特別スライムLv.10は配合・お別れ不可／復活無料）<br>
+        ・倒れると<b>棺</b>になり経験値が5%減少。復活は「<b>⛪ 魂の神殿</b>」へ！（⭐特別スライムLv.10は配合・お別れ不可／復活無料）<br>
         ・野生ドロップは<b>No.1(5%)〜No.50(0.1%)</b>、<b>No.51〜100は配合限定</b>！図鑑は通常100種＋🌈色違い100種の<b>全200種類</b>！🌈色違いは全て<b>攻撃速度+0.1</b>！<b>土日は配合成功率+5% ＆ ドロップ率2倍！</b>
       </div>
       <div class="guide-section">
@@ -3466,7 +3478,7 @@ function isBlocked(nx, ny) {
     }
     return false;
   }
-}
+ }
  // ==========================================
 // 凹型・浮遊島マップ対応 BFS経路探索（引っかかり防止）
 // ==========================================
@@ -3768,6 +3780,14 @@ function updateZoneUI() {
   const mLabel = document.getElementById('minimapLabel');
   if (mLabel) {
     mLabel.textContent = isTown ? 'ELDIA' : `STG ${currentAreaIdx + 1}`;
+  }
+  const portBtn = document.getElementById('portHudBtn');
+  if (portBtn) {
+    portBtn.classList.toggle('hidden', !isTown);
+  }
+  const fountainBtn = document.getElementById('fountainHudBtn');
+  if (fountainBtn) {
+    fountainBtn.classList.toggle('hidden', !isTown);
   }
   const retBtn = document.getElementById('returnShipHudBtn');
   if (retBtn) {
@@ -4294,7 +4314,7 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-            }
+ }
  // ==========================================
 // 64×64 GIFモンスター＆建物・船GIFデコーダ／静止画ポートレートエンジン
 // ==========================================
@@ -5190,7 +5210,7 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   }
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
-}
+ }
  // ==========================================
 // UI & 施設モーダル制御（確認・ロック・特別スライム・ソート・拡張・復活・ポーション屋・ランキング・設定工房）
 // ==========================================
@@ -5459,7 +5479,7 @@ function usePotion() {
 
   candidates.sort((a, b) => a.ratio - b.ratio);
   const target = candidates[0];
-  const healAmt = Math.max(1, Math.round(target.ref.maxHp * 0.10));
+  const healAmt = Math.max(1, Math.round(target.ref.maxHp * 0.20));
   target.ref.hp = Math.min(target.ref.maxHp, target.ref.hp + healAmt);
   potions--;
   playSe('heal');
@@ -5601,6 +5621,16 @@ function walkToFacility(which) {
   stuckFrames = 0;
   clearPlayerPath();
   setLog(`${mapObj.label} へ歩いています…`);
+}
+
+function walkToTownHudTarget(which) {
+  if (currentZone !== 'town' || isTitleActive || isEnteringField) return;
+  if (activeModal) closeFacilityModal();
+  const mapObj = which === 'gate' ? townGate : (which === 'fountain' ? townFountain : null);
+  if (!mapObj) return;
+  playSe('ui');
+  walkToFacility(which);
+  clickMarker = { x: mapObj.tx, y: mapObj.ty, alpha: 1.0 };
 }
 
 function triggerPromptAction() {
@@ -6040,7 +6070,7 @@ function confirmMixInModal() {
     'btn-mix',
     executeMixInModal
   );
-     }
+ }
  function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
@@ -6887,9 +6917,8 @@ function patchLocalRankingCache(newEntry) {
   else baseList.push(norm);
   const keepTime = (existing && existing.fetchedAt > 0) ? existing.fetchedAt : Date.now();
   saveRankingCache(baseList, keepTime);
-}
-
-function decodeFirestoreDoc(doc) {
+ }
+ function decodeFirestoreDoc(doc) {
   if (!doc || !doc.fields) return null;
   const f = doc.fields;
   const docName = String(doc.name || '');
@@ -7685,11 +7714,11 @@ function killPartyMate(mate) {
   mate.dead = true;
   mate.atkCd = 0;
   mate.lungeTimer = 0;
-  mate.exp = Math.floor(mate.exp * 0.5);
+  mate.exp = Math.floor(mate.exp * 0.95);
   const spec = MONSTER_SPECS[mate.type];
   playSe('hurt');
-  effects.push({ x: mate.wx, y: mate.wy, text: `⚰️ 棺になった！EXP半減`, color: '#ef4444', life: 50 });
-  showOverlayToast(`⚰️ ${spec.name}が倒れて棺に… 経験値が半分に！`);
+  effects.push({ x: mate.wx, y: mate.wy, text: `⚰️ 棺になった！EXP-5%`, color: '#ef4444', life: 50 });
+  showOverlayToast(`⚰️ ${spec.name}が倒れて棺に… 経験値が5%減少！`);
   setLog(`⚰️ ${spec.name} が倒れて棺になった！復活には都市の「⛪ 魂の神殿」へ！`);
   saveGame();
   renderAllUI();
@@ -7713,10 +7742,10 @@ function applyEnemyDamageToTarget(enemyAtk, targetMate) {
   playSe('hurt');
   effects.push({ x: player.x, y: player.y, text: `-${dmg}`, color: '#f87171', life: 28 });
   if (player.hp <= 0) {
-    player.exp = Math.floor(player.exp * 0.5);
-    enterTown(true, '💀 倒れてしまった！経験値が半分になり、水都エルディアへ帰還した…回復の泉で癒やそう！');
+    player.exp = Math.floor(player.exp * 0.95);
+    enterTown(true, '💀 倒れてしまった！経験値が5%減少し、水都エルディアへ帰還した…回復の泉で癒やそう！');
     saveGame();
-    showOverlayToast('💀 倒れた… 経験値が半分になりました');
+    showOverlayToast('💀 倒れた… 経験値が5%減少しました');
     return true;
   }
   renderAllUI();
@@ -9399,8 +9428,9 @@ function drawTownCastle() {
 
   drawFacilityIconBadge(p.x, p.y - 172, 'castle');
   drawLabelPill(p.x, p.y - 192, '🏰 エルディア城（冒険レコード）', 'rgba(30, 58, 138, 0.92)');
-                           }
- function drawMixBuilding() {
+}
+
+function drawMixBuilding() {
   const p = worldToScreen(townMixLab.x, townMixLab.y);
   const matP = worldToScreen(townMixLab.tx, townMixLab.ty);
   const t = Date.now() * 0.005;
@@ -9462,9 +9492,8 @@ function drawReviveBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 102, 'revive');
   drawLabelPill(p.x, p.y - 122, '⛪ 魂の神殿（復活所）', 'rgba(29, 78, 216, 0.92)');
-}
-
-function drawGuideBuilding() {
+ }
+ function drawGuideBuilding() {
   const p = worldToScreen(townGuide.x, townGuide.y);
   const matP = worldToScreen(townGuide.tx, townGuide.ty);
 
@@ -10225,9 +10254,8 @@ function drawDropItem(c) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(rx - 2, fy - 6, 4, 12);
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
-}
-
-function drawPlayer() {
+                          }
+ function drawPlayer() {
   const p = worldToScreen(player.x, player.y);
   const isMoving = Math.hypot(player.targetX - player.x, player.targetY - player.y) > 0.08 && player.walkFrame > 0;
   const frame = isMoving ? (Math.floor(player.walkFrame * 1.4) % 2) : 0;
