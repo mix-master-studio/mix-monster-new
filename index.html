@@ -288,11 +288,6 @@
     transition: transform 0.12s ease;
     touch-action: manipulation;
   }
-  .mini-pill-btn.auto-hunt-btn {
-    padding: 8px 14px;
-    font-size: 12px;
-    border-width: 2px;
-  }
   .mini-pill-btn:active { transform: scale(0.93); }
   .mini-pill-btn.active {
     background: linear-gradient(135deg, #f59e0b, #d97706);
@@ -304,29 +299,59 @@
     100% { box-shadow: 0 0 16px rgba(250, 204, 21, 0.95); }
   }
 
-  /* ===== 画面右下の図鑑数の上に配置するポーション使用ボタン ===== */
-  .potion-hud-btn {
+  /* ===== 画面右下アクションバー（船で水都へ戻る・オート・ポーション・全て同サイズ） ===== */
+  .hud-action-bar {
     position: absolute;
     bottom: 8px;
     right: 8px;
     z-index: 8;
-    border: 2px solid #67e8f9;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    max-width: calc(100% - 16px);
+  }
+  .hud-action-btn {
+    width: 102px;
+    height: 34px;
+    padding: 0 5px;
     border-radius: 999px;
-    padding: 6px 11px;
-    background: linear-gradient(135deg, rgba(14, 116, 144, 0.94), rgba(15, 23, 42, 0.94));
-    color: #ecfeff;
-    font-size: 11px;
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    font-size: 10.5px;
     font-weight: 900;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    gap: 3px;
     white-space: nowrap;
+    overflow: hidden;
     touch-action: manipulation;
     transition: transform 0.12s ease, opacity 0.15s ease;
+    color: #ffffff;
   }
-  .potion-hud-btn:active { transform: scale(0.94); }
+  .hud-action-btn:active { transform: scale(0.94); }
+  .return-ship-hud-btn {
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.94), rgba(15, 23, 42, 0.94));
+    border-color: #7dd3fc;
+    color: #f0f9ff;
+  }
+  .auto-hunt-btn {
+    background: rgba(15, 23, 42, 0.88);
+    border-color: rgba(255, 255, 255, 0.62);
+    color: #f8fafc;
+  }
+  .auto-hunt-btn.active {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border-color: #fde68a;
+    animation: btnGlowPulse 1.6s ease-in-out infinite alternate;
+  }
+  .potion-hud-btn {
+    border-color: #67e8f9;
+    background: linear-gradient(135deg, rgba(14, 116, 144, 0.94), rgba(15, 23, 42, 0.94));
+    color: #ecfeff;
+  }
   .potion-hud-btn.empty {
     border-color: #64748b;
     background: rgba(15, 23, 42, 0.78);
@@ -394,7 +419,7 @@
 
   .interact-prompt {
     position: absolute;
-    bottom: 10px; left: 50%;
+    bottom: 48px; left: 50%;
     transform: translateX(-50%);
     z-index: 7;
     padding: 8px 16px;
@@ -1268,12 +1293,16 @@
         <button class="mini-pill-btn" onclick="adjustZoom(0.15)" title="拡大">🔍+</button>
         <button class="mini-pill-btn" id="quickMuteBtn" onclick="toggleQuickMute()" title="音声オン/オフ">🔊</button>
       </div>
-      <button class="mini-pill-btn auto-hunt-btn hidden" id="autoHuntBtn" onclick="toggleAutoHunt()">🔄 オート: OFF</button>
     </div>
 
     <div class="zone-banner-overlay" id="zoneBannerOverlay"></div>
     <button class="interact-prompt hidden" id="interactPrompt" onclick="triggerPromptAction()"></button>
-    <button class="potion-hud-btn empty" id="potionUseBtn" onclick="usePotion()" title="HP割合が最も低い味方1体のHPを10%回復">🧪 0/99</button>
+
+    <div class="hud-action-bar">
+      <button class="hud-action-btn return-ship-hud-btn hidden" id="returnShipHudBtn" onclick="returnToTownWalk()">⛵ 水都へ戻る</button>
+      <button class="hud-action-btn auto-hunt-btn hidden" id="autoHuntBtn" onclick="toggleAutoHunt()">🔄 オート:OFF</button>
+      <button class="hud-action-btn potion-hud-btn empty" id="potionUseBtn" onclick="usePotion()" title="HP割合が最も低い味方1体のHPを10%回復">🧪 0/99</button>
+    </div>
 
     <div class="stage-loading-overlay hidden" id="stageLoadingOverlay">
       <div class="stage-loading-pill" id="stageLoadingText">⛵ 出航準備中…</div>
@@ -1292,7 +1321,7 @@
         <div class="hud-bar-bg"><div class="hud-exp-fill" id="pExpBar" style="width:0%;"></div></div>
       </div>
       <div class="hud-gold-chip">🪙<span id="pGoldText">0</span>G</div>
-      <div class="hud-stat-chip">🐾<span id="partyCountText">1/3</span> 📖<span id="zukanCountText">1/100</span></div>
+      <div class="hud-stat-chip">🐾<span id="partyCountText">1/3</span> 📖<span id="zukanCountText">1/200</span></div>
     </div>
 
     <div class="mate-hud-strip" id="mateHudStrip"></div>
@@ -1313,7 +1342,6 @@
     </div>
     <p style="font-size:11px; color:#475569; margin:0 0 8px; line-height:1.45;">No.1〜50は近距離、No.51〜75は中距離、No.76〜100は遠距離攻撃！<br>プレイヤーのHPと攻撃力はパーティーの平均の半分になります（最低1体必要）。<br>※倒れると見た目が棺になり経験値が半減します。復活は都市の「⛪ 魂の神殿」へ！</p>
     <div class="party-slots" id="partyModalSlots"></div>
-    <button class="btn btn-gate" style="width:100%;" id="partyReturnBtn" onclick="closeFacilityModal(); returnToTown();">⛵ 船で水都へ戻る</button>
   </div>
 </div>
 
@@ -1331,11 +1359,10 @@
       ・攻撃力：<b id="castleAtkVal">4</b> ／ 速度：<b id="castleSpdVal">100%</b><br>
       ・所持金：<b id="castleGoldVal">0 G</b> ／ 討伐数：<b id="castleKillVal">0</b>体<br>
       ・配合回数：<b id="castleMixVal">0</b>回 ／ 預かりボックス：<b id="castleBoxVal">0/36</b>体<br>
-      ・通常図鑑：<b id="castleZukanVal">1/100</b>種 ／ 🌈 色違い図鑑：<b id="castleShinyVal">0/100</b>種
+      ・図鑑合計：<b id="castleTotalZukanVal">1/200</b>種（通常：<b id="castleZukanVal">1/100</b>種 ／ 🌈色違い：<b id="castleShinyVal">0/100</b>種）
     </div>
   </div>
 </div>
-
 <!-- 🧪 ミックスラボモーダル（モンスター一覧のみ縦スクロール） -->
 <div id="mixModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card fixed-list-modal">
@@ -1343,7 +1370,7 @@
       <div class="modal-title">🧪 ミックスラボ（配合施設）</div>
       <button class="modal-close" id="mixCloseBtn" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <div id="mixWeekendBanner" class="mix-weekend-banner hidden">🎉 土日限定イベント開催中！配合成功率が +5% UP！！</div>
+    <div id="mixWeekendBanner" class="mix-weekend-banner hidden">🎉 土日限定イベント開催中！配合成功率 +5% ＆ ドロップ率 2倍！！</div>
     <div class="gold-bar-pill">
       <span>💰 所持ゴールド：<b id="mixGoldText">0 G</b></span>
       <span style="font-size:10px;">✨ 0.5%で色違い！誕生はLv.1</span>
@@ -1422,8 +1449,7 @@
     <div class="potion-shop-summary">
       <div>🧪 <b>回復ポーション</b>（1本 <b>100 G</b>）</div>
       <div>・効果：プレイヤーと味方の中から<b>HP割合が最も低い1体のHPを10%回復</b></div>
-      <div>・本日の残り販売数：<b id="potionShopRemainText" style="font-size:12.5px;">50 / 50 本</b>（1日50本限定）</div>
-      <div id="potionShopSoldOutMsg" class="hidden" style="color:#dc2626; font-weight:900; margin-top:4px;">⚠️ 本日の分は売り切れました！また明日お越しください。</div>
+      <div>・販売数：<b style="font-size:12.5px; color:#0369a1;">無制限</b>（所持上限 99個 までいつでも購入可能）</div>
     </div>
     <div class="potion-buy-grid">
       <button class="btn btn-potion" id="buyPotion1Btn" onclick="buyPotions(1)">🧪 1本買う (100G)</button>
@@ -1444,20 +1470,20 @@
     <div class="guide-grid-compact">
       <div class="guide-section">
         <div class="guide-title">⚓ 1. 港と冒険船での出発</div>
-        北の「<b>⚓ エルディア港</b>」の冒険船から全10ステージ（STG1:No.1〜10 〜 STG10:No.91〜100）へ出航！各エリアの港からいつでも水都へ帰還できます。
+        北の「<b>⚓ エルディア港</b>」の冒険船から全10ステージ（STG1:No.1〜10 〜 STG10:No.91〜100）へ出航！ステージ右下の「⛵ 水都へ戻る」ボタンからいつでも港へ帰還できます。
       </div>
       <div class="guide-section">
         <div class="guide-title">💧 2. 回復の泉・ポーション・パーティー</div>
-        城南の「<b>💧 回復の泉</b>」でHP全回復！また「<b>⚗️ ポーション屋</b>」で1日50本まで買えるポーション（ステージでも1%ドロップ）は右下の🧪ボタンでHP割合が最低の1体を10%回復！
+        城南の「<b>💧 回復の泉</b>」でHP全回復！また「<b>⚗️ ポーション屋</b>」で無制限に買えるポーション（ステージでも5%ドロップ）は右下の🧪ボタンでHP割合が最低の1体を10%回復！
       </div>
       <div class="guide-section">
-        <div class="guide-title">⚰️ 3. 棺復活・特別スライム・配合＆土日UP</div>
+        <div class="guide-title">⚰️ 3. 棺復活・色違い特典・配合＆土日UP</div>
         ・倒れると<b>棺</b>になり経験値が半減。復活は「<b>⛪ 魂の神殿</b>」へ！（⭐特別スライムLv.10は配合・お別れ不可／復活無料）<br>
-        ・野生ドロップは<b>No.1(5%)〜No.50(0.1%)</b>、<b>No.51〜100は配合限定</b>（0.5%で🌈色違い）！<b>土日は配合成功率+5%！</b>
+        ・野生ドロップは<b>No.1(5%)〜No.50(0.1%)</b>、<b>No.51〜100は配合限定</b>！図鑑は通常100種＋🌈色違い100種の<b>全200種類</b>！🌈色違いは全て<b>攻撃速度+0.1</b>！<b>土日は配合成功率+5% ＆ ドロップ率2倍！</b>
       </div>
       <div class="guide-section">
         <div class="guide-title">🏰 4. エルディア城・図書館・設定工房</div>
-        「<b>🏰 エルディア城</b>」で冒険レコード、「<b>📚 王立図書館</b>」で通常＆🌈色違い図鑑、「<b>⚙️ 設定工房</b>」で音量・データ引継ぎ・プレゼントコード・初期化を行えます！
+        「<b>🏰 エルディア城</b>」で冒険レコード、「<b>📚 王立図書館</b>」で全200種類の図鑑、「<b>⚙️ 設定工房</b>」で音量・データ引継ぎ・プレゼントコード・初期化を行えます！
       </div>
     </div>
   </div>
@@ -1478,14 +1504,14 @@
 <div id="zukanModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card fixed-list-modal">
     <div class="modal-head">
-      <div class="modal-title">📚 王立図書館 — 図鑑 <span id="zukanHeaderCount" style="color:#0284c7; font-size:12px;">1/100種</span></div>
+      <div class="modal-title">📚 王立図書館 — 図鑑 <span id="zukanHeaderCount" style="color:#0284c7; font-size:12px;">1/200種</span></div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
     <div class="zukan-tabs">
       <button class="zukan-tab-btn active" id="zukanTabNormal" onclick="switchZukanMode('normal')">📖 通常図鑑</button>
       <button class="zukan-tab-btn" id="zukanTabShiny" onclick="switchZukanMode('shiny')">🌈 色違い図鑑</button>
     </div>
-    <p id="zukanDescText" style="font-size:10.5px; color:#475569; margin:0 0 8px;">全100種のモンスター図鑑です。No.1〜50は野生ドロップあり（5%〜0.1%）、No.51〜100は配合限定！</p>
+    <p id="zukanDescText" style="font-size:10.5px; color:#475569; margin:0 0 8px;">通常100種＋色違い100種の全200種類の図鑑です！No.1〜50は野生ドロップあり、No.51〜100は配合限定！</p>
     <div class="zukan-grid scroll-list-area" id="zukanGrid"></div>
   </div>
 </div>
@@ -1504,7 +1530,7 @@
         <button class="btn btn-swap" id="rankingNameSaveBtn" style="padding:6px 12px; font-size:11px; flex-shrink:0;" onclick="saveRankingPlayerName()">💾 保存</button>
       </div>
       <div class="rank-cd-hint" id="rankingNameCdHint"></div>
-      <button class="btn btn-mix" id="publishRankingBtn" style="width:100%;" onclick="publishToRankingBoard()">🏆 Lvとパーティーをランキングに公開！</button>
+      <button class="btn btn-mix" id="publishRankingBtn" style="width:100%;" onclick="publishToRankingBoard()">🏆 Lvと図鑑・パーティーをランキングに公開！</button>
     </div>
     <div class="panel-title">
       <span>👑 プレイヤー レベルランキング（TOP 50）</span>
@@ -1603,7 +1629,6 @@ const BASE_BOX_CAPACITY = 36;
 const MAX_BOX_CAPACITY = 180;
 const BOX_EXPAND_STEP = 6;
 const MAX_POTIONS = 99;
-const POTION_SHOP_DAILY_LIMIT = 50;
 const POTION_PRICE = 100;
 const GAME_FONT_FAMILY = '"M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif';
 // ==========================================
@@ -1973,7 +1998,7 @@ function screenToWorld(sx, sy) {
 }
 
 // ==========================================
-// MP3 BGM（水都＆全10ステージ）＋ Web Audio API SE・フォールバックエンジン
+// MP3 BGM（水都＆全10ステージ専用）＋ Web Audio API SE エンジン
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v3';
 const BGM_MP3_FILES = {
@@ -1992,14 +2017,11 @@ const BGM_MP3_FILES = {
 
 const audioState = {
   ctx: null,
-  bgmGain: null,
   seGain: null,
   bgmVol: 50,
   seVol: 50,
   bgmMuted: false,
   seMuted: false,
-  bgmTimer: null,
-  bgmStep: 0,
   currentTrack: null,
   bgmDucked: false,
   bgmAudios: {},
@@ -2059,9 +2081,6 @@ function getOrCreateBgmAudio(trackKey) {
   audio.addEventListener('error', () => {
     audio._mp3Failed = true;
     cancelBgmFade(audio);
-    if (audioState.currentTrack === trackKey && !isTitleActive && !audioState.bgmMuted && audioState.bgmVol > 0) {
-      startSynthBgmLoop(trackKey);
-    }
   });
   audioState.bgmAudios[trackKey] = audio;
   return audio;
@@ -2108,11 +2127,8 @@ function ensureAudioContext() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return null;
     audioState.ctx = new AudioCtx();
-    audioState.bgmGain = audioState.ctx.createGain();
     audioState.seGain = audioState.ctx.createGain();
-    audioState.bgmGain.gain.setValueAtTime(0, audioState.ctx.currentTime);
     audioState.seGain.gain.setValueAtTime(0, audioState.ctx.currentTime);
-    audioState.bgmGain.connect(audioState.ctx.destination);
     audioState.seGain.connect(audioState.ctx.destination);
     applyAudioVolumes();
   }
@@ -2124,11 +2140,9 @@ function ensureAudioContext() {
 
 function applyAudioVolumes() {
   const mp3Vol = getBgmEffectiveVolRatio();
-  const effectiveBgm = (audioState.bgmMuted || audioState.bgmDucked) ? 0 : (audioState.bgmVol / 100) * 0.22 * 0.3;
   const effectiveSe = audioState.seMuted ? 0 : (audioState.seVol / 100) * 1.10;
-  if (audioState.ctx && audioState.bgmGain && audioState.seGain) {
+  if (audioState.ctx && audioState.seGain) {
     const now = audioState.ctx.currentTime;
-    audioState.bgmGain.gain.setTargetAtTime(effectiveBgm, now, 0.05);
     audioState.seGain.gain.setTargetAtTime(effectiveSe, now, 0.02);
   }
   if (audioState.currentTrack) {
@@ -2140,7 +2154,7 @@ function applyAudioVolumes() {
         if (!curAudio.paused && !audioState.bgmDucked) {
           try { curAudio.pause(); } catch (e) {}
         }
-      } else if (curAudio.paused && !audioState.bgmTimer) {
+      } else if (curAudio.paused) {
         curAudio.volume = 0;
         const p = curAudio.play();
         if (p && typeof p.then === 'function') {
@@ -2242,10 +2256,6 @@ function playTestSe() {
   playSe('get');
 }
 
-function midiToFreq(m) {
-  return 440 * Math.pow(2, (m - 69) / 12);
-}
-
 function playSynthTone(freq, dur, type, vol, targetGain, delay = 0, slideToFreq = null) {
   const c = audioState.ctx;
   if (!c || !targetGain || c.state !== 'running') return;
@@ -2319,243 +2329,11 @@ function startGameFromTitle() {
   }
 }
 
-const BGM_TRACKS = {
-  town: {
-    stepMs: 250, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
-    melody: [
-      72, 0, 76, 79, 84, 0, 79, 76, 74, 0, 77, 81, 79, 0, 0, 0, 76, 0, 79, 83, 84, 0, 81, 79, 77, 76, 74, 72, 74, 0, 0, 0,
-      79, 0, 81, 83, 84, 0, 86, 84, 83, 0, 81, 79, 76, 0, 0, 0, 77, 0, 79, 81, 83, 0, 84, 83, 81, 79, 77, 76, 74, 0, 0, 0,
-      84, 0, 83, 81, 79, 0, 76, 74, 72, 0, 74, 76, 79, 0, 81, 0, 84, 0, 86, 88, 86, 0, 84, 81, 79, 77, 76, 74, 72, 0, 0, 0
-    ],
-    arp: [
-      60, 64, 67, 64, 60, 64, 67, 64, 62, 65, 69, 65, 59, 62, 67, 62, 64, 67, 71, 67, 57, 60, 64, 60, 65, 69, 67, 71, 60, 64, 67, 0,
-      67, 71, 74, 71, 64, 67, 72, 67, 65, 69, 72, 69, 60, 64, 67, 64, 62, 65, 69, 65, 64, 67, 71, 67, 65, 69, 67, 71, 62, 67, 71, 0,
-      60, 64, 67, 72, 64, 67, 71, 67, 57, 60, 64, 69, 60, 64, 67, 64, 65, 69, 72, 69, 64, 67, 72, 67, 62, 65, 67, 71, 60, 64, 67, 0
-    ],
-    bass: [
-      48, 0, 55, 0, 48, 0, 55, 0, 50, 0, 57, 0, 43, 0, 55, 0, 52, 0, 59, 0, 45, 0, 52, 0, 53, 0, 55, 0, 48, 0, 0, 0,
-      55, 0, 62, 0, 52, 0, 59, 0, 53, 0, 60, 0, 48, 0, 55, 0, 50, 0, 57, 0, 52, 0, 59, 0, 53, 0, 55, 0, 55, 0, 0, 0,
-      48, 0, 55, 0, 52, 0, 59, 0, 45, 0, 52, 0, 48, 0, 55, 0, 53, 0, 60, 0, 52, 0, 59, 0, 50, 0, 55, 0, 48, 0, 0, 0
-    ]
-  },
-  area0: {
-    stepMs: 175, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
-    melody: [
-      79, 0, 76, 79, 84, 0, 83, 81, 79, 0, 76, 74, 72, 0, 74, 0, 76, 0, 79, 81, 83, 0, 84, 86, 84, 81, 79, 76, 74, 0, 72, 0,
-      81, 0, 84, 86, 88, 0, 86, 84, 83, 0, 79, 81, 83, 0, 0, 0, 84, 0, 81, 79, 77, 0, 79, 81, 83, 84, 86, 83, 84, 0, 0, 0,
-      88, 0, 86, 84, 83, 0, 81, 79, 76, 0, 79, 81, 84, 0, 86, 0, 88, 86, 84, 83, 81, 79, 77, 76, 74, 76, 79, 83, 84, 0, 0, 0
-    ],
-    arp: [
-      67, 72, 67, 72, 64, 67, 64, 67, 65, 69, 65, 69, 60, 64, 62, 67, 64, 67, 64, 67, 67, 71, 67, 71, 65, 69, 64, 67, 62, 67, 60, 64,
-      69, 72, 69, 72, 67, 72, 67, 72, 67, 71, 67, 71, 64, 67, 64, 67, 65, 69, 65, 69, 65, 69, 67, 71, 67, 71, 64, 67, 60, 64, 67, 0,
-      72, 76, 72, 76, 71, 74, 71, 74, 69, 72, 69, 72, 67, 72, 67, 72, 65, 69, 64, 67, 62, 65, 60, 64, 62, 67, 67, 71, 60, 64, 67, 0
-    ],
-    bass: [
-      48, 60, 48, 60, 45, 57, 45, 57, 41, 53, 41, 53, 48, 52, 43, 55, 48, 60, 48, 60, 43, 55, 43, 55, 41, 53, 48, 52, 43, 55, 48, 0,
-      45, 57, 45, 57, 48, 60, 48, 60, 43, 55, 43, 55, 48, 52, 48, 52, 41, 53, 41, 53, 43, 55, 43, 55, 48, 60, 43, 55, 48, 60, 48, 0,
-      48, 60, 48, 60, 43, 55, 43, 55, 45, 57, 45, 57, 48, 60, 43, 55, 41, 53, 48, 52, 50, 57, 45, 57, 43, 55, 43, 55, 48, 60, 48, 0
-    ]
-  },
-  area1: {
-    stepMs: 205, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
-    melody: [
-      74, 0, 77, 81, 79, 0, 77, 76, 74, 0, 72, 74, 76, 0, 0, 0, 81, 0, 84, 83, 81, 0, 79, 77, 76, 74, 72, 71, 74, 0, 0, 0,
-      77, 0, 81, 84, 83, 0, 81, 79, 77, 0, 76, 74, 72, 0, 74, 0, 79, 0, 83, 86, 84, 0, 83, 81, 79, 77, 76, 74, 76, 0, 0, 0,
-      86, 0, 84, 81, 79, 0, 77, 74, 76, 0, 79, 81, 84, 0, 83, 0, 81, 0, 79, 77, 76, 0, 74, 72, 71, 72, 74, 76, 74, 0, 0, 0
-    ],
-    arp: [
-      62, 65, 69, 74, 62, 65, 69, 74, 60, 64, 67, 72, 62, 65, 69, 74, 69, 72, 76, 81, 67, 71, 74, 79, 65, 69, 72, 64, 62, 69, 74, 0,
-      65, 69, 72, 77, 67, 71, 74, 79, 65, 69, 72, 77, 60, 64, 67, 72, 67, 71, 74, 79, 69, 72, 76, 81, 65, 69, 72, 64, 62, 69, 74, 0,
-      62, 65, 69, 74, 67, 71, 74, 79, 64, 67, 71, 76, 65, 69, 72, 77, 69, 72, 76, 81, 67, 71, 74, 79, 64, 67, 69, 73, 62, 69, 74, 0
-    ],
-    bass: [
-      50, 0, 57, 0, 50, 0, 57, 0, 48, 0, 55, 0, 50, 0, 57, 0, 45, 0, 52, 0, 43, 0, 50, 0, 41, 0, 40, 0, 50, 0, 0, 0,
-      53, 0, 60, 0, 55, 0, 62, 0, 53, 0, 60, 0, 48, 0, 55, 0, 43, 0, 50, 0, 45, 0, 52, 0, 41, 0, 40, 0, 50, 0, 0, 0,
-      50, 0, 57, 0, 43, 0, 50, 0, 40, 0, 47, 0, 41, 0, 48, 0, 45, 0, 52, 0, 43, 0, 50, 0, 45, 0, 49, 0, 50, 0, 0, 0
-    ]
-  },
-  area2: {
-    stepMs: 195, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
-    melody: [
-      88, 0, 83, 84, 88, 0, 91, 88, 86, 0, 83, 81, 79, 0, 0, 0, 84, 0, 86, 88, 91, 0, 89, 88, 86, 84, 83, 81, 83, 0, 0, 0,
-      91, 0, 88, 86, 84, 0, 83, 81, 79, 0, 81, 83, 84, 0, 86, 0, 88, 0, 91, 93, 95, 0, 91, 88, 86, 84, 83, 81, 79, 0, 0, 0,
-      84, 0, 88, 91, 95, 0, 93, 91, 88, 0, 86, 84, 83, 0, 81, 0, 79, 0, 83, 84, 86, 0, 88, 91, 89, 88, 86, 84, 88, 0, 0, 0
-    ],
-    arp: [
-      76, 79, 83, 79, 76, 79, 83, 79, 74, 79, 83, 79, 71, 76, 79, 76, 72, 76, 79, 76, 74, 77, 81, 77, 71, 74, 79, 74, 76, 79, 83, 0,
-      79, 83, 86, 83, 76, 79, 84, 79, 74, 79, 83, 79, 72, 76, 79, 76, 76, 79, 83, 79, 74, 77, 81, 77, 71, 74, 79, 74, 71, 74, 79, 0,
-      72, 76, 79, 84, 79, 83, 86, 83, 76, 79, 83, 79, 74, 77, 81, 77, 71, 76, 79, 76, 74, 79, 83, 79, 72, 76, 79, 74, 76, 79, 83, 0
-    ],
-    bass: [
-      52, 0, 59, 0, 52, 0, 59, 0, 55, 0, 62, 0, 47, 0, 55, 0, 48, 0, 55, 0, 50, 0, 57, 0, 47, 0, 55, 0, 52, 0, 0, 0,
-      55, 0, 62, 0, 48, 0, 55, 0, 47, 0, 55, 0, 48, 0, 55, 0, 52, 0, 59, 0, 50, 0, 57, 0, 47, 0, 55, 0, 47, 0, 0, 0,
-      48, 0, 55, 0, 55, 0, 62, 0, 52, 0, 59, 0, 50, 0, 57, 0, 47, 0, 55, 0, 55, 0, 62, 0, 48, 0, 50, 0, 52, 0, 0, 0
-    ]
-  },
-  area3: {
-    stepMs: 145, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
-    melody: [
-      69, 69, 72, 74, 76, 0, 74, 72, 69, 0, 67, 69, 72, 0, 74, 0, 76, 76, 79, 81, 80, 0, 76, 74, 72, 74, 76, 79, 81, 0, 0, 0,
-      81, 0, 83, 84, 83, 0, 81, 79, 77, 0, 79, 81, 79, 0, 76, 0, 74, 74, 76, 77, 76, 0, 74, 72, 71, 72, 74, 76, 76, 0, 0, 0,
-      81, 81, 84, 86, 88, 0, 86, 84, 83, 0, 81, 79, 77, 0, 76, 0, 74, 76, 77, 79, 81, 0, 83, 84, 83, 81, 79, 76, 81, 0, 0, 0
-    ],
-    arp: [
-      57, 64, 57, 64, 57, 64, 57, 64, 55, 62, 55, 62, 57, 64, 55, 62, 53, 60, 53, 60, 52, 59, 52, 59, 55, 62, 57, 64, 57, 64, 57, 0,
-      60, 64, 60, 64, 59, 62, 59, 62, 57, 60, 57, 60, 55, 59, 55, 59, 53, 57, 53, 57, 52, 57, 52, 57, 52, 56, 59, 64, 52, 56, 59, 0,
-      57, 64, 57, 64, 55, 62, 55, 62, 53, 60, 53, 60, 52, 59, 52, 59, 50, 57, 52, 59, 53, 60, 55, 62, 52, 56, 59, 64, 57, 64, 57, 0
-    ],
-    bass: [
-      45, 45, 45, 57, 45, 45, 45, 57, 43, 43, 43, 55, 45, 45, 43, 43, 41, 41, 41, 53, 40, 40, 40, 52, 43, 43, 45, 45, 45, 57, 45, 0,
-      48, 48, 48, 60, 47, 47, 47, 59, 45, 45, 45, 57, 43, 43, 43, 55, 41, 41, 41, 53, 40, 40, 40, 52, 40, 40, 40, 52, 40, 40, 40, 0,
-      45, 45, 57, 45, 43, 43, 55, 43, 41, 41, 53, 41, 40, 40, 52, 40, 38, 38, 40, 40, 41, 41, 43, 43, 40, 40, 52, 40, 45, 57, 45, 0
-    ]
-  },
-  area4: {
-    stepMs: 160, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
-    melody: [
-      76, 0, 80, 83, 88, 0, 87, 83, 85, 0, 83, 81, 80, 0, 78, 0, 81, 0, 83, 85, 88, 0, 90, 88, 87, 85, 83, 80, 88, 0, 0, 0,
-      85, 0, 88, 90, 92, 0, 90, 88, 87, 0, 85, 83, 81, 0, 80, 0, 83, 0, 85, 87, 88, 0, 85, 83, 81, 80, 78, 76, 78, 0, 0, 0,
-      88, 0, 92, 95, 93, 0, 92, 90, 88, 0, 87, 85, 83, 0, 81, 0, 80, 83, 85, 88, 90, 0, 92, 90, 88, 87, 85, 83, 88, 0, 0, 0
-    ],
-    arp: [
-      64, 68, 71, 76, 64, 68, 71, 76, 61, 64, 69, 73, 63, 68, 71, 75, 69, 73, 76, 81, 66, 69, 73, 78, 63, 68, 71, 75, 64, 68, 71, 76,
-      61, 64, 69, 73, 64, 68, 71, 76, 63, 68, 71, 75, 61, 64, 68, 73, 66, 69, 73, 78, 64, 68, 71, 76, 63, 68, 71, 75, 63, 66, 71, 0,
-      64, 68, 71, 76, 69, 73, 76, 81, 68, 71, 76, 80, 66, 69, 73, 78, 64, 68, 71, 76, 61, 64, 69, 73, 63, 68, 71, 75, 64, 68, 71, 0
-    ],
-    bass: [
-      52, 52, 59, 52, 52, 52, 59, 52, 49, 49, 56, 49, 47, 47, 54, 47, 45, 45, 52, 45, 42, 42, 49, 42, 47, 47, 54, 47, 52, 59, 64, 0,
-      49, 49, 56, 49, 52, 52, 59, 52, 47, 47, 54, 47, 49, 49, 56, 49, 42, 42, 49, 42, 52, 52, 59, 52, 47, 47, 54, 47, 47, 54, 59, 0,
-      52, 52, 59, 52, 45, 45, 52, 45, 44, 44, 51, 44, 42, 42, 49, 42, 40, 40, 47, 40, 45, 45, 52, 45, 47, 47, 54, 47, 52, 59, 52, 0
-    ]
-  },
-  area5: {
-    stepMs: 190, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
-    melody: [
-      73, 0, 76, 80, 81, 0, 79, 76, 75, 0, 76, 78, 76, 0, 0, 0, 80, 0, 83, 85, 84, 0, 80, 78, 76, 75, 73, 71, 73, 0, 0, 0,
-      76, 0, 80, 83, 85, 0, 83, 80, 78, 0, 76, 75, 73, 0, 0, 0, 81, 0, 85, 88, 87, 0, 85, 83, 80, 78, 76, 75, 76, 0, 0, 0,
-      85, 0, 83, 80, 78, 0, 76, 73, 75, 0, 78, 80, 83, 0, 81, 0, 80, 0, 78, 76, 75, 0, 73, 71, 73, 75, 76, 80, 73, 0, 0, 0
-    ],
-    arp: [
-      61, 64, 68, 73, 61, 64, 68, 73, 59, 63, 66, 71, 61, 64, 68, 73, 68, 71, 75, 80, 66, 69, 73, 78, 64, 68, 71, 63, 61, 68, 73, 0,
-      64, 68, 71, 76, 66, 69, 73, 78, 63, 66, 71, 75, 61, 64, 68, 73, 69, 73, 76, 81, 68, 71, 75, 80, 66, 69, 73, 63, 64, 68, 71, 0,
-      61, 64, 68, 73, 66, 69, 73, 78, 59, 63, 66, 71, 64, 68, 71, 76, 68, 71, 75, 80, 66, 69, 73, 78, 63, 66, 68, 72, 61, 68, 73, 0
-    ],
-    bass: [
-      49, 0, 56, 0, 49, 0, 56, 0, 47, 0, 54, 0, 49, 0, 56, 0, 44, 0, 51, 0, 42, 0, 49, 0, 40, 0, 39, 0, 49, 0, 0, 0,
-      52, 0, 59, 0, 54, 0, 61, 0, 47, 0, 54, 0, 49, 0, 56, 0, 45, 0, 52, 0, 44, 0, 51, 0, 42, 0, 47, 0, 52, 0, 0, 0,
-      49, 0, 56, 0, 42, 0, 49, 0, 47, 0, 54, 0, 40, 0, 47, 0, 44, 0, 51, 0, 42, 0, 49, 0, 47, 0, 51, 0, 49, 0, 0, 0
-    ]
-  },
-  area6: {
-    stepMs: 140, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
-    melody: [
-      78, 0, 81, 83, 85, 0, 83, 81, 80, 0, 81, 83, 85, 0, 0, 0, 88, 0, 86, 85, 83, 0, 81, 80, 78, 80, 81, 83, 85, 0, 0, 0,
-      86, 0, 88, 90, 92, 0, 90, 88, 86, 0, 85, 83, 81, 0, 83, 0, 85, 0, 86, 88, 90, 0, 88, 86, 85, 83, 81, 80, 78, 0, 0, 0,
-      90, 0, 88, 86, 85, 0, 83, 81, 80, 0, 81, 83, 85, 0, 88, 0, 90, 88, 86, 85, 83, 81, 80, 78, 76, 78, 80, 83, 85, 0, 0, 0
-    ],
-    arp: [
-      66, 73, 66, 73, 66, 73, 66, 73, 64, 71, 64, 71, 66, 73, 66, 73, 62, 69, 62, 69, 64, 71, 64, 71, 66, 73, 68, 75, 66, 73, 66, 0,
-      62, 69, 62, 69, 64, 71, 64, 71, 66, 73, 66, 73, 61, 68, 61, 68, 62, 69, 62, 69, 64, 71, 64, 71, 66, 73, 64, 71, 66, 73, 66, 0,
-      66, 73, 66, 73, 64, 71, 64, 71, 62, 69, 62, 69, 61, 68, 61, 68, 62, 69, 64, 71, 66, 73, 64, 71, 64, 71, 68, 75, 66, 73, 66, 0
-    ],
-    bass: [
-      54, 54, 61, 54, 54, 54, 61, 54, 52, 52, 59, 52, 54, 54, 61, 54, 50, 50, 57, 50, 52, 52, 59, 52, 54, 54, 56, 56, 54, 61, 54, 0,
-      50, 50, 57, 50, 52, 52, 59, 52, 54, 54, 61, 54, 49, 49, 56, 49, 50, 50, 57, 50, 52, 52, 59, 52, 54, 54, 52, 52, 54, 61, 54, 0,
-      54, 54, 61, 54, 52, 52, 59, 52, 50, 50, 57, 50, 49, 49, 56, 49, 50, 50, 52, 52, 54, 54, 52, 52, 52, 52, 56, 56, 54, 61, 54, 0
-    ]
-  },
-  area7: {
-    stepMs: 205, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
-    melody: [
-      71, 0, 74, 78, 83, 0, 81, 78, 76, 0, 74, 73, 71, 0, 0, 0, 78, 0, 81, 85, 86, 0, 83, 81, 79, 78, 76, 74, 78, 0, 0, 0,
-      83, 0, 86, 88, 90, 0, 88, 86, 85, 0, 83, 81, 78, 0, 0, 0, 79, 0, 83, 86, 85, 0, 83, 81, 78, 76, 74, 73, 71, 0, 0, 0,
-      86, 0, 85, 83, 81, 0, 78, 76, 74, 0, 78, 81, 83, 0, 86, 0, 88, 0, 86, 83, 81, 0, 79, 78, 76, 74, 73, 74, 71, 0, 0, 0
-    ],
-    arp: [
-      59, 62, 66, 71, 59, 62, 66, 71, 57, 61, 64, 69, 59, 62, 66, 71, 66, 69, 73, 78, 64, 67, 71, 76, 62, 66, 69, 61, 59, 66, 71, 0,
-      66, 69, 73, 78, 67, 71, 74, 79, 64, 67, 71, 76, 66, 69, 73, 78, 67, 71, 74, 79, 64, 67, 71, 76, 62, 66, 69, 61, 59, 66, 71, 0,
-      62, 66, 69, 74, 64, 67, 71, 76, 66, 69, 73, 78, 67, 71, 74, 79, 64, 67, 71, 76, 62, 66, 69, 74, 61, 64, 66, 70, 59, 66, 71, 0
-    ],
-    bass: [
-      47, 0, 54, 0, 47, 0, 54, 0, 45, 0, 52, 0, 47, 0, 54, 0, 42, 0, 49, 0, 40, 0, 47, 0, 43, 0, 45, 0, 47, 0, 0, 0,
-      42, 0, 49, 0, 43, 0, 50, 0, 40, 0, 47, 0, 42, 0, 49, 0, 43, 0, 50, 0, 40, 0, 47, 0, 43, 0, 45, 0, 47, 0, 0, 0,
-      50, 0, 57, 0, 40, 0, 47, 0, 42, 0, 49, 0, 43, 0, 50, 0, 40, 0, 47, 0, 50, 0, 57, 0, 45, 0, 49, 0, 47, 0, 0, 0
-    ]
-  },
-  area8: {
-    stepMs: 138, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
-    melody: [
-      70, 70, 73, 75, 77, 0, 75, 73, 70, 0, 68, 70, 73, 0, 75, 0, 77, 77, 80, 82, 81, 0, 77, 75, 73, 75, 77, 80, 82, 0, 0, 0,
-      82, 0, 84, 85, 84, 0, 82, 80, 78, 0, 80, 82, 80, 0, 77, 0, 75, 75, 77, 78, 77, 0, 75, 73, 72, 73, 75, 77, 77, 0, 0, 0,
-      82, 82, 85, 87, 89, 0, 87, 85, 84, 0, 82, 80, 78, 0, 77, 0, 75, 77, 78, 80, 82, 0, 84, 85, 84, 82, 80, 77, 82, 0, 0, 0
-    ],
-    arp: [
-      58, 65, 58, 65, 58, 65, 58, 65, 56, 63, 56, 63, 58, 65, 56, 63, 54, 61, 54, 61, 53, 60, 53, 60, 56, 63, 58, 65, 58, 65, 58, 0,
-      61, 65, 61, 65, 60, 63, 60, 63, 58, 61, 58, 61, 56, 60, 56, 60, 54, 58, 54, 58, 53, 58, 53, 58, 53, 57, 60, 65, 53, 57, 60, 0,
-      58, 65, 58, 65, 56, 63, 56, 63, 54, 61, 54, 61, 53, 60, 53, 60, 51, 58, 53, 60, 54, 61, 56, 63, 53, 57, 60, 65, 58, 65, 58, 0
-    ],
-    bass: [
-      46, 46, 46, 58, 46, 46, 46, 58, 44, 44, 44, 56, 46, 46, 44, 44, 42, 42, 42, 54, 41, 41, 41, 53, 44, 44, 46, 46, 46, 58, 46, 0,
-      49, 49, 49, 61, 48, 48, 48, 60, 46, 46, 46, 58, 44, 44, 44, 56, 42, 42, 42, 54, 41, 41, 41, 53, 41, 41, 41, 53, 41, 41, 41, 0,
-      46, 46, 58, 46, 44, 44, 56, 44, 42, 42, 54, 42, 41, 41, 53, 41, 39, 39, 41, 41, 42, 42, 44, 44, 41, 41, 53, 41, 46, 58, 46, 0
-    ]
-  },
-  area9: {
-    stepMs: 150, leadType: 'triangle', arpType: 'triangle', bassType: 'triangle', perc: false,
-    melody: [
-      79, 0, 83, 86, 91, 0, 88, 86, 84, 0, 86, 88, 91, 0, 0, 0, 88, 0, 91, 93, 95, 0, 91, 88, 86, 84, 83, 81, 86, 0, 0, 0,
-      91, 0, 93, 95, 98, 0, 95, 93, 91, 0, 88, 86, 84, 0, 86, 0, 88, 0, 91, 93, 95, 0, 91, 88, 86, 84, 83, 81, 83, 0, 0, 0,
-      95, 0, 93, 91, 88, 0, 86, 84, 83, 0, 86, 88, 91, 0, 95, 0, 98, 0, 95, 93, 91, 0, 88, 86, 84, 86, 88, 91, 91, 0, 0, 0
-    ],
-    arp: [
-      67, 71, 74, 79, 67, 71, 74, 79, 64, 67, 72, 76, 67, 71, 74, 79, 72, 76, 79, 84, 71, 74, 79, 83, 69, 72, 76, 71, 67, 74, 79, 0,
-      74, 79, 83, 86, 72, 76, 79, 84, 71, 74, 79, 83, 69, 72, 76, 81, 72, 76, 79, 84, 71, 74, 79, 83, 69, 72, 76, 74, 71, 74, 79, 0,
-      71, 74, 79, 83, 72, 76, 79, 84, 67, 71, 74, 79, 69, 72, 76, 81, 74, 79, 83, 86, 72, 76, 79, 84, 71, 74, 79, 83, 67, 71, 74, 0
-    ],
-    bass: [
-      55, 55, 62, 55, 55, 55, 62, 55, 52, 52, 60, 52, 55, 55, 62, 55, 48, 48, 55, 48, 47, 47, 55, 47, 45, 45, 50, 50, 55, 62, 67, 0,
-      59, 59, 66, 59, 48, 48, 55, 48, 47, 47, 54, 47, 45, 45, 52, 45, 48, 48, 55, 48, 47, 47, 54, 47, 45, 45, 50, 50, 55, 62, 55, 0,
-      55, 55, 62, 55, 48, 48, 55, 48, 52, 52, 59, 52, 45, 45, 52, 45, 50, 50, 57, 50, 48, 48, 55, 48, 47, 47, 50, 50, 55, 62, 55, 0
-    ]
-  }
-};
-
-function startSynthBgmLoop(trackKey) {
-  if (!audioState.ctx) return;
-  if (audioState.bgmTimer) {
-    clearInterval(audioState.bgmTimer);
-    audioState.bgmTimer = null;
-  }
-  const track = BGM_TRACKS[trackKey];
-  if (!track) return;
-  audioState.currentTrack = trackKey;
-  audioState.bgmStep = 0;
-
-  audioState.bgmTimer = setInterval(() => {
-    if (document.hidden || audioState.bgmMuted || audioState.bgmVol <= 0 || audioState.bgmDucked || isTitleActive) return;
-    if (!audioState.ctx || audioState.ctx.state !== 'running') return;
-    const idx = audioState.bgmStep % track.melody.length;
-    const mNote = track.melody[idx];
-    const aNote = track.arp ? track.arp[idx] : 0;
-    const bNote = track.bass[idx];
-    const durSec = (track.stepMs / 1000) * 0.88;
-
-    if (mNote > 0) {
-      playSynthTone(midiToFreq(mNote), durSec, 'triangle', 0.34, audioState.bgmGain, 0.02);
-    }
-    if (aNote > 0) {
-      playSynthTone(midiToFreq(aNote), durSec * 0.72, 'triangle', 0.18, audioState.bgmGain, 0.02);
-    }
-    if (bNote > 0) {
-      playSynthTone(midiToFreq(bNote), durSec * 0.92, 'triangle', 0.38, audioState.bgmGain, 0.02);
-    }
-    audioState.bgmStep++;
-  }, track.stepMs);
-}
-
 function startBgmTrack(trackKey) {
   if (isTitleActive || !trackKey) return;
   const mp3File = BGM_MP3_FILES[trackKey];
+  if (!mp3File) return;
+
   if (audioState.currentTrack === trackKey) {
     const existingAu = audioState.bgmAudios[trackKey];
     if (existingAu && !existingAu._mp3Failed) {
@@ -2570,7 +2348,6 @@ function startBgmTrack(trackKey) {
             }).catch(err => {
               if (existingAu._mp3Failed || existingAu.error || (err && err.name === 'NotSupportedError')) {
                 existingAu._mp3Failed = true;
-                if (audioState.currentTrack === trackKey) startSynthBgmLoop(trackKey);
               } else {
                 audioState.bgmNeedRetry = true;
               }
@@ -2580,48 +2357,38 @@ function startBgmTrack(trackKey) {
           existingAu.volume = getBgmEffectiveVolRatio();
         }
       }
-      return;
     }
-    if (audioState.bgmTimer) return;
+    return;
   }
 
   stopBgm();
   audioState.currentTrack = trackKey;
   audioState.bgmNeedRetry = false;
 
-  if (mp3File) {
-    const au = getOrCreateBgmAudio(trackKey);
-    if (au && !au._mp3Failed) {
-      cancelBgmFade(au);
-      au.volume = 0;
-      try { if (au.currentTime > 0.04) au.currentTime = 0; } catch (e) {}
-      if (!document.hidden && !audioState.bgmMuted && audioState.bgmVol > 0 && !audioState.bgmDucked) {
-        const p = au.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => {
-            audioState.bgmNeedRetry = false;
-            fadeBgmAudioTo(au, getBgmEffectiveVolRatio(), 240);
-          }).catch(err => {
-            if (au._mp3Failed || au.error || (err && err.name === 'NotSupportedError')) {
-              au._mp3Failed = true;
-              if (audioState.currentTrack === trackKey) startSynthBgmLoop(trackKey);
-            } else {
-              audioState.bgmNeedRetry = true;
-            }
-          });
-        }
+  const au = getOrCreateBgmAudio(trackKey);
+  if (au && !au._mp3Failed) {
+    cancelBgmFade(au);
+    au.volume = 0;
+    try { if (au.currentTime > 0.04) au.currentTime = 0; } catch (e) {}
+    if (!document.hidden && !audioState.bgmMuted && audioState.bgmVol > 0 && !audioState.bgmDucked) {
+      const p = au.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          audioState.bgmNeedRetry = false;
+          fadeBgmAudioTo(au, getBgmEffectiveVolRatio(), 240);
+        }).catch(err => {
+          if (au._mp3Failed || au.error || (err && err.name === 'NotSupportedError')) {
+            au._mp3Failed = true;
+          } else {
+            audioState.bgmNeedRetry = true;
+          }
+        });
       }
-      return;
     }
   }
-  startSynthBgmLoop(trackKey);
 }
 
 function stopBgm() {
-  if (audioState.bgmTimer) {
-    clearInterval(audioState.bgmTimer);
-    audioState.bgmTimer = null;
-  }
   pauseAllMp3Bgm(true);
   audioState.currentTrack = null;
 }
@@ -2742,7 +2509,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true 
 window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
-// ==========================================
+ // ==========================================
 // 全100種モンスター図鑑データ（No.1〜No.100）
 // ==========================================
 const MONSTER_SPECS = {
@@ -2868,16 +2635,20 @@ function getAttackRangeLabel(type) {
   return '✨遠距離';
 }
 
-function getMonsterAtkCooldown(type, isMelee) {
+function getMonsterAtkCooldown(type, isMelee, isShiny = false) {
   const spec = MONSTER_SPECS[type];
   const no = spec ? spec.no : 1;
   const base = isMelee ? 46 : 50;
-  return Math.max(10, Math.round(base - (no - 1) * 0.36)) * 2;
+  const normalCd = Math.max(10, Math.round(base - (no - 1) * 0.36)) * 2;
+  if (!isShiny) return normalCd;
+  const shinyRate = (60 / normalCd) + 0.1;
+  return Math.max(6, Math.round(60 / shinyRate));
 }
 
-function getMonsterSpeedLabel(type) {
-  const cd = getMonsterAtkCooldown(type, getAttackRangeType(type) === 'melee');
-  return (60 / cd).toFixed(1) + '回/秒';
+function getMonsterSpeedLabel(type, isShiny = false) {
+  const normalCd = getMonsterAtkCooldown(type, getAttackRangeType(type) === 'melee', false);
+  const rate = (60 / normalCd) + (isShiny ? 0.1 : 0);
+  return rate.toFixed(1) + '回/秒';
 }
 
 function getPlayerMoveSpeed() {
@@ -3191,7 +2962,7 @@ function getMonsterDropRate(type) {
   if (no <= 1) return 0.05;
   return 0.05 * Math.pow(0.02, (no - 1) / 49);
 }
- const TOWN_MAP = { w: 44, h: 44 };
+const TOWN_MAP = { w: 44, h: 44 };
 const FIELD_MAP = { w: 88, h: 88 };
 
 function isTownCanalBridgeTile(wx, wy) {
@@ -3234,22 +3005,21 @@ const townRevive     = { x: 30.5, y: 28.5, tx: 31.25, ty: 29.25, label: '⛪ 魂
 const townGuide      = { x: 17.2, y: 29.5, tx: 17.88, ty: 30.18, label: '🪧 初心者案内所' };
 const townBoard      = { x: 26.8, y: 18.2, tx: 27.40, ty: 18.80, label: '🏆 ランキング掲示板' };
 const townSettings   = { x: 25.0, y: 38.0, tx: 23.60, ty: 37.60, label: '⚙️ 設定工房' };
-const townPotionShop = { x: 27.0, y: 9.5,  tx: 26.20, ty: 10.60, label: '⚗️ ポーション屋' };
+const townPotionShop = { x: 17.0, y: 9.5,  tx: 18.10, ty: 10.60, label: '⚗️ ポーション屋' };
 
 const townHouses = [
-  { x: 6.5,  y: 7.0,  kind: 'house', variant: 'A', roof: '#b45309', wall: '#fef3c7', chimney: true },
-  { x: 13.5, y: 7.5,  kind: 'house', variant: 'B', roof: '#991b1b', wall: '#fde68a', chimney: true },
-  { x: 17.0, y: 9.5,  kind: 'stall', variant: 'A', roof: '#0284c7', wall: '#fef3c7', chimney: false },
-  { x: 30.5, y: 7.5,  kind: 'house', variant: 'A', roof: '#0f766e', wall: '#fef3c7', chimney: true },
-  { x: 37.0, y: 7.5,  kind: 'house', variant: 'B', roof: '#b45309', wall: '#fde68a', chimney: false },
-  { x: 6.5,  y: 15.0, kind: 'house', variant: 'B', roof: '#991b1b', wall: '#fef3c7', chimney: true },
-  { x: 37.0, y: 15.0, kind: 'stall', variant: 'A', roof: '#059669', wall: '#fef3c7', chimney: false },
-  { x: 6.5,  y: 27.5, kind: 'house', variant: 'A', roof: '#0f766e', wall: '#fde68a', chimney: true },
-  { x: 6.5,  y: 34.5, kind: 'stall', variant: 'B', roof: '#d97706', wall: '#fef3c7', chimney: false },
-  { x: 37.0, y: 27.5, kind: 'house', variant: 'A', roof: '#b45309', wall: '#fde68a', chimney: false },
-  { x: 37.0, y: 34.5, kind: 'house', variant: 'B', roof: '#0f766e', wall: '#fef3c7', chimney: true },
-  { x: 16.5, y: 38.0, kind: 'stall', variant: 'A', roof: '#0284c7', wall: '#fde68a', chimney: false },
-  { x: 29.2, y: 38.0, kind: 'house', variant: 'B', roof: '#b45309', wall: '#fef3c7', chimney: true }
+  { x: 6.5,  y: 7.0,  kind: 'house', variant: 'A' },
+  { x: 13.5, y: 7.5,  kind: 'house', variant: 'B' },
+  { x: 30.5, y: 7.5,  kind: 'house', variant: 'A' },
+  { x: 37.0, y: 7.5,  kind: 'house', variant: 'B' },
+  { x: 6.5,  y: 15.0, kind: 'house', variant: 'B' },
+  { x: 37.0, y: 15.0, kind: 'stall', variant: 'A' },
+  { x: 6.5,  y: 27.5, kind: 'house', variant: 'A' },
+  { x: 6.5,  y: 34.5, kind: 'stall', variant: 'B' },
+  { x: 37.0, y: 27.5, kind: 'house', variant: 'A' },
+  { x: 37.0, y: 34.5, kind: 'house', variant: 'B' },
+  { x: 16.5, y: 38.0, kind: 'stall', variant: 'A' },
+  { x: 29.2, y: 38.0, kind: 'house', variant: 'B' }
 ];
 
 const townTrees = [
@@ -3292,7 +3062,7 @@ const townNpcs = [
   { col: '#4ade80', hair: '#047857', sx: 14.8, sy: 18.2, x: 14.8, y: 18.2, chat: '図書館の書物には魔物の生態がぎっしり！', t: 3.1 },
   { col: '#facc15', hair: '#fef08a', sx: 25.4, sy: 22.8, x: 25.4, y: 22.8, chat: 'エルディア城では冒険レコードを確認できるよ！', t: 4.4 },
   { col: '#f43f5e', hair: '#1e293b', sx: 21.6, sy: 8.6,  x: 21.6, y: 8.6,  chat: '北の港には新しい大陸へ向かう船が停まっているぞ。', t: 2.3 },
-  { col: '#fb923c', hair: '#78350f', sx: 27.5, sy: 12.2, x: 27.5, y: 12.2, chat: 'ポーション屋では1日50本まで買えるみたいだよ！', t: 5.2 },
+  { col: '#fb923c', hair: '#78350f', sx: 18.2, sy: 12.0, x: 18.2, y: 12.0, chat: 'ポーション屋ではポーションが無制限に買えるみたいだよ！', t: 5.2 },
   { col: '#0284c7', hair: '#fef08a', sx: 23.2, sy: 2.4,  x: 23.2, y: 2.4,  isStatic: true, isSailor: true, chat: '出航の準備は万端だ！船に乗るなら港へどうぞ！', t: 0 },
   { col: '#34d399', hair: '#451a03', sx: 7.2,  sy: 18.5, x: 7.2,  y: 18.5, chat: '西の運河のほとりは静かで落ち着くなあ。', t: 1.2 },
   { col: '#60a5fa', hair: '#1e293b', sx: 7.2,  sy: 31.2, x: 7.2,  y: 31.2, chat: '水都の端までお散歩中だよ。', t: 3.7 },
@@ -3475,8 +3245,6 @@ resetPathHistory();
 
 let gold = 0;
 let potions = 0;
-let potionShopDate = '';
-let potionShopBought = 0;
 let boxCapacity = BASE_BOX_CAPACITY;
 let party = [createHench('slime', 10, false, false, false, true)];
 let box = [];
@@ -3523,27 +3291,6 @@ let fountainHealCooldown = 0;
 let stuckFrames = 0;
 let lastProgressX = player.x;
 let lastProgressY = player.y;
-
-function getTodayDateKey() {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-function syncPotionShopDailyStock() {
-  const today = getTodayDateKey();
-  if (potionShopDate !== today) {
-    potionShopDate = today;
-    potionShopBought = 0;
-  }
-}
-
-function getRemainingPotionShopStock() {
-  syncPotionShopDailyStock();
-  return Math.max(0, POTION_SHOP_DAILY_LIMIT - potionShopBought);
-}
 
 function syncPlayerStatsFromParty(healToFull = false) {
   if (!party || party.length === 0) return;
@@ -3805,6 +3552,8 @@ function spawnMonster(typeOverride = null) {
   const scaleFactor = Math.max(0.75, 1.35 - ((spec.scale || 1.0) - 1.0) * 0.7);
   const wanderSpeed = Number((1.35 * scaleFactor * (0.85 + Math.random() * 0.35)).toFixed(2));
   const chaseSpeed = Number((2.55 * scaleFactor * (0.90 + Math.random() * 0.20)).toFixed(2));
+  const normalWildCd = Math.max(24, 78 - Math.floor(spec.no * 0.5)) * 2;
+  const wildAtkCd = isShiny ? Math.max(8, Math.round(60 / ((60 / normalWildCd) + 0.1))) : normalWildCd;
   if (typeof ensureMonsterGifLoaded === 'function') ensureMonsterGifLoaded(type);
   wildMonsters.push({
     type, x, y, sx: x, sy: y,
@@ -3819,7 +3568,7 @@ function spawnMonster(typeOverride = null) {
     wanderSpeed,
     chaseSpeed,
     timer: Math.random() * 6, hurtTimer: 0,
-    atkCd: Math.max(24, 78 - Math.floor(spec.no * 0.5)) * 2,
+    atkCd: wildAtkCd,
     isAggro: false,
     firstAttackerUid: null,
     skipUntil: 0
@@ -3960,6 +3709,23 @@ function returnToTown() {
   saveGame();
 }
 
+function returnToTownWalk() {
+  if (currentZone !== 'field' || isTitleActive || isEnteringField) return;
+  if (activeModal) closeFacilityModal();
+  autoHunt = false;
+  targetMonster = null;
+  pendingFacility = 'returnGate';
+  player.targetX = fieldReturnPort.tx;
+  player.targetY = fieldReturnPort.ty;
+  stuckFrames = 0;
+  clearPlayerPath();
+  clickMarker = { x: fieldReturnPort.tx, y: fieldReturnPort.ty, alpha: 1.0 };
+  updateZoneUI();
+  playSe('ui');
+  setLog('⛵ オートをOFFにし、水都エルディアへ戻る港へ向かっています…');
+  showOverlayToast('⛵ 帰還の港へ向かいます（オートOFF）');
+}
+
 function updateZoneUI() {
   const isTown = currentZone === 'town';
   const bannerEl = document.getElementById('areaBanner');
@@ -3975,10 +3741,14 @@ function updateZoneUI() {
   if (mLabel) {
     mLabel.textContent = isTown ? 'ELDIA' : `STG ${currentAreaIdx + 1}`;
   }
+  const retBtn = document.getElementById('returnShipHudBtn');
+  if (retBtn) {
+    retBtn.classList.toggle('hidden', isTown);
+  }
   const autoBtn = document.getElementById('autoHuntBtn');
   if (autoBtn) {
     autoBtn.classList.toggle('hidden', isTown);
-    autoBtn.textContent = autoHunt ? '🔄 オート: ON' : '🔄 オート: OFF';
+    autoBtn.textContent = autoHunt ? '🔄 オート:ON' : '🔄 オート:OFF';
     autoBtn.classList.toggle('active', autoHunt);
   }
 }
@@ -4002,8 +3772,11 @@ function setLog(msg) {
 }
 
 function registerDiscovered(type, isShiny = false) {
-  if (!discovered.includes(type)) discovered.push(type);
-  if (isShiny && !shinyDiscovered.includes(type)) shinyDiscovered.push(type);
+  if (isShiny) {
+    if (!shinyDiscovered.includes(type)) shinyDiscovered.push(type);
+  } else {
+    if (!discovered.includes(type)) discovered.push(type);
+  }
 }
 
 function syncBestPlayerLv() {
@@ -4012,9 +3785,8 @@ function syncBestPlayerLv() {
 
 function buildSavePayload() {
   syncBestPlayerLv();
-  syncPotionShopDailyStock();
   return {
-    nextUid, gold, potions, potionShopDate, potionShopBought, boxCapacity,
+    nextUid, gold, potions, boxCapacity,
     playerLv: player.lv, playerExp: player.exp, playerNextExp: player.nextExp,
     playerHp: player.hp, playerMaxHp: player.maxHp, playerAtk: player.atk,
     party, box, discovered, shinyDiscovered, killCount, mixCount, currentAreaIdx,
@@ -4033,9 +3805,6 @@ function applySaveDataObject(d) {
   if (typeof d.nextUid === 'number') nextUid = d.nextUid;
   if (typeof d.gold === 'number') gold = Math.max(0, Math.floor(d.gold));
   potions = typeof d.potions === 'number' ? Math.max(0, Math.min(MAX_POTIONS, Math.floor(d.potions))) : 0;
-  potionShopDate = typeof d.potionShopDate === 'string' ? d.potionShopDate : '';
-  potionShopBought = typeof d.potionShopBought === 'number' ? Math.max(0, Math.min(POTION_SHOP_DAILY_LIMIT, Math.floor(d.potionShopBought))) : 0;
-  syncPotionShopDailyStock();
   if (typeof d.boxCapacity === 'number') {
     boxCapacity = Math.max(BASE_BOX_CAPACITY, Math.min(MAX_BOX_CAPACITY, Math.floor(d.boxCapacity)));
   }
@@ -4108,9 +3877,8 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
-}
-
-// ==========================================
+ }
+ // ==========================================
 // HD-2D 高精細ピクセルアートエンジン＆64x64 GIFモンスター／建物・船描画システム
 // ==========================================
 const PX_SPRITE_CACHE = new Map();
@@ -4173,7 +3941,7 @@ class PixelCanvas {
   dot(x, y, hex) {
     if (!hex) return;
     const ix = Math.round(x), iy = Math.round(y);
-    if (ix < 0 || x >= this.w || iy < 0 || iy >= this.h) return;
+    if (ix < 0 || ix >= this.w || iy < 0 || iy >= this.h) return;
     const [r, g, b, a] = hexToRgbaTuple(hex);
     if (a === 0) return;
     const idx = (iy * this.w + ix) * 4;
@@ -4190,11 +3958,6 @@ class PixelCanvas {
       this.data[idx + 2] = Math.round(b * alpha + this.data[idx + 2] * inv);
       this.data[idx + 3] = Math.min(255, this.data[idx + 3] + a);
     }
-  }
-  has(x, y) {
-    const ix = Math.round(x), iy = Math.round(y);
-    if (ix < 0 || ix >= this.w || iy < 0 || iy >= this.h) return false;
-    return this.data[(iy * this.w + ix) * 4 + 3] > 20;
   }
   rect(x, y, w, h, hex) {
     const x0 = Math.round(x), y0 = Math.round(y);
@@ -4242,15 +4005,6 @@ class PixelCanvas {
       else this.ell(px, py, r, r, hex);
     }
   }
-  shadeThickLine(x0, y0, x1, y1, r, hi, mid, shd) {
-    const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.5));
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
-      const px = x0 + (x1 - x0) * t;
-      const py = y0 + (y1 - y0) * t;
-      this.shadeEll(px, py, r, r, hi, mid, shd, false);
-    }
-  }
   ell(cx, cy, rx, ry, hex) {
     const x0 = Math.floor(cx - rx), x1 = Math.ceil(cx + rx);
     const y0 = Math.floor(cy - ry), y1 = Math.ceil(cy + ry);
@@ -4261,16 +4015,6 @@ class PixelCanvas {
         const ny = (py - cy) / iry;
         if (nx * nx + ny * ny <= 1.04) this.dot(px, py, hex);
       }
-    }
-  }
-  ring(cx, cy, rx, ry, hex, thick = 1.2) {
-    const steps = Math.max(16, Math.round(Math.max(rx, ry) * 8));
-    for (let i = 0; i < steps; i++) {
-      const a = (i / steps) * Math.PI * 2;
-      const px = cx + Math.cos(a) * rx;
-      const py = cy + Math.sin(a) * ry;
-      if (thick <= 1.1) this.dot(px, py, hex);
-      else this.ell(px, py, thick * 0.5, thick * 0.5, hex);
     }
   }
   shadeEll(cx, cy, rx, ry, hi, mid, shd, dither = true) {
@@ -4522,8 +4266,8 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-   }
- // ==========================================
+}
+// ==========================================
 // 64×64 GIFモンスター＆建物・船GIFデコーダ／静止画ポートレートエンジン
 // ==========================================
 const MONSTER_GIF_CACHE = new Map();
@@ -4599,13 +4343,6 @@ function getMonsterGifCandidates(type) {
     return ['No.6 キラービー _.gif', 'No.6 キラービー.gif'];
   }
   return [`No.${spec.no} ${spec.name}.gif`];
-}
-
-function getMonsterGifUrl(type) {
-  const rec = MONSTER_GIF_CACHE.get(type);
-  if (rec && rec.url) return rec.url;
-  const cands = getMonsterGifCandidates(type);
-  return cands.length > 0 ? encodeURI(cands[0]) : '';
 }
 
 function pumpGifFetchQueue() {
@@ -5426,8 +5163,7 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
 }
-
-// ==========================================
+ // ==========================================
 // UI & 施設モーダル制御（確認・ロック・特別スライム・ソート・拡張・復活・ポーション屋・ランキング・設定工房）
 // ==========================================
 function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
@@ -5531,6 +5267,7 @@ function redeemGiftCode() {
   if (code === '01234567890') {
     const allKeys = Object.keys(MONSTER_SPECS);
     allKeys.forEach(k => {
+      registerDiscovered(k, false);
       registerDiscovered(k, true);
     });
     player.lv = PLAYER_MAX_LV;
@@ -5542,8 +5279,8 @@ function redeemGiftCode() {
     inp.value = '';
     playSe('mixSuccess');
     effects.push({ x: player.x, y: player.y, text: '🎁 GM特典: 図鑑コンプ&Lv.999!', color: '#fde047', life: 60 });
-    showOverlayToast('🎁 プレゼントコード認証！図鑑コンプリート＆プレイヤーLv.999！');
-    setLog('🎁 ゲームマスター用プレゼントコードが認証され、全100種図鑑（通常＆色違い）コンプリート＆プレイヤーLv.999になりました！');
+    showOverlayToast('🎁 プレゼントコード認証！全200種図鑑コンプリート＆プレイヤーLv.999！');
+    setLog('🎁 ゲームマスター用プレゼントコードが認証され、全200種図鑑（通常100種＆色違い100種）コンプリート＆プレイヤーLv.999になりました！');
   } else {
     playSe('mixFail');
     showOverlayToast('❌ 無効なプレゼントコードです');
@@ -5633,9 +5370,6 @@ function confirmResetSaveData() {
       nextUid = 1;
       gold = 0;
       potions = 0;
-      potionShopDate = '';
-      potionShopBought = 0;
-      syncPotionShopDailyStock();
       boxCapacity = BASE_BOX_CAPACITY;
       party = [createHench('slime', 10, false, false, false, true)];
       box = [];
@@ -5710,36 +5444,26 @@ function usePotion() {
 }
 
 function renderPotionShopModal() {
-  const remain = getRemainingPotionShopStock();
   const goldEl = document.getElementById('potionShopGoldText');
   const ownedEl = document.getElementById('potionShopOwnedText');
-  const remainEl = document.getElementById('potionShopRemainText');
-  const soldOutEl = document.getElementById('potionShopSoldOutMsg');
   if (goldEl) goldEl.textContent = `${gold.toLocaleString()} G`;
   if (ownedEl) ownedEl.textContent = `${potions} / ${MAX_POTIONS}`;
-  if (remainEl) {
-    remainEl.textContent = `${remain} / ${POTION_SHOP_DAILY_LIMIT} 本`;
-    remainEl.style.color = remain > 0 ? '#0369a1' : '#dc2626';
-  }
-  if (soldOutEl) soldOutEl.classList.toggle('hidden', remain > 0);
 
   const space = Math.max(0, MAX_POTIONS - potions);
   const maxAfford = Math.floor(gold / POTION_PRICE);
-  const maxBuyable = Math.min(remain, space, maxAfford);
+  const maxBuyable = Math.min(space, maxAfford);
 
   const b1 = document.getElementById('buyPotion1Btn');
   const b5 = document.getElementById('buyPotion5Btn');
   const b10 = document.getElementById('buyPotion10Btn');
   const bMax = document.getElementById('buyPotionMaxBtn');
 
-  if (b1) b1.disabled = remain < 1 || space < 1 || gold < POTION_PRICE;
-  if (b5) b5.disabled = remain < 5 || space < 5 || gold < POTION_PRICE * 5;
-  if (b10) b10.disabled = remain < 10 || space < 10 || gold < POTION_PRICE * 10;
+  if (b1) b1.disabled = space < 1 || gold < POTION_PRICE;
+  if (b5) b5.disabled = space < 5 || gold < POTION_PRICE * 5;
+  if (b10) b10.disabled = space < 10 || gold < POTION_PRICE * 10;
   if (bMax) {
     bMax.disabled = maxBuyable <= 0;
-    if (remain <= 0) {
-      bMax.textContent = '🧪 本日売り切れ';
-    } else if (space <= 0) {
+    if (space <= 0) {
       bMax.textContent = '🧪 所持上限99個';
     } else if (maxBuyable <= 0) {
       bMax.textContent = '🪙 ゴールド不足';
@@ -5750,20 +5474,14 @@ function renderPotionShopModal() {
 }
 
 function buyPotions(count) {
-  const remain = getRemainingPotionShopStock();
   const space = Math.max(0, MAX_POTIONS - potions);
-  if (remain <= 0) {
-    playSe('close');
-    showOverlayToast('⚠️ 本日のポーションは売り切れました！また明日お越しください');
-    return;
-  }
   if (space <= 0) {
     playSe('close');
     showOverlayToast('⚠️ ポーションは99個までしか持てません！');
     return;
   }
   const maxAfford = Math.floor(gold / POTION_PRICE);
-  const actual = Math.min(count, remain, space, maxAfford);
+  const actual = Math.min(count, space, maxAfford);
   if (actual <= 0) {
     playSe('close');
     showOverlayToast(`🪙 ゴールドが足りません！（1本 ${POTION_PRICE} G）`);
@@ -5772,20 +5490,18 @@ function buyPotions(count) {
   const totalCost = actual * POTION_PRICE;
   gold -= totalCost;
   potions += actual;
-  potionShopBought += actual;
   playSe('coin');
   saveGame();
   showOverlayToast(`🧪 ポーションを ${actual}本 購入した！（計 ${potions}/${MAX_POTIONS}個）`);
-  setLog(`⚗️ ポーション屋で ${totalCost.toLocaleString()} G を支払い、ポーションを ${actual}本 購入した！（本日残り ${getRemainingPotionShopStock()}本）`);
+  setLog(`⚗️ ポーション屋で ${totalCost.toLocaleString()} G を支払い、ポーションを ${actual}本 購入した！`);
   renderPotionShopModal();
   renderAllUI();
 }
 
 function buyPotionsMax() {
-  const remain = getRemainingPotionShopStock();
   const space = Math.max(0, MAX_POTIONS - potions);
   const maxAfford = Math.floor(gold / POTION_PRICE);
-  const maxBuyable = Math.min(remain, space, maxAfford);
+  const maxBuyable = Math.min(space, maxAfford);
   if (maxBuyable <= 0) {
     buyPotions(1);
     return;
@@ -5950,8 +5666,9 @@ function closeFacilityModal() {
     if (el) el.classList.add('hidden');
   });
   if (!isTitleActive) draw();
- }
- function findHenchLoc(uid) {
+}
+
+function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
   if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
   const bIdx = box.findIndex(m => m.uid === uid);
@@ -6033,7 +5750,7 @@ function renderPartyModal() {
     if (m) {
       const spec = MONSTER_SPECS[m.type];
       const roleTag = getAttackRangeLabel(m.type);
-      const spdText = getMonsterSpeedLabel(m.type);
+      const spdText = getMonsterSpeedLabel(m.type, m.isShiny);
       const div = document.createElement('div');
       div.className = 'slot party-slot' + (m.isStarter ? ' starter-slot' : '') + (m.isShiny ? ' shiny-slot' : '') + (m.isLocked ? ' locked-slot' : '');
       if (m.dead) div.style.opacity = '0.78';
@@ -6048,7 +5765,7 @@ function renderPartyModal() {
         `<div class="lv">Lv.${m.lv}/${MONSTER_MAX_LV} (${roleTag})</div>` +
         `<div class="meta">${m.dead ? '⚰️棺(戦闘不能)' : `HP:${Math.ceil(m.hp)}/${m.maxHp}`} 攻:${m.atk}</div>` +
         `<div class="meta" style="color:#0284c7;">EXP:${expStr}</div>` +
-        `<div class="meta" style="color:#d97706;">⚡速度:${spdText}</div>`;
+        `<div class="meta" style="color:#d97706;">⚡速度:${spdText}${m.isShiny ? '(🌈+0.1)' : ''}</div>`;
       div.appendChild(info);
       pGrid.appendChild(div);
     } else {
@@ -6058,8 +5775,6 @@ function renderPartyModal() {
       pGrid.appendChild(empty);
     }
   }
-  const rBtn = document.getElementById('partyReturnBtn');
-  if (rBtn) rBtn.classList.toggle('hidden', currentZone === 'town');
 }
 
 function renderCastleModal() {
@@ -6072,8 +5787,10 @@ function renderCastleModal() {
   const cKill = document.getElementById('castleKillVal');
   const cMix = document.getElementById('castleMixVal');
   const cBox = document.getElementById('castleBoxVal');
+  const cTotZuk = document.getElementById('castleTotalZukanVal');
   const cZuk = document.getElementById('castleZukanVal');
   const cSh = document.getElementById('castleShinyVal');
+  const totalSpecs = Object.keys(MONSTER_SPECS).length;
   if (cLv) cLv.textContent = player.lv;
   if (cBest) cBest.textContent = bestPlayerLv;
   if (cAtk) cAtk.textContent = player.atk;
@@ -6082,8 +5799,9 @@ function renderCastleModal() {
   if (cKill) cKill.textContent = killCount;
   if (cMix) cMix.textContent = mixCount;
   if (cBox) cBox.textContent = `${box.length}/${boxCapacity}`;
-  if (cZuk) cZuk.textContent = `${discovered.length}/${Object.keys(MONSTER_SPECS).length}`;
-  if (cSh) cSh.textContent = `${shinyDiscovered.length}/${Object.keys(MONSTER_SPECS).length}`;
+  if (cTotZuk) cTotZuk.textContent = `${discovered.length + shinyDiscovered.length}/${totalSpecs * 2}`;
+  if (cZuk) cZuk.textContent = `${discovered.length}/${totalSpecs}`;
+  if (cSh) cSh.textContent = `${shinyDiscovered.length}/${totalSpecs}`;
 }
 
 function updateMixPreviewAndButton() {
@@ -6442,9 +6160,8 @@ function executeMixInModal() {
     renderMixModal();
     renderAllUI();
   }, 2250);
-}
-
-function expandStorageCapacity() {
+   }
+ function expandStorageCapacity() {
   if (boxCapacity >= MAX_BOX_CAPACITY) return;
   const cost = getBoxExpandCost();
   if (gold < cost) {
@@ -6464,7 +6181,7 @@ function expandStorageCapacity() {
 
 function buildStorageStatHtml(m, spec) {
   const roleTag = getAttackRangeLabel(m.type);
-  const spdText = getMonsterSpeedLabel(m.type);
+  const spdText = getMonsterSpeedLabel(m.type, m.isShiny);
   const expStr = m.lv >= MONSTER_MAX_LV ? 'MAX' : `${m.exp}/${m.nextExp}`;
   const starterHtml = m.isStarter ? `<div class="starter-tag">⭐特別(復活無料)</div>` : '';
   const shinyHtml = m.isShiny ? `<div class="shiny-tag">🌈色違い</div>` : '';
@@ -6472,7 +6189,7 @@ function buildStorageStatHtml(m, spec) {
     `<div class="lv">Lv.${m.lv} (${roleTag})</div>` +
     `<div class="meta">${m.dead ? '⚰️棺(戦闘不能)' : `HP:${Math.ceil(m.hp)}/${m.maxHp}`} 攻:${m.atk}</div>` +
     `<div class="meta" style="color:#0284c7;">EXP:${expStr}</div>` +
-    `<div class="meta" style="color:#d97706;">⚡速度:${spdText}</div>`;
+    `<div class="meta" style="color:#d97706;">⚡速度:${spdText}${m.isShiny ? '(🌈+0.1)' : ''}</div>`;
 }
 
 function renderStorageModal() {
@@ -6799,30 +6516,34 @@ function renderZukanModal() {
   if (!zGrid) return;
   zGrid.innerHTML = '';
   const allKeys = Object.keys(MONSTER_SPECS).sort((a, b) => MONSTER_SPECS[a].no - MONSTER_SPECS[b].no);
+  const totalSpecs = allKeys.length;
+  const totalZukan = totalSpecs * 2;
+  const foundTotal = discovered.length + shinyDiscovered.length;
   const isShinyTab = zukanMode === 'shiny';
+  const isWeekend = isWeekendMixEvent();
 
   const tabNormal = document.getElementById('zukanTabNormal');
   const tabShiny = document.getElementById('zukanTabShiny');
   if (tabNormal) {
-    tabNormal.textContent = `📖 通常図鑑 (${discovered.length}/${allKeys.length})`;
+    tabNormal.textContent = `📖 通常図鑑 (${discovered.length}/${totalSpecs})`;
     tabNormal.className = 'zukan-tab-btn' + (!isShinyTab ? ' active' : '');
   }
   if (tabShiny) {
-    tabShiny.textContent = `🌈 色違い図鑑 (${shinyDiscovered.length}/${allKeys.length})`;
+    tabShiny.textContent = `🌈 色違い図鑑 (${shinyDiscovered.length}/${totalSpecs})`;
     tabShiny.className = 'zukan-tab-btn' + (isShinyTab ? ' active shiny-mode' : '');
   }
 
   const hCount = document.getElementById('zukanHeaderCount');
   if (hCount) {
     hCount.textContent = isShinyTab
-      ? `🌈 ${shinyDiscovered.length} / ${allKeys.length}種`
-      : `${discovered.length} / ${allKeys.length}種 (🌈${shinyDiscovered.length})`;
+      ? `🌈 ${shinyDiscovered.length}/${totalSpecs}種 (合計 ${foundTotal}/${totalZukan})`
+      : `通常 ${discovered.length}/${totalSpecs}種 (合計 ${foundTotal}/${totalZukan})`;
   }
   const descEl = document.getElementById('zukanDescText');
   if (descEl) {
     descEl.textContent = isShinyTab
-      ? '🌈 出現率・配合誕生率 0.5% の希少な「色違いモンスター」専用図鑑です！コンプリートを目指そう！'
-      : '全100種の通常モンスター図鑑です。No.1〜50は野生ドロップあり（5%〜0.1%）、No.51〜100は配合限定！';
+      ? '🌈 出現率・配合誕生率 0.5% の希少な「色違いモンスター」専用図鑑（全100種）！色違いは全て攻撃速度が +0.1 されます！'
+      : '通常モンスター図鑑（全100種）です。色違い100種と合わせて全200種類！No.1〜50は野生ドロップあり、No.51〜100は配合限定！';
   }
 
   const frag = document.createDocumentFragment();
@@ -6836,31 +6557,33 @@ function renderZukanModal() {
     card.className = 'zukan-card ' + (found ? 'found' : 'unknown') + (isShinyTab && found ? ' shiny-slot' : '');
     if (found) {
       card.appendChild(createPortraitImg(key, 56, isShinyTab, false));
-      const dropRateStr = formatDropRatePct(getMonsterDropRate(key));
+      const baseDrop = getMonsterDropRate(key);
+      const dropVal = baseDrop > 0 ? Math.min(1, baseDrop * (isWeekend ? 2 : 1)) : 0;
+      const dropRateStr = formatDropRatePct(dropVal) + (dropVal > 0 && isWeekend ? '(土日2倍)' : '');
       const mixRatePct = getMixSuccessRate(key);
       const mixCostStr = getMixCost(key).toLocaleString() + 'G';
       const roleStr = getAttackRangeLabel(key);
-      const spdStr = getMonsterSpeedLabel(key);
+      const spdStr = getMonsterSpeedLabel(key, isShinyTab);
       const badgeHtml = isShinyTab
         ? `<div class="shiny-tag">🌈色違い図鑑登録</div>`
         : (hasShiny ? `<div class="shiny-tag">🌈色違い発見済</div>` : '');
       const txt = document.createElement('div');
       txt.innerHTML = `${badgeHtml}<div style="font-size:11px; font-weight:900; color:#1e293b;">No.${spec.no} ${spec.name}</div>` +
         `<div style="font-size:9.5px; color:#0284c7; font-weight:800;">[${spec.race}・${roleStr}] 基本Lv.${spec.baseLv}</div>` +
-        `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr} ／ 🪙配合:${mixCostStr}</div>` +
+        `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr}${isShinyTab ? '(🌈+0.1)' : ''} ／ 🪙配合:${mixCostStr}</div>` +
         `<div style="font-size:9px; color:#059669; font-weight:800;">ドロップ:${dropRateStr} / 成功率:${mixRatePct}%</div>` +
         `<div style="font-size:8.5px; color:#475569; margin-top:3px; line-height:1.35;">📖 ${spec.recipe}</div>`;
       card.appendChild(txt);
     } else {
       card.innerHTML = `<div style="font-size:24px; padding:10px 0;">${isShinyTab ? '🌈' : '❓'}</div>` +
         `<div style="font-size:11px; font-weight:900; color:#64748b;">No.${spec.no} ${isShinyTab ? '色違い ？？？' : '？？？'}</div>` +
-        `<div style="font-size:9px; color:#64748b; margin-top:3px;">💡 ${isShinyTab ? '色違い確率0.5%！ ' : ''}${spec.recipe}</div>`;
+        `<div style="font-size:9px; color:#64748b; margin-top:3px;">💡 ${isShinyTab ? '色違い確率0.5%(速度+0.1)！ ' : ''}${spec.recipe}</div>`;
     }
     frag.appendChild(card);
   });
   zGrid.appendChild(frag);
- }
- // ==========================================
+}
+// ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
 let rkLastErrorType = null;
@@ -6937,6 +6660,8 @@ function normalizeRankingEntry(raw) {
   const uid = String(raw.uid || '').trim();
   const name = String(raw.name || 'エルディアの冒険者').trim().slice(0, 16) || 'エルディアの冒険者';
   const bestLv = Math.max(1, Math.min(PLAYER_MAX_LV, parseInt(raw.bestLv, 10) || 1));
+  const rawZk = (raw.zukanCount === null || raw.zukanCount === undefined) ? NaN : parseInt(raw.zukanCount, 10);
+  const zukanCount = (Number.isFinite(rawZk) && rawZk >= 0) ? Math.min(200, rawZk) : null;
   const updatedAt = parseInt(raw.updatedAt, 10) || 0;
   const rawParty = Array.isArray(raw.party) ? raw.party : [];
   const normParty = rawParty
@@ -6949,13 +6674,16 @@ function normalizeRankingEntry(raw) {
       isMixBorn: Boolean(pm.isMixBorn)
     }));
   if (!uid || normParty.length === 0) return null;
-  return { uid, name, bestLv, party: normParty, updatedAt };
+  return { uid, name, bestLv, zukanCount, party: normParty, updatedAt };
 }
 
 function sortAndTrimRankingEntries(entries) {
   const list = Array.isArray(entries) ? entries.map(normalizeRankingEntry).filter(Boolean) : [];
   list.sort((a, b) => {
     if (b.bestLv !== a.bestLv) return b.bestLv - a.bestLv;
+    const za = typeof a.zukanCount === 'number' ? a.zukanCount : 0;
+    const zb = typeof b.zukanCount === 'number' ? b.zukanCount : 0;
+    if (zb !== za) return zb - za;
     return (b.updatedAt || 0) - (a.updatedAt || 0);
   });
   return list.slice(0, RANKING_DISPLAY_LIMIT);
@@ -7018,6 +6746,7 @@ function decodeFirestoreDoc(doc) {
   const uid = (f.uid && f.uid.stringValue) ? f.uid.stringValue : fallbackUid;
   const name = (f.name && f.name.stringValue) ? f.name.stringValue : '冒険者';
   const bestLv = f.bestLv ? parseInt(f.bestLv.integerValue || f.bestLv.doubleValue || '1', 10) : 1;
+  const zukanCount = f.zukanCount ? parseInt(f.zukanCount.integerValue || f.zukanCount.doubleValue || '0', 10) : null;
   const updatedAt = f.updatedAt ? parseInt(f.updatedAt.integerValue || '0', 10) : 0;
   const arrVals = (f.party && f.party.arrayValue && Array.isArray(f.party.arrayValue.values)) ? f.party.arrayValue.values : [];
   const partyList = arrVals.map(v => {
@@ -7030,7 +6759,7 @@ function decodeFirestoreDoc(doc) {
       isMixBorn: mf.isMixBorn ? Boolean(mf.isMixBorn.booleanValue) : false
     };
   }).filter(Boolean);
-  return normalizeRankingEntry({ uid, name, bestLv, party: partyList, updatedAt });
+  return normalizeRankingEntry({ uid, name, bestLv, zukanCount, party: partyList, updatedAt });
 }
 
 function fetchRankingsFromFirestore(forceRefresh = false) {
@@ -7164,6 +6893,7 @@ async function patchRankingToFirestore(entry) {
   const uid = getOrCreateRankingUid();
   const safeName = String(entry.name || 'エルディアの冒険者').trim().slice(0, 16) || 'エルディアの冒険者';
   const lvInt = Math.max(1, Math.min(PLAYER_MAX_LV, parseInt(entry.bestLv, 10) || 1));
+  const zkInt = Math.max(0, Math.min(200, parseInt(entry.zukanCount, 10) || 0));
   const nowTs = Date.now();
   const normParty = (Array.isArray(entry.party) ? entry.party : [])
     .filter(pm => pm && MONSTER_SPECS[pm.type])
@@ -7181,6 +6911,7 @@ async function patchRankingToFirestore(entry) {
       uid: { stringValue: uid },
       name: { stringValue: safeName },
       bestLv: { integerValue: String(lvInt) },
+      zukanCount: { integerValue: String(zkInt) },
       party: {
         arrayValue: {
           values: normParty.map(pm => ({
@@ -7212,7 +6943,7 @@ async function patchRankingToFirestore(entry) {
     err.errText = text;
     throw err;
   }
-  return { uid, name: safeName, bestLv: lvInt, party: normParty, updatedAt: nowTs };
+  return { uid, name: safeName, bestLv: lvInt, zukanCount: zkInt, party: normParty, updatedAt: nowTs };
 }
 
 async function saveRankingPlayerName() {
@@ -7245,10 +6976,14 @@ async function saveRankingPlayerName() {
   if (publishedRanking) {
     rkIsSubmitting = true;
     if (activeModal === 'board') renderBoardModal();
+    const curZk = typeof publishedRanking.zukanCount === 'number'
+      ? publishedRanking.zukanCount
+      : (discovered.length + shinyDiscovered.length);
     try {
       const updated = await patchRankingToFirestore({
         name: playerName,
         bestLv: publishedRanking.bestLv,
+        zukanCount: curZk,
         party: publishedRanking.party
       });
       publishedRanking = updated;
@@ -7313,10 +7048,13 @@ async function publishToRankingBoard() {
   rkIsSubmitting = true;
   if (activeModal === 'board') renderBoardModal();
 
+  const totalZukanFound = discovered.length + shinyDiscovered.length;
+
   try {
     const savedDoc = await patchRankingToFirestore({
       name: playerName || 'エルディアの冒険者',
       bestLv: player.lv,
+      zukanCount: totalZukanFound,
       party: curParty.map(m => ({
         type: m.type,
         lv: m.lv,
@@ -7329,8 +7067,8 @@ async function publishToRankingBoard() {
     rkLastErrorType = null;
     playSe('get');
     saveGame();
-    showOverlayToast(`🏆 ${savedDoc.name} (Lv.${savedDoc.bestLv}) をランキングに公開しました！`);
-    setLog(`🏆 ランキング掲示板に「${savedDoc.name} (Lv.${savedDoc.bestLv})」と現在のパーティーを公開した！`);
+    showOverlayToast(`🏆 ${savedDoc.name} (Lv.${savedDoc.bestLv} / 図鑑${savedDoc.zukanCount}/200) をランキングに公開しました！`);
+    setLog(`🏆 ランキング掲示板に「${savedDoc.name} (Lv.${savedDoc.bestLv} / 図鑑${savedDoc.zukanCount}/200種)」と現在のパーティーを公開した！`);
   } catch (err) {
     const st = err && err.status ? err.status : 0;
     const msg = (err && (err.errText || err.message)) ? String(err.errText || err.message) : '';
@@ -7377,14 +7115,20 @@ function renderBoardModal() {
   }
   if (pubBtn) {
     pubBtn.disabled = rkIsSubmitting;
-    pubBtn.textContent = rkIsSubmitting ? '⏳ ランキングへ送信中…' : '🏆 Lvとパーティーをランキングに公開！';
+    pubBtn.textContent = rkIsSubmitting ? '⏳ ランキングへ送信中…' : '🏆 Lvと図鑑・パーティーをランキングに公開！';
   }
   updateRefreshBtnCooldownUI();
+
+  const totalZukanFound = discovered.length + shinyDiscovered.length;
+  const totalZukanMax = Object.keys(MONSTER_SPECS).length * 2;
+  const pubZkText = (publishedRanking && typeof publishedRanking.zukanCount === 'number')
+    ? ` / 図鑑${publishedRanking.zukanCount}/${totalZukanMax}`
+    : '';
 
   myCard.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center;">` +
     `<div><div style="font-size:10px; color:#fde047; font-weight:900;">👑 ${escapeHtml(playerName)} の現在の状態</div>` +
     `<div style="font-size:20px; font-weight:900; color:#ffffff; margin-top:2px;">現在 Lv.${player.lv}</div></div>` +
-    `<div style="text-align:right; font-size:10px; color:#cbd5e1; line-height:1.45;">${publishedRanking ? `公開中：Lv.${publishedRanking.bestLv}` : '未公開'}<br>討伐 ${killCount}体 / 図鑑 ${discovered.length}種</div></div>`;
+    `<div style="text-align:right; font-size:10px; color:#cbd5e1; line-height:1.45;">${publishedRanking ? `公開中：Lv.${publishedRanking.bestLv}${pubZkText}` : '未公開'}<br>討伐 ${killCount}体 / 図鑑 ${totalZukanFound}/${totalZukanMax}種</div></div>`;
 
   const cacheObj = loadRankingCache();
   const entries = cacheObj ? cacheObj.entries.slice(0, RANKING_DISPLAY_LIMIT) : [];
@@ -7413,7 +7157,7 @@ function renderBoardModal() {
     return;
   }
   if (entries.length === 0) {
-    list.innerHTML = `<div style="text-align:center; padding:20px 10px; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:12px; font-size:11px; color:#64748b; font-weight:800;">🏆 まだランキングデータがありません。<br>「Lvとパーティーをランキングに公開！」から一番乗りで登録しよう！</div>`;
+    list.innerHTML = `<div style="text-align:center; padding:20px 10px; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:12px; font-size:11px; color:#64748b; font-weight:800;">🏆 まだランキングデータがありません。<br>「Lvと図鑑・パーティーをランキングに公開！」から一番乗りで登録しよう！</div>`;
     return;
   }
 
@@ -7423,12 +7167,15 @@ function renderBoardModal() {
     const row = document.createElement('div');
     row.className = 'board-row' + (rank === 1 ? ' top1' : '') + (isMe ? ' is-me' : '');
 
+    const zkDisp = typeof entry.zukanCount === 'number' ? `${entry.zukanCount}/${totalZukanMax}種` : `-/${totalZukanMax}種`;
+
     const head = document.createElement('div');
     head.className = 'board-row-head';
     head.innerHTML = `<div style="display:flex; align-items:center;"><span class="board-rank-badge">${rank}</span>` +
       `<div><div style="font-size:12px; font-weight:900; color:#0f172a;">${escapeHtml(entry.name)}${isMe ? ' <span style="color:#0284c7; font-size:10px;">(あなた)</span>' : ''}</div>` +
-      `<div style="font-size:9.5px; color:#64748b;">パーティー ${entry.party.length}体</div></div></div>` +
-      `<div style="color:#d97706; font-size:13px; font-weight:900;">Lv.${entry.bestLv}</div>`;
+      `<div style="font-size:9.5px; color:#64748b;">パーティー ${entry.party.length}体 ／ 📖 図鑑 ${zkDisp}</div></div></div>` +
+      `<div style="text-align:right; flex-shrink:0;"><div style="color:#d97706; font-size:13px; font-weight:900;">Lv.${entry.bestLv}</div>` +
+      `<div style="color:#0284c7; font-size:9.5px; font-weight:900;">📖 ${zkDisp}</div></div>`;
     row.appendChild(head);
 
     const pRow = document.createElement('div');
@@ -7555,7 +7302,7 @@ function renderAllUI() {
   setHudTextIfChanged('pExpText', player.lv >= PLAYER_MAX_LV ? 'MAX' : `${player.exp}/${player.nextExp}`);
   setHudTextIfChanged('pGoldText', gold.toLocaleString());
   setHudTextIfChanged('partyCountText', `${party.length}/3`);
-  setHudTextIfChanged('zukanCountText', `${discovered.length}/${Object.keys(MONSTER_SPECS).length}`);
+  setHudTextIfChanged('zukanCountText', `${discovered.length + shinyDiscovered.length}/${Object.keys(MONSTER_SPECS).length * 2}`);
 
   const potBtn = document.getElementById('potionUseBtn');
   if (potBtn) {
@@ -7585,9 +7332,8 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-}
-
-let targetMonster = null;
+ }
+ let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
@@ -7680,6 +7426,8 @@ function handlePointer(clientX, clientY) {
     const rmp = worldToScreen(fieldReturnPort.tx, fieldReturnPort.ty);
     if (Math.hypot(csx - rp.x, csy - (rp.y - 24)) < 62 || Math.hypot(csx - rmp.x, csy - rmp.y) < 28) {
       playSe('ui');
+      autoHunt = false;
+      updateZoneUI();
       pendingFacility = 'returnGate';
       player.targetX = fieldReturnPort.tx;
       player.targetY = fieldReturnPort.ty;
@@ -7742,8 +7490,9 @@ function getDirection8(dx, dy) {
   if (angle >= -157.5 && angle < -112.5) return 3;
   if (angle >= -112.5 && angle < -67.5) return 4;
   return 5;
- }
- function awardExp(expAmount) {
+}
+
+function awardExp(expAmount) {
   if (player.lv < PLAYER_MAX_LV) {
     player.exp += expAmount;
     let leveledUp = false;
@@ -7885,14 +7634,17 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
       phase: Math.random() * 6
     });
 
-    const dropChance = getMonsterDropRate(mon.type);
+    let dropChance = getMonsterDropRate(mon.type);
+    if (isWeekendMixEvent() && dropChance > 0) {
+      dropChance = Math.min(1, dropChance * 2);
+    }
     const gotMonDrop = dropChance > 0 && Math.random() < dropChance;
     if (gotMonDrop) {
       const monPos = findNonOverlappingDropPos(mon.x, mon.y);
       droppedItems.push({ type: mon.type, isShiny: Boolean(mon.isShiny), x: monPos.x, y: monPos.y, phase: 0 });
     }
 
-    const gotPotionDrop = Math.random() < 0.01;
+    const gotPotionDrop = Math.random() < 0.05;
     if (gotPotionDrop) {
       const potPos = findNonOverlappingDropPos(mon.x, mon.y);
       droppedPotions.push({ x: potPos.x, y: potPos.y, phase: Math.random() * 6, warned: false });
@@ -8224,7 +7976,7 @@ function update() {
       }
       const enemyDist = Math.hypot(targetMonster.x - mate.wx, targetMonster.y - mate.wy);
       if (enemyDist <= 1.35 && mate.atkCd <= 0) {
-        mate.atkCd = getMonsterAtkCooldown(mate.type, true);
+        mate.atkCd = getMonsterAtkCooldown(mate.type, true, mate.isShiny);
         mate.lungeTimer = 10;
         const tRef = targetMonster;
         slashEffects.push({
@@ -8247,7 +7999,7 @@ function update() {
         }
       }
       if (enemyDist <= 2.75 && mate.atkCd <= 0) {
-        mate.atkCd = getMonsterAtkCooldown(mate.type, false);
+        mate.atkCd = getMonsterAtkCooldown(mate.type, false, mate.isShiny);
         playSe('magic');
         projectiles.push({
           x: mate.wx, y: mate.wy, target: targetMonster,
@@ -8267,7 +8019,7 @@ function update() {
 
       if (currentZone === 'field' && rangeType === 'ranged' && targetMonster && wildMonsters.includes(targetMonster) && mate.atkCd <= 0) {
         if (Math.hypot(targetMonster.x - mate.wx, targetMonster.y - mate.wy) <= 4.8) {
-          mate.atkCd = getMonsterAtkCooldown(mate.type, false);
+          mate.atkCd = getMonsterAtkCooldown(mate.type, false, mate.isShiny);
           playSe('magic');
           projectiles.push({
             x: mate.wx, y: mate.wy, target: targetMonster,
@@ -8637,7 +8389,8 @@ function update() {
           }
         }
         if (vDist <= atkRange && m.atkCd <= 0 && !isFieldPierTile(vx, vy)) {
-          m.atkCd = Math.max(24, 78 - Math.floor(spec.no * 0.5)) * 2;
+          const normalWildCd = Math.max(24, 78 - Math.floor(spec.no * 0.5)) * 2;
+          m.atkCd = m.isShiny ? Math.max(8, Math.round(60 / ((60 / normalWildCd) + 0.1))) : normalWildCd;
           if (eRangeType === 'melee') {
             const died = applyEnemyDamageToTarget(m.atk, aggroMate);
             if (died) return;
@@ -8736,7 +8489,7 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-                    }
+ }
  // ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・立体地形描画システム
 // ==========================================
@@ -9441,73 +9194,6 @@ function drawLabelPill(x, y, text, bgColor) {
   ctx.restore();
 }
 
-function pxIsoBuildingBase(p, cx, by, hw, hh, wallH, roofH, wallL, wallR, roofL, roofR, trimCol, outCol) {
-  for (let x = -hw; x <= 0; x++) {
-    const t = (x + hw) / hw;
-    const baseY = by - Math.round((1 - t) * hh);
-    p.line(cx + x, baseY, cx + x, baseY - wallH, wallL);
-    if ((x + hw) % 5 === 0) p.line(cx + x, baseY - 2, cx + x, baseY - wallH + 2, trimCol);
-    p.dot(cx + x, baseY - 1, trimCol);
-    p.dot(cx + x, baseY - wallH, trimCol);
-  }
-  for (let x = 1; x <= hw; x++) {
-    const t = x / hw;
-    const baseY = by - Math.round(t * hh);
-    p.line(cx + x, baseY, cx + x, baseY - wallH, wallR);
-    if (x % 5 === 0) p.line(cx + x, baseY - 2, cx + x, baseY - wallH + 2, outCol);
-    p.dot(cx + x, baseY - 1, outCol);
-    p.dot(cx + x, baseY - wallH, trimCol);
-  }
-  const rTopY = by - hh - wallH - roofH;
-  for (let ry = 0; ry <= roofH; ry++) {
-    const span = Math.round((ry / roofH) * (hw + 3));
-    const y = rTopY + ry;
-    const isRow = (ry % 4 === 0);
-    for (let dx = -span; dx <= 0; dx++) {
-      p.dot(cx + dx, y + Math.round((span + dx) * (hh / (hw + 3)) * 0.45), isRow ? trimCol : roofL);
-    }
-    for (let dx = 1; dx <= span; dx++) {
-      p.dot(cx + dx, y + Math.round((span - dx) * (hh / (hw + 3)) * 0.45), isRow ? outCol : roofR);
-    }
-  }
-  p.rect(cx - 3, rTopY - 2, 7, 3, trimCol);
-}
-
-function getTownHousePixelSprite(h) {
-  const key = `house_hd_${h.kind}_${h.roof}_${h.wall}_${h.chimney ? 1 : 0}`;
-  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-
-  const p = new PixelCanvas(78, 78);
-  const cx = 39, by = 71;
-  if (h.kind === 'stall') {
-    pxIsoBuildingBase(p, cx, by, 21, 10, 13, 12, '#b45309', '#78350f', h.roof, '#334155', '#fef3c7', '#451a03');
-    p.shadeRect(cx - 14, by - 12, 28, 6, '#f59e0b', '#d97706', '#92400e');
-    for (let sx = -12; sx <= 10; sx += 5) {
-      p.rect(cx + sx, by - 12, 2, 6, '#fef3c7');
-    }
-    p.ell(cx - 7, by - 15, 2, 2, '#ef4444');
-    p.ell(cx, by - 15, 2, 2, '#fde047');
-    p.ell(cx + 7, by - 15, 2, 2, '#38bdf8');
-  } else {
-    pxIsoBuildingBase(p, cx, by, 26, 13, 21, 18, h.wall, '#dfc792', h.roof, '#334155', '#fde68a', '#451a03');
-    p.shadeRect(cx - 12, by - 16, 8, 13, '#92400e', '#78350f', '#451a03');
-    p.rect(cx - 11, by - 15, 6, 2, '#b45309');
-    p.dot(cx - 5, by - 9, '#facc15');
-    p.shadeRect(cx + 8, by - 20, 8, 8, '#78350f', '#451a03', '#290d12');
-    p.rect(cx + 9, by - 19, 6, 6, '#fef08a');
-    p.line(cx + 12, by - 19, cx + 12, by - 14, '#78350f');
-    p.line(cx + 9, by - 16, cx + 14, by - 16, '#78350f');
-    if (h.chimney) {
-      p.shadeRect(cx - 16, by - 49, 6, 13, '#cbd5e1', '#64748b', '#334155');
-      p.rect(cx - 17, by - 50, 8, 2, '#94a3b8');
-    }
-  }
-  p.applyOutline('#2d1b0e');
-  const cv = p.toCanvas();
-  PX_SPRITE_CACHE.set(key, cv);
-  return cv;
-}
-
 function drawTownHouse(h) {
   const t = Date.now() * 0.001;
   const p = worldToScreen(h.x, h.y);
@@ -9517,20 +9203,7 @@ function drawTownHouse(h) {
   const variant = h.variant === 'B' ? 'B' : 'A';
   const assetKey = (h.kind === 'stall' ? 'stall' : 'house') + variant;
   const targetSize = h.kind === 'stall' ? 78 : 88;
-  const drewGif = drawAssetGifOrFallback(assetKey, p.x, p.y + 12, targetSize, t + h.x * 0.3, () => {
-    const sprite = getTownHousePixelSprite(h);
-    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (48 / sprite.width), 0.5, 0.90);
-  }, 0.90);
-
-  if (!drewGif && h.chimney) {
-    const tSmoke = Date.now() * 0.004;
-    const cx = Math.round(p.x - 16), cy = Math.round(p.y - 42);
-    for (let s = 0; s < 3; s++) {
-      const lift = Math.round((tSmoke * 8 + s * 6) % 18);
-      ctx.fillStyle = `rgba(255, 255, 255, ${0.58 - lift / 36})`;
-      ctx.fillRect(cx + Math.round(Math.sin(tSmoke + s) * 3), cy - lift, 4, 4);
-    }
-  }
+  drawAssetGifOrFallback(assetKey, p.x, p.y + 12, targetSize, t + h.x * 0.3, null, 0.90);
 }
 
 function drawPotionShopBuilding() {
@@ -9546,98 +9219,10 @@ function drawPotionShopBuilding() {
   ctx.fillStyle = 'rgba(8, 51, 68, 0.28)';
   ctx.beginPath(); ctx.ellipse(Math.round(p.x + 6), Math.round(p.y + 9), 32, 15, 0, 0, Math.PI * 2); ctx.fill();
 
-  drawAssetGifOrFallback('stallB', p.x, p.y + 12, 84, t + townPotionShop.x * 0.3, () => {
-    const sprite = getTownHousePixelSprite({ kind: 'stall', roof: '#0284c7', wall: '#fef3c7', chimney: false });
-    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.72 * (48 / sprite.width), 0.5, 0.90);
-  }, 0.90);
+  drawAssetGifOrFallback('stallA', p.x, p.y + 12, 84, t + townPotionShop.x * 0.3, null, 0.90);
 
   drawFacilityIconBadge(p.x, p.y - 76, 'potionshop');
   drawLabelPill(p.x, p.y - 96, '⚗️ ポーション屋', 'rgba(8, 145, 178, 0.94)');
-}
-
-function getTownCastlePixelSprite() {
-  const key = 'fac_eldia_castle_hd_v3';
-  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-  const p = new PixelCanvas(176, 164);
-  const cx = 88, by = 152;
-
-  p.shadeRect(cx - 72, by - 14, 144, 14, '#f8fafc', '#cbd5e1', '#64748b');
-  p.rect(cx - 75, by - 3, 150, 3, '#475569');
-  for (let bx = -66; bx <= 66; bx += 11) {
-    p.line(cx + bx, by - 13, cx + bx, by - 3, '#94a3b8');
-  }
-  p.shadeRect(cx - 18, by - 13, 36, 13, '#ef4444', '#dc2626', '#7f1d1d');
-  p.rect(cx - 18, by - 13, 3, 13, '#fde047');
-  p.rect(cx + 15, by - 13, 3, 13, '#fde047');
-  p.line(cx - 15, by - 8, cx + 15, by - 8, '#991b1b');
-  p.line(cx - 15, by - 4, cx + 15, by - 4, '#991b1b');
-
-  [-62, 62].forEach(ox => {
-    p.shadeRect(cx + ox - 11, by - 67, 22, 53, '#f8fafc', '#cbd5e1', '#64748b');
-    p.rect(cx + ox - 12, by - 69, 24, 3, '#fde047');
-    p.tri(cx + ox - 14, by - 69, cx + ox, by - 94, cx + ox + 14, by - 69, '#0369a1');
-    p.tri(cx + ox, by - 94, cx + ox + 14, by - 69, cx + ox, by - 69, '#1e3a8a');
-    p.rect(cx + ox - 1, by - 104, 3, 10, '#facc15');
-    p.tri(cx + ox + 2, by - 104, cx + ox + 12, by - 100, cx + ox + 2, by - 96, '#38bdf8');
-    p.rect(cx + ox - 2, by - 54, 4, 11, '#1e293b');
-    p.rect(cx + ox - 2, by - 33, 4, 11, '#1e293b');
-  });
-
-  p.shadeRect(cx - 53, by - 55, 106, 41, '#ffffff', '#e2e8f0', '#94a3b8');
-  for (let sy = by - 50; sy <= by - 18; sy += 7) {
-    p.line(cx - 51, sy, cx + 51, sy, '#cbd5e1');
-  }
-  for (let bx = -51; bx <= 45; bx += 9) {
-    p.shadeRect(cx + bx, by - 60, 6, 5, '#f8fafc', '#cbd5e1', '#64748b');
-  }
-  p.rect(cx - 53, by - 57, 106, 3, '#facc15');
-
-  [-39, 39].forEach(ox => {
-    p.shadeRect(cx + ox - 12, by - 88, 24, 74, '#ffffff', '#cbd5e1', '#64748b');
-    p.rect(cx + ox - 14, by - 90, 28, 3, '#fde047');
-    p.tri(cx + ox - 15, by - 90, cx + ox, by - 120, cx + ox + 15, by - 90, '#0ea5e9');
-    p.tri(cx + ox, by - 120, cx + ox + 15, by - 90, cx + ox, by - 90, '#1e3a8a');
-    p.rect(cx + ox - 1, by - 131, 3, 11, '#facc15');
-    p.tri(cx + ox + 2, by - 131, cx + ox + 15, by - 126, cx + ox + 2, by - 121, '#ef4444');
-    p.shadeRect(cx + ox - 3, by - 73, 6, 12, '#bae6fd', '#38bdf8', '#0284c7');
-    p.dot(cx + ox, by - 70, '#fef08a');
-    p.rect(cx + ox - 3, by - 46, 6, 11, '#1e3a8a');
-  });
-
-  p.shadeRect(cx - 26, by - 103, 52, 89, '#ffffff', '#f1f5f9', '#94a3b8');
-  p.rect(cx - 27, by - 105, 54, 3, '#fde047');
-  p.rect(cx - 26, by - 67, 52, 3, '#cbd5e1');
-  p.tri(cx - 31, by - 105, cx, by - 146, cx + 31, by - 105, '#38bdf8');
-  p.tri(cx, by - 146, cx + 31, by - 105, cx, by - 105, '#1d4ed8');
-  p.line(cx - 28, by - 108, cx + 28, by - 108, '#fde047');
-  p.rect(cx - 2, by - 158, 4, 12, '#fde047');
-  p.tri(cx + 2, by - 158, cx + 19, by - 152, cx + 2, by - 146, '#f59e0b');
-  p.ell(cx, by - 146, 4, 4, '#fde047');
-
-  p.ell(cx, by - 85, 11, 11, '#fde047');
-  p.ell(cx, by - 85, 8, 8, '#0284c7');
-  p.ell(cx, by - 85, 5, 5, '#bae6fd');
-  p.dot(cx - 4, by - 85, '#f43f5e');
-  p.dot(cx + 4, by - 85, '#4ade80');
-  p.ell(cx, by - 85, 2, 2, '#fef08a');
-
-  p.shadeRect(cx - 17, by - 64, 34, 7, '#f8fafc', '#cbd5e1', '#64748b');
-  p.shadeRect(cx - 15, by - 47, 30, 33, '#fde68a', '#b45309', '#451a03');
-  p.shadeRect(cx - 12, by - 43, 24, 29, '#92400e', '#78350f', '#451a03');
-  p.line(cx, by - 43, cx, by - 14, '#451a03');
-  p.rect(cx - 11, by - 32, 22, 3, '#facc15');
-  p.ell(cx - 5, by - 23, 2, 2, '#fde047');
-  p.ell(cx + 5, by - 23, 2, 2, '#fde047');
-
-  [-23, 20].forEach(ox => {
-    p.rect(cx + ox, by - 47, 4, 22, '#0284c7');
-    p.rect(cx + ox + 1, by - 44, 2, 13, '#fde047');
-  });
-
-  p.applyOutline('#0f172a');
-  const cv = p.toCanvas();
-  PX_SPRITE_CACHE.set(key, cv);
-  return cv;
 }
 
 function drawTownCastle() {
@@ -9657,58 +9242,10 @@ function drawTownCastle() {
   ctx.ellipse(Math.round(p.x + 6), Math.round(p.y + 13), 82, 33, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  const drewGif = drawAssetGifOrFallback('castle', p.x, p.y + 16, 190, Date.now() * 0.001, () => {
-    const sprite = getTownCastlePixelSprite();
-    drawPixelSprite(ctx, sprite, p.x, p.y + 16, 1.66 * (116 / sprite.width), 0.5, 0.90);
-  }, 0.90);
-
-  if (!drewGif) {
-    const cryY = Math.round(p.y - 84 + Math.sin(t) * 2.5);
-    const g = ctx.createRadialGradient(p.x, cryY, 2, p.x, cryY, 20);
-    g.addColorStop(0, 'rgba(254, 249, 195, 0.90)');
-    g.addColorStop(0.5, 'rgba(56, 189, 248, 0.45)');
-    g.addColorStop(1, 'rgba(56, 189, 248, 0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(p.x, cryY, 20, 0, Math.PI * 2); ctx.fill();
-
-    [-26, 26].forEach((ox, idx) => {
-      const fx = Math.round(p.x + ox);
-      const fy = Math.round(p.y - 10 + Math.sin(t * 5 + idx) * 2);
-      ctx.fillStyle = '#fb923c';
-      ctx.fillRect(fx - 2, fy - 4, 4, 6);
-      ctx.fillStyle = '#fef08a';
-      ctx.fillRect(fx - 1, fy - 3, 2, 3);
-    });
-  }
+  drawAssetGifOrFallback('castle', p.x, p.y + 16, 190, Date.now() * 0.001, null, 0.90);
 
   drawFacilityIconBadge(p.x, p.y - 172, 'castle');
   drawLabelPill(p.x, p.y - 192, '🏰 エルディア城（冒険レコード）', 'rgba(30, 58, 138, 0.92)');
-}
-
-function getMixLabPixelSprite() {
-  const key = 'fac_mixlab_hd_v2';
-  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-  const p = new PixelCanvas(96, 96);
-  const cx = 45, by = 87;
-  p.shadeRect(cx - 29, by - 29, 45, 27, '#f1f5f9', '#cbd5e1', '#64748b');
-  p.shadeEll(cx - 6, by - 34, 22, 16, '#c084fc', '#7e22ce', '#4c1d95', true);
-  p.rect(cx - 8, by - 56, 5, 10, '#facc15');
-  p.dot(cx - 6, by - 58, '#fde047');
-  p.shadeRect(cx - 19, by - 19, 11, 18, '#a855f7', '#581c87', '#2e1065');
-  p.dot(cx - 11, by - 11, '#fde047');
-  p.ell(cx + 3, by - 16, 5, 5, '#c084fc');
-  p.dot(cx + 2, by - 18, '#ffffff');
-  p.shadeEll(cx + 26, by - 16, 13, 14, '#e0f2fe', '#7dd3fc', '#0284c7', true);
-  p.shadeEll(cx + 26, by - 11, 10, 8, '#e879f9', '#a855f7', '#6b21a8', false);
-  p.shadeRect(cx + 21, by - 45, 10, 18, '#e0f2fe', '#bae6fd', '#38bdf8');
-  p.rect(cx + 19, by - 48, 13, 4, '#b45309');
-  p.line(cx + 14, by - 22, cx + 21, by - 22, '#facc15');
-  p.shadeEll(cx - 30, by - 6, 8, 6, '#64748b', '#334155', '#0f172a', false);
-  p.rect(cx - 35, by - 13, 11, 3, '#c084fc');
-  p.applyOutline('#2e1065');
-  const cv = p.toCanvas();
-  PX_SPRITE_CACHE.set(key, cv);
-  return cv;
 }
 
 function drawMixBuilding() {
@@ -9724,55 +9261,10 @@ function drawMixBuilding() {
   ctx.restore();
 
   ctx.fillStyle = 'rgba(46, 16, 101, 0.28)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 42, 19, 0, 0, Math.PI * 2); ctx.fill();
-  const drewGif = drawAssetGifOrFallback('mix', p.x, p.y + 12, 106, Date.now() * 0.001, () => {
-    const sprite = getMixLabPixelSprite();
-    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
-  }, 0.90);
-
-  if (!drewGif) {
-    const cryX = Math.round(p.x - 4), cryY = Math.round(p.y - 76 + Math.sin(t) * 3);
-    ctx.fillStyle = '#fde047';
-    ctx.fillRect(cryX - 3, cryY - 5, 6, 10);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(cryX - 1, cryY - 7, 2, 14);
-    for (let b = 0; b < 3; b++) {
-      const byOff = Math.round(((t * 14 + b * 9) % 24));
-      ctx.fillStyle = b % 2 === 0 ? '#e879f9' : '#38bdf8';
-      ctx.fillRect(Math.round(p.x + 25 + Math.sin(t * 2 + b) * 3), Math.round(p.y - 42 - byOff), 3, 3);
-    }
-    ctx.fillStyle = '#a855f7';
-    ctx.fillRect(Math.round(p.x - 32 + Math.cos(t * 2) * 2), Math.round(p.y - 12 - ((t * 8) % 12)), 4, 4);
-  }
+  drawAssetGifOrFallback('mix', p.x, p.y + 12, 106, Date.now() * 0.001, null, 0.90);
 
   drawFacilityIconBadge(p.x, p.y - 98, 'mix');
   drawLabelPill(p.x, p.y - 118, '🧪 ミックスラボ', 'rgba(126, 34, 206, 0.92)');
-}
-
-function getStoragePixelSprite() {
-  const key = 'fac_storage_hd_v2';
-  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-  const p = new PixelCanvas(96, 96);
-  const cx = 48, by = 87;
-  p.shadeRect(cx - 32, by - 32, 61, 30, '#fde68a', '#d97706', '#78350f');
-  p.tri(cx - 35, by - 32, cx - 2, by - 54, cx + 32, by - 32, '#0284c7');
-  p.tri(cx - 29, by - 32, cx - 2, by - 50, cx + 26, by - 32, '#38bdf8');
-  p.rect(cx - 35, by - 32, 67, 3, '#075985');
-  p.shadeRect(cx - 16, by - 22, 26, 21, '#b45309', '#92400e', '#451a03');
-  p.line(cx - 3, by - 22, cx - 3, by - 1, '#451a03');
-  p.rect(cx - 14, by - 16, 22, 3, '#78350f');
-  p.rect(cx + 16, by - 54, 5, 22, '#78350f');
-  p.rect(cx + 16, by - 56, 18, 3, '#92400e');
-  p.line(cx + 32, by - 53, cx + 32, by - 38, '#cbd5e1');
-  p.shadeRect(cx + 27, by - 38, 11, 10, '#fbbf24', '#d97706', '#78350f');
-  p.dot(cx + 32, by - 33, '#fef08a');
-  p.shadeRect(cx - 35, by - 14, 13, 13, '#fde047', '#d97706', '#78350f');
-  p.shadeRect(cx - 27, by - 24, 10, 10, '#fef08a', '#f59e0b', '#92400e');
-  p.shadeEll(cx + 21, by - 8, 8, 8, '#b45309', '#92400e', '#451a03', false);
-  p.rect(cx + 14, by - 10, 14, 2, '#94a3b8');
-  p.applyOutline('#082f49');
-  const cv = p.toCanvas();
-  PX_SPRITE_CACHE.set(key, cv);
-  return cv;
 }
 
 function drawStorageBuilding() {
@@ -9783,88 +9275,24 @@ function drawStorageBuilding() {
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 17, 8.5, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.fillStyle = 'rgba(12, 74, 110, 0.26)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 42, 19, 0, 0, Math.PI * 2); ctx.fill();
-  drawAssetGifOrFallback('storage', p.x, p.y + 12, 106, Date.now() * 0.001, () => {
-    const sprite = getStoragePixelSprite();
-    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
-  }, 0.90);
+  drawAssetGifOrFallback('storage', p.x, p.y + 12, 106, Date.now() * 0.001, null, 0.90);
 
   drawFacilityIconBadge(p.x, p.y - 96, 'storage');
   drawLabelPill(p.x, p.y - 116, '📦 預かり所', 'rgba(3, 105, 161, 0.92)');
 }
 
-function getLibraryPixelSprite() {
-  const key = 'fac_library_hd_v2';
-  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-  const p = new PixelCanvas(96, 96);
-  const cx = 48, by = 87;
-  p.shadeRect(cx - 34, by - 6, 68, 6, '#f8fafc', '#cbd5e1', '#64748b');
-  p.shadeRect(cx - 29, by - 35, 58, 29, '#ffffff', '#e2e8f0', '#94a3b8');
-  p.shadeEll(cx, by - 40, 26, 18, '#818cf8', '#4338ca', '#1e1b4b', true);
-  p.tri(cx - 32, by - 35, cx, by - 50, cx + 32, by - 35, '#312e81');
-  p.tri(cx - 26, by - 35, cx, by - 46, cx + 26, by - 35, '#e2e8f0');
-  [-24, -13, 10, 21].forEach(ox => {
-    p.shadeRect(cx + ox, by - 34, 5, 27, '#ffffff', '#e2e8f0', '#94a3b8');
-  });
-  p.shadeRect(cx - 6, by - 22, 13, 16, '#4f46e5', '#312e81', '#1e1b4b');
-  p.ell(cx, by - 27, 5, 5, '#38bdf8');
-  p.dot(cx, by - 27, '#fef08a');
-  p.rect(cx - 11, by - 64, 10, 8, '#fef9c3');
-  p.rect(cx + 1, by - 64, 10, 8, '#fde047');
-  p.rect(cx - 13, by - 56, 26, 3, '#b45309');
-  p.applyOutline('#1e1b4b');
-  const cv = p.toCanvas();
-  PX_SPRITE_CACHE.set(key, cv);
-  return cv;
-}
-
 function drawLibraryBuilding() {
   const p = worldToScreen(townLibrary.x, townLibrary.y);
   const matP = worldToScreen(townLibrary.tx, townLibrary.ty);
-  const t = Date.now() * 0.004;
 
   ctx.strokeStyle = 'rgba(129, 140, 248, 0.92)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 17, 8.5, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.fillStyle = 'rgba(30, 27, 75, 0.28)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 42, 19, 0, 0, Math.PI * 2); ctx.fill();
-  const drewGif = drawAssetGifOrFallback('library', p.x, p.y + 12, 106, Date.now() * 0.001, () => {
-    const sprite = getLibraryPixelSprite();
-    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
-  }, 0.90);
-
-  if (!drewGif) {
-    const fy = Math.round(p.y - 66 + Math.sin(t) * 2.5);
-    ctx.fillStyle = '#fef08a';
-    ctx.fillRect(Math.round(p.x - 16), fy, 3, 3);
-    ctx.fillRect(Math.round(p.x + 14), fy - 3, 3, 3);
-  }
+  drawAssetGifOrFallback('library', p.x, p.y + 12, 106, Date.now() * 0.001, null, 0.90);
 
   drawFacilityIconBadge(p.x, p.y - 96, 'library');
   drawLabelPill(p.x, p.y - 116, '📚 王立図書館（図鑑）', 'rgba(67, 56, 202, 0.92)');
-}
-
-function getRevivePixelSprite() {
-  const key = 'fac_revive_hd_v2';
-  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-  const p = new PixelCanvas(96, 102);
-  const cx = 48, by = 93;
-  p.shadeRect(cx - 30, by - 32, 60, 30, '#ffffff', '#e0f2fe', '#94a3b8');
-  p.tri(cx - 34, by - 32, cx - 16, by - 46, cx, by - 32, '#0284c7');
-  p.tri(cx, by - 32, cx + 16, by - 46, cx + 34, by - 32, '#0369a1');
-  p.shadeRect(cx - 11, by - 58, 22, 29, '#ffffff', '#bae6fd', '#64748b');
-  p.tri(cx - 14, by - 58, cx, by - 82, cx + 14, by - 58, '#38bdf8');
-  p.tri(cx, by - 82, cx + 14, by - 58, cx, by - 58, '#0284c7');
-  p.thickLine(cx, by - 91, cx, by - 82, 1.0, '#fde047');
-  p.thickLine(cx - 5, by - 88, cx + 5, by - 88, 1.0, '#fde047');
-  p.ell(cx, by - 42, 6, 6, '#38bdf8');
-  p.ell(cx, by - 42, 3, 3, '#fef08a');
-  p.shadeRect(cx - 8, by - 22, 16, 21, '#38bdf8', '#0284c7', '#1e3a8a');
-  p.dot(cx, by - 13, '#fde047');
-  p.shadeRect(cx - 24, by - 13, 6, 11, '#cbd5e1', '#94a3b8', '#475569');
-  p.shadeRect(cx + 18, by - 13, 6, 11, '#cbd5e1', '#94a3b8', '#475569');
-  p.applyOutline('#0c4a6e');
-  const cv = p.toCanvas();
-  PX_SPRITE_CACHE.set(key, cv);
-  return cv;
 }
 
 function drawReviveBuilding() {
@@ -9878,69 +9306,21 @@ function drawReviveBuilding() {
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 11 + Math.sin(t * 2) * 1.5, 5.5 + Math.sin(t * 2) * 0.8, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.fillStyle = 'rgba(12, 74, 110, 0.28)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 42, 19, 0, 0, Math.PI * 2); ctx.fill();
-  const drewGif = drawAssetGifOrFallback('revive', p.x, p.y + 12, 108, Date.now() * 0.001, () => {
-    const sprite = getRevivePixelSprite();
-    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
-  }, 0.90);
-
-  if (!drewGif) {
-    [-21, 21].forEach((ox, idx) => {
-      const fx = Math.round(p.x + ox);
-      const fy = Math.round(p.y - 14 + Math.sin(t * 4 + idx) * 2);
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(fx - 3, fy - 4, 6, 7);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(fx - 1, fy - 2, 2, 4);
-    });
-  }
+  drawAssetGifOrFallback('revive', p.x, p.y + 12, 108, Date.now() * 0.001, null, 0.90);
 
   drawFacilityIconBadge(p.x, p.y - 102, 'revive');
   drawLabelPill(p.x, p.y - 122, '⛪ 魂の神殿（復活所）', 'rgba(29, 78, 216, 0.92)');
 }
 
-function getGuidePixelSprite() {
-  const key = 'fac_guide_hd_v2';
-  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-  const p = new PixelCanvas(84, 88);
-  const cx = 42, by = 80;
-  p.shadeRect(cx - 25, by - 24, 50, 22, '#fef3c7', '#d97706', '#78350f');
-  p.rect(cx - 17, by - 19, 34, 10, '#1e293b');
-  p.rect(cx - 20, by - 9, 40, 3, '#f59e0b');
-  p.ell(cx, by - 14, 5, 3, '#fde68a');
-  p.rect(cx - 5, by - 19, 10, 3, '#16a34a');
-  p.shadeEll(cx, by - 29, 29, 10, '#86efac', '#16a34a', '#14532d', false);
-  p.rect(cx - 29, by - 27, 58, 3, '#fde047');
-  p.shadeRect(cx - 12, by - 61, 24, 24, '#fef08a', '#f59e0b', '#92400e');
-  p.rect(cx - 9, by - 58, 18, 18, '#14532d');
-  p.rect(cx - 3, by - 56, 7, 3, '#fde047');
-  p.rect(cx + 2, by - 53, 3, 4, '#fde047');
-  p.rect(cx - 1, by - 49, 4, 3, '#fde047');
-  p.rect(cx - 1, by - 44, 3, 3, '#fde047');
-  p.applyOutline('#052e16');
-  const cv = p.toCanvas();
-  PX_SPRITE_CACHE.set(key, cv);
-  return cv;
-}
-
 function drawGuideBuilding() {
   const p = worldToScreen(townGuide.x, townGuide.y);
   const matP = worldToScreen(townGuide.tx, townGuide.ty);
-  const t = Date.now() * 0.004;
 
   ctx.strokeStyle = 'rgba(74, 222, 128, 0.92)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 15, 7.5, 0, 0, Math.PI * 2); ctx.stroke();
 
   ctx.fillStyle = 'rgba(5, 46, 22, 0.25)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 4), Math.round(p.y + 8), 28, 13, 0, 0, Math.PI * 2); ctx.fill();
-  const drewGif = drawAssetGifOrFallback('guide', p.x, p.y + 10, 90, Date.now() * 0.001, () => {
-    const sprite = getGuidePixelSprite();
-    drawPixelSprite(ctx, sprite, p.x, p.y + 10, 1.65 * (50 / sprite.width), 0.5, 0.90);
-  }, 0.90);
-
-  if (!drewGif && Math.sin(t * 2) > 0) {
-    ctx.fillStyle = '#fde047';
-    ctx.fillRect(Math.round(p.x - 15), Math.round(p.y - 54), 3, 3);
-    ctx.fillRect(Math.round(p.x + 12), Math.round(p.y - 58), 3, 3);
-  }
+  drawAssetGifOrFallback('guide', p.x, p.y + 10, 90, Date.now() * 0.001, null, 0.90);
 
   drawFacilityIconBadge(p.x, p.y - 84, 'guide');
   drawLabelPill(p.x, p.y - 104, '🪧 初心者案内所', 'rgba(21, 128, 61, 0.92)');
@@ -9977,33 +9357,6 @@ function drawBoardObject() {
   drawLabelPill(p.x, p.y - 74, '🏆 ランキング掲示板', 'rgba(180, 83, 9, 0.92)');
 }
 
-function getSettingsPixelSprite() {
-  const key = 'fac_settings_hd_v2';
-  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-  const p = new PixelCanvas(96, 96);
-  const cx = 48, by = 87;
-  p.shadeRect(cx - 29, by - 30, 58, 29, '#e2e8f0', '#94a3b8', '#475569');
-  p.tri(cx - 32, by - 30, cx, by - 51, cx + 32, by - 30, '#334155');
-  p.tri(cx - 26, by - 30, cx, by - 46, cx + 26, by - 30, '#64748b');
-  p.rect(cx - 32, by - 30, 64, 3, '#f59e0b');
-  p.shadeRect(cx + 16, by - 54, 6, 19, '#94a3b8', '#475569', '#1e293b');
-  p.shadeRect(cx - 10, by - 21, 19, 19, '#78350f', '#451a03', '#1e293b');
-  p.dot(cx + 5, by - 11, '#fde047');
-  p.ell(cx - 16, by - 42, 10, 10, '#facc15');
-  for (let a = 0; a < 8; a++) {
-    const ang = (a / 8) * Math.PI * 2;
-    p.rect(Math.round(cx - 16 + Math.cos(ang) * 11) - 1, Math.round(by - 42 + Math.sin(ang) * 11) - 1, 3, 3, '#eab308');
-  }
-  p.ell(cx - 16, by - 42, 4, 4, '#475569');
-  p.ell(cx + 13, by - 18, 6, 6, '#38bdf8');
-  p.dot(cx + 13, by - 18, '#ffffff');
-  p.shadeRect(cx - 24, by - 19, 10, 10, '#bae6fd', '#38bdf8', '#0284c7');
-  p.applyOutline('#0f172a');
-  const cv = p.toCanvas();
-  PX_SPRITE_CACHE.set(key, cv);
-  return cv;
-}
-
 function drawSettingsBuilding() {
   const p = worldToScreen(townSettings.x, townSettings.y);
   const matP = worldToScreen(townSettings.tx, townSettings.ty);
@@ -10016,55 +9369,12 @@ function drawSettingsBuilding() {
 
   ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
   ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 40, 18, 0, 0, Math.PI * 2); ctx.fill();
-  const drewGif = drawAssetGifOrFallback('settings', p.x, p.y + 12, 104, Date.now() * 0.001, () => {
-    const sprite = getSettingsPixelSprite();
-    drawPixelSprite(ctx, sprite, p.x, p.y + 12, 1.65 * (60 / sprite.width), 0.5, 0.90);
-  }, 0.90);
-
-  if (!drewGif) {
-    const smY = Math.round((t * 10) % 16);
-    ctx.fillStyle = `rgba(226, 232, 240, ${0.65 - smY / 28})`;
-    ctx.fillRect(Math.round(p.x + 17 + Math.sin(t) * 2), Math.round(p.y - 46 - smY), 4, 4);
-  }
+  drawAssetGifOrFallback('settings', p.x, p.y + 12, 104, Date.now() * 0.001, null, 0.90);
 
   drawFacilityIconBadge(p.x, p.y - 96, 'settings');
   drawLabelPill(p.x, p.y - 116, '⚙️ 設定工房', 'rgba(51, 65, 85, 0.94)');
  }
- function getShipPixelSprite(isReturnPort) {
-  const key = isReturnPort ? 'ship_return_hd_v2' : 'ship_town_hd_v2';
-  if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
-
-  const p = new PixelCanvas(104, 96);
-  const cx = 52, by = 84;
-  const sailAccent = isReturnPort ? '#38bdf8' : '#10b981';
-
-  p.tri(cx - 39, by - 16, cx - 26, by, cx + 29, by, '#78350f');
-  p.tri(cx + 29, by, cx + 42, by - 19, cx - 39, by - 16, '#92400e');
-  p.shadeRect(cx - 29, by - 19, 58, 11, '#d97706', '#b45309', '#78350f');
-  p.rect(cx - 32, by - 21, 66, 3, '#fde047');
-  p.shadeRect(cx - 35, by - 29, 19, 10, '#b45309', '#92400e', '#451a03');
-  [-13, 0, 13].forEach(ox => {
-    p.ell(cx + ox, by - 11, 2, 2, '#fef08a');
-    p.dot(cx + ox, by - 11, '#ffffff');
-  });
-  p.rect(cx - 3, by - 80, 5, 61, '#78350f');
-  p.rect(cx + 19, by - 64, 3, 45, '#78350f');
-  p.line(cx - 3, by - 78, cx - 32, by - 29, '#cbd5e1');
-  p.line(cx + 21, by - 62, cx + 38, by - 21, '#cbd5e1');
-  p.shadeRect(cx - 21, by - 67, 35, 32, '#ffffff', '#f1f5f9', '#cbd5e1');
-  p.rect(cx - 21, by - 56, 35, 5, sailAccent);
-  p.ell(cx - 3, by - 48, 3, 3, '#fde047');
-  p.shadeRect(cx + 10, by - 54, 22, 22, '#ffffff', '#e2e8f0', '#94a3b8');
-  p.rect(cx + 10, by - 45, 22, 3, sailAccent);
-  p.tri(cx + 2, by - 82, cx + 17, by - 77, cx + 2, by - 72, '#ef4444');
-  p.tri(cx + 22, by - 66, cx + 34, by - 62, cx + 22, by - 59, '#facc15');
-  p.applyOutline('#1e293b');
-  const cv = p.toCanvas();
-  PX_SPRITE_CACHE.set(key, cv);
-  return cv;
-}
-
-function drawPortAndShip(portObj, isReturnPort) {
+ function drawPortAndShip(portObj, isReturnPort) {
   const p = worldToScreen(portObj.x, portObj.y);
   const matP = worldToScreen(portObj.tx, portObj.ty);
   const t = Date.now() * 0.004;
@@ -10078,16 +9388,7 @@ function drawPortAndShip(portObj, isReturnPort) {
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 11.5, 5.8, 0, 0, Math.PI * 2); ctx.stroke();
 
   const shipAssetKey = isReturnPort ? 'shipB' : 'shipA';
-  drawAssetGifOrFallback(shipAssetKey, p.x, p.y + 14 + bobY, 114, Date.now() * 0.001, () => {
-    const sprite = getShipPixelSprite(isReturnPort);
-    drawPixelSprite(ctx, sprite, p.x, p.y + 14 + bobY, 1.65 * (64 / sprite.width), 0.5, 0.90);
-  }, 0.90);
-
-  const dockP = worldToScreen(portObj.tx - 1.3, portObj.ty + 0.2);
-  ctx.fillStyle = '#92400e';
-  ctx.fillRect(Math.round(dockP.x - 5), Math.round(dockP.y - 4), 10, 8);
-  ctx.fillStyle = '#f59e0b';
-  ctx.fillRect(Math.round(dockP.x - 4), Math.round(dockP.y - 3), 8, 6);
+  drawAssetGifOrFallback(shipAssetKey, p.x, p.y + 14 + bobY, 114, Date.now() * 0.001, null, 0.90);
 
   drawFacilityIconBadge(p.x, p.y - 104 + bobY, 'gate');
   drawLabelPill(
@@ -10229,41 +9530,7 @@ function drawTownFountain() {
   ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 11.5, 5.8, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.restore();
 
-  const drewGif = drawAssetGifOrFallback('fountain', p.x, p.y + 38, 136, Date.now() * 0.001, () => {
-    const key = 'fac_fountain_hd_v2';
-    if (!PX_SPRITE_CACHE.has(key)) {
-      const fp = new PixelCanvas(140, 118);
-      const cx = 70, cy = 67;
-      fp.ell(cx, cy + 8, 65, 29, '#334155');
-      fp.shadeEll(cx, cy + 3, 62, 27, '#e2e8f0', '#cbd5e1', '#64748b', false);
-      fp.shadeEll(cx, cy, 60, 25, '#ffffff', '#e2e8f0', '#94a3b8', false);
-      fp.shadeEll(cx, cy, 51, 19, '#bae6fd', '#38bdf8', '#0284c7', true);
-      fp.shadeRect(cx - 8, cy - 30, 16, 30, '#f8fafc', '#cbd5e1', '#64748b');
-      fp.shadeEll(cx, cy - 21, 24, 10, '#ffffff', '#e2e8f0', '#94a3b8', false);
-      fp.ell(cx, cy - 21, 19, 6, '#38bdf8');
-      fp.shadeEll(cx, cy - 35, 13, 6, '#ffffff', '#f1f5f9', '#94a3b8', false);
-      fp.ell(cx, cy - 39, 4, 4, '#7dd3fc');
-      fp.dot(cx - 1, cy - 40, '#ffffff');
-      fp.applyOutline('#1e293b');
-      PX_SPRITE_CACHE.set(key, fp.toCanvas());
-    }
-    const sprite = PX_SPRITE_CACHE.get(key);
-    drawPixelSprite(ctx, sprite, p.x, p.y + 42, 1.55 * (88 / sprite.width), 0.5, 0.88);
-  }, 0.85);
-
-  if (!drewGif) {
-    const rWave = Math.round((t % 1) * 26);
-    ctx.strokeStyle = 'rgba(224, 242, 254, 0.75)'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 14 + rWave, 7 + Math.round(rWave * 0.45), 0, 0, Math.PI * 2); ctx.stroke();
-
-    for (let i = 0; i < 6; i++) {
-      const ang = t * 2 + (i * Math.PI / 3);
-      const sx = Math.round(p.x + Math.cos(ang) * 11);
-      const sy = Math.round(p.y - 34 + Math.abs(Math.sin(t * 3 + i)) * 10);
-      ctx.fillStyle = '#e0f2fe';
-      ctx.fillRect(sx, sy, 3, 3);
-    }
-  }
+  drawAssetGifOrFallback('fountain', p.x, p.y + 38, 136, Date.now() * 0.001, null, 0.85);
 
   drawFacilityIconBadge(p.x, p.y - 74, 'fountain');
   drawLabelPill(p.x, p.y - 94, '💧 回復の泉（HP回復）', 'rgba(2, 132, 199, 0.90)');
@@ -10998,9 +10265,8 @@ function getTownMinimapCanvas(w, h) {
 
   MINIMAP_SHAPE_CACHE.set(key, cv);
   return cv;
-}
-
-function drawMinimap() {
+   }
+ function drawMinimap() {
   const dpr = getCanvasDpr();
   const w = 78, h = 78;
   const target = Math.round(w * dpr);
