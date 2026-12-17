@@ -289,7 +289,7 @@
   }
 
   .daily-event-badge {
-    position: absolute; top: 140px; right: 8px; z-index: 6;
+    position: absolute; top: 82px; right: 104px; z-index: 6;
     background: linear-gradient(135deg, rgba(234, 88, 12, 0.95), rgba(217, 119, 6, 0.95));
     color: #fef9c3;
     border: 1.5px solid #fde047;
@@ -302,6 +302,9 @@
     box-shadow: 0 4px 14px rgba(234, 88, 12, 0.55);
     animation: btnGlowPulse 1.5s ease-in-out infinite alternate;
     white-space: nowrap;
+    max-width: calc(100% - 112px);
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .minimap-wrap {
