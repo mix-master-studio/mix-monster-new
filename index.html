@@ -2944,7 +2944,7 @@ let lastDailyEventActive = false;
 function getDailyBonusInfo(nowDate = new Date()) {
   const h = nowDate.getHours();
   const active = (h === 8 || h === 12 || h === 20);
-  const label = h === 8 ? '🌅 朝8時' : (h === 12 ? '☀️ 昼12時' : (h === 20 ? '🌙 夜20時' : ''));
+  const label = h === 8 ? '🌅　毎日イベント 朝8時' : (h === 12 ? '☀️ 毎日イベント　昼12時' : (h === 20 ? '🌙　毎日イベント 夜20時' : ''));
   const remMin = active ? Math.max(1, 60 - nowDate.getMinutes()) : 0;
   return { active, hour: h, label, remMin };
 }
