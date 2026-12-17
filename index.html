@@ -1567,7 +1567,7 @@
     <p style="font-size:11px; color:#475569; margin:0 0 10px; line-height:1.5;">水都エルディア王城の記録室へようこそ！ここではこれまでの冒険の歩みを確認できます。</p>
     <div class="castle-record-box">
       <div style="font-size:12.5px; font-weight:900; color:#1d4ed8; margin-bottom:6px;">📊 Mix Monster Lab 冒険レコード</div>
-      ・プレイヤーLv：<b id="castleLvVal">1</b> / 999<br>
+      ・プレイヤーLv：<b id="castleLvVal">1</b> / 999（最高到達：Lv.<b id="castleBestLvVal">1</b>）<br>
       ・攻撃力：<b id="castleAtkVal">4</b> ／ 速度：<b id="castleSpdVal">100%</b><br>
       ・所持金：<b id="castleGoldVal">0 G</b> ／ 討伐数：<b id="castleKillVal">0</b>体<br>
       ・配合回数：<b id="castleMixVal">0</b>回 ／ 預かりボックス：<b id="castleBoxVal">0/36</b>体<br>
@@ -1575,11 +1575,11 @@
     </div>
   </div>
 </div>
-<!-- 🧪 ミックスラボモーダル（モンスター一覧のみ縦スクロール） -->
+<!-- ⚗️ ミックスラボモーダル（モンスター一覧のみ縦スクロール） -->
 <div id="mixModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card fixed-list-modal">
     <div class="modal-head">
-      <div class="modal-title">🧪 ミックスラボ（配合施設）</div>
+      <div class="modal-title">⚗️ ミックスラボ（配合施設）</div>
       <button class="modal-close" id="mixCloseBtn" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
     <div id="mixWeekendBanner" class="mix-weekend-banner hidden">🎉 土日限定イベント開催中！配合成功率 +5% ＆ ドロップ率 2倍！！</div>
@@ -1647,11 +1647,11 @@
   </div>
 </div>
 
-<!-- ⚗️ ポーション屋モーダル -->
+<!-- 🧪 ポーション屋モーダル -->
 <div id="potionShopModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
     <div class="modal-head">
-      <div class="modal-title">⚗️ ポーション屋</div>
+      <div class="modal-title">🧪 ポーション屋</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
     <div class="gold-bar-pill">
@@ -2214,7 +2214,7 @@ function screenToWorld(sx, sy) {
     y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2
   };
 }
- // ==========================================
+// ==========================================
 // MP3 BGM（水都＆全10ステージ専用）＋ Web Audio API SE エンジン
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v3';
@@ -2860,8 +2860,7 @@ Object.values(MONSTER_SPECS).forEach(s => {
   if (s.no <= 50) s.baseLv = Math.min(50, s.baseLv);
   else s.baseLv = Math.min(MONSTER_MAX_LV, s.no);
 });
-
-function getAttackRangeType(type) {
+  function getAttackRangeType(type) {
   const spec = MONSTER_SPECS[type];
   const no = spec ? spec.no : 1;
   if (no <= 50) return 'melee';
@@ -3102,8 +3101,8 @@ function isFieldRoadTile(areaIdx, wx, wy) {
   const curveX = 21.5 + Math.sin(sy * 0.25) * 1.8;
   const curveY = 21.5 + Math.cos(sx * 0.22) * 1.8;
   return (Math.abs(sx - curveX) <= 1.0 && sy >= 6 && sy <= 39) || (Math.abs(sy - curveY) <= 0.95 && sx >= 7 && sx <= 36);
-        }
- const MIX_TABLE = {
+}
+const MIX_TABLE = {
   'slime+slime': 'kingslime',
   'goblin+goblin': 'orc',
   'frog+bee': 'spider',
@@ -3278,14 +3277,28 @@ function isTownLandTile(wx, wy) {
 const townCastle     = { x: 22.0, y: 20.2, r: 2.35, tx: 22.85, ty: 21.05, label: '🏰 エルディア城' };
 const townFountain   = { x: 22.0, y: 26.6, r: 1.90, tx: 22.0,  ty: 29.0,  label: '💧 回復の泉' };
 const townGate       = { x: 21.5, y: -1.1, tx: 21.5,  ty: 0.95,  label: '⚓ エルディア港' };
-const townMixLab     = { x: 13.5, y: 14.5, tx: 14.00, ty: 15.50, label: '🧪 ミックスラボ' };
+const townMixLab     = { x: 13.5, y: 14.5, tx: 14.00, ty: 15.50, label: '⚗️ ミックスラボ' };
 const townStorage    = { x: 30.5, y: 14.5, tx: 30.28, ty: 15.50, label: '📦 預かり所' };
 const townLibrary    = { x: 13.5, y: 28.5, tx: 14.25, ty: 29.25, label: '📚 王立図書館' };
 const townRevive     = { x: 30.5, y: 28.5, tx: 31.25, ty: 29.25, label: '⛪ 魂の神殿（復活所）' };
 const townGuide      = { x: 17.2, y: 29.5, tx: 17.08, ty: 30.40, label: '🪧 初心者案内所' };
 const townBoard      = { x: 26.8, y: 18.2, tx: 27.40, ty: 18.80, label: '🏆 ランキング掲示板' };
 const townSettings   = { x: 25.0, y: 38.0, tx: 23.60, ty: 37.60, label: '⚙️ 設定工房' };
-const townPotionShop = { x: 17.0, y: 9.5,  tx: 17.15, ty: 10.60, label: '⚗️ ポーション屋' };
+const townPotionShop = { x: 17.0, y: 9.5,  tx: 17.15, ty: 10.60, label: '🧪 ポーション屋' };
+
+const TOWN_TRIGGERS = [
+  { id: 'gate',       x: townGate.tx,       y: townGate.ty,       r: 1.05 },
+  { id: 'castle',     x: townCastle.tx,     y: townCastle.ty,     r: 0.95 },
+  { id: 'fountain',   x: townFountain.tx,   y: townFountain.ty,   r: 1.05 },
+  { id: 'mix',        x: townMixLab.tx,     y: townMixLab.ty,     r: 0.95 },
+  { id: 'storage',    x: townStorage.tx,    y: townStorage.ty,    r: 0.95 },
+  { id: 'library',    x: townLibrary.tx,    y: townLibrary.ty,    r: 0.95 },
+  { id: 'revive',     x: townRevive.tx,     y: townRevive.ty,     r: 0.95 },
+  { id: 'potionshop', x: townPotionShop.tx, y: townPotionShop.ty, r: 0.95 },
+  { id: 'guide',      x: townGuide.tx,      y: townGuide.ty,      r: 0.90 },
+  { id: 'board',      x: townBoard.tx,      y: townBoard.ty,      r: 0.85 },
+  { id: 'settings',   x: townSettings.tx,   y: townSettings.ty,   r: 0.95 }
+];
 
 const townHouses = [
   { x: 6.5,  y: 7.0,  kind: 'house', variant: 'A' },
@@ -3722,8 +3735,33 @@ function isBlocked(nx, ny) {
   }
 }
 
+function isOtherFacilityTriggerZone(nx, ny, targetId, pad = 0.42) {
+  if (currentZone !== 'town' || !targetId) return false;
+  for (let i = 0; i < TOWN_TRIGGERS.length; i++) {
+    const t = TOWN_TRIGGERS[i];
+    if (t.id === targetId) continue;
+    const dist = Math.hypot(nx - t.x, ny - t.y);
+    if (dist < t.r + pad) {
+      const playerDist = Math.hypot(player.x - t.x, player.y - t.y);
+      if (playerDist < t.r + pad && dist >= playerDist - 0.04) {
+        continue;
+      }
+      return true;
+    }
+  }
+  return false;
+}
+
+function isBlockedForPath(nx, ny, avoidFacilityId = null) {
+  if (isBlocked(nx, ny)) return true;
+  if (avoidFacilityId && currentZone === 'town') {
+    if (isOtherFacilityTriggerZone(nx, ny, avoidFacilityId, 0.42)) return true;
+  }
+  return false;
+}
+
 // ==========================================
-// 凹型・浮遊島マップ対応 BFS経路探索（引っかかり防止）
+// 凹型・浮遊島マップ対応 BFS経路探索（引っかかり＆他施設○回避対応）
 // ==========================================
 let playerPath = [];
 let pathGoalKey = '';
@@ -3735,7 +3773,7 @@ function clearPlayerPath() {
   pathRecalcCd = 0;
 }
 
-function findGridPath(startX, startY, goalX, goalY) {
+function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
   const ms = getMapSize();
   const w = ms.w, h = ms.h;
   const sx = Math.max(0, Math.min(w - 1, Math.floor(startX)));
@@ -3787,9 +3825,10 @@ function findGridPath(startX, startY, goalX, goalY) {
       if (nx < 0 || nx >= w || ny >= h) continue;
       const nIdx = ny * w + nx;
       if (visited[nIdx]) continue;
-      if (isBlocked(nx + 0.5, ny + 0.5)) continue;
+      if (isBlockedForPath(nx + 0.5, ny + 0.5, avoidFacilityId)) continue;
       if (dx !== 0 && dy !== 0) {
-        if (isBlocked(cx + dx + 0.5, cy + 0.5) || isBlocked(cx + 0.5, cy + dy + 0.5)) continue;
+        if (isBlockedForPath(cx + dx + 0.5, cy + 0.5, avoidFacilityId) ||
+            isBlockedForPath(cx + 0.5, cy + dy + 0.5, avoidFacilityId)) continue;
       }
       visited[nIdx] = 1;
       parent[nIdx] = cur;
@@ -3797,7 +3836,12 @@ function findGridPath(startX, startY, goalX, goalY) {
     }
   }
 
-  if (!found) return null;
+  if (!found) {
+    if (avoidFacilityId) {
+      return findGridPath(startX, startY, goalX, goalY, null);
+    }
+    return null;
+  }
 
   const rawPts = [];
   let trace = goalIdx;
@@ -3812,8 +3856,8 @@ function findGridPath(startX, startY, goalX, goalY) {
     rawPts[rawPts.length - 1] = { x: goalX, y: goalY };
   }
   return rawPts;
- }
- function spawnMonster(typeOverride = null) {
+  }
+  function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field') return;
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const type = typeOverride || area.pool[Math.floor(Math.random() * area.pool.length)];
@@ -4556,8 +4600,8 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-}
-// ==========================================
+  }
+  // ==========================================
 // 64×64 GIFモンスター＆建物・船GIFデコーダ／静止画ポートレートエンジン
 // ==========================================
 const MONSTER_GIF_CACHE = new Map();
@@ -4751,8 +4795,9 @@ function lzwDecodeGif(minCodeSize, data, pixelCount) {
     oldCode = code;
   }
   return output;
-   }
- function decodeGifBuffer(arrayBuffer) {
+}
+
+function decodeGifBuffer(arrayBuffer) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length < 13) throw new Error('GIF_TOO_SHORT');
   const sig = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5]);
@@ -5359,9 +5404,8 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false,
     }
   }
   c.restore();
-}
-
-function renderPortraitCanvas(canvasEl, type, cssSize = 56, isShiny = false, isDead = false) {
+              }
+  function renderPortraitCanvas(canvasEl, type, cssSize = 56, isShiny = false, isDead = false) {
   if (!canvasEl || !type) return;
   canvasEl.dataset.portraitMon = type;
   canvasEl.dataset.portraitSize = String(cssSize);
@@ -5574,8 +5618,9 @@ function redeemGiftCode() {
     playSe('mixFail');
     showOverlayToast('❌ 無効なプレゼントコードです');
   }
-    }
- function exportSaveData() {
+}
+
+function exportSaveData() {
   playSe('ui');
   const jsonStr = JSON.stringify(buildSavePayload());
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -5781,7 +5826,7 @@ function buyPotions(count) {
   playSe('coin');
   saveGame();
   showOverlayToast(`🧪 ポーションを ${actual}本 購入した！（計 ${potions}/${MAX_POTIONS}個）`);
-  setLog(`⚗️ ポーション屋で ${totalCost.toLocaleString()} G を支払い、ポーションを ${actual}本 購入した！`);
+  setLog(`🧪 ポーション屋で ${totalCost.toLocaleString()} G を支払い、ポーションを ${actual}本 購入した！`);
   renderPotionShopModal();
   renderAllUI();
 }
@@ -6300,7 +6345,7 @@ function confirmMixInModal() {
   const specB = MONSTER_SPECS[b.mon.type];
   const known = discovered.includes(resType);
   openConfirmModal(
-    '🧪 ミックス配合の確認',
+    '⚗️ ミックス配合の確認',
     `以下の2体を配合してよろしいですか？<br><br>` +
     `・${a.mon.isShiny ? '🌈' : ''}No.${specA.no} <b>${specA.name}</b> (Lv.${a.mon.lv})<br>` +
     `・${b.mon.isShiny ? '🌈' : ''}No.${specB.no} <b>${specB.name}</b> (Lv.${b.mon.lv})<br><br>` +
@@ -6311,8 +6356,8 @@ function confirmMixInModal() {
     'btn-mix',
     executeMixInModal
   );
-   }
- function executeMixInModal() {
+}
+  function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
   if ((party.length + box.length) < 3) {
@@ -6464,7 +6509,7 @@ function confirmMixInModal() {
       }
       effects.push({ x: player.x, y: player.y, text: isShinyBirth ? `🌈色違い配合！${resSpec.name}` : `✨配合成功！No.${resSpec.no} ${resSpec.name}`, color: '#fde047', life: 60 });
       showOverlayToast(isShinyBirth ? `🌈✨ 奇跡の色違い誕生！${resSpec.name}` : `✨ 配合大成功！No.${resSpec.no} ${resSpec.name} Lv.1`);
-      setLog(`🧪 ミックスラボで ${isShinyBirth ? '🌈色違いの' : ''}No.${resSpec.no}『${resSpec.name} (Lv.1)』の配合に成功した！`);
+      setLog(`⚗️ ミックスラボで ${isShinyBirth ? '🌈色違いの' : ''}No.${resSpec.no}『${resSpec.name} (Lv.1)』の配合に成功した！`);
     } else {
       playSe('mixFail');
       if (coreEl) {
@@ -7012,8 +7057,8 @@ function renderZukanModal() {
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-      }
- // ==========================================
+                               }
+  // ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
 let rkLastErrorType = null;
@@ -7762,9 +7807,8 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-}
-
-let targetMonster = null;
+    }
+  let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
@@ -7910,7 +7954,8 @@ canvas.addEventListener('mousedown', e => {
   if (Date.now() - lastTouchTapTime < 450) return;
   if (e.button === 0) handlePointer(e.clientX, e.clientY);
 });
- function getDirection8(dx, dy) {
+
+function getDirection8(dx, dy) {
   const angle = Math.atan2((dx + dy) * 0.5, dx - dy) * 180 / Math.PI;
   if (angle >= -22.5 && angle < 22.5) return 6;
   if (angle >= 22.5 && angle < 67.5) return 7;
@@ -8107,27 +8152,36 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
   }
 }
 
-function tryMovePlayer(dx, dy, step) {
+function tryMovePlayerWithCheck(dx, dy, step, checkFn) {
   const len = Math.hypot(dx, dy) || 1;
   const nx = player.x + (dx / len) * step;
   const ny = player.y + (dy / len) * step;
-  if (!isBlocked(nx, ny)) {
+  if (!checkFn(nx, ny)) {
     player.x = nx; player.y = ny;
     return true;
   }
-  if (!isBlocked(nx, player.y) && Math.abs(nx - player.x) > 0.005) {
+  if (!checkFn(nx, player.y) && Math.abs(nx - player.x) > 0.005) {
     player.x = nx;
     return true;
   }
-  if (!isBlocked(player.x, ny) && Math.abs(ny - player.y) > 0.005) {
+  if (!checkFn(player.x, ny) && Math.abs(ny - player.y) > 0.005) {
     player.y = ny;
     return true;
   }
   const px1 = player.x + (-dy / len) * step * 0.85, py1 = player.y + (dx / len) * step * 0.85;
-  if (!isBlocked(px1, py1)) { player.x = px1; player.y = py1; return true; }
+  if (!checkFn(px1, py1)) { player.x = px1; player.y = py1; return true; }
   const px2 = player.x + (dy / len) * step * 0.85, py2 = player.y + (-dx / len) * step * 0.85;
-  if (!isBlocked(px2, py2)) { player.x = px2; player.y = py2; return true; }
+  if (!checkFn(px2, py2)) { player.x = px2; player.y = py2; return true; }
   return false;
+}
+
+function tryMovePlayer(dx, dy, step) {
+  if (pendingFacility && currentZone === 'town') {
+    if (tryMovePlayerWithCheck(dx, dy, step, (x, y) => isBlockedForPath(x, y, pendingFacility))) {
+      return true;
+    }
+  }
+  return tryMovePlayerWithCheck(dx, dy, step, isBlocked);
 }
 
 function updateInteractPrompt() {
@@ -8142,7 +8196,7 @@ function updateInteractPrompt() {
     } else if (Math.hypot(player.x - townFountain.tx, player.y - townFountain.ty) <= 1.75 || Math.hypot(player.x - townFountain.x, player.y - townFountain.y) < townFountain.r + 1.4) {
       nextId = 'fountain'; label = '💧 回復の泉でみんなを癒やす'; cls = 'fountain';
     } else if (Math.hypot(player.x - townMixLab.tx, player.y - townMixLab.ty) <= 1.6) {
-      nextId = 'mix'; label = '🧪 ミックスラボに入る'; cls = 'mix';
+      nextId = 'mix'; label = '⚗️ ミックスラボに入る'; cls = 'mix';
     } else if (Math.hypot(player.x - townStorage.tx, player.y - townStorage.ty) <= 1.6) {
       nextId = 'storage'; label = '📦 預かり所を開く'; cls = 'storage';
     } else if (Math.hypot(player.x - townLibrary.tx, player.y - townLibrary.ty) <= 1.6) {
@@ -8150,7 +8204,7 @@ function updateInteractPrompt() {
     } else if (Math.hypot(player.x - townRevive.tx, player.y - townRevive.ty) <= 1.6) {
       nextId = 'revive'; label = '⛪ 魂の神殿（復活所）に入る'; cls = 'revive';
     } else if (Math.hypot(player.x - townPotionShop.tx, player.y - townPotionShop.ty) <= 1.6) {
-      nextId = 'potionshop'; label = '⚗️ ポーション屋で買う'; cls = 'potionshop';
+      nextId = 'potionshop'; label = '🧪 ポーション屋で買う'; cls = 'potionshop';
     } else if (Math.hypot(player.x - townGuide.tx, player.y - townGuide.ty) <= 1.55) {
       nextId = 'guide'; label = '🪧 初心者案内所を見る'; cls = 'guide';
     } else if (Math.hypot(player.x - townBoard.tx, player.y - townBoard.ty) <= 1.55) {
@@ -8177,13 +8231,13 @@ function updateInteractPrompt() {
   }
 }
 
-function isLineWalkable(x0, y0, x1, y1) {
+function isLineWalkable(x0, y0, x1, y1, avoidFacilityId = null) {
   const dist = Math.hypot(x1 - x0, y1 - y0);
-  if (dist < 0.25) return !isBlocked(x1, y1);
-  const steps = Math.min(28, Math.ceil(dist / 0.35));
+  if (dist < 0.25) return !isBlockedForPath(x1, y1, avoidFacilityId);
+  const steps = Math.min(120, Math.ceil(dist / 0.35));
   for (let i = 1; i <= steps; i++) {
     const t = i / steps;
-    if (isBlocked(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)) return false;
+    if (isBlockedForPath(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, avoidFacilityId)) return false;
   }
   return true;
 }
@@ -8465,7 +8519,6 @@ function update() {
       }
     }
   });
-
   if (player.attackTimer > 0) player.attackTimer--;
 
   const goalDx = player.targetX - player.x, goalDy = player.targetY - player.y;
@@ -8474,11 +8527,17 @@ function update() {
 
   if (goalDist > 0.06) {
     let moveDx = goalDx, moveDy = goalDy;
-    if (!usingKeys && (goalDist > 1.35 || playerPath.length > 0)) {
-      const gKey = Math.floor(player.targetX) + ',' + Math.floor(player.targetY);
+    const avoidId = (!usingKeys && currentZone === 'town' && pendingFacility) ? pendingFacility : null;
+    const needPathfinding = !usingKeys && (
+      avoidId
+        ? (!isLineWalkable(player.x, player.y, player.targetX, player.targetY, avoidId) || playerPath.length > 0)
+        : (goalDist > 1.35 || playerPath.length > 0)
+    );
+    if (needPathfinding) {
+      const gKey = Math.floor(player.targetX) + ',' + Math.floor(player.targetY) + ':' + (avoidId || '');
       if (pathRecalcCd > 0) pathRecalcCd--;
       if (pathGoalKey !== gKey || (pathRecalcCd <= 0 && playerPath.length === 0)) {
-        const foundPath = findGridPath(player.x, player.y, player.targetX, player.targetY);
+        const foundPath = findGridPath(player.x, player.y, player.targetX, player.targetY, avoidId);
         if (foundPath && foundPath.length > 0) {
           playerPath = foundPath;
           pathGoalKey = gKey;
@@ -8539,7 +8598,7 @@ function update() {
       player.walkFrame = 0;
       if (!usingKeys) {
         if (stuckFrames === 16) {
-          const retry = findGridPath(player.x, player.y, player.targetX, player.targetY);
+          const retry = findGridPath(player.x, player.y, player.targetX, player.targetY, avoidId);
           if (retry && retry.length > 0) {
             playerPath = retry;
           }
@@ -8595,26 +8654,14 @@ function update() {
       }
     });
 
-    if (Math.hypot(player.x - townFountain.tx, player.y - townFountain.ty) <= 1.75 ||
-        Math.hypot(player.x - townFountain.x, player.y - townFountain.y) < townFountain.r + 1.45) {
+    if ((!pendingFacility || pendingFacility === 'fountain') &&
+        (Math.hypot(player.x - townFountain.tx, player.y - townFountain.ty) <= 1.75 ||
+         Math.hypot(player.x - townFountain.x, player.y - townFountain.y) < townFountain.r + 1.45)) {
       healAtFountain(false);
     }
 
-    const triggers = [
-      { id: 'gate',       x: townGate.tx,       y: townGate.ty,       r: 1.05 },
-      { id: 'castle',     x: townCastle.tx,     y: townCastle.ty,     r: 0.95 },
-      { id: 'fountain',   x: townFountain.tx,   y: townFountain.ty,   r: 1.05 },
-      { id: 'mix',        x: townMixLab.tx,     y: townMixLab.ty,     r: 0.95 },
-      { id: 'storage',    x: townStorage.tx,    y: townStorage.ty,    r: 0.95 },
-      { id: 'library',    x: townLibrary.tx,    y: townLibrary.ty,    r: 0.95 },
-      { id: 'revive',     x: townRevive.tx,     y: townRevive.ty,     r: 0.95 },
-      { id: 'potionshop', x: townPotionShop.tx, y: townPotionShop.ty, r: 0.95 },
-      { id: 'guide',      x: townGuide.tx,      y: townGuide.ty,      r: 0.90 },
-      { id: 'board',      x: townBoard.tx,      y: townBoard.ty,      r: 0.85 },
-      { id: 'settings',   x: townSettings.tx,   y: townSettings.ty,   r: 0.95 }
-    ];
     let nowInside = null;
-    for (let t of triggers) {
+    for (let t of TOWN_TRIGGERS) {
       if (Math.hypot(player.x - t.x, player.y - t.y) <= t.r) {
         nowInside = t.id;
         break;
@@ -8627,12 +8674,14 @@ function update() {
       playSe('ui');
       openFacilityModal(f);
     } else if (nowInside && nowInside !== insideTriggerId) {
-      insideTriggerId = nowInside;
-      if (nowInside === 'fountain') {
-        healAtFountain(true);
-      } else {
-        playSe('ui');
-        openFacilityModal(nowInside);
+      if (!pendingFacility) {
+        insideTriggerId = nowInside;
+        if (nowInside === 'fountain') {
+          healAtFountain(true);
+        } else {
+          playSe('ui');
+          openFacilityModal(nowInside);
+        }
       }
     } else if (!nowInside) {
       insideTriggerId = null;
@@ -8924,8 +8973,8 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
- }
- // ==========================================
+}
+// ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・立体地形描画システム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -9354,9 +9403,8 @@ function drawTownCliffEdges(ms) {
     }
   }
   ctx.restore();
-}
-
-function drawMapBase() {
+  }
+  function drawMapBase() {
   const ms = getMapSize();
   const isTown = currentZone === 'town';
   const t = Date.now() * 0.003;
@@ -9566,14 +9614,14 @@ function drawFacilityIconBadge(x, y, kind) {
   const t = Date.now() * 0.004;
   const by = Math.round(y + Math.sin(t) * 2.5);
   const styles = {
-    mix:        { bg: '#7e22ce', border: '#fde047', emoji: '🧪' },
+    mix:        { bg: '#7e22ce', border: '#fde047', emoji: '⚗️' },
     storage:    { bg: '#0284c7', border: '#bae6fd', emoji: '📦' },
     fountain:   { bg: '#0ea5e9', border: '#e0f2fe', emoji: '💧' },
     castle:     { bg: '#1d4ed8', border: '#fde047', emoji: '🏰' },
     gate:       { bg: '#0284c7', border: '#fde68a', emoji: '⚓' },
     library:    { bg: '#4338ca', border: '#fde047', emoji: '📚' },
     revive:     { bg: '#1d4ed8', border: '#7dd3fc', emoji: '⛪' },
-    potionshop: { bg: '#0891b2', border: '#67e8f9', emoji: '⚗️' },
+    potionshop: { bg: '#0891b2', border: '#67e8f9', emoji: '🧪' },
     guide:      { bg: '#15803d', border: '#fde047', emoji: '🪧' },
     board:      { bg: '#b45309', border: '#fef08a', emoji: '🏆' },
     settings:   { bg: '#334155', border: '#94a3b8', emoji: '⚙️' }
@@ -9657,7 +9705,7 @@ function drawPotionShopBuilding() {
   drawAssetGifOrFallback('stallA', p.x, p.y + 12, 84, t + townPotionShop.x * 0.3, null, 0.90);
 
   drawFacilityIconBadge(p.x, p.y - 76, 'potionshop');
-  drawLabelPill(p.x, p.y - 96, '⚗️ ポーション屋', 'rgba(8, 145, 178, 0.94)');
+  drawLabelPill(p.x, p.y - 96, '🧪 ポーション屋', 'rgba(8, 145, 178, 0.94)');
 }
 
 function drawTownCastle() {
@@ -9699,7 +9747,7 @@ function drawMixBuilding() {
   drawAssetGifOrFallback('mix', p.x, p.y + 12, 106, Date.now() * 0.001, null, 0.90);
 
   drawFacilityIconBadge(p.x, p.y - 98, 'mix');
-  drawLabelPill(p.x, p.y - 118, '🧪 ミックスラボ', 'rgba(126, 34, 206, 0.92)');
+  drawLabelPill(p.x, p.y - 118, '⚗️ ミックスラボ', 'rgba(126, 34, 206, 0.92)');
 }
 
 function drawStorageBuilding() {
@@ -9808,8 +9856,9 @@ function drawSettingsBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 96, 'settings');
   drawLabelPill(p.x, p.y - 116, '⚙️ 設定工房', 'rgba(51, 65, 85, 0.94)');
- }
- function drawPortAndShip(portObj, isReturnPort) {
+}
+
+function drawPortAndShip(portObj, isReturnPort) {
   const p = worldToScreen(portObj.x, portObj.y);
   const matP = worldToScreen(portObj.tx, portObj.ty);
   const t = Date.now() * 0.004;
@@ -10108,9 +10157,8 @@ function drawFieldPillar(pl) {
     ctx.fillRect(Math.round(p.x - 2), cy - 4, 4, 8);
     ctx.fillRect(Math.round(p.x - 4), cy - 2, 8, 4);
   }
-}
-
-function getStagePropPixelSprite(kind) {
+  }
+  function getStagePropPixelSprite(kind) {
   const key = `sprop_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
 
@@ -10466,21 +10514,25 @@ function drawDropPotion(pItem) {
   const fy = Math.round(p.y - 8 + Math.sin(pItem.phase) * 3);
   ctx.fillStyle = 'rgba(15,23,42,0.32)';
   ctx.beginPath(); ctx.ellipse(rx, Math.round(p.y + 5), 7, 3.5, 0, 0, Math.PI * 2); ctx.fill();
-  const g = ctx.createRadialGradient(rx, fy, 1, rx, fy, 13);
-  g.addColorStop(0, 'rgba(165, 243, 252, 0.9)');
-  g.addColorStop(1, 'rgba(6, 182, 212, 0)');
+  const g = ctx.createRadialGradient(rx, fy, 1, rx, fy, 14);
+  g.addColorStop(0, 'rgba(187, 247, 208, 0.9)');
+  g.addColorStop(1, 'rgba(34, 197, 94, 0)');
   ctx.fillStyle = g;
-  ctx.beginPath(); ctx.arc(rx, fy, 13, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#0e7490';
-  ctx.fillRect(rx - 5, fy - 2, 10, 8);
-  ctx.fillStyle = '#22d3ee';
-  ctx.fillRect(rx - 4, fy - 1, 8, 6);
-  ctx.fillStyle = '#a5f3fc';
-  ctx.fillRect(rx - 3, fy - 1, 3, 3);
-  ctx.fillStyle = '#e2e8f0';
-  ctx.fillRect(rx - 2, fy - 5, 4, 3);
-  ctx.fillStyle = '#b45309';
-  ctx.fillRect(rx - 2, fy - 7, 4, 2);
+  ctx.beginPath(); ctx.arc(rx, fy, 14, 0, Math.PI * 2); ctx.fill();
+  const img = getTwemojiImage('🧪');
+  if (img && img.loaded) {
+    try {
+      ctx.drawImage(img, rx - 9, fy - 9, 18, 18);
+    } catch (e) {}
+  } else {
+    ctx.save();
+    ctx.font = `15px ${GAME_FONT_FAMILY}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#4ade80';
+    ctx.fillText('🧪', rx, fy + 0.5);
+    ctx.restore();
+  }
 }
 
 function drawDropItem(c) {
@@ -10509,8 +10561,9 @@ function drawDropItem(c) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(rx - 2, fy - 6, 4, 12);
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
- }
- function drawPlayer() {
+}
+
+function drawPlayer() {
   const p = worldToScreen(player.x, player.y);
   const isMoving = Math.hypot(player.targetX - player.x, player.targetY - player.y) > 0.08 && player.walkFrame > 0;
   const frame = isMoving ? (Math.floor(player.walkFrame * 1.4) % 2) : 0;
