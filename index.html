@@ -3,7 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-<title>Mix Monster Lab｜モンスター配合RPG</title>
+<title>Mix Monster Lab｜モンスター配合RPG【無料ブラウザ育成ゲーム】</title>
+<meta name="description" content="Mix Monster Lab（ミックスモンスターラボ）は、全100種＋色違い100種の全200種類のドット絵モンスターを捕獲・配合・育成して冒険する無料ブラウザRPGです。水都エルディアから10のステージへ出航しよう！">
+<meta name="keywords" content="Mix Monster Lab,ミックスモンスターラボ,モンスター配合RPG,モンスター配合,配合RPG,育成RPG,ドット絵RPG,ブラウザゲーム,無料ゲーム,色違いモンスター,エルディア">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Mix Monster Lab｜モンスター配合RPG">
+<meta property="og:description" content="全200種類のドット絵モンスターを捕獲・配合して最強のパーティーを育てよう！ブラウザで今すぐ遊べる無料モンスター配合RPG。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mix Monster Lab｜モンスター配合RPG">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="スタート画面.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mixmonsterlab">
+<meta name="twitter:title" content="Mix Monster Lab｜モンスター配合RPG">
+<meta name="twitter:description" content="全200種類のモンスターを捕獲＆配合！水都エルディアから未知のステージへ旅立つ無料ブラウザRPG。">
+<meta name="twitter:image" content="スタート画面.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Mix Monster Lab｜モンスター配合RPG",
+  "alternateName": ["Mix Monster Lab", "ミックスモンスターラボ", "モンスター配合RPG"],
+  "description": "全100種と色違い100種の合計200種類のモンスターを仲間にし、ミックスラボで配合・育成しながら全10ステージを冒険するドット絵ブラウザRPG。",
+  "genre": ["RPG", "モンスター育成", "配合RPG", "ブラウザゲーム"],
+  "inLanguage": "ja",
+  "operatingSystem": "Web Browser",
+  "applicationCategory": "Game",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  }
+}
+</script>
 <link rel="icon" type="image/jpeg" href="アイコン.jpg">
 <link rel="apple-touch-icon" href="アイコン.jpg">
 <link rel="preload" as="image" href="スタート画面.jpg">
@@ -25,6 +57,17 @@
     font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #1e293b;
     touch-action: manipulation;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
   img.emoji {
     height: 1em !important;
@@ -243,6 +286,22 @@
     pointer-events: none;
     backdrop-filter: blur(4px);
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+  }
+
+  .daily-event-badge {
+    position: absolute; top: 140px; right: 8px; z-index: 6;
+    background: linear-gradient(135deg, rgba(234, 88, 12, 0.95), rgba(217, 119, 6, 0.95));
+    color: #fef9c3;
+    border: 1.5px solid #fde047;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 9.5px;
+    font-weight: 900;
+    line-height: 1.25;
+    pointer-events: none;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.55);
+    animation: btnGlowPulse 1.5s ease-in-out infinite alternate;
+    white-space: nowrap;
   }
 
   .minimap-wrap {
@@ -637,6 +696,96 @@
   .modal-card.fixed-list-modal .scroll-list-area:last-child {
     margin-bottom: 0;
   }
+  .modal-card.storage-modal-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: calc(100% - 4px);
+    max-height: calc(100% - 4px);
+    padding: 9px 10px;
+  }
+  .modal-card.storage-modal-card > :not(.scroll-list-area) {
+    flex-shrink: 0;
+  }
+  .modal-card.storage-modal-card .modal-head {
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+  }
+  .modal-card.storage-modal-card .gold-bar-pill {
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    font-size: 10.5px;
+  }
+  .modal-card.storage-modal-card .panel-title {
+    font-size: 10.5px;
+    margin-bottom: 3px;
+  }
+  .modal-card.storage-modal-card .sort-bar {
+    margin-bottom: 4px;
+  }
+  .storage-party-slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .storage-party-slots .slot {
+    padding: 4px 3px 3px;
+    gap: 1px;
+    border-radius: 9px;
+  }
+  .storage-party-slots .slot.empty {
+    min-height: 62px;
+  }
+  .storage-party-slots .portrait-canvas {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 1px;
+    border-radius: 8px;
+  }
+  .storage-party-slots .slot .name {
+    font-size: 8.5px;
+    line-height: 1.15;
+  }
+  .storage-party-slots .slot .lv {
+    font-size: 8.5px;
+    line-height: 1.15;
+  }
+  .storage-party-slots .slot .meta {
+    font-size: 7.5px;
+    line-height: 1.15;
+  }
+  .storage-party-slots .starter-tag,
+  .storage-party-slots .shiny-tag {
+    font-size: 7px;
+    padding: 1px 4px;
+    margin-bottom: 0;
+  }
+  .storage-party-slots .starter-badge-corner {
+    font-size: 7px;
+    padding: 1px 4px;
+    top: 2px;
+    left: 2px;
+  }
+  .storage-party-slots .lock-toggle-btn {
+    font-size: 8.5px;
+    padding: 0 4px;
+    top: 2px;
+    right: 2px;
+  }
+  .modal-card.storage-modal-card .storage-box-grid {
+    flex: 1 1 auto;
+    min-height: 200px;
+    max-height: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 0;
+    padding: 5px;
+    gap: 6px;
+  }
+  .modal-card.storage-modal-card .storage-box-grid .slot {
+    padding: 5px 4px;
+  }
   .modal-card.board-fixed-modal {
     height: calc(100% - 8px);
     padding: 8px 10px;
@@ -805,7 +954,7 @@
     background: #e2e8f0;
     color: #64748b;
   }
- .party-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+  .party-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
   .box-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
     max-height: 220px; overflow-y: auto; padding: 4px;
@@ -946,7 +1095,7 @@
     border-color: #ef4444 !important;
     color: #991b1b !important;
   }
- /* ===== ミックスどきどき演出ステージ ===== */
+  /* ===== ミックスどきどき演出ステージ ===== */
   .mix-suspense-stage {
     position: relative;
     background: radial-gradient(circle at center, #312e81 0%, #1e1b4b 65%, #0f172a 100%);
@@ -1039,25 +1188,46 @@
   .guide-grid-compact {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 5px;
+    gap: 4px;
   }
   .guide-section {
     background: #f8fafc;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 6px 9px;
+    padding: 5px 8px;
     margin-bottom: 0;
-    font-size: 9.8px;
-    line-height: 1.38;
+    font-size: 9.4px;
+    line-height: 1.35;
     color: #334155;
   }
   .guide-section b { color: #0f172a; }
   .guide-title {
-    font-size: 10.8px;
+    font-size: 10.4px;
     font-weight: 900;
     color: #0369a1;
-    margin-bottom: 2px;
+    margin-bottom: 1.5px;
   }
+  .x-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 7px 10px;
+    margin-top: 2px;
+    border-radius: 10px;
+    border: 1.5px solid #38bdf8;
+    border-bottom: 3px solid #020617;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 900;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+    touch-action: manipulation;
+  }
+  .x-social-link:active { transform: translateY(1px); }
   .board-my-score-card {
     background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
     border: 1.5px solid #facc15;
@@ -1304,6 +1474,7 @@
 
 <!-- スタート画面 -->
 <div id="startScreen" class="start-screen" onclick="startGameFromTitle()" ontouchend="event.preventDefault(); startGameFromTitle();">
+  <h1 class="sr-only">Mix Monster Lab｜モンスター配合RPG</h1>
   <div class="start-tap-btn">Tap to start</div>
 </div>
 
@@ -1318,6 +1489,8 @@
     </div>
 
     <div class="log-pill-overlay" id="logBox">Mix Monster Labへようこそ！北の港から冒険船で出発しよう！</div>
+
+    <div class="daily-event-badge hidden" id="dailyEventBadge"></div>
 
     <div class="minimap-wrap">
       <canvas id="minimapCanvas" width="78" height="78"></canvas>
@@ -1437,9 +1610,9 @@
   </div>
 </div>
 
-<!-- 📦 モンスター預かり所モーダル（モンスター一覧のみ縦スクロール） -->
+<!-- 📦 モンスター預かり所モーダル（預かりボックス広々表示＆縦スクロール） -->
 <div id="storageModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
-  <div class="modal-card fixed-list-modal">
+  <div class="modal-card storage-modal-card">
     <div class="modal-head">
       <div class="modal-title">📦 モンスター預かり所</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
@@ -1448,12 +1621,12 @@
       <span>💰 所持ゴールド：<b id="storageGoldText">0 G</b></span>
       <button class="expand-box-btn" id="expandBoxBtn" onclick="expandStorageCapacity()">➕ 預かり枠+6 (500G)</button>
     </div>
-    <p style="font-size:10px; color:#475569; margin:0 0 6px;">パーティー（1〜3体）とボックスを入れ替えられます。<b>🔒鍵・⭐特別の子は逃がせません！</b></p>
+    <p style="font-size:9.5px; color:#475569; margin:0 0 4px;">パーティーと預かりボックスを入れ替えられます（<b>🔒鍵・⭐特別</b>は逃がせません）。</p>
     <div class="panel-title"><span>⚔️ 現在のパーティー（最低1体）</span><span id="modalPartyCount">0 / 3</span></div>
-    <div class="party-slots" id="modalPartyGrid"></div>
+    <div class="storage-party-slots" id="modalPartyGrid"></div>
     <div class="panel-title"><span>📦 預かりボックス</span><span id="modalBoxCount">0 / 36</span></div>
     <div class="sort-bar" id="storageSortBar"></div>
-    <div class="box-grid scroll-list-area" id="modalBoxGrid"></div>
+    <div class="box-grid storage-box-grid scroll-list-area" id="modalBoxGrid"></div>
   </div>
 </div>
 
@@ -1512,18 +1685,21 @@
         北の「<b>⚓ エルディア港</b>」の冒険船から全10ステージ（STG1:No.1〜10 〜 STG10:No.91〜100）へ出航！ステージ右下の「⛵ 水都へ戻る」ボタンからいつでも港へ帰還できます。
       </div>
       <div class="guide-section">
-        <div class="guide-title">💧 2. 回復の泉・ポーション・パーティー</div>
-        城南の「<b>💧 回復の泉</b>」でHP全回復！また「<b>⚗️ ポーション屋</b>」で買えるポーション（ステージでも10%ドロップ）は右下の🧪ボタンでHP割合が最低の1体を20%回復！
+        <div class="guide-title">💧 2. 回復の泉・ポーション・毎日イベント</div>
+        「<b>💧 回復の泉</b>」でHP全回復！ポーションは右下🧪ボタンでHP割合最低の1体を20%回復！さらに毎日 <b>朝8時・昼12時・夜20時</b> から1時間、<b>経験値＆ゴールド2倍イベント</b>開催！
       </div>
       <div class="guide-section">
         <div class="guide-title">⚰️ 3. 棺復活・色違い特典・配合＆土日UP</div>
-        ・倒れると<b>棺</b>になり経験値が5%減少。復活は「<b>⛪ 魂の神殿</b>」へ！（⭐特別スライムLv.10は配合・お別れ不可／復活無料）<br>
-        ・野生ドロップは<b>No.1(10%)〜No.50(0.1%)</b>、<b>No.51〜100は配合限定</b>！図鑑は通常100種＋🌈色違い100種の<b>全200種類</b>！🌈色違いは全て<b>攻撃速度+0.1</b>！<b>土日は配合成功率+5% ＆ ドロップ率2倍！</b>
+        ・倒れると<b>棺</b>になり経験値5%減少。復活は「<b>⛪ 魂の神殿</b>」へ！（⭐特別スライムLv.10は配合・お別れ不可／復活無料）<br>
+        ・野生ドロップは<b>No.1(10%)〜No.50(0.1%)</b>、<b>No.51〜100は配合限定</b>！図鑑は通常100種＋🌈色違い100種の<b>全200種</b>（🌈は全て<b>攻撃速度+0.1</b>）！<b>土日は配合+5%＆ドロップ2倍！</b>
       </div>
       <div class="guide-section">
         <div class="guide-title">🏰 4. エルディア城・図書館・設定工房</div>
         「<b>🏰 エルディア城</b>」で冒険レコード、「<b>📚 王立図書館</b>」で全200種類の図鑑、「<b>⚙️ 設定工房</b>」で音量・データ引継ぎ・プレゼントコード・初期化を行えます！
       </div>
+      <a href="https://x.com/mixmonsterlab" target="_blank" rel="noopener noreferrer" class="x-social-link" onclick="playSe('ui')">
+        𝕏 Mix Monster Lab 公式アカウント (@mixmonsterlab) ↗
+      </a>
     </div>
   </div>
 </div>
@@ -1768,7 +1944,8 @@ const PRELOAD_EMOJIS = [
   '🪙', '⚔️', '🐾', '📖', '⚙️', '🔄', '🔍', '🔊', '🔇', '🔒',
   '🔓', '🧬', '🌈', '⚰️', '❓', '💡', '✏️', '👑', '🎵', '🎶',
   '🔔', '📊', '💾', '📂', '🗑️', '⚠️', '💥', '💓', '⚗️', '🆙',
-  '⬆️', '💀', '🍃', '➕', '🗡️', '💫', '💰', '🎉', '⭐', '🎁'
+  '⬆️', '💀', '🍃', '➕', '🗡️', '💫', '💰', '🎉', '⭐', '🎁',
+  '🌅', '☀️', '🌙'
 ];
 const graphemeSegmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
   ? new Intl.Segmenter('ja', { granularity: 'grapheme' })
@@ -2037,8 +2214,7 @@ function screenToWorld(sx, sy) {
     y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2
   };
 }
-
-// ==========================================
+ // ==========================================
 // MP3 BGM（水都＆全10ステージ専用）＋ Web Audio API SE エンジン
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v3';
@@ -2308,7 +2484,8 @@ function playTestSe() {
   ensureAudioContext();
   playSe('get');
 }
- function playSynthTone(freq, dur, type, vol, targetGain, delay = 0, slideToFreq = null) {
+
+function playSynthTone(freq, dur, type, vol, targetGain, delay = 0, slideToFreq = null) {
   const c = audioState.ctx;
   if (!c || !targetGain || c.state !== 'running') return;
   const t0 = c.currentTime + Math.max(0.015, delay);
@@ -2360,6 +2537,7 @@ function startGameFromTitle() {
   if (wrap) wrap.classList.remove('title-hidden');
   syncViewportLayout();
   initTwemoji();
+  updateDailyEventBadge(true);
   if (typeof preloadTownAssetGifs === 'function') preloadTownAssetGifs();
   if (typeof preloadInitialMonsterGifs === 'function') preloadInitialMonsterGifs();
   draw();
@@ -2572,7 +2750,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true 
 window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
- // ==========================================
+// ==========================================
 // 全100種モンスター図鑑データ（No.1〜No.100）
 // ==========================================
 const MONSTER_SPECS = {
@@ -2682,7 +2860,8 @@ Object.values(MONSTER_SPECS).forEach(s => {
   if (s.no <= 50) s.baseLv = Math.min(50, s.baseLv);
   else s.baseLv = Math.min(MONSTER_MAX_LV, s.no);
 });
- function getAttackRangeType(type) {
+
+function getAttackRangeType(type) {
   const spec = MONSTER_SPECS[type];
   const no = spec ? spec.no : 1;
   if (no <= 50) return 'melee';
@@ -2750,12 +2929,48 @@ function getReviveCost(mon) {
   if (mon.isStarter) return 0;
   const spec = MONSTER_SPECS[mon.type];
   const no = spec ? spec.no : 1;
-  return Math.max(30, Math.round((mon.lv * 35 + Math.pow(mon.lv, 1.4) * 8) * (1 + (no - 1) * 0.08) + Math.pow(no, 1.35) * 18));
+  const baseCost = (mon.lv * 35 + Math.pow(mon.lv, 1.4) * 8) * (1 + (no - 1) * 0.08) + Math.pow(no, 1.35) * 18;
+  return Math.max(20, Math.round(baseCost * 0.7));
 }
 
 function getBoxExpandCost() {
   const expands = Math.max(0, Math.floor((boxCapacity - BASE_BOX_CAPACITY) / BOX_EXPAND_STEP));
   return Math.round((500 * Math.pow(1.6, expands)) / 50) * 50;
+}
+
+let lastDailyEventActive = false;
+function getDailyBonusInfo(nowDate = new Date()) {
+  const h = nowDate.getHours();
+  const active = (h === 8 || h === 12 || h === 20);
+  const label = h === 8 ? '🌅 朝8時' : (h === 12 ? '☀️ 昼12時' : (h === 20 ? '🌙 夜20時' : ''));
+  const remMin = active ? Math.max(1, 60 - nowDate.getMinutes()) : 0;
+  return { active, hour: h, label, remMin };
+}
+
+function updateDailyEventBadge(announceIfNew = false) {
+  const el = document.getElementById('dailyEventBadge');
+  const info = getDailyBonusInfo();
+  if (el) {
+    if (info.active) {
+      const txt = `${info.label} EXP&G 2倍 (残${info.remMin}分)`;
+      if (el.dataset.lastTxt !== txt) {
+        el.dataset.lastTxt = txt;
+        el.textContent = txt;
+      }
+      el.classList.remove('hidden');
+    } else {
+      if (el.dataset.lastTxt !== '') {
+        el.dataset.lastTxt = '';
+        el.textContent = '';
+      }
+      el.classList.add('hidden');
+    }
+  }
+  if (announceIfNew && info.active && !lastDailyEventActive && !isTitleActive) {
+    showOverlayToast(`🔥 ${info.label}イベント開催中！1時間 EXP＆ゴールド2倍！`);
+    setLog(`🔥 ${info.label}イベント開催中！モンスター討伐の経験値とゴールドが2倍！（残り約${info.remMin}分）`);
+  }
+  lastDailyEventActive = info.active;
 }
 
 const AREAS = [
@@ -2887,9 +3102,8 @@ function isFieldRoadTile(areaIdx, wx, wy) {
   const curveX = 21.5 + Math.sin(sy * 0.25) * 1.8;
   const curveY = 21.5 + Math.cos(sx * 0.22) * 1.8;
   return (Math.abs(sx - curveX) <= 1.0 && sy >= 6 && sy <= 39) || (Math.abs(sy - curveY) <= 0.95 && sx >= 7 && sx <= 36);
-}
-
-const MIX_TABLE = {
+        }
+ const MIX_TABLE = {
   'slime+slime': 'kingslime',
   'goblin+goblin': 'orc',
   'frog+bee': 'spider',
@@ -3026,8 +3240,9 @@ function getMonsterDropRate(type) {
   if (no >= 51) return 0;
   if (no <= 1) return 0.10;
   return 0.10 * Math.pow(0.01, (no - 1) / 49);
-                     }
- const TOWN_MAP = { w: 44, h: 44 };
+}
+
+const TOWN_MAP = { w: 44, h: 44 };
 const FIELD_MAP = { w: 88, h: 88 };
 
 function isTownCanalBridgeTile(wx, wy) {
@@ -3075,7 +3290,7 @@ const townPotionShop = { x: 17.0, y: 9.5,  tx: 17.15, ty: 10.60, label: '⚗️ 
 const townHouses = [
   { x: 6.5,  y: 7.0,  kind: 'house', variant: 'A' },
   { x: 13.5, y: 7.5,  kind: 'house', variant: 'B' },
- { x: 27.0, y: 9.5,  kind: 'stall', variant: 'B' },
+  { x: 27.0, y: 9.5,  kind: 'stall', variant: 'B' },
   { x: 30.5, y: 7.5,  kind: 'house', variant: 'A' },
   { x: 37.0, y: 7.5,  kind: 'house', variant: 'B' },
   { x: 6.5,  y: 15.0, kind: 'house', variant: 'B' },
@@ -3143,7 +3358,7 @@ const BASE_FIELD_FEATURES = {
   0: {
     ponds: [{ x: 12.5, y: 16.0, rx: 2.1, ry: 1.5 }, { x: 30.5, y: 25.5, rx: 2.0, ry: 1.5 }, { x: 14.5, y: 30.0, rx: 1.8, ry: 1.3 }],
     rocks: [{ x: 11.0, y: 9.5 }, { x: 31.5, y: 10.5 }, { x: 27.5, y: 19.5 }, { x: 15.5, y: 27.0 }, { x: 24.5, y: 13.0 }, { x: 18.5, y: 33.5 }],
-   trees: [{ x: 8.5, y: 19.0 }, { x: 34.5, y: 19.5 }, { x: 16.5, y: 8.5 }, { x: 26.5, y: 9.0 }, { x: 13.0, y: 34.5 }, { x: 22.0, y: 6.5 }, { x: 9.5, y: 23.5 }, { x: 26.0, y: 22.0 }, { x: 17.0, y: 20.5 }],
+    trees: [{ x: 8.5, y: 19.0 }, { x: 34.5, y: 19.5 }, { x: 16.5, y: 8.5 }, { x: 26.5, y: 9.0 }, { x: 13.0, y: 34.5 }, { x: 22.0, y: 6.5 }, { x: 9.5, y: 23.5 }, { x: 26.0, y: 22.0 }, { x: 17.0, y: 20.5 }],
     flowers: [{ x: 15.0, y: 14.0 }, { x: 28.0, y: 16.5 }, { x: 14.0, y: 25.5 }, { x: 28.5, y: 31.5 }, { x: 21.5, y: 22.0 }, { x: 24.5, y: 27.0 }, { x: 18.5, y: 17.5 }, { x: 22.0, y: 10.0 }, { x: 11.0, y: 21.5 }, { x: 32.0, y: 21.5 }],
     pillars: [],
     props: [
@@ -3505,8 +3720,9 @@ function isBlocked(nx, ny) {
     }
     return false;
   }
- }
- // ==========================================
+}
+
+// ==========================================
 // 凹型・浮遊島マップ対応 BFS経路探索（引っかかり防止）
 // ==========================================
 let playerPath = [];
@@ -3596,9 +3812,8 @@ function findGridPath(startX, startY, goalX, goalY) {
     rawPts[rawPts.length - 1] = { x: goalX, y: goalY };
   }
   return rawPts;
-}
-
-function spawnMonster(typeOverride = null) {
+ }
+ function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field') return;
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const type = typeOverride || area.pool[Math.floor(Math.random() * area.pool.length)];
@@ -3791,8 +4006,9 @@ function returnToTownWalk() {
   playSe('ui');
   setLog('⛵ オートをOFFにし、水都エルディアへ戻る港へ向かっています…');
   showOverlayToast('⛵ 帰還の港へ向かいます（オートOFF）');
- }
- function updateZoneUI() {
+}
+
+function updateZoneUI() {
   const isTown = currentZone === 'town';
   const bannerEl = document.getElementById('areaBanner');
   if (bannerEl) {
@@ -4340,8 +4556,8 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
- }
- // ==========================================
+}
+// ==========================================
 // 64×64 GIFモンスター＆建物・船GIFデコーダ／静止画ポートレートエンジン
 // ==========================================
 const MONSTER_GIF_CACHE = new Map();
@@ -4535,7 +4751,7 @@ function lzwDecodeGif(minCodeSize, data, pixelCount) {
     oldCode = code;
   }
   return output;
-      }
+   }
  function decodeGifBuffer(arrayBuffer) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length < 13) throw new Error('GIF_TOO_SHORT');
@@ -5235,8 +5451,8 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   }
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
- }
- // ==========================================
+}
+// ==========================================
 // UI & 施設モーダル制御（確認・ロック・特別スライム・ソート・拡張・復活・ポーション屋・ランキング・設定工房）
 // ==========================================
 function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
@@ -5358,7 +5574,7 @@ function redeemGiftCode() {
     playSe('mixFail');
     showOverlayToast('❌ 無効なプレゼントコードです');
   }
- }
+    }
  function exportSaveData() {
   playSe('ui');
   const jsonStr = JSON.stringify(buildSavePayload());
@@ -6095,7 +6311,7 @@ function confirmMixInModal() {
     'btn-mix',
     executeMixInModal
   );
-     }
+   }
  function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
@@ -6295,9 +6511,17 @@ function expandStorageCapacity() {
   renderAllUI();
 }
 
-function buildStorageStatHtml(m, spec) {
-  const roleTag = getAttackRangeLabel(m.type);
+function buildStorageStatHtml(m, spec, isPartyCompact = false) {
   const spdText = getMonsterSpeedLabel(m.type, m.isShiny);
+  if (isPartyCompact) {
+    const rType = getAttackRangeType(m.type);
+    const roleShort = rType === 'melee' ? '近' : (rType === 'mid' ? '中' : '遠');
+    const shinyHtml = m.isShiny ? `<div class="shiny-tag">🌈色違い</div>` : '';
+    return `${shinyHtml}<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div>` +
+      `<div class="lv">Lv.${m.lv}(${roleShort}) ${m.dead ? '⚰️棺' : `HP:${Math.ceil(m.hp)}`}</div>` +
+      `<div class="meta">攻:${m.atk} ⚡${spdText}</div>`;
+  }
+  const roleTag = getAttackRangeLabel(m.type);
   const expStr = m.lv >= MONSTER_MAX_LV ? 'MAX' : `${m.exp}/${m.nextExp}`;
   const starterHtml = m.isStarter ? `<div class="starter-tag">⭐特別(復活無料)</div>` : '';
   const shinyHtml = m.isShiny ? `<div class="shiny-tag">🌈色違い</div>` : '';
@@ -6338,13 +6562,13 @@ function renderStorageModal() {
       if (m.dead) div.style.opacity = '0.78';
       if (m.isStarter) div.appendChild(createStarterBadgeEl());
       div.appendChild(createLockBtnEl(m));
-      div.appendChild(createPortraitImg(m.type, 56, m.isShiny, m.dead));
+      div.appendChild(createPortraitImg(m.type, 34, m.isShiny, m.dead));
       const info = document.createElement('div');
-      info.innerHTML = buildStorageStatHtml(m, spec);
+      info.innerHTML = buildStorageStatHtml(m, spec, true);
       div.appendChild(info);
       const btn = document.createElement('button');
       btn.className = 'btn btn-swap';
-      btn.style.cssText = 'padding:4px 6px; font-size:9.5px; width:100%; margin-top:3px;';
+      btn.style.cssText = 'padding:3px 4px; font-size:9px; width:100%; margin-top:2px; border-bottom-width:2px;';
       btn.textContent = party.length <= 1 ? '最低1体' : '📦 預ける';
       btn.disabled = (party.length <= 1) || (box.length >= boxCapacity);
       btn.onclick = () => {
@@ -6386,9 +6610,9 @@ function renderStorageModal() {
       if (m.dead) div.style.opacity = '0.78';
       if (m.isStarter) div.appendChild(createStarterBadgeEl());
       div.appendChild(createLockBtnEl(m));
-      div.appendChild(createPortraitImg(m.type, 56, m.isShiny, m.dead));
+      div.appendChild(createPortraitImg(m.type, 52, m.isShiny, m.dead));
       const info = document.createElement('div');
-      info.innerHTML = buildStorageStatHtml(m, spec);
+      info.innerHTML = buildStorageStatHtml(m, spec, false);
       div.appendChild(info);
 
       const row = document.createElement('div');
@@ -6788,7 +7012,7 @@ function renderZukanModal() {
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-}
+      }
  // ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
@@ -6859,8 +7083,9 @@ function isFirebaseQuotaError(status, errText) {
   if (status === 429 || status === 403) return true;
   const txt = String(errText || '').toLowerCase();
   return txt.includes('quota') || txt.includes('resource_exhausted') || txt.includes('too many');
-        }
- function normalizeRankingEntry(raw) {
+}
+
+function normalizeRankingEntry(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const uid = String(raw.uid || '').trim();
   const name = String(raw.name || 'エルディアの冒険者').trim().slice(0, 16) || 'エルディアの冒険者';
@@ -6941,8 +7166,9 @@ function patchLocalRankingCache(newEntry) {
   else baseList.push(norm);
   const keepTime = (existing && existing.fetchedAt > 0) ? existing.fetchedAt : Date.now();
   saveRankingCache(baseList, keepTime);
- }
- function decodeFirestoreDoc(doc) {
+}
+
+function decodeFirestoreDoc(doc) {
   if (!doc || !doc.fields) return null;
   const f = doc.fields;
   const docName = String(doc.name || '');
@@ -7537,6 +7763,7 @@ function renderAllUI() {
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
 }
+
 let targetMonster = null;
 let clickMarker = null;
 const keys = {};
@@ -7825,10 +8052,12 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
     wildMonsters = wildMonsters.filter(m => m !== mon);
     if (targetMonster === mon) targetMonster = null;
     killCount++;
-    const gainExp = Math.max(1, Math.round(mon.exp / 100)) * 2;
+    const dailyInfo = getDailyBonusInfo();
+    const dailyMult = dailyInfo.active ? 2 : 1;
+    const gainExp = Math.max(1, Math.round(mon.exp / 100)) * 4 * dailyMult;
     awardExp(gainExp);
 
-    const coinAmt = getMonsterGoldDrop(mon.type);
+    const coinAmt = getMonsterGoldDrop(mon.type) * dailyMult;
     const coinPos = findNonOverlappingDropPos(mon.x, mon.y);
     droppedCoins.push({
       amount: coinAmt,
@@ -7861,11 +8090,11 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
       const parts = [];
       if (gotMonDrop) parts.push(`${mon.isShiny ? '🌈色違い ' : ''}No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name}`);
       if (gotPotionDrop) parts.push(potionDropCount > 1 ? `🧪ポーション×${potionDropCount}` : '🧪ポーション');
-      parts.push(`🪙${coinAmt}G`);
-      setLog(`✨ ${parts.join(' と ')} がドロップ！`);
+      parts.push(`🪙${coinAmt}G${dailyInfo.active ? '(🔥2倍)' : ''}`);
+      setLog(`✨ ${parts.join(' と ')} がドロップ！(+${gainExp}EXP)`);
     } else {
       playSe('kill');
-      setLog(`💥 No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} を討伐！(+${gainExp}EXP / 🪙${coinAmt}Gドロップ)`);
+      setLog(`💥 No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} を討伐！(+${gainExp}EXP / 🪙${coinAmt}Gドロップ${dailyInfo.active ? ' 🔥2倍中!' : ''})`);
     }
     saveGame();
     renderAllUI();
@@ -8350,7 +8579,8 @@ function update() {
   const targetCam = worldToScreenRaw(player.x, player.y);
   camX += (targetCam.x - camX) * 0.16;
   camY += (targetCam.y - camY) * 0.16;
- if (currentZone === 'town') {
+
+  if (currentZone === 'town') {
     townNpcs.forEach(npc => {
       if (npc.isStatic) {
         npc.t += 0.014;
@@ -9124,8 +9354,9 @@ function drawTownCliffEdges(ms) {
     }
   }
   ctx.restore();
-       }
- function drawMapBase() {
+}
+
+function drawMapBase() {
   const ms = getMapSize();
   const isTown = currentZone === 'town';
   const t = Date.now() * 0.003;
@@ -9514,8 +9745,9 @@ function drawReviveBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 102, 'revive');
   drawLabelPill(p.x, p.y - 122, '⛪ 魂の神殿（復活所）', 'rgba(29, 78, 216, 0.92)');
- }
- function drawGuideBuilding() {
+}
+
+function drawGuideBuilding() {
   const p = worldToScreen(townGuide.x, townGuide.y);
   const matP = worldToScreen(townGuide.tx, townGuide.ty);
 
@@ -9576,8 +9808,8 @@ function drawSettingsBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 96, 'settings');
   drawLabelPill(p.x, p.y - 116, '⚙️ 設定工房', 'rgba(51, 65, 85, 0.94)');
-}
-function drawPortAndShip(portObj, isReturnPort) {
+ }
+ function drawPortAndShip(portObj, isReturnPort) {
   const p = worldToScreen(portObj.x, portObj.y);
   const matP = worldToScreen(portObj.tx, portObj.ty);
   const t = Date.now() * 0.004;
@@ -9876,8 +10108,9 @@ function drawFieldPillar(pl) {
     ctx.fillRect(Math.round(p.x - 2), cy - 4, 4, 8);
     ctx.fillRect(Math.round(p.x - 4), cy - 2, 8, 4);
   }
-                   }
- function getStagePropPixelSprite(kind) {
+}
+
+function getStagePropPixelSprite(kind) {
   const key = `sprop_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
 
@@ -10198,8 +10431,9 @@ function drawFieldProp(pr) {
       ctx.fillRect(Math.round(p.x + 6), Math.round(p.y - 24), 3, 3);
     }
   }
-   }
- function drawLamp(l) {
+}
+
+function drawLamp(l) {
   const p = worldToScreen(l.x, l.y);
   const rx = Math.round(p.x), ry = Math.round(p.y);
   ctx.fillStyle = '#475569'; ctx.fillRect(rx - 4, ry + 1, 8, 4);
@@ -10275,7 +10509,7 @@ function drawDropItem(c) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(rx - 2, fy - 6, 4, 12);
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
-                          }
+ }
  function drawPlayer() {
   const p = worldToScreen(player.x, player.y);
   const isMoving = Math.hypot(player.targetX - player.x, player.targetY - player.y) > 0.08 && player.walkFrame > 0;
@@ -10466,6 +10700,7 @@ function getTownMinimapCanvas(w, h) {
   MINIMAP_SHAPE_CACHE.set(key, cv);
   return cv;
 }
+
 function drawMinimap() {
   const dpr = getCanvasDpr();
   const w = 78, h = 78;
@@ -10517,8 +10752,9 @@ function drawMinimap() {
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse + 0.9, 0, Math.PI * 2); mCtx.fill();
   mCtx.fillStyle = '#22c55e';
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
- }
- function draw() {
+}
+
+function draw() {
   ctx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, viewW, viewH);
@@ -10700,11 +10936,16 @@ function drawMinimap() {
   drawMinimap();
 }
 
+let dailyEventCheckFrame = 0;
 function loop() {
   if (!isTitleActive && !document.hidden) {
     update();
     if (!activeModal) {
       draw();
+    }
+    if (++dailyEventCheckFrame >= 30) {
+      dailyEventCheckFrame = 0;
+      updateDailyEventBadge(true);
     }
   }
   requestAnimationFrame(loop);
@@ -10713,6 +10954,7 @@ function loop() {
 syncViewportLayout();
 loadGame();
 syncAudioUI();
+updateDailyEventBadge(false);
 preloadTownAssetGifs();
 preloadInitialMonsterGifs();
 enterTown(false);
