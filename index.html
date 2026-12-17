@@ -7847,7 +7847,7 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
       droppedItems.push({ type: mon.type, isShiny: Boolean(mon.isShiny), x: monPos.x, y: monPos.y, phase: 0 });
     }
 
-    const gotPotionDrop = Math.random() < 0.05;
+    const gotPotionDrop = Math.random() < 0.10;
     const potionDropCount = gotPotionDrop ? (1 + Math.floor(Math.random() * 3)) : 0;
     if (gotPotionDrop) {
       for (let pi = 0; pi < potionDropCount; pi++) {
