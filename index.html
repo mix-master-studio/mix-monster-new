@@ -699,6 +699,112 @@
   .modal-card.fixed-list-modal .scroll-list-area:last-child {
     margin-bottom: 0;
   }
+  .modal-card.mix-modal-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: calc(100% - 4px);
+    max-height: calc(100% - 4px);
+    padding: 8px 10px;
+  }
+  .modal-card.mix-modal-card > :not(.scroll-list-area) {
+    flex-shrink: 0;
+  }
+  .modal-card.mix-modal-card .modal-head {
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+  }
+  .modal-card.mix-modal-card .modal-title {
+    font-size: 13.5px;
+  }
+  .modal-card.mix-modal-card .modal-close {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+  .modal-card.mix-modal-card .mix-weekend-banner {
+    padding: 3px 8px;
+    margin-bottom: 4px;
+    font-size: 9.5px;
+  }
+  .modal-card.mix-modal-card .gold-bar-pill {
+    padding: 3px 8px;
+    margin-bottom: 4px;
+    font-size: 10px;
+  }
+  .modal-card.mix-modal-card .mix-desc-note {
+    font-size: 9px;
+    color: #475569;
+    margin: 0 0 4px;
+    line-height: 1.25;
+  }
+  .modal-card.mix-modal-card .mix-preview {
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    font-size: 9.5px;
+    line-height: 1.28;
+  }
+  .modal-card.mix-modal-card .panel-title {
+    font-size: 10.5px;
+    margin-bottom: 3px;
+  }
+  .modal-card.mix-modal-card .sort-bar {
+    margin-bottom: 4px;
+    gap: 4px;
+  }
+  .modal-card.mix-modal-card .sort-btn {
+    padding: 4px 3px;
+    font-size: 9.5px;
+  }
+  .modal-card.mix-modal-card .mix-box-grid {
+    flex: 1 1 auto;
+    min-height: 185px;
+    max-height: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 5px;
+    padding: 5px;
+    gap: 5px;
+  }
+  .modal-card.mix-modal-card .mix-box-grid .slot {
+    padding: 4px 3px;
+    gap: 1px;
+    border-radius: 9px;
+  }
+  .modal-card.mix-modal-card .mix-box-grid .portrait-canvas {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 1px;
+    border-radius: 8px;
+  }
+  .modal-card.mix-modal-card .mix-box-grid .slot .name {
+    font-size: 8.5px;
+    line-height: 1.15;
+  }
+  .modal-card.mix-modal-card .mix-box-grid .slot .lv {
+    font-size: 8.5px;
+    line-height: 1.15;
+  }
+  .modal-card.mix-modal-card .mix-box-grid .shiny-tag {
+    font-size: 7px;
+    padding: 1px 4px;
+    margin-bottom: 0;
+  }
+  .modal-card.mix-modal-card .mix-box-grid .starter-badge-corner {
+    font-size: 7px;
+    padding: 1px 4px;
+    top: 2px;
+    left: 2px;
+  }
+  .modal-card.mix-modal-card .mix-box-grid .lock-toggle-btn {
+    font-size: 8.5px;
+    padding: 0 4px;
+    top: 2px;
+    right: 2px;
+  }
+  .modal-card.mix-modal-card .btn-mix {
+    padding: 8px 6px;
+    font-size: 11.5px;
+  }
   .modal-card.storage-modal-card {
     display: flex;
     flex-direction: column;
@@ -1585,9 +1691,9 @@
     </div>
   </div>
 </div>
-<!-- ⚗️ ミックスラボモーダル（モンスター一覧のみ縦スクロール） -->
+<!-- ⚗️ ミックスラボモーダル（モンスター一覧を広く・HP/攻撃力非表示） -->
 <div id="mixModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
-  <div class="modal-card fixed-list-modal">
+  <div class="modal-card mix-modal-card">
     <div class="modal-head">
       <div class="modal-title">⚗️ ミックスラボ（配合施設）</div>
       <button class="modal-close" id="mixCloseBtn" onclick="closeFacilityModal()">✕ 閉じる</button>
@@ -1595,10 +1701,10 @@
     <div id="mixWeekendBanner" class="mix-weekend-banner hidden">🎉 土日イベント開催中！配合成功率 +5%！！</div>
     <div class="gold-bar-pill">
       <span>💰 所持ゴールド：<b id="mixGoldText">0 G</b></span>
-      <span style="font-size:10px;">✨ 0.5%で色違い！誕生はLv.1</span>
+      <span style="font-size:9.5px;">✨ 0.5%で色違い！誕生はLv.1</span>
     </div>
-    <p style="font-size:10px; color:#475569; margin:0 0 6px; line-height:1.38;">
-      2体とゴールドで配合します！誕生No.が高いほど費用が上昇します。<b>🔒鍵・⭐特別マークの子は選べません。</b>失敗すると2体と費用は失われます。
+    <p class="mix-desc-note">
+      2体とゴールドで配合！誕生No.が高いほど費用上昇。<b>🔒鍵・⭐特別は選択不可。</b>失敗時は2体と費用を失います。
     </p>
     <div id="mixCountWarn" class="mix-preview mix-fail-banner hidden">⚠️ 最低1体手元に残すため、配合には合計3体以上のモンスターが必要です！</div>
     <div id="mixSuspenseStage" class="mix-suspense-stage hidden">
@@ -1611,15 +1717,14 @@
       <div class="mix-tension-bar-bg"><div class="mix-tension-bar-fill" id="mixTensionFill"></div></div>
       <div class="mix-stage-msg" id="mixStageMsg">⚗️ 魔力を練り上げています…</div>
     </div>
-    <div class="mix-preview" id="mixPreview">2体選ぶと配合結果・費用・成功率の予測が表示されます</div>
+    <div class="mix-preview" id="mixPreview">2体選ぶと配合結果・費用・成功率が表示されます</div>
     <div id="mixResultBanner" class="mix-preview mix-success-shimmer hidden"></div>
     <div class="panel-title"><span>モンスター一覧（2体選択・🔒で保護）</span><span id="mixSelectHint" style="color:#d97706;">0 / 2 選択</span></div>
     <div class="sort-bar" id="mixSortBar"></div>
-    <div class="box-grid scroll-list-area" id="mixMonsterGrid"></div>
+    <div class="box-grid mix-box-grid scroll-list-area" id="mixMonsterGrid"></div>
     <button class="btn btn-mix" id="modalMixExecBtn" style="width:100%;" disabled onclick="confirmMixInModal()">✨ 配合を実行する！</button>
   </div>
 </div>
-
 <!-- 📦 モンスター預かり所モーダル（預かりボックス広々表示＆縦スクロール） -->
 <div id="storageModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card storage-modal-card">
@@ -2568,8 +2673,7 @@ function startGameFromTitle() {
     setTimeout(() => scr.classList.add('hidden'), 360);
   }
 }
-
-function startBgmTrack(trackKey) {
+  function startBgmTrack(trackKey) {
   if (isTitleActive || !trackKey) return;
   const mp3File = BGM_MP3_FILES[trackKey];
   if (!mp3File) return;
@@ -4220,8 +4324,8 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
-  }
-  // ==========================================
+}
+// ==========================================
 // HD-2D 高精細ピクセルアートエンジン＆64x64 GIFモンスター／建物・船描画システム
 // ==========================================
 const PX_SPRITE_CACHE = new Map();
@@ -4469,9 +4573,8 @@ function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 
   const dx = Math.round(cx - dw * anchorX);
   const dy = Math.round(cy - dh * anchorY);
   targetCtx.drawImage(spriteCanvas, dx, dy, dw, dh);
-}
-
-function getHeroPixelSprite(dir, frame, swinging) {
+   }
+  function getHeroPixelSprite(dir, frame, swinging) {
   const f = frame ? 1 : 0;
   const sw = swinging ? 1 : 0;
   const key = `hero_hd_${dir}_${f}_${sw}`;
@@ -5241,8 +5344,8 @@ function preloadInitialMonsterGifs() {
   if (AREAS[0] && AREAS[0].pool) {
     AREAS[0].pool.forEach(t => addType(t, false));
   }
-  }
-  function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
+}
+function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
   ensureMonsterGifLoaded(type);
   const entry = MONSTER_GIF_CACHE.get(type);
   if (!entry || entry.status !== 'ready' || !entry.data) return null;
@@ -5508,7 +5611,7 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
 // ==========================================
 // UI & 施設モーダル制御（確認・ロック・特別スライム・ソート・拡張・復活・ポーション屋・ランキング・設定工房）
 // ==========================================
-function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
+  function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
   const modal = document.getElementById('confirmModal');
   const tEl = document.getElementById('confirmTitle');
   const bEl = document.getElementById('confirmBody');
@@ -6019,8 +6122,9 @@ function closeFacilityModal() {
     if (el) el.classList.add('hidden');
   });
   if (!isTitleActive) draw();
-  }
-  function findHenchLoc(uid) {
+}
+
+function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
   if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
   const bIdx = box.findIndex(m => m.uid === uid);
@@ -6213,7 +6317,7 @@ function updateMixPreviewAndButton() {
       if (preview) {
         preview.innerHTML = `🧬 <b>No.${MONSTER_SPECS[a.mon.type].no} ${MONSTER_SPECS[a.mon.type].name}</b> × <b>No.${MONSTER_SPECS[b.mon.type].no} ${MONSTER_SPECS[b.mon.type].name}</b><br>` +
           `➡️ 誕生予測：<b style="color:#d97706;">No.${resSpec.no} ${known ? resSpec.name : '？？？'} (Lv.${resLv})</b><br>` +
-          `✨ 成功率：<b style="color:${rateColor}; font-size:12.5px;">${rate}%</b>${weekendTag} ／ 🪙 費用：<b style="color:${canAfford ? '#b45309' : '#dc2626'}; font-size:12.5px;">${mixCost.toLocaleString()} G</b>` +
+          `✨ 成功率：<b style="color:${rateColor}; font-size:11px;">${rate}%</b>${weekendTag} ／ 🪙 費用：<b style="color:${canAfford ? '#b45309' : '#dc2626'}; font-size:11px;">${mixCost.toLocaleString()} G</b>` +
           (canAfford ? '' : '<br><span style="color:#dc2626;">※所持ゴールドが不足しています！</span>');
       }
       if (execBtn) {
@@ -6224,7 +6328,7 @@ function updateMixPreviewAndButton() {
     }
   }
 
-  if (preview) preview.innerHTML = '配合したいモンスターを2体選んでください。<br><b>🔒鍵・⭐特別マークの子は選べません。</b>';
+  if (preview) preview.innerHTML = '配合したい2体を選択してください（<b>🔒鍵・⭐特別は選択不可</b>）';
   if (execBtn) {
     execBtn.disabled = true;
     execBtn.textContent = '✨ 配合を実行する！';
@@ -6278,14 +6382,15 @@ function renderMixModal() {
     if (isBlockedMix) div.style.opacity = '0.78';
     if (m.isStarter) div.appendChild(createStarterBadgeEl());
     div.appendChild(createLockBtnEl(m));
-    div.appendChild(createPortraitImg(m.type, 56, m.isShiny, m.dead));
+    div.appendChild(createPortraitImg(m.type, 40, m.isShiny, m.dead));
     const info = document.createElement('div');
     const tag = p ? '[パ]' : '[箱]';
     const shinyHtml = m.isShiny ? `<div class="shiny-tag">🌈色違い</div>` : '';
     const protectTag = m.isStarter
-      ? `<div style="font-size:8px; color:#b45309; font-weight:900;">⭐配合不可</div>`
-      : (m.isLocked ? `<div style="font-size:8px; color:#b45309; font-weight:900;">🔒鍵保護中</div>` : '');
-    info.innerHTML = `${shinyHtml}${protectTag}<div class="name">${tag}No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}</div><div class="meta">${m.dead ? '⚰️棺' : `HP:${m.maxHp}`} 攻:${m.atk}</div>`;
+      ? `<div style="font-size:7.5px; color:#b45309; font-weight:900;">⭐配合不可</div>`
+      : (m.isLocked ? `<div style="font-size:7.5px; color:#b45309; font-weight:900;">🔒鍵保護中</div>` : '');
+    const deadTag = m.dead ? ' ⚰️棺' : '';
+    info.innerHTML = `${shinyHtml}${protectTag}<div class="name">${tag}No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}${deadTag}</div>`;
     div.appendChild(info);
     div.onclick = () => {
       if (isMixingAnim) return;
@@ -6512,8 +6617,8 @@ function confirmMixInModal() {
       if (banner) {
         banner.className = 'mix-preview mix-success-shimmer';
         banner.classList.remove('hidden');
-        banner.innerHTML = (isShinyBirth ? '🌈✨ <b>超奇跡！色違い誕生！！</b><br>' : '🎉 配合大成功！！<br>') +
-          `<b style="font-size:12.5px;">No.${resSpec.no} ${resSpec.name} (Lv.1)</b> が誕生しました！`;
+        banner.innerHTML = (isShinyBirth ? '🌈✨ <b>超奇跡！色違い誕生！</b> ' : '🎉 配合大成功！ ') +
+          `<b style="font-size:10.5px;">No.${resSpec.no} ${resSpec.name} (Lv.1)</b> が誕生しました！`;
       }
       effects.push({ x: player.x, y: player.y, text: isShinyBirth ? `🌈色違い配合！${resSpec.name}` : `✨配合成功！No.${resSpec.no} ${resSpec.name}`, color: '#fde047', life: 60 });
       showOverlayToast(isShinyBirth ? `🌈✨ 奇跡の色違い誕生！${resSpec.name}` : `✨ 配合大成功！No.${resSpec.no} ${resSpec.name} Lv.1`);
@@ -6544,9 +6649,8 @@ function confirmMixInModal() {
     renderMixModal();
     renderAllUI();
   }, 2250);
-}
-
-function expandStorageCapacity() {
+                  }
+  function expandStorageCapacity() {
   if (boxCapacity >= MAX_BOX_CAPACITY) return;
   const cost = getBoxExpandCost();
   if (gold < cost) {
@@ -6806,7 +6910,7 @@ function renderReviveModal() {
         : `🪙 一括復活には ${totalCost.toLocaleString()} G 必要`;
     }
   }
-  }
+}
   function reviveOneMonster(uid) {
   const loc = findHenchLoc(uid);
   if (!loc) return;
@@ -7565,7 +7669,7 @@ async function publishToRankingBoard() {
     rkIsSubmitting = false;
     if (activeModal === 'board') renderBoardModal();
   }
-  }
+}
   function renderBoardModal() {
   syncBestPlayerLv();
   const myCard = document.getElementById('boardMyScoreCard');
@@ -7690,9 +7794,8 @@ async function publishToRankingBoard() {
 
 function renderDataModal() {
   syncAudioUI();
-}
-
-function renderMateHudStrip() {
+                                             }
+  function renderMateHudStrip() {
   const strip = document.getElementById('mateHudStrip');
   if (!strip) return;
   if (strip.children.length !== 3) {
@@ -8321,8 +8424,8 @@ function moveMateTowards(mate, goalX, goalY, step) {
   }
 
   tryMoveMate(mate, dx, dy, Math.min(dist, step));
-  }
-  function update() {
+}
+function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
 
@@ -8982,7 +9085,7 @@ function moveMateTowards(mate, goalX, goalY, step) {
 // ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・立体地形描画システム
 // ==========================================
-const PX_TILE_CACHE = new Map();
+  const PX_TILE_CACHE = new Map();
 let waterBgCacheCv = null;
 let waterBgCacheKey = '';
 let fieldBgCacheCv = null;
@@ -9201,8 +9304,8 @@ function drawWaterRipples() {
       ctx.fillRect(rx - 2, ry - 2, 6, 2);
     }
   }
-  }
-  function drawFieldBackdrop() {
+}
+function drawFieldBackdrop() {
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const key = `${currentAreaIdx}_${viewW}x${viewH}`;
   if (!fieldBgCacheCv || fieldBgCacheKey !== key) {
@@ -9756,9 +9859,8 @@ function drawMixBuilding() {
   if (isWeekendMixEvent()) {
     drawLabelPill(p.x, p.y - 141, '土日イベント開催中！ 配合成功率 +5% !', 'rgba(225, 29, 72, 0.95)');
   }
-}
-
-function drawStorageBuilding() {
+  }
+  function drawStorageBuilding() {
   const p = worldToScreen(townStorage.x, townStorage.y);
   const matP = worldToScreen(townStorage.tx, townStorage.ty);
 
@@ -10034,7 +10136,7 @@ function drawTownFountain() {
 
   drawFacilityIconBadge(p.x, p.y - 74, 'fountain');
   drawLabelPill(p.x, p.y - 94, '💧 回復の泉（HP回復）', 'rgba(2, 132, 199, 0.90)');
-  }
+}
   function getTreePixelSprite(kind) {
   const key = `tree_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
@@ -10589,9 +10691,8 @@ function drawPlayer() {
 
   const sprite = getHeroPixelSprite(player.dir, frame, swinging);
   drawPixelSprite(ctx, sprite, p.x, p.y + 8, 1.72 * (32 / sprite.width), 0.5, 0.88);
-}
-
-function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
+    }
+  function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   const p = worldToScreen(wx, wy);
   const drawSz = getMonsterDrawSize(type);
   const shadowScale = drawSz / 48;
@@ -10820,8 +10921,8 @@ function drawMinimap() {
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse + 0.9, 0, Math.PI * 2); mCtx.fill();
   mCtx.fillStyle = '#22c55e';
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
-  }
-  function draw() {
+}
+function draw() {
   ctx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, viewW, viewH);
