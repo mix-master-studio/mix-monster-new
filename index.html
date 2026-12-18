@@ -1308,7 +1308,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 4px;
+    gap: 6px;
+  }
+  .board-row-zukan {
+    color: #0284c7;
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .board-rank-badge {
     width: 18px; height: 18px; border-radius: 999px;
@@ -2647,8 +2654,7 @@ function startBgmForCurrentZone() {
     startBgmTrack('town');
   }
 }
-
-function playSe(type) {
+  function playSe(type) {
   const c = audioState.ctx;
   if (!c || c.state !== 'running' || audioState.seMuted || audioState.seVol <= 0) return;
   const g = audioState.seGain;
@@ -3302,8 +3308,7 @@ const TOWN_TRIGGERS = [
   { id: 'board',      x: townBoard.tx,      y: townBoard.ty,      r: 0.85 },
   { id: 'settings',   x: townSettings.tx,   y: townSettings.ty,   r: 0.95 }
 ];
-
-const townHouses = [
+  const townHouses = [
   { x: 6.5,  y: 7.0,  kind: 'house', variant: 'A' },
   { x: 13.5, y: 7.5,  kind: 'house', variant: 'B' },
   { x: 27.0, y: 9.5,  kind: 'stall', variant: 'B' },
@@ -3859,8 +3864,9 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     rawPts[rawPts.length - 1] = { x: goalX, y: goalY };
   }
   return rawPts;
-  }
-  function spawnMonster(typeOverride = null) {
+}
+
+function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field') return;
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const type = typeOverride || area.pool[Math.floor(Math.random() * area.pool.length)];
@@ -4214,8 +4220,8 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
-}
-// ==========================================
+  }
+  // ==========================================
 // HD-2D 高精細ピクセルアートエンジン＆64x64 GIFモンスター／建物・船描画システム
 // ==========================================
 const PX_SPRITE_CACHE = new Map();
@@ -4603,8 +4609,8 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-  }
-  // ==========================================
+}
+// ==========================================
 // 64×64 GIFモンスター＆建物・船GIFデコーダ／静止画ポートレートエンジン
 // ==========================================
 const MONSTER_GIF_CACHE = new Map();
@@ -5235,9 +5241,8 @@ function preloadInitialMonsterGifs() {
   if (AREAS[0] && AREAS[0].pool) {
     AREAS[0].pool.forEach(t => addType(t, false));
   }
-}
-
-function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
+  }
+  function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
   ensureMonsterGifLoaded(type);
   const entry = MONSTER_GIF_CACHE.get(type);
   if (!entry || entry.status !== 'ready' || !entry.data) return null;
@@ -5407,8 +5412,9 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false,
     }
   }
   c.restore();
-              }
-  function renderPortraitCanvas(canvasEl, type, cssSize = 56, isShiny = false, isDead = false) {
+}
+
+function renderPortraitCanvas(canvasEl, type, cssSize = 56, isShiny = false, isDead = false) {
   if (!canvasEl || !type) return;
   canvasEl.dataset.portraitMon = type;
   canvasEl.dataset.portraitSize = String(cssSize);
@@ -6013,9 +6019,8 @@ function closeFacilityModal() {
     if (el) el.classList.add('hidden');
   });
   if (!isTitleActive) draw();
-}
-
-function findHenchLoc(uid) {
+  }
+  function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
   if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
   const bIdx = box.findIndex(m => m.uid === uid);
@@ -6801,9 +6806,8 @@ function renderReviveModal() {
         : `🪙 一括復活には ${totalCost.toLocaleString()} G 必要`;
     }
   }
-}
-
-function reviveOneMonster(uid) {
+  }
+  function reviveOneMonster(uid) {
   const loc = findHenchLoc(uid);
   if (!loc) return;
   const m = loc.mon;
@@ -7060,7 +7064,7 @@ function renderZukanModal() {
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-                               }
+}
   // ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
@@ -7561,9 +7565,8 @@ async function publishToRankingBoard() {
     rkIsSubmitting = false;
     if (activeModal === 'board') renderBoardModal();
   }
-}
-
-function renderBoardModal() {
+  }
+  function renderBoardModal() {
   syncBestPlayerLv();
   const myCard = document.getElementById('boardMyScoreCard');
   const nameInp = document.getElementById('rankingNameInput');
@@ -7651,9 +7654,9 @@ function renderBoardModal() {
     head.className = 'board-row-head';
     head.innerHTML = `<div style="display:flex; align-items:center; min-width:0;"><span class="board-rank-badge">${rank}</span>` +
       `<div style="min-width:0;"><div style="font-size:10.5px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(entry.name)}${isMe ? ' <span style="color:#0284c7; font-size:8.5px;">(あなた)</span>' : ''}</div>` +
-      `<div style="font-size:8px; color:#64748b; line-height:1.15;">パ ${entry.party.length}体 ／ 📖 ${zkDisp}</div></div></div>` +
-      `<div style="text-align:right; flex-shrink:0; line-height:1.15;"><div style="color:#d97706; font-size:11px; font-weight:900;">Lv.${entry.bestLv}</div>` +
-      `<div style="color:#0284c7; font-size:8px; font-weight:900;">📖 ${zkDisp}</div></div>`;
+      `<div style="font-size:8px; color:#64748b; line-height:1.15;">パ ${entry.party.length}体</div></div></div>` +
+      `<div class="board-row-zukan">📖 ${zkDisp}</div>` +
+      `<div style="text-align:right; flex-shrink:0; line-height:1.15;"><div style="color:#d97706; font-size:12px; font-weight:900;">Lv.${entry.bestLv}</div></div>`;
     row.appendChild(head);
 
     const pRow = document.createElement('div');
@@ -7810,7 +7813,7 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-    }
+}
   let targetMonster = null;
 let clickMarker = null;
 const keys = {};
@@ -8318,9 +8321,8 @@ function moveMateTowards(mate, goalX, goalY, step) {
   }
 
   tryMoveMate(mate, dx, dy, Math.min(dist, step));
-}
-
-function update() {
+  }
+  function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
 
@@ -9199,9 +9201,8 @@ function drawWaterRipples() {
       ctx.fillRect(rx - 2, ry - 2, 6, 2);
     }
   }
-}
-
-function drawFieldBackdrop() {
+  }
+  function drawFieldBackdrop() {
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const key = `${currentAreaIdx}_${viewW}x${viewH}`;
   if (!fieldBgCacheCv || fieldBgCacheKey !== key) {
@@ -9406,8 +9407,9 @@ function drawTownCliffEdges(ms) {
     }
   }
   ctx.restore();
-  }
-  function drawMapBase() {
+}
+
+function drawMapBase() {
   const ms = getMapSize();
   const isTown = currentZone === 'town';
   const t = Date.now() * 0.003;
@@ -9751,6 +9753,9 @@ function drawMixBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 98, 'mix');
   drawLabelPill(p.x, p.y - 118, '⚗️ ミックスラボ', 'rgba(126, 34, 206, 0.92)');
+  if (isWeekendMixEvent()) {
+    drawLabelPill(p.x, p.y - 141, '土日イベント開催中！ 配合成功率 +5% !', 'rgba(225, 29, 72, 0.95)');
+  }
 }
 
 function drawStorageBuilding() {
@@ -9884,6 +9889,14 @@ function drawPortAndShip(portObj, isReturnPort) {
     isReturnPort ? '⛵ 帰還の港（水都へ）' : '⚓ エルディア港（冒険船）',
     isReturnPort ? 'rgba(2, 132, 199, 0.92)' : 'rgba(5, 150, 105, 0.92)'
   );
+  if (!isReturnPort && isWeekendMixEvent()) {
+    drawLabelPill(
+      p.x,
+      p.y - 147 + bobY,
+      '土日イベント開催中！ドロップ率 2倍！',
+      'rgba(147, 51, 234, 0.95)'
+    );
+  }
 }
 
 function drawTownFlag(fl) {
@@ -10021,9 +10034,8 @@ function drawTownFountain() {
 
   drawFacilityIconBadge(p.x, p.y - 74, 'fountain');
   drawLabelPill(p.x, p.y - 94, '💧 回復の泉（HP回復）', 'rgba(2, 132, 199, 0.90)');
-}
-
-function getTreePixelSprite(kind) {
+  }
+  function getTreePixelSprite(kind) {
   const key = `tree_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(52, 62);
@@ -10160,7 +10172,7 @@ function drawFieldPillar(pl) {
     ctx.fillRect(Math.round(p.x - 2), cy - 4, 4, 8);
     ctx.fillRect(Math.round(p.x - 4), cy - 2, 8, 4);
   }
-  }
+}
   function getStagePropPixelSprite(kind) {
   const key = `sprop_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
@@ -10808,9 +10820,8 @@ function drawMinimap() {
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse + 0.9, 0, Math.PI * 2); mCtx.fill();
   mCtx.fillStyle = '#22c55e';
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
-}
-
-function draw() {
+  }
+  function draw() {
   ctx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, viewW, viewH);
