@@ -983,17 +983,17 @@
   }
   .zukan-tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 5px;
     margin-bottom: 8px;
   }
   .zukan-tab-btn {
-    padding: 7px 4px;
+    padding: 6px 6px;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
     background: #f1f5f9;
     color: #475569;
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 900;
     cursor: pointer;
     text-align: center;
@@ -1702,7 +1702,7 @@
       ・所持金：<b id="castleGoldVal">0 G</b> ／ 討伐数：<b id="castleKillVal">0</b>体<br>
       ・配合回数：<b id="castleMixVal">0</b>回 ／ 預かりボックス：<b id="castleBoxVal">0/36</b>体<br>
       ・図鑑合計：<b id="castleTotalZukanVal">1/200</b>種（通常：<b id="castleZukanVal">1/100</b>種 ／ 🌈色違い：<b id="castleShinyVal">0/100</b>種）<br>
-      ・🗼 ダンジョン図鑑（No.101〜）：<b id="castleDungeonZukanVal">0/5</b>種
+      ・📖 ダンジョン図鑑（No.101〜）：<b id="castleDungeonZukanVal">0/10</b>種（通常：<b id="castleDungeonNormVal">0/5</b>種 ／ 🌈色違い：<b id="castleDungeonShinyVal">0/5</b>種）
     </div>
   </div>
 </div>
@@ -1719,7 +1719,7 @@
       <span style="font-size:9.5px;">✨ 0.5%で色違い！誕生はLv.1</span>
     </div>
     <p class="mix-desc-note">
-      2体とゴールドで配合！誕生No.が高いほど費用上昇。<b>🔒鍵・⭐特別・🗼No.101〜は選択不可。</b>失敗時は2体と費用を失います。
+      2体とゴールドで配合！誕生No.が高いほど費用上昇。<b>🔒鍵・⭐特別・⚔️No.101〜は選択不可。</b>失敗時は2体と費用を失います。
     </p>
     <div id="mixCountWarn" class="mix-preview mix-fail-banner hidden">⚠️ 最低1体手元に残すため、配合には合計3体以上のモンスターが必要です！</div>
     <div id="mixSuspenseStage" class="mix-suspense-stage hidden">
@@ -1812,7 +1812,7 @@
     <div class="guide-grid-compact">
       <div class="guide-section">
         <div class="guide-title">⚓ 1. 港と冒険船＆ダンジョン</div>
-        北の「<b>⚓ エルディア港</b>」から全10ステージへ出航！西の塔「<b>🗼 ダンジョン</b>」は1F〜10Fまであり、1FにNo.101〜105が出現します（No.101〜は配合不可）。
+        北の「<b>⚓ エルディア港</b>」から全10ステージへ出航！西の塔「<b>⚔️ ダンジョン</b>」は1F〜20Fまであり、1FにNo.101〜105が出現します（No.101〜は配合不可）。
       </div>
       <div class="guide-section">
         <div class="guide-title">💧 2. 回復の泉・ポーション・毎日／土日イベント</div>
@@ -1855,7 +1855,8 @@
     <div class="zukan-tabs">
       <button class="zukan-tab-btn active" id="zukanTabNormal" onclick="switchZukanMode('normal')">📖 通常図鑑</button>
       <button class="zukan-tab-btn" id="zukanTabShiny" onclick="switchZukanMode('shiny')">🌈 色違い図鑑</button>
-      <button class="zukan-tab-btn" id="zukanTabDungeon" onclick="switchZukanMode('dungeon')">🗼 No.101〜</button>
+      <button class="zukan-tab-btn" id="zukanTabDungeon" onclick="switchZukanMode('dungeon')">📖 No.101〜</button>
+      <button class="zukan-tab-btn" id="zukanTabDungeonShiny" onclick="switchZukanMode('dungeonShiny')">🌈 No.101〜</button>
     </div>
     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
       <p id="zukanDescText" style="font-size:10px; color:#475569; margin:0; line-height:1.35; flex:1;">通常100種＋色違い100種の全200種類の図鑑です！No.1〜50は野生ドロップあり、No.51〜100は配合限定！</p>
@@ -1973,7 +1974,7 @@ const TILE_W = 54, TILE_H = 32;
 const SAVE_KEY = 'eldia_qv_save_v4';
 const PLAYER_MAX_LV = 999;
 const MONSTER_MAX_LV = 100;
-const DUNGEON_MAX_FLOOR = 10;
+const DUNGEON_MAX_FLOOR = 20;
 const SHINY_RATE = 0.005;
 const BASE_BOX_CAPACITY = 36;
 const MAX_BOX_CAPACITY = 180;
@@ -2077,7 +2078,7 @@ const PRELOAD_EMOJIS = [
   '🔓', '🧬', '🌈', '⚰️', '❓', '💡', '✏️', '👑', '🎵', '🎶',
   '🔔', '📊', '💾', '📂', '🗑️', '⚠️', '💥', '💓', '⚗️', '🆙',
   '⬆️', '⬇️', '💀', '🍃', '➕', '🗡️', '💫', '💰', '🎉', '⭐',
-  '🎁', '🌅', '☀️', '🌙', '🗼', '🚪'
+  '🎁', '🌅', '☀️', '🌙', '🚪'
 ];
 const graphemeSegmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
   ? new Intl.Segmenter('ja', { granularity: 'grapheme' })
@@ -2492,7 +2493,8 @@ function ensureAudioContext() {
   }
   return audioState.ctx;
 }
-  function applyAudioVolumes() {
+
+function applyAudioVolumes() {
   const mp3Vol = getBgmEffectiveVolRatio();
   const effectiveSe = audioState.seMuted ? 0 : (audioState.seVol / 100) * 1.10;
   if (audioState.ctx && audioState.seGain) {
@@ -3000,8 +3002,7 @@ Object.values(MONSTER_SPECS).forEach(s => {
   else if (s.no <= 100) s.baseLv = Math.min(MONSTER_MAX_LV, s.no);
   else s.baseLv = Math.max(1, s.baseLv);
 });
-
-function getEffectiveMonsterNo(type) {
+  function getEffectiveMonsterNo(type) {
   const spec = MONSTER_SPECS[type];
   if (!spec) return 1;
   return spec.no >= 101 ? (spec.no - 100) : spec.no;
@@ -3250,8 +3251,8 @@ function isFieldRoadTile(areaIdx, wx, wy) {
   const curveX = 21.5 + Math.sin(sy * 0.25) * 1.8;
   const curveY = 21.5 + Math.cos(sx * 0.22) * 1.8;
   return (Math.abs(sx - curveX) <= 1.0 && sy >= 6 && sy <= 39) || (Math.abs(sy - curveY) <= 0.95 && sx >= 7 && sx <= 36);
-                 }
-  const MIX_TABLE = {
+}
+const MIX_TABLE = {
   'slime+slime': 'kingslime',
   'goblin+goblin': 'orc',
   'frog+bee': 'spider',
@@ -3454,7 +3455,7 @@ const townGuide      = { x: 17.2, y: 29.5, tx: 17.08, ty: 30.40, label: '🪧 �
 const townBoard      = { x: 26.8, y: 18.2, tx: 27.40, ty: 18.80, label: '🏆 ランキング掲示板' };
 const townSettings   = { x: 25.0, y: 38.0, tx: 23.60, ty: 37.60, label: '⚙️ 設定工房' };
 const townPotionShop = { x: 17.0, y: 9.5,  tx: 17.15, ty: 10.60, label: '🧪 ポーション屋' };
-const townDungeon    = { x: 6.5,  y: 15.0, tx: 7.65,  ty: 15.75, label: '🗼 ダンジョン' };
+const townDungeon    = { x: 6.0,  y: 18.0, tx: 6.80,  ty: 19.60, label: '⚔️ ダンジョン' };
 
 const TOWN_TRIGGERS = [
   { id: 'gate',       x: townGate.tx,       y: townGate.ty,       r: 1.05 },
@@ -3473,6 +3474,7 @@ const TOWN_TRIGGERS = [
 
 const townHouses = [
   { x: 6.5,  y: 7.0,  kind: 'house', variant: 'A' },
+  { x: 6.5,  y: 15.0, kind: 'house', variant: 'A' },
   { x: 13.5, y: 7.5,  kind: 'house', variant: 'B' },
   { x: 27.0, y: 9.5,  kind: 'stall', variant: 'B' },
   { x: 30.5, y: 7.5,  kind: 'house', variant: 'A' },
@@ -3528,7 +3530,7 @@ const townNpcs = [
   { col: '#f43f5e', hair: '#1e293b', sx: 21.6, sy: 8.6,  x: 21.6, y: 8.6,  chat: '北の港には新しい大陸へ向かう船が停まっているぞ。', t: 2.3 },
   { col: '#fb923c', hair: '#78350f', sx: 18.2, sy: 12.0, x: 18.2, y: 12.0, chat: 'ポーション屋ではいろんな数のポーションを買えるよ！', t: 5.2 },
   { col: '#0284c7', hair: '#fef08a', sx: 23.2, sy: 2.4,  x: 23.2, y: 2.4,  isStatic: true, isSailor: true, chat: '出航の準備は万端だ！船に乗るなら港へどうぞ！', t: 0 },
-  { col: '#34d399', hair: '#451a03', sx: 7.2,  sy: 18.5, x: 7.2,  y: 18.5, chat: '西のダンジョンには1F〜10Fまであるらしいぞ！', t: 1.2 },
+  { col: '#34d399', hair: '#451a03', sx: 8.1,  sy: 18.0, x: 8.1,  y: 18.0, isStatic: true, chat: '西のダンジョンは1F〜20Fまであるらしいぞ！', t: 1.2 },
   { col: '#60a5fa', hair: '#1e293b', sx: 7.2,  sy: 31.2, x: 7.2,  y: 31.2, chat: '水都の端までお散歩中だよ。', t: 3.7 },
   { col: '#f472b6', hair: '#78350f', sx: 36.5, sy: 19.2, x: 36.5, y: 19.2, chat: '東通りにも素敵なお店が増えないかしら♪', t: 2.5 },
   { col: '#a78bfa', hair: '#fef08a', sx: 36.5, sy: 31.2, x: 36.5, y: 31.2, chat: '南の水路の先には設定工房があるんだって。', t: 4.9 },
@@ -3844,9 +3846,8 @@ function snapCameraToPlayer() {
   const raw = worldToScreenRaw(player.x, player.y);
   camX = raw.x;
   camY = raw.y;
-}
-
-function isBlocked(nx, ny) {
+        }
+  function isBlocked(nx, ny) {
   const ms = getMapSize();
   if (currentZone === 'town') {
     const onPier = (ny >= 0.25 && ny <= 4.3 && (nx >= 19.2 && nx <= 24.8));
@@ -4113,8 +4114,9 @@ function spawnMonster(typeOverride = null) {
     showOverlayToast(`🌈✨ 激レア色違い「${spec.name}」が出現した！！`);
     setLog(`🌈✨ 超希少な虹色に輝く色違い『${spec.name}』が出現！`);
   }
-      }
-  function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') {
+}
+
+function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') {
   currentZone = 'town';
   fieldSessionId++;
   autoHunt = false;
@@ -4251,12 +4253,13 @@ async function enterField(areaIdx) {
 async function enterDungeon(floor = 1, fromDir = 'enter') {
   if (isEnteringField) return;
   const targetFloor = Math.max(1, Math.min(DUNGEON_MAX_FLOOR, Math.floor(floor)));
+  if (typeof ensureDungeonUpStairImage === 'function') ensureDungeonUpStairImage();
   if (targetFloor === 1 && fromDir === 'enter') {
     isEnteringField = true;
     closeFacilityModal();
     const loadOverlay = document.getElementById('stageLoadingOverlay');
     const loadTxt = document.getElementById('stageLoadingText');
-    if (loadTxt) loadTxt.textContent = '🗼 ダンジョン 1F へ進入中…';
+    if (loadTxt) loadTxt.textContent = '⚔️ ダンジョン 1F へ進入中…';
     if (loadOverlay) loadOverlay.classList.remove('hidden');
     try {
       if (typeof preloadDungeonMonsterGifs === 'function') {
@@ -4321,11 +4324,11 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
   renderAllUI();
   startBgmForCurrentZone();
   playSe('gate');
-  showZoneBanner(`🗼 ダンジョン ${targetFloor}F`);
+  showZoneBanner(`⚔️ ダンジョン ${targetFloor}F`);
   if (targetFloor === 1) {
-    setLog('🗼 ダンジョン 1F に入った！No.101〜105のモンスターが出現！（土日はドロップ率2倍！）');
+    setLog('⚔️ ダンジョン 1F に入った！No.101〜105のモンスターが出現！（土日はドロップ率2倍！）');
   } else {
-    setLog(`🗼 ダンジョン ${targetFloor}F に到着した！（※2F以上のモンスターはまだ実装されていません）`);
+    setLog(`⚔️ ダンジョン ${targetFloor}F に到着した！（※2F以上のモンスターはまだ実装されていません）`);
   }
   if (!isTitleActive) draw();
 }
@@ -4333,7 +4336,7 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
 function returnToTown() {
   if (currentZone === 'town') return;
   if (currentZone === 'dungeon') {
-    enterTown(true, '🗼 ダンジョンから水都エルディアへ戻った！', 'dungeon');
+    enterTown(true, '⚔️ ダンジョンから水都エルディアへ戻った！', 'dungeon');
   } else {
     enterTown(true);
   }
@@ -4385,7 +4388,7 @@ function updateZoneUI() {
   const bannerEl = document.getElementById('areaBanner');
   if (bannerEl) {
     if (isTown) bannerEl.textContent = '🏰 水都エルディア・エルディア城広場';
-    else if (isDungeon) bannerEl.textContent = `🗼 ダンジョン ${currentDungeonFloor}F`;
+    else if (isDungeon) bannerEl.textContent = `⚔️ ダンジョン ${currentDungeonFloor}F`;
     else bannerEl.textContent = `STG${currentAreaIdx + 1}: ${AREAS[currentAreaIdx].name}`;
   }
   const tag = document.getElementById('zoneTag');
@@ -4816,9 +4819,8 @@ function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 
   const dx = Math.round(cx - dw * anchorX);
   const dy = Math.round(cy - dh * anchorY);
   targetCtx.drawImage(spriteCanvas, dx, dy, dw, dh);
-}
-
-function getHeroPixelSprite(dir, frame, swinging) {
+    }
+  function getHeroPixelSprite(dir, frame, swinging) {
   const f = frame ? 1 : 0;
   const sw = swinging ? 1 : 0;
   const key = `hero_hd_${dir}_${f}_${sw}`;
@@ -4996,6 +4998,18 @@ const TOWN_ASSET_GIFS = {
   revive:   ['魂の神殿 (復活所) .gif', '魂の神殿（復活所）.gif', '魂の神殿（復活所） .gif', '魂の神殿(復活所).gif']
 };
 
+let dungeonUpStairImg = null;
+function ensureDungeonUpStairImage() {
+  if (dungeonUpStairImg) return dungeonUpStairImg;
+  const img = new Image();
+  img.loaded = false;
+  img.onload = () => { img.loaded = true; };
+  img.onerror = () => { img.failed = true; };
+  img.src = encodeURI('ダンジョン上り階段.png');
+  dungeonUpStairImg = img;
+  return img;
+}
+
 const MONSTER_DRAW_SIZE_OVERRIDE = {
   slime: 34,
   rabbit: 38,
@@ -5164,8 +5178,9 @@ function lzwDecodeGif(minCodeSize, data, pixelCount) {
     oldCode = code;
   }
   return output;
-                                      }
-  function decodeGifBuffer(arrayBuffer) {
+}
+
+function decodeGifBuffer(arrayBuffer) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length < 13) throw new Error('GIF_TOO_SHORT');
   const sig = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5]);
@@ -5439,6 +5454,7 @@ function ensureAssetGifLoaded(assetKey) {
 
 function preloadTownAssetGifs() {
   Object.keys(TOWN_ASSET_GIFS).forEach(k => ensureAssetGifLoaded(k));
+  ensureDungeonUpStairImage();
 }
 
 function getAssetGifFrame(assetKey, timerSec) {
@@ -5591,6 +5607,7 @@ function preloadMonsterGifsForArea(areaIdx, timeoutMs = 2600) {
 function preloadDungeonMonsterGifs(timeoutMs = 2400) {
   const types = new Set(DUNGEON_FLOOR_POOLS[1] || []);
   party.forEach(m => { if (m && m.type) types.add(m.type); });
+  ensureDungeonUpStairImage();
   const promises = Array.from(types).map(t => ensureMonsterGifLoaded(t, true));
   return Promise.race([
     Promise.all(promises),
@@ -5643,9 +5660,8 @@ function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
     return frameObj.shinyCanvases[sp];
   }
   return frameObj.canvas;
-}
-
-function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
+    }
+  function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
   const r = 17 * Math.max(0.85, sc || 1.0) * radiusScale;
   const ry = r * 0.54;
   const rot = timer * 1.4;
@@ -6408,8 +6424,9 @@ function closeFacilityModal() {
     if (el) el.classList.add('hidden');
   });
   if (!isTitleActive) draw();
-               }
-  function findHenchLoc(uid) {
+}
+
+function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
   if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
   const bIdx = box.findIndex(m => m.uid === uid);
@@ -6549,9 +6566,8 @@ function renderPartyModal() {
       pGrid.appendChild(empty);
     }
   }
-}
-
-function renderCastleModal() {
+    }
+  function renderCastleModal() {
   syncBestPlayerLv();
   const cLv = document.getElementById('castleLvVal');
   const cBest = document.getElementById('castleBestLvVal');
@@ -6565,10 +6581,14 @@ function renderCastleModal() {
   const cZuk = document.getElementById('castleZukanVal');
   const cSh = document.getElementById('castleShinyVal');
   const cDungZuk = document.getElementById('castleDungeonZukanVal');
+  const cDungNorm = document.getElementById('castleDungeonNormVal');
+  const cDungSh = document.getElementById('castleDungeonShinyVal');
   const totalSpecs = ALL_SPECS_SORTED_ASC.length;
   const mainNormCount = getMainDiscoveredCount(false);
   const mainShinyCount = getMainDiscoveredCount(true);
-  const dungFoundCount = DUNGEON_SPECS_SORTED_ASC.filter(k => discovered.includes(k) || shinyDiscovered.includes(k)).length;
+  const dungTotal = DUNGEON_SPECS_SORTED_ASC.length;
+  const dungNormCount = getDungeonDiscoveredCount(false);
+  const dungShinyCount = getDungeonDiscoveredCount(true);
   if (cLv) cLv.textContent = player.lv;
   if (cBest) cBest.textContent = bestPlayerLv;
   if (cAtk) cAtk.textContent = player.atk;
@@ -6580,7 +6600,9 @@ function renderCastleModal() {
   if (cTotZuk) cTotZuk.textContent = `${mainNormCount + mainShinyCount}/${totalSpecs * 2}`;
   if (cZuk) cZuk.textContent = `${mainNormCount}/${totalSpecs}`;
   if (cSh) cSh.textContent = `${mainShinyCount}/${totalSpecs}`;
-  if (cDungZuk) cDungZuk.textContent = `${dungFoundCount}/${DUNGEON_SPECS_SORTED_ASC.length}`;
+  if (cDungZuk) cDungZuk.textContent = `${dungNormCount + dungShinyCount}/${dungTotal * 2}`;
+  if (cDungNorm) cDungNorm.textContent = `${dungNormCount}/${dungTotal}`;
+  if (cDungSh) cDungSh.textContent = `${dungShinyCount}/${dungTotal}`;
 }
 
 function updateMixPreviewAndButton() {
@@ -6618,7 +6640,7 @@ function updateMixPreviewAndButton() {
     }
   }
 
-  if (preview) preview.innerHTML = '配合したい2体を選択してください（<b>🔒鍵・⭐特別・🗼No.101〜は選択不可</b>）';
+  if (preview) preview.innerHTML = '配合したい2体を選択してください（<b>🔒鍵・⭐特別・⚔️No.101〜は選択不可</b>）';
   if (execBtn) {
     execBtn.disabled = true;
     execBtn.textContent = '✨ 配合を実行する！';
@@ -6680,7 +6702,7 @@ function renderMixModal() {
     const protectTag = m.isStarter
       ? `<div style="font-size:7.5px; color:#b45309; font-weight:900;">⭐配合不可</div>`
       : (isDung
-        ? `<div style="font-size:7.5px; color:#475569; font-weight:900;">🗼配合不可</div>`
+        ? `<div style="font-size:7.5px; color:#475569; font-weight:900;">⚔️配合不可</div>`
         : (m.isLocked ? `<div style="font-size:7.5px; color:#b45309; font-weight:900;">🔒鍵保護中</div>` : ''));
     const deadTag = m.dead ? ' ⚰️棺' : '';
     info.innerHTML = `${shinyHtml}${protectTag}<div class="name">${tag}No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}${deadTag}</div>`;
@@ -6694,7 +6716,7 @@ function renderMixModal() {
       }
       if (isDungeonMonsterType(m.type)) {
         playSe('close');
-        showOverlayToast('🗼 ダンジョンモンスター(No.101〜)は配合に使用できません！');
+        showOverlayToast('⚔️ ダンジョンモンスター(No.101〜)は配合に使用できません！');
         return;
       }
       if (m.isLocked) {
@@ -6739,7 +6761,7 @@ function confirmMixInModal() {
   }
   if (isDungeonMonsterType(a.mon.type) || isDungeonMonsterType(b.mon.type)) {
     playSe('close');
-    showOverlayToast('🗼 ダンジョンモンスター(No.101〜)は配合に使用できません！');
+    showOverlayToast('⚔️ ダンジョンモンスター(No.101〜)は配合に使用できません！');
     return;
   }
   if (a.mon.isLocked || b.mon.isLocked) {
@@ -6794,7 +6816,7 @@ function executeMixInModal() {
   }
   if (isDungeonMonsterType(a.mon.type) || isDungeonMonsterType(b.mon.type)) {
     playSe('close');
-    showOverlayToast('🗼 ダンジョンモンスター(No.101〜)は配合に使用できません！');
+    showOverlayToast('⚔️ ダンジョンモンスター(No.101〜)は配合に使用できません！');
     return;
   }
   if (a.mon.isLocked || b.mon.isLocked) {
@@ -7313,7 +7335,7 @@ function formatDropRatePct(rate) {
 }
 
 function switchZukanMode(mode) {
-  zukanMode = (mode === 'shiny' || mode === 'dungeon') ? mode : 'normal';
+  zukanMode = (mode === 'shiny' || mode === 'dungeon' || mode === 'dungeonShiny') ? mode : 'normal';
   playSe('ui');
   renderZukanModal();
 }
@@ -7351,15 +7373,15 @@ function ensureZukanLazyObserver(rootEl) {
   return zukanLazyObserver;
 }
 
-function buildZukanCardNode(key, isShinyTab, isWeekend, obs, isDungeonTab = false) {
+function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = false) {
   const spec = MONSTER_SPECS[key];
   const hasNormal = discovered.includes(key);
   const hasShiny = shinyDiscovered.includes(key);
-  const found = isDungeonTab ? (hasNormal || hasShiny) : (isShinyTab ? hasShiny : hasNormal);
-  const useShinyImg = isDungeonTab ? (!hasNormal && hasShiny) : isShinyTab;
+  const found = isShinyMode ? hasShiny : hasNormal;
+  const useShinyImg = isShinyMode;
 
   const card = document.createElement('div');
-  card.className = 'zukan-card ' + (found ? 'found' : 'unknown') + (((isShinyTab || (isDungeonTab && hasShiny)) && found) ? ' shiny-slot' : '');
+  card.className = 'zukan-card ' + (found ? 'found' : 'unknown') + ((isShinyMode && found) ? ' shiny-slot' : '');
   if (found) {
     const img = document.createElement('img');
     img.className = 'portrait-canvas';
@@ -7394,13 +7416,13 @@ function buildZukanCardNode(key, isShinyTab, isWeekend, obs, isDungeonTab = fals
     const mixCostStr = getMixCost(key).toLocaleString() + 'G';
     const roleStr = getAttackRangeLabel(key);
     const spdStr = getMonsterSpeedLabel(key, useShinyImg);
-    const badgeHtml = isShinyTab
+    const badgeHtml = isShinyMode
       ? `<div class="shiny-tag">🌈色違い図鑑登録</div>`
       : (hasShiny ? `<div class="shiny-tag">🌈色違い発見済</div>` : '');
-    const lineA = isDungeonTab
-      ? `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr} ／ HP:${spec.hp} 攻:${spec.atk}</div>`
-      : `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr}${isShinyTab ? '(🌈+0.1)' : ''} ／ 🪙配合:${mixCostStr}</div>`;
-    const lineB = isDungeonTab
+    const lineA = isDungeonMode
+      ? `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr}${isShinyMode ? '(🌈+0.1)' : ''} ／ HP:${spec.hp} 攻:${spec.atk}</div>`
+      : `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr}${isShinyMode ? '(🌈+0.1)' : ''} ／ 🪙配合:${mixCostStr}</div>`;
+    const lineB = isDungeonMode
       ? `<div style="font-size:9px; color:#059669; font-weight:800;">ドロップ:${dropRateStr} ／ 配合:不可</div>`
       : `<div style="font-size:9px; color:#059669; font-weight:800;">ドロップ:${dropRateStr} / 成功率:${mixRatePct}%</div>`;
     const txt = document.createElement('div');
@@ -7410,23 +7432,24 @@ function buildZukanCardNode(key, isShinyTab, isWeekend, obs, isDungeonTab = fals
       `<div style="font-size:8.5px; color:#475569; margin-top:3px; line-height:1.35;">📖 ${spec.recipe}</div>`;
     card.appendChild(txt);
   } else {
-    card.innerHTML = `<div style="font-size:24px; padding:10px 0;">${isShinyTab ? '🌈' : (isDungeonTab ? '🗼' : '❓')}</div>` +
-      `<div style="font-size:11px; font-weight:900; color:#64748b;">No.${spec.no} ${isShinyTab ? '色違い ？？？' : '？？？'}</div>` +
-      `<div style="font-size:9px; color:#64748b; margin-top:3px;">💡 ${isShinyTab ? '色違い確率0.5%(速度+0.1)！ ' : ''}${spec.recipe}</div>`;
+    card.innerHTML = `<div style="font-size:24px; padding:10px 0;">${isShinyMode ? '🌈' : '📖'}</div>` +
+      `<div style="font-size:11px; font-weight:900; color:#64748b;">No.${spec.no} ${isShinyMode ? '色違い ？？？' : '？？？'}</div>` +
+      `<div style="font-size:9px; color:#64748b; margin-top:3px;">💡 ${isShinyMode ? '色違い確率0.5%(速度+0.1)！ ' : ''}${spec.recipe}</div>`;
   }
   return card;
 }
-
-function renderZukanModal() {
+  function renderZukanModal() {
   const zGrid = document.getElementById('zukanGrid');
   if (!zGrid) return;
   const token = ++zukanRenderToken;
   zGrid.innerHTML = '';
   zGrid.scrollTop = 0;
 
-  const isDungeonTab = zukanMode === 'dungeon';
-  const isShinyTab = zukanMode === 'shiny';
-  const allKeys = isDungeonTab
+  const isDungeonNormal = zukanMode === 'dungeon';
+  const isDungeonShiny = zukanMode === 'dungeonShiny';
+  const isDungeonMode = isDungeonNormal || isDungeonShiny;
+  const isShinyMode = (zukanMode === 'shiny') || isDungeonShiny;
+  const allKeys = isDungeonMode
     ? (zukanSortDir === 'desc' ? DUNGEON_SPECS_SORTED_DESC : DUNGEON_SPECS_SORTED_ASC)
     : (zukanSortDir === 'desc' ? ALL_SPECS_SORTED_DESC : ALL_SPECS_SORTED_ASC);
   const totalSpecs = ALL_SPECS_SORTED_ASC.length;
@@ -7435,23 +7458,30 @@ function renderZukanModal() {
   const mainShinyCount = getMainDiscoveredCount(true);
   const foundTotal = mainNormCount + mainShinyCount;
   const dungeonTotalSpecs = DUNGEON_SPECS_SORTED_ASC.length;
-  const dungeonFoundCount = DUNGEON_SPECS_SORTED_ASC.filter(k => discovered.includes(k) || shinyDiscovered.includes(k)).length;
+  const dungNormCount = getDungeonDiscoveredCount(false);
+  const dungShinyCount = getDungeonDiscoveredCount(true);
+  const dungFoundTotal = dungNormCount + dungShinyCount;
   const isWeekend = isWeekendMixEvent();
 
   const tabNormal = document.getElementById('zukanTabNormal');
   const tabShiny = document.getElementById('zukanTabShiny');
   const tabDungeon = document.getElementById('zukanTabDungeon');
+  const tabDungeonShiny = document.getElementById('zukanTabDungeonShiny');
   if (tabNormal) {
     tabNormal.textContent = `📖 通常 (${mainNormCount}/${totalSpecs})`;
-    tabNormal.className = 'zukan-tab-btn' + (!isShinyTab && !isDungeonTab ? ' active' : '');
+    tabNormal.className = 'zukan-tab-btn' + (zukanMode === 'normal' ? ' active' : '');
   }
   if (tabShiny) {
     tabShiny.textContent = `🌈 色違い (${mainShinyCount}/${totalSpecs})`;
-    tabShiny.className = 'zukan-tab-btn' + (isShinyTab ? ' active shiny-mode' : '');
+    tabShiny.className = 'zukan-tab-btn' + (zukanMode === 'shiny' ? ' active shiny-mode' : '');
   }
   if (tabDungeon) {
-    tabDungeon.textContent = `🗼 No.101〜 (${dungeonFoundCount}/${dungeonTotalSpecs})`;
-    tabDungeon.className = 'zukan-tab-btn' + (isDungeonTab ? ' active dungeon-mode' : '');
+    tabDungeon.textContent = `📖 No.101〜 (${dungNormCount}/${dungeonTotalSpecs})`;
+    tabDungeon.className = 'zukan-tab-btn' + (isDungeonNormal ? ' active' : '');
+  }
+  if (tabDungeonShiny) {
+    tabDungeonShiny.textContent = `🌈 No.101〜 (${dungShinyCount}/${dungeonTotalSpecs})`;
+    tabDungeonShiny.className = 'zukan-tab-btn' + (isDungeonShiny ? ' active shiny-mode' : '');
   }
 
   const sortBtn = document.getElementById('zukanSortBtn');
@@ -7461,9 +7491,11 @@ function renderZukanModal() {
 
   const hCount = document.getElementById('zukanHeaderCount');
   if (hCount) {
-    if (isDungeonTab) {
-      hCount.textContent = `🗼 No.101〜 ${dungeonFoundCount}/${dungeonTotalSpecs}種`;
-    } else if (isShinyTab) {
+    if (isDungeonShiny) {
+      hCount.textContent = `🌈 No.101〜 ${dungShinyCount}/${dungeonTotalSpecs}種 (合計 ${dungFoundTotal}/${dungeonTotalSpecs * 2})`;
+    } else if (isDungeonNormal) {
+      hCount.textContent = `📖 No.101〜 ${dungNormCount}/${dungeonTotalSpecs}種 (合計 ${dungFoundTotal}/${dungeonTotalSpecs * 2})`;
+    } else if (isShinyMode) {
       hCount.textContent = `🌈 ${mainShinyCount}/${totalSpecs}種 (合計 ${foundTotal}/${totalZukan})`;
     } else {
       hCount.textContent = `通常 ${mainNormCount}/${totalSpecs}種 (合計 ${foundTotal}/${totalZukan})`;
@@ -7471,9 +7503,11 @@ function renderZukanModal() {
   }
   const descEl = document.getElementById('zukanDescText');
   if (descEl) {
-    if (isDungeonTab) {
-      descEl.textContent = '🗼 ダンジョン専用モンスター図鑑（No.101〜）です！配合には使えませんが、土日はドロップ率が2倍になります！';
-    } else if (isShinyTab) {
+    if (isDungeonShiny) {
+      descEl.textContent = '🌈 出現率 0.5% の希少なダンジョン専用「色違いモンスター」図鑑（No.101〜）です！色違いは全て攻撃速度が +0.1 されます！';
+    } else if (isDungeonNormal) {
+      descEl.textContent = '📖 ダンジョン専用モンスター図鑑（No.101〜）です！色違いと合わせて全10種類！配合には使えませんが、土日はドロップ率が2倍になります！';
+    } else if (isShinyMode) {
       descEl.textContent = '🌈 出現率・配合誕生率 0.5% の希少な「色違いモンスター」専用図鑑（全100種）！色違いは全て攻撃速度が +0.1 されます！';
     } else {
       descEl.textContent = '通常モンスター図鑑（全100種）です。色違い100種と合わせて全200種類！No.1〜50は野生ドロップあり、No.51〜100は配合限定！';
@@ -7484,7 +7518,7 @@ function renderZukanModal() {
   const initialCount = Math.min(12, allKeys.length);
   const firstFrag = document.createDocumentFragment();
   for (let i = 0; i < initialCount; i++) {
-    firstFrag.appendChild(buildZukanCardNode(allKeys[i], isShinyTab, isWeekend, obs, isDungeonTab));
+    firstFrag.appendChild(buildZukanCardNode(allKeys[i], isShinyMode, isWeekend, obs, isDungeonMode));
   }
   zGrid.appendChild(firstFrag);
 
@@ -7494,7 +7528,7 @@ function renderZukanModal() {
     const end = Math.min(cursor + 16, allKeys.length);
     const frag = document.createDocumentFragment();
     for (let i = cursor; i < end; i++) {
-      frag.appendChild(buildZukanCardNode(allKeys[i], isShinyTab, isWeekend, obs, isDungeonTab));
+      frag.appendChild(buildZukanCardNode(allKeys[i], isShinyMode, isWeekend, obs, isDungeonMode));
     }
     zGrid.appendChild(frag);
     cursor = end;
@@ -7505,8 +7539,8 @@ function renderZukanModal() {
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-        }
-  // ==========================================
+}
+// ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
 let rkLastErrorType = null;
@@ -8255,9 +8289,8 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-}
-
-let targetMonster = null;
+        }
+  let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
@@ -8473,8 +8506,9 @@ function getDirection8(dx, dy) {
   if (angle >= -157.5 && angle < -112.5) return 3;
   if (angle >= -112.5 && angle < -67.5) return 4;
   return 5;
-  }
-  function awardExp(expAmount) {
+}
+
+function awardExp(expAmount) {
   if (player.lv < PLAYER_MAX_LV) {
     player.exp += expAmount;
     let leveledUp = false;
@@ -8722,7 +8756,7 @@ function updateInteractPrompt() {
     } else if (Math.hypot(player.x - townSettings.tx, player.y - townSettings.ty) <= 1.6) {
       nextId = 'settings'; label = '⚙️ 設定工房に入る'; cls = 'settings';
     } else if (Math.hypot(player.x - townDungeon.tx, player.y - townDungeon.ty) <= 1.6) {
-      nextId = 'dungeon'; label = '🗼 ダンジョン（1F）に入る'; cls = 'dungeon';
+      nextId = 'dungeon'; label = '⚔️ ダンジョン（1F）に入る'; cls = 'dungeon';
     }
   } else if (currentZone === 'dungeon' && !activeModal && !isTitleActive && !isEnteringField) {
     if (Math.hypot(player.x - DUNGEON_DOWN_POS.tx, player.y - DUNGEON_DOWN_POS.ty) <= 1.8) {
@@ -9157,8 +9191,7 @@ function update() {
     lastProgressX = player.x;
     lastProgressY = player.y;
     clearPlayerPath();
-  }
-
+    }
   const targetCam = worldToScreenRaw(player.x, player.y);
   camX += (targetCam.x - camX) * 0.16;
   camY += (targetCam.y - camY) * 0.16;
@@ -9516,8 +9549,8 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-        }
-  // ==========================================
+}
+// ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・立体地形描画システム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -10291,7 +10324,7 @@ function drawFacilityIconBadge(x, y, kind) {
     guide:      { bg: '#15803d', border: '#fde047', emoji: '🪧' },
     board:      { bg: '#b45309', border: '#fef08a', emoji: '🏆' },
     settings:   { bg: '#334155', border: '#94a3b8', emoji: '⚙️' },
-    dungeon:    { bg: '#334155', border: '#fde047', emoji: '🗼' }
+    dungeon:    { bg: '#334155', border: '#fde047', emoji: '⚔️' }
   };
   const st = styles[kind] || styles.gate;
 
@@ -10374,13 +10407,12 @@ function drawDungeonBuilding() {
   drawAssetGifOrFallback('dungeon', p.x, p.y + 14, 185, Date.now() * 0.001, null, 0.94);
 
   drawFacilityIconBadge(p.x, p.y - 166, 'dungeon');
-  drawLabelPill(p.x, p.y - 186, '🗼 ダンジョン（1F〜10F）', 'rgba(51, 65, 85, 0.94)');
+  drawLabelPill(p.x, p.y - 186, '⚔️ ダンジョン（1F〜20F）', 'rgba(51, 65, 85, 0.94)');
   if (isWeekendMixEvent()) {
     drawLabelPill(p.x, p.y - 209, '土日イベント開催中！ドロップ率 2倍！', 'rgba(147, 51, 234, 0.95)');
   }
-}
-
-function drawPotionShopBuilding() {
+            }
+  function drawPotionShopBuilding() {
   const t = Date.now() * 0.001;
   const p = worldToScreen(townPotionShop.x, townPotionShop.y);
   const matP = worldToScreen(townPotionShop.tx, townPotionShop.ty);
@@ -10550,8 +10582,9 @@ function drawSettingsBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 96, 'settings');
   drawLabelPill(p.x, p.y - 116, '⚙️ 設定工房', 'rgba(51, 65, 85, 0.94)');
-      }
-  function drawPortAndShip(portObj, isReturnPort) {
+}
+
+function drawPortAndShip(portObj, isReturnPort) {
   const p = worldToScreen(portObj.x, portObj.y);
   const matP = worldToScreen(portObj.tx, portObj.ty);
   const t = Date.now() * 0.004;
@@ -10600,15 +10633,6 @@ function getDungeonStairPixelSprite(kind) {
     p.rect(cx + 11, by - 18, 3, 2, '#f97316');
     p.dot(cx - 13, by - 20, '#fde047');
     p.dot(cx + 12, by - 20, '#fde047');
-  } else if (kind === 'up') {
-    p.shadeRect(cx - 16, by - 32, 32, 32, '#94a3b8', '#64748b', '#334155');
-    p.rect(cx - 12, by - 6, 24, 6, '#cbd5e1');
-    p.rect(cx - 10, by - 12, 20, 6, '#94a3b8');
-    p.rect(cx - 8, by - 18, 16, 6, '#cbd5e1');
-    p.rect(cx - 6, by - 24, 12, 6, '#e2e8f0');
-    p.rect(cx - 4, by - 30, 8, 6, '#fef08a');
-    p.rect(cx - 15, by - 32, 4, 32, '#475569');
-    p.rect(cx + 11, by - 32, 4, 32, '#475569');
   } else {
     p.shadeRect(cx - 16, by - 28, 32, 28, '#94a3b8', '#64748b', '#334155');
     p.rect(cx - 12, by - 24, 24, 22, '#0f172a');
@@ -10648,9 +10672,28 @@ function drawDungeonStairs(posObj, isUp) {
   ctx.fillStyle = 'rgba(2, 6, 23, 0.42)';
   ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 26, 12, 0, 0, Math.PI * 2); ctx.fill();
 
-  const kind = isExit ? 'exit' : (isUp ? 'up' : 'down');
-  const sprite = getDungeonStairPixelSprite(kind);
-  drawPixelSprite(ctx, sprite, p.x, p.y + 10, 1.45, 0.5, 0.90);
+  if (isUp) {
+    const upImg = ensureDungeonUpStairImage();
+    if (upImg && upImg.loaded) {
+      const iw = upImg.naturalWidth || 1024;
+      const ih = upImg.naturalHeight || 1024;
+      const targetSize = 84;
+      const sc = targetSize / Math.max(iw, ih);
+      const dw = Math.round(iw * sc);
+      const dh = Math.round(ih * sc);
+      const dx = Math.round(p.x - dw * 0.5);
+      const dy = Math.round(p.y + 12 - dh * 0.88);
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(upImg, dx, dy, dw, dh);
+      ctx.restore();
+    }
+  } else {
+    const kind = isExit ? 'exit' : 'down';
+    const sprite = getDungeonStairPixelSprite(kind);
+    drawPixelSprite(ctx, sprite, p.x, p.y + 10, 1.45, 0.5, 0.90);
+  }
 
   const label = isExit
     ? '🚪 出口（水都へ戻る）'
@@ -11214,9 +11257,8 @@ function getStagePropPixelSprite(kind) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-}
-
-function drawFieldProp(pr) {
+           }
+  function drawFieldProp(pr) {
   const p = worldToScreen(pr.x, pr.y);
   const t = Date.now() * 0.004;
 
@@ -11471,8 +11513,9 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
       });
     }
   }
-                 }
-  function drawGodRays() {
+}
+
+function drawGodRays() {
   ctx.save();
   const rg = ctx.createLinearGradient(0, 0, viewW * 0.75, viewH * 0.75);
   const col = currentZone === 'town' ? 'rgba(254, 249, 195, 0.09)' :
@@ -11564,7 +11607,7 @@ function getDungeonMinimapCanvas(floor, w, h) {
 }
 
 function getTownMinimapCanvas(w, h) {
-  const key = `mm_town_v3_${w}_${h}`;
+  const key = `mm_town_v4_${w}_${h}`;
   if (MINIMAP_SHAPE_CACHE.has(key)) return MINIMAP_SHAPE_CACHE.get(key);
   const cv = document.createElement('canvas');
   cv.width = w;
