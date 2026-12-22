@@ -11531,14 +11531,6 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   const isDead = Boolean(!isWild && mateObj && mateObj.dead);
   const isStarter = Boolean(!isWild && mateObj && mateObj.isStarter);
 
-  const srcObj = isWild ? mObj : mateObj;
-  const moveTilt = (!isDead && srcObj && typeof srcObj.moveTilt === 'number') ? srcObj.moveTilt : 0;
-  const walkPhase = (srcObj && typeof srcObj.walkPhase === 'number') ? srcObj.walkPhase : 0;
-  const isTilted = Math.abs(moveTilt) > 0.025;
-  const wobble = isTilted ? Math.sin(walkPhase) * 0.055 : 0;
-  const walkBobY = isTilted ? -Math.abs(Math.sin(walkPhase)) * 2.2 : 0;
-  const finalTilt = isTilted ? (moveTilt + wobble) : moveTilt;
-
   ctx.fillStyle = 'rgba(15,23,42,0.30)';
   ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 13.5 * shadowScale, 6.2 * shadowScale, 0, 0, Math.PI * 2); ctx.fill();
 
@@ -11548,8 +11540,7 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
     ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 15.2 * shadowScale, 7.2 * shadowScale, 0, 0, Math.PI * 2); ctx.stroke();
   }
 
-  drawMonsterArt(ctx, type, p.x, p.y, shadowScale, timer, flash, isShiny, isDead, finalTilt, walkBobY);
-
+  drawMonsterArt(ctx, type, p.x, p.y, shadowScale, timer, flash, isShiny, isDead);
   if (isWild && mObj) {
     const spec = MONSTER_SPECS[type];
     const barW = Math.max(26, Math.round(drawSz * 0.62));
