@@ -1663,7 +1663,7 @@
         <div class="hud-bar-bg"><div class="hud-exp-fill" id="pExpBar" style="width:0%;"></div></div>
       </div>
       <div class="hud-gold-chip">🪙<span id="pGoldText">0</span>G</div>
-      <div class="hud-stat-chip">🐾<span id="partyCountText">1/3</span> 📖<span id="zukanCountText">1/220</span></div>
+      <div class="hud-stat-chip">🐾<span id="partyCountText">1/3</span> 📖<span id="zukanCountText">1/240</span></div>
     </div>
 
     <div class="mate-hud-strip" id="mateHudStrip"></div>
@@ -1682,7 +1682,7 @@
       <div class="modal-title">⚔️ パーティー（共闘メンバー）</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 8px; line-height:1.45;">No.1〜50・No.101〜110は近距離、No.51〜75は中距離、No.76〜100は遠距離攻撃！<br>プレイヤーのHPと攻撃力はパーティーの平均の半分になります（最低1体必要）。<br>※倒れると見た目が棺になり経験値が5%減少します。復活は都市の「⛪ 魂の神殿」へ！</p>
+    <p style="font-size:11px; color:#475569; margin:0 0 8px; line-height:1.45;">No.1〜50・No.101〜120は近距離、No.51〜75は中距離、No.76〜100は遠距離攻撃！<br>プレイヤーのHPと攻撃力はパーティーの平均の半分になります（最低1体必要）。<br>※倒れると見た目が棺になり経験値が5%減少します。復活は都市の「⛪ 魂の神殿」へ！</p>
     <div class="party-slots" id="partyModalSlots"></div>
   </div>
 </div>
@@ -1701,8 +1701,8 @@
       ・攻撃力：<b id="castleAtkVal">4</b> ／ 速度：<b id="castleSpdVal">100%</b><br>
       ・所持金：<b id="castleGoldVal">0 G</b> ／ 討伐数：<b id="castleKillVal">0</b>体<br>
       ・配合回数：<b id="castleMixVal">0</b>回 ／ 預かりボックス：<b id="castleBoxVal">0/36</b>体<br>
-      ・図鑑合計：<b id="castleTotalZukanVal">1/220</b>種（通常：<b id="castleZukanVal">1/100</b>種 ／ 🌈色違い：<b id="castleShinyVal">0/100</b>種）<br>
-      ・📖 ダンジョン図鑑（No.101〜）：<b id="castleDungeonZukanVal">0/20</b>種（通常：<b id="castleDungeonNormVal">0/10</b>種 ／ 🌈色違い：<b id="castleDungeonShinyVal">0/10</b>種）
+      ・図鑑合計：<b id="castleTotalZukanVal">1/240</b>種（通常：<b id="castleZukanVal">1/100</b>種 ／ 🌈色違い：<b id="castleShinyVal">0/100</b>種）<br>
+      ・📖 ダンジョン図鑑（No.101〜）：<b id="castleDungeonZukanVal">0/40</b>種（通常：<b id="castleDungeonNormVal">0/20</b>種 ／ 🌈色違い：<b id="castleDungeonShinyVal">0/20</b>種）
     </div>
   </div>
 </div>
@@ -1812,7 +1812,7 @@
     <div class="guide-grid-compact">
       <div class="guide-section">
         <div class="guide-title">⚓ 1. 港と冒険船＆ダンジョン</div>
-        北の「<b>⚓ エルディア港</b>」から全10ステージへ出航！西の塔「<b>⚔️ ダンジョン</b>」は1F〜20Fまであり、1FにNo.101〜105、2FにNo.106〜110が出現します（No.101〜は配合不可）。
+        北の「<b>⚓ エルディア港</b>」から全10ステージへ出航！西の塔「<b>⚔️ ダンジョン</b>」は1F〜20Fまであり、1F〜4FにNo.101〜120が出現します（No.101〜は配合不可）。
       </div>
       <div class="guide-section">
         <div class="guide-title">💧 2. 回復の泉・ポーション・毎日／土日イベント</div>
@@ -1849,7 +1849,7 @@
 <div id="zukanModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card fixed-list-modal">
     <div class="modal-head">
-      <div class="modal-title">📚 王立図書館 — 図鑑 <span id="zukanHeaderCount" style="color:#0284c7; font-size:12px;">1/220種</span></div>
+      <div class="modal-title">📚 王立図書館 — 図鑑 <span id="zukanHeaderCount" style="color:#0284c7; font-size:12px;">1/240種</span></div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
     <div class="zukan-tabs">
@@ -1859,7 +1859,7 @@
       <button class="zukan-tab-btn" id="zukanTabDungeonShiny" onclick="switchZukanMode('dungeonShiny')">🌈 No.101〜</button>
     </div>
     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-      <p id="zukanDescText" style="font-size:10px; color:#475569; margin:0; line-height:1.35; flex:1;">通常100種＋色違い100種＋ダンジョン20種の全220種類の図鑑です！No.1〜50は野生ドロップあり、No.51〜100は配合限定！</p>
+      <p id="zukanDescText" style="font-size:10px; color:#475569; margin:0; line-height:1.35; flex:1;">通常100種＋色違い100種＋ダンジョン40種の全240種類の図鑑です！No.1〜50は野生ドロップあり、No.51〜100は配合限定！</p>
       <button class="sort-btn active" id="zukanSortBtn" style="flex:0 0 auto; padding:6px 10px; font-size:10.5px; white-space:nowrap;" onclick="toggleZukanSort()">No. ↑</button>
     </div>
     <div class="zukan-grid scroll-list-area" id="zukanGrid"></div>
@@ -2886,7 +2886,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true 
 window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
-// ==========================================
+  // ==========================================
 // 全100種＋ダンジョンモンスター(No.101〜)図鑑データ
 // ==========================================
 const MONSTER_SPECS = {
@@ -2999,7 +2999,17 @@ const MONSTER_SPECS = {
   d_cockatrice:{ no: 107, name: 'コカトリス',           race: '鳥系',   hp: 104,   atk: 21,   exp: 58,     baseLv: 5,   color: '#facc15', dark: '#a16207', scale: 1.12, recipe: 'ダンジョン2Fで出現（配合不可）' },
   d_arachne:   { no: 108, name: 'アラクネ',             race: '虫系',   hp: 118,   atk: 23,   exp: 70,     baseLv: 6,   color: '#a855f7', dark: '#581c87', scale: 1.20, recipe: 'ダンジョン2Fで出現（配合不可）' },
   d_livingarmor:{ no: 109,name: 'リビングアーマー',     race: '鉄系',   hp: 136,   atk: 25,   exp: 85,     baseLv: 7,   color: '#94a3b8', dark: '#334155', scale: 1.14, recipe: 'ダンジョン2Fで出現（配合不可）' },
-  d_chimera:   { no: 110, name: 'キマイラ',             race: '悪魔系', hp: 155,   atk: 28,   exp: 105,    baseLv: 8,   color: '#fb923c', dark: '#9a3412', scale: 1.38, recipe: 'ダンジョン2Fで出現（配合不可）' }
+  d_chimera:   { no: 110, name: 'キマイラ',             race: '悪魔系', hp: 155,   atk: 28,   exp: 105,    baseLv: 8,   color: '#fb923c', dark: '#9a3412', scale: 1.38, recipe: 'ダンジョン2Fで出現（配合不可）' },
+  d_ghoul:     { no: 111, name: 'グール',               race: '悪魔系', hp: 180,   atk: 31,   exp: 130,    baseLv: 9,   color: '#84cc16', dark: '#365314', scale: 1.08, recipe: 'ダンジョン3Fで出現（配合不可）' },
+  d_mummy:     { no: 112, name: 'マミー',               race: '謎系',   hp: 205,   atk: 35,   exp: 160,    baseLv: 10,  color: '#fde68a', dark: '#92400e', scale: 1.10, recipe: 'ダンジョン3Fで出現（配合不可）' },
+  d_wight:     { no: 113, name: 'ワイト',               race: '謎系',   hp: 235,   atk: 39,   exp: 210,    baseLv: 12,  color: '#93c5fd', dark: '#1e3a8a', scale: 1.14, recipe: 'ダンジョン3Fで出現（配合不可）' },
+  d_banshee:   { no: 114, name: 'バンシー',             race: '謎系',   hp: 265,   atk: 43,   exp: 245,    baseLv: 13,  color: '#c084fc', dark: '#581c87', scale: 1.16, recipe: 'ダンジョン3Fで出現（配合不可）' },
+  d_hellhound: { no: 115, name: 'ヘルハウンド',         race: '獣系',   hp: 295,   atk: 47,   exp: 290,    baseLv: 14,  color: '#ef4444', dark: '#7f1d1d', scale: 1.24, recipe: 'ダンジョン3Fで出現（配合不可）' },
+  d_troll:     { no: 116, name: 'トロール',             race: '自然系', hp: 330,   atk: 51,   exp: 340,    baseLv: 15,  color: '#4ade80', dark: '#14532d', scale: 1.38, recipe: 'ダンジョン4Fで出現（配合不可）' },
+  d_ogre:      { no: 117, name: 'オーガ',               race: '悪魔系', hp: 370,   atk: 56,   exp: 410,    baseLv: 16,  color: '#fb923c', dark: '#9a3412', scale: 1.40, recipe: 'ダンジョン4Fで出現（配合不可）' },
+  d_manticore: { no: 118, name: 'マンティコア',         race: '獣系',   hp: 410,   atk: 61,   exp: 460,    baseLv: 17,  color: '#f59e0b', dark: '#78350f', scale: 1.36, recipe: 'ダンジョン4Fで出現（配合不可）' },
+  d_grimreaper:{ no: 119, name: 'グリムリーパー',       race: '謎系',   hp: 460,   atk: 67,   exp: 580,    baseLv: 19,  color: '#a855f7', dark: '#1e1b4b', scale: 1.32, recipe: 'ダンジョン4Fで出現（配合不可）' },
+  d_bonedragon:{ no: 120, name: 'ボーンドラゴン',       race: '竜系',   hp: 510,   atk: 74,   exp: 690,    baseLv: 20,  color: '#e2e8f0', dark: '#475569', scale: 1.48, recipe: 'ダンジョン4Fで出現（配合不可）' }
 };
 
 Object.values(MONSTER_SPECS).forEach(s => {
@@ -3408,7 +3418,9 @@ const DUNGEON_PILLARS = [
 ];
 const DUNGEON_FLOOR_POOLS = {
   1: ['d_skeleton', 'd_cyclops', 'd_floravore', 'd_centaur', 'd_dragon'],
-  2: ['d_lizardman', 'd_cockatrice', 'd_arachne', 'd_livingarmor', 'd_chimera']
+  2: ['d_lizardman', 'd_cockatrice', 'd_arachne', 'd_livingarmor', 'd_chimera'],
+  3: ['d_ghoul', 'd_mummy', 'd_wight', 'd_banshee', 'd_hellhound'],
+  4: ['d_troll', 'd_ogre', 'd_manticore', 'd_grimreaper', 'd_bonedragon']
 };
 
 function isDungeonFloorTile(wx, wy) {
@@ -3544,8 +3556,7 @@ const townNpcs = [
 ];
 
 const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 80.4, label: '⚓ 帰還の港' };
-
-const BASE_FIELD_FEATURES = {
+  const BASE_FIELD_FEATURES = {
   0: {
     ponds: [{ x: 12.5, y: 16.0, rx: 2.1, ry: 1.5 }, { x: 30.5, y: 25.5, rx: 2.0, ry: 1.5 }, { x: 14.5, y: 30.0, rx: 1.8, ry: 1.3 }],
     rocks: [{ x: 11.0, y: 9.5 }, { x: 31.5, y: 10.5 }, { x: 27.5, y: 19.5 }, { x: 15.5, y: 27.0 }, { x: 24.5, y: 13.0 }, { x: 18.5, y: 33.5 }],
@@ -3698,6 +3709,8 @@ function createHench(type, lvOverride = null, isMixBorn = false, isShiny = false
     wx: player ? player.x : 22.0,
     wy: player ? player.y : 31.2,
     lungeTimer: 0,
+    moveTilt: 0,
+    walkPhase: Math.random() * 6,
     dead: false
   };
 }
@@ -4046,8 +4059,8 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     rawPts[rawPts.length - 1] = { x: goalX, y: goalY };
   }
   return rawPts;
-        }
-  function spawnMonster(typeOverride = null) {
+}
+function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field' && currentZone !== 'dungeon') return;
   let pool = null;
   if (currentZone === 'dungeon') {
@@ -4113,7 +4126,9 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     atkCd: wildAtkCd,
     isAggro: false,
     firstAttackerUid: null,
-    skipUntil: 0
+    skipUntil: 0,
+    moveTilt: 0,
+    walkPhase: Math.random() * 6
   });
   if (isShiny) {
     showOverlayToast(`🌈✨ 激レア色違い「${spec.name}」が出現した！！`);
@@ -4166,6 +4181,8 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
     m.path = null;
     m.pathGoal = '';
     m.pathCd = 0;
+    m.moveTilt = 0;
+    if (typeof m.walkPhase !== 'number') m.walkPhase = Math.random() * 6;
     m.dead = Boolean(m.dead) || m.hp <= 0;
     if (m.dead) m.hp = 0;
     if (typeof ensureMonsterGifLoaded === 'function') ensureMonsterGifLoaded(m.type);
@@ -4235,6 +4252,8 @@ async function enterField(areaIdx) {
     m.path = null;
     m.pathGoal = '';
     m.pathCd = 0;
+    m.moveTilt = 0;
+    if (typeof m.walkPhase !== 'number') m.walkPhase = Math.random() * 6;
     m.dead = Boolean(m.dead) || m.hp <= 0;
     if (m.dead) m.hp = 0;
     if (typeof ensureMonsterGifLoaded === 'function') ensureMonsterGifLoaded(m.type);
@@ -4316,6 +4335,8 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
     m.path = null;
     m.pathGoal = '';
     m.pathCd = 0;
+    m.moveTilt = 0;
+    if (typeof m.walkPhase !== 'number') m.walkPhase = Math.random() * 6;
     m.dead = Boolean(m.dead) || m.hp <= 0;
     if (m.dead) m.hp = 0;
     if (typeof ensureMonsterGifLoaded === 'function') ensureMonsterGifLoaded(m.type);
@@ -4454,9 +4475,8 @@ function toggleAutoHunt() {
   playSe('ui');
   updateZoneUI();
   showOverlayToast(autoHunt ? '🔄 オート戦闘 ON' : '🔄 オート戦闘 OFF');
-}
-
-function setLog(msg) {
+        }
+  function setLog(msg) {
   const el = document.getElementById('logBox');
   if (el && el.dataset.lastLog !== msg) {
     el.dataset.lastLog = msg;
@@ -4552,6 +4572,8 @@ function applySaveDataObject(d) {
     if (typeof m.wy !== 'number') m.wy = player.y;
     if (typeof m.lungeTimer !== 'number') m.lungeTimer = 0;
     if (typeof m.atkCd !== 'number') m.atkCd = 0;
+    m.moveTilt = 0;
+    if (typeof m.walkPhase !== 'number') m.walkPhase = Math.random() * 6;
   });
   box.forEach(m => {
     m.isShiny = Boolean(m.isShiny);
@@ -4564,6 +4586,8 @@ function applySaveDataObject(d) {
     m.dead = Boolean(m.dead) || m.hp <= 0;
     if (m.dead) m.hp = 0;
     if (typeof m.atkCd !== 'number') m.atkCd = 0;
+    m.moveTilt = 0;
+    if (typeof m.walkPhase !== 'number') m.walkPhase = Math.random() * 6;
   });
   syncPlayerStatsFromParty(false);
   if (typeof d.playerHp === 'number') {
@@ -5076,7 +5100,17 @@ const MONSTER_DRAW_SIZE_OVERRIDE = {
   d_cockatrice: 48,
   d_arachne: 62,
   d_livingarmor: 58,
-  d_chimera: 76
+  d_chimera: 76,
+  d_ghoul: 48,
+  d_mummy: 50,
+  d_wight: 52,
+  d_banshee: 54,
+  d_hellhound: 62,
+  d_troll: 78,
+  d_ogre: 80,
+  d_manticore: 76,
+  d_grimreaper: 68,
+  d_bonedragon: 94
 };
 
 function getMonsterDrawSize(type) {
@@ -5095,6 +5129,9 @@ function getMonsterGifCandidates(type) {
   }
   if (spec.no === 104) {
     return ['No.104ケンタウルス.gif', 'No.104ミノタウロス.gif', 'No.104 ケンタウルス.gif', 'No.104 ミノタウロス.gif'];
+  }
+  if (spec.no >= 111) {
+    return [`No.${spec.no} ${spec.name}.gif`, `No.${spec.no}${spec.name}.gif`];
   }
   if (spec.no >= 101) {
     return [`No.${spec.no}${spec.name}.gif`, `No.${spec.no} ${spec.name}.gif`];
@@ -5145,8 +5182,9 @@ function decodeGifBufferAsync(buf, highPriority = false) {
       setTimeout(pumpGifDecodeQueue, 0);
     }
   });
-      }
-  function lzwDecodeGif(minCodeSize, data, pixelCount) {
+}
+
+function lzwDecodeGif(minCodeSize, data, pixelCount) {
   const clearCode = 1 << minCodeSize;
   const eoiCode = clearCode + 1;
   let codeSize = minCodeSize + 1;
@@ -5217,9 +5255,8 @@ function decodeGifBufferAsync(buf, highPriority = false) {
     oldCode = code;
   }
   return output;
-}
-
-function decodeGifBuffer(arrayBuffer) {
+        }
+  function decodeGifBuffer(arrayBuffer) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length < 13) throw new Error('GIF_TOO_SHORT');
   const sig = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5]);
@@ -5803,7 +5840,7 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
   c.restore();
 }
 
-function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false) {
+function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0) {
   if (isDead) {
     const coffinFrame = Math.floor(Date.now() * 0.003) % 2;
     const coffinSprite = getCoffinPixelSprite(isShiny, coffinFrame);
@@ -5828,6 +5865,14 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false,
   if (isShiny) {
     drawShinyMagicCircle(c, timer, circleScale, 7, 1.0);
   }
+
+  c.save();
+  const pivotY = 8;
+  if (tiltAngle !== 0 || walkBobY !== 0) {
+    c.translate(0, pivotY + walkBobY);
+    if (tiltAngle !== 0) c.rotate(tiltAngle);
+    c.translate(0, -pivotY);
+  }
   drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius);
 
   if (frameCv) {
@@ -5841,6 +5886,7 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false,
       c.drawImage(fbImg, dx, dy, drawSize, drawSize);
     }
   }
+  c.restore();
   c.restore();
 }
 
@@ -5934,9 +5980,8 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   }
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
-}
-
-// ==========================================
+              }
+  // ==========================================
 // UI & 施設モーダル制御
 // ==========================================
 function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
@@ -6609,8 +6654,8 @@ function renderPartyModal() {
       pGrid.appendChild(empty);
     }
   }
-  }
-  function renderCastleModal() {
+}
+function renderCastleModal() {
   syncBestPlayerLv();
   const cLv = document.getElementById('castleLvVal');
   const cBest = document.getElementById('castleBestLvVal');
@@ -6839,9 +6884,8 @@ function confirmMixInModal() {
     'btn-mix',
     executeMixInModal
   );
-}
-
-function executeMixInModal() {
+                                        }
+  function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
   if ((party.length + box.length) < 3) {
@@ -6909,6 +6953,7 @@ function executeMixInModal() {
       promoted.wy = player.y;
       promoted.atkCd = 0;
       promoted.lungeTimer = 0;
+      promoted.moveTilt = 0;
       promoted.dead = Boolean(promoted.dead) || promoted.hp <= 0;
       if (promoted.dead) promoted.hp = 0;
       party.push(promoted);
@@ -7116,6 +7161,7 @@ function renderStorageModal() {
         party.splice(i, 1);
         m.atkCd = 0;
         m.lungeTimer = 0;
+        m.moveTilt = 0;
         m.path = null;
         box.push(m);
         syncPlayerStatsFromParty(false);
@@ -7166,6 +7212,7 @@ function renderStorageModal() {
         m.wy = player.y;
         m.lungeTimer = 0;
         m.atkCd = 0;
+        m.moveTilt = 0;
         m.path = null;
         m.dead = Boolean(m.dead) || m.hp <= 0;
         if (m.dead) m.hp = 0;
@@ -7305,6 +7352,7 @@ function reviveOneMonster(uid) {
   m.hp = m.maxHp;
   m.atkCd = 0;
   m.lungeTimer = 0;
+  m.moveTilt = 0;
   syncPlayerStatsFromParty(false);
   playSe('revive');
   const spec = MONSTER_SPECS[m.type];
@@ -7334,6 +7382,7 @@ function reviveAllMonsters() {
     m.hp = m.maxHp;
     m.atkCd = 0;
     m.lungeTimer = 0;
+    m.moveTilt = 0;
   });
   syncPlayerStatsFromParty(false);
   playSe('revive');
@@ -7548,13 +7597,13 @@ function renderZukanModal() {
   const descEl = document.getElementById('zukanDescText');
   if (descEl) {
     if (isDungeonShiny) {
-      descEl.textContent = '🌈 出現率 0.5% の希少なダンジョン専用「色違いモンスター」図鑑（No.101〜110）です！色違いは全て攻撃速度が +0.1 されます！';
+      descEl.textContent = '🌈 出現率 0.5% の希少なダンジョン専用「色違いモンスター」図鑑（No.101〜120）です！色違いは全て攻撃速度が +0.1 されます！';
     } else if (isDungeonNormal) {
-      descEl.textContent = '📖 ダンジョン専用モンスター図鑑（No.101〜110）です！色違いと合わせて全20種類！配合には使えませんが、土日はドロップ率が2倍になります！';
+      descEl.textContent = '📖 ダンジョン専用モンスター図鑑（No.101〜120）です！色違いと合わせて全40種類！配合には使えませんが、土日はドロップ率が2倍になります！';
     } else if (isShinyMode) {
       descEl.textContent = '🌈 出現率・配合誕生率 0.5% の希少な「色違いモンスター」専用図鑑（全100種）！色違いは全て攻撃速度が +0.1 されます！';
     } else {
-      descEl.textContent = '通常モンスター図鑑（全100種）です。色違いやNo.101〜と合わせて全220種類！No.1〜50は野生ドロップあり、No.51〜100は配合限定！';
+      descEl.textContent = '通常モンスター図鑑（全100種）です。色違いやNo.101〜と合わせて全240種類！No.1〜50は野生ドロップあり、No.51〜100は配合限定！';
     }
   }
 
@@ -7583,7 +7632,7 @@ function renderZukanModal() {
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-                 }
+                                  }
   // ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
@@ -8393,7 +8442,7 @@ canvas.addEventListener('wheel', e => {
   const delta = e.deltaY < 0 ? 0.12 : -0.12;
   adjustZoom(delta);
 }, { passive: false });
-  function handlePointer(clientX, clientY) {
+function handlePointer(clientX, clientY) {
   if (activeModal || isTitleActive || isEnteringField) return;
   const rect = canvas.getBoundingClientRect();
   const sx = (clientX - rect.left) * (viewW / rect.width);
@@ -8542,8 +8591,7 @@ canvas.addEventListener('mousedown', e => {
   if (Date.now() - lastTouchTapTime < 450) return;
   if (e.button === 0) handlePointer(e.clientX, e.clientY);
 });
-
-function getDirection8(dx, dy) {
+  function getDirection8(dx, dy) {
   const angle = Math.atan2((dx + dy) * 0.5, dx - dy) * 180 / Math.PI;
   if (angle >= -22.5 && angle < 22.5) return 6;
   if (angle >= 22.5 && angle < 67.5) return 7;
@@ -8598,6 +8646,7 @@ function killPartyMate(mate) {
   mate.dead = true;
   mate.atkCd = 0;
   mate.lungeTimer = 0;
+  mate.moveTilt = 0;
   mate.exp = Math.floor(mate.exp * 0.95);
   const spec = MONSTER_SPECS[mate.type];
   playSe('hurt');
@@ -8920,6 +8969,28 @@ function moveMateTowards(mate, goalX, goalY, step) {
   tryMoveMate(mate, dx, dy, Math.min(dist, step));
 }
 
+function updateMonsterMoveTilt(entity, moveDx, moveDy) {
+  if (!entity) return;
+  if (typeof entity.moveTilt !== 'number') entity.moveTilt = 0;
+  if (typeof entity.walkPhase !== 'number') entity.walkPhase = 0;
+  const moveDist = Math.hypot(moveDx, moveDy);
+  if (moveDist > 2.5) {
+    entity.moveTilt = 0;
+    return;
+  }
+  const screenDx = (moveDx - moveDy) * (TILE_W / 2);
+  const screenDy = (moveDx + moveDy) * (TILE_H / 2);
+  let targetTilt = 0;
+  if (Math.abs(screenDx) > 0.18 && Math.abs(screenDx) > Math.abs(screenDy) * 0.30) {
+    targetTilt = screenDx < 0 ? -0.26 : 0.26;
+    entity.walkPhase += 0.32;
+  }
+  entity.moveTilt += (targetTilt - entity.moveTilt) * 0.26;
+  if (targetTilt === 0 && Math.abs(entity.moveTilt) < 0.005) {
+    entity.moveTilt = 0;
+  }
+}
+
 function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
@@ -9025,6 +9096,8 @@ function update() {
     if (typeof mate.wx !== 'number') mate.wx = player.x;
     if (typeof mate.wy !== 'number') mate.wy = player.y;
     if (typeof mate.pathCd !== 'number') mate.pathCd = 0;
+    const prevMateX = mate.wx;
+    const prevMateY = mate.wy;
     if (mate.atkCd > 0) mate.atkCd--;
     if (mate.lungeTimer > 0) mate.lungeTimer--;
 
@@ -9040,6 +9113,7 @@ function update() {
     if (mate.dead || mate.hp <= 0) {
       mate.dead = true;
       mate.hp = 0;
+      mate.moveTilt = 0;
       const fdist = Math.hypot(formPos.x - mate.wx, formPos.y - mate.wy);
       if (fdist > 8.5) {
         mate.wx = player.x;
@@ -9122,6 +9196,8 @@ function update() {
         }
       }
     }
+
+    updateMonsterMoveTilt(mate, mate.wx - prevMateX, mate.wy - prevMateY);
   });
   if (player.attackTimer > 0) player.attackTimer--;
 
@@ -9238,7 +9314,7 @@ function update() {
     lastProgressX = player.x;
     lastProgressY = player.y;
     clearPlayerPath();
-        }
+  }
   const targetCam = worldToScreenRaw(player.x, player.y);
   camX += (targetCam.x - camX) * 0.16;
   camY += (targetCam.y - camY) * 0.16;
@@ -9429,6 +9505,8 @@ function update() {
     }
 
     for (let m of wildMonsters) {
+      const prevMx = m.x;
+      const prevMy = m.y;
       if (m.hurtTimer > 0) m.hurtTimer--;
       if (m.atkCd > 0) m.atkCd--;
       const effNo = getEffectiveMonsterNo(m.type);
@@ -9475,6 +9553,7 @@ function update() {
           m.firstAttackerUid = null;
           m.state = 'idle';
           m.stateTimer = 40 + Math.floor(Math.random() * 70);
+          updateMonsterMoveTilt(m, 0, 0);
           continue;
         }
 
@@ -9565,6 +9644,8 @@ function update() {
           }
         }
       }
+
+      updateMonsterMoveTilt(m, m.x - prevMx, m.y - prevMy);
     }
   }
 
@@ -9596,8 +9677,8 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-}
-// ==========================================
+        }
+  // ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・立体地形描画システム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -10422,7 +10503,7 @@ function drawLabelPill(x, y, text, bgColor) {
     align: 'center'
   });
   ctx.restore();
-    }
+      }
   function drawTownHouse(h) {
   const t = Date.now() * 0.001;
   const p = worldToScreen(h.x, h.y);
@@ -11266,8 +11347,9 @@ function getStagePropPixelSprite(kind) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-               }
-  function drawFieldProp(pr) {
+}
+
+function drawFieldProp(pr) {
   const p = worldToScreen(pr.x, pr.y);
   const t = Date.now() * 0.004;
 
@@ -11426,9 +11508,8 @@ function drawDropItem(c) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(rx - 2, fy - 6, 4, 12);
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
-}
-
-function drawPlayer() {
+           }
+  function drawPlayer() {
   const p = worldToScreen(player.x, player.y);
   const isMoving = Math.hypot(player.targetX - player.x, player.targetY - player.y) > 0.08 && player.walkFrame > 0;
   const frame = isMoving ? (Math.floor(player.walkFrame * 1.4) % 2) : 0;
@@ -11450,6 +11531,14 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   const isDead = Boolean(!isWild && mateObj && mateObj.dead);
   const isStarter = Boolean(!isWild && mateObj && mateObj.isStarter);
 
+  const srcObj = isWild ? mObj : mateObj;
+  const moveTilt = (!isDead && srcObj && typeof srcObj.moveTilt === 'number') ? srcObj.moveTilt : 0;
+  const walkPhase = (srcObj && typeof srcObj.walkPhase === 'number') ? srcObj.walkPhase : 0;
+  const isTilted = Math.abs(moveTilt) > 0.025;
+  const wobble = isTilted ? Math.sin(walkPhase) * 0.055 : 0;
+  const walkBobY = isTilted ? -Math.abs(Math.sin(walkPhase)) * 2.2 : 0;
+  const finalTilt = isTilted ? (moveTilt + wobble) : moveTilt;
+
   ctx.fillStyle = 'rgba(15,23,42,0.30)';
   ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 13.5 * shadowScale, 6.2 * shadowScale, 0, 0, Math.PI * 2); ctx.fill();
 
@@ -11459,7 +11548,7 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
     ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 15.2 * shadowScale, 7.2 * shadowScale, 0, 0, Math.PI * 2); ctx.stroke();
   }
 
-  drawMonsterArt(ctx, type, p.x, p.y, shadowScale, timer, flash, isShiny, isDead);
+  drawMonsterArt(ctx, type, p.x, p.y, shadowScale, timer, flash, isShiny, isDead, finalTilt, walkBobY);
 
   if (isWild && mObj) {
     const spec = MONSTER_SPECS[type];
