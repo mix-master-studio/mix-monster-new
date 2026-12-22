@@ -5857,7 +5857,7 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
   const baseScale = drawSize / Math.max(iw, ih);
   const baseW = iw * baseScale;
   const baseH = ih * baseScale;
-  const totalW = baseW * (1.0 - absP * 0.08);
+  const totalW = baseW * (1.0 - absP * 0.16);
   const baseTop = 8 - baseH * 0.94;
   const horizonY = baseTop + baseH * 0.78;
   const startX = -totalW * 0.5;
@@ -5871,7 +5871,7 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
 
     const uMid = ((sx + sxEnd) * 0.5) / iw;
     const dirFactor = (uMid - 0.5) * 2;
-    const scaleAtU = Math.max(0.5, 1.0 - absP * 0.06 + (-persp) * dirFactor * 0.10);
+    const scaleAtU = Math.max(0.45, 1.0 - absP * 0.10 + (-persp) * dirFactor * 0.22);
     const sliceH = baseH * scaleAtU;
     const dx = startX + (sx / iw) * totalW;
     const dxNext = startX + (sxEnd / iw) * totalW;
