@@ -5840,49 +5840,7 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
   c.restore();
 }
 
-  function drawPerspectiveSprite(c, srcCanvas, drawSize, persp, walkBobY) {
-  const iw = srcCanvas.naturalWidth || srcCanvas.width || 64;
-  const ih = srcCanvas.naturalHeight || srcCanvas.height || 64;
-  const absP = Math.abs(persp);
-  if (absP < 0.03) {
-    const sc = drawSize / Math.max(iw, ih);
-    const dw = Math.round(iw * sc);
-    const dh = Math.round(ih * sc);
-    const dx = Math.round(-dw * 0.5);
-    const dy = Math.round(8 + walkBobY - dh * 0.94);
-    c.drawImage(srcCanvas, dx, dy, dw, dh);
-    return;
-  }
-
-  const baseScale = drawSize / Math.max(iw, ih);
-  const baseW = iw * baseScale;
-  const baseH = ih * baseScale;
-  const totalW = baseW * (1.0 - absP * 0.16);
-  const baseTop = 8 - baseH * 0.94;
-  const horizonY = baseTop + baseH * 0.78;
-  const startX = -totalW * 0.5;
-  const sliceCount = Math.max(12, Math.min(32, iw));
-
-  for (let i = 0; i < sliceCount; i++) {
-    const sx = Math.floor((i / sliceCount) * iw);
-    const sxEnd = Math.floor(((i + 1) / sliceCount) * iw);
-    const sw = sxEnd - sx;
-    if (sw <= 0) continue;
-
-    const uMid = ((sx + sxEnd) * 0.5) / iw;
-    const dirFactor = (uMid - 0.5) * 2;
-    const scaleAtU = Math.max(0.45, 1.0 - absP * 0.10 + (-persp) * dirFactor * 0.22);
-    const sliceH = baseH * scaleAtU;
-    const dx = startX + (sx / iw) * totalW;
-    const dxNext = startX + (sxEnd / iw) * totalW;
-    const dw = (dxNext - dx) + 0.25;
-    const dy = horizonY - sliceH * 0.78 + walkBobY;
-
-    c.drawImage(srcCanvas, sx, 0, sw, ih, dx, dy, dw, sliceH);
-  }
-}
-
-function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, persp = 0, walkBobY = 0) {
+function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0) {
   if (isDead) {
     const coffinFrame = Math.floor(Date.now() * 0.003) % 2;
     const coffinSprite = getCoffinPixelSprite(isShiny, coffinFrame);
@@ -5909,20 +5867,26 @@ function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false,
   }
 
   c.save();
-  if (walkBobY !== 0) {
-    c.translate(0, walkBobY);
+  const pivotY = 8;
+  if (tiltAngle !== 0 || walkBobY !== 0) {
+    c.translate(0, pivotY + walkBobY);
+    if (tiltAngle !== 0) c.rotate(tiltAngle);
+    c.translate(0, -pivotY);
   }
   drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius);
-  c.restore();
 
   if (frameCv) {
-    drawPerspectiveSprite(c, frameCv, drawSize, persp, walkBobY);
+    const pixelScale = drawSize / frameCv.width;
+    drawPixelSprite(c, frameCv, 0, 8, pixelScale, 0.5, 0.94);
   } else {
     const fbImg = MONSTER_GIF_IMG_FALLBACK.get(type);
     if (fbImg && fbImg.loaded) {
-      drawPerspectiveSprite(c, fbImg, drawSize, persp, walkBobY);
+      const dx = Math.round(-drawSize * 0.5);
+      const dy = Math.round(8 - drawSize * 0.94);
+      c.drawImage(fbImg, dx, dy, drawSize, drawSize);
     }
   }
+  c.restore();
   c.restore();
 }
 
@@ -11566,11 +11530,7 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   const isShiny = isWild ? Boolean(mObj && mObj.isShiny) : Boolean(mateObj && mateObj.isShiny);
   const isDead = Boolean(!isWild && mateObj && mateObj.dead);
   const isStarter = Boolean(!isWild && mateObj && mateObj.isStarter);
-const srcObj = isWild ? mObj : mateObj;
-  const moveTilt = (!isDead && srcObj && typeof srcObj.moveTilt === 'number') ? srcObj.moveTilt : 0;
-  const walkPhase = (srcObj && typeof srcObj.walkPhase === 'number') ? srcObj.walkPhase : 0;
-  const persp = Math.max(-1, Math.min(1, moveTilt / 0.26));
-  const walkBobY = Math.abs(persp) > 0.05 ? -Math.abs(Math.sin(walkPhase)) * 2.0 : 0;
+
   ctx.fillStyle = 'rgba(15,23,42,0.30)';
   ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 13.5 * shadowScale, 6.2 * shadowScale, 0, 0, Math.PI * 2); ctx.fill();
 
@@ -11580,7 +11540,7 @@ const srcObj = isWild ? mObj : mateObj;
     ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 15.2 * shadowScale, 7.2 * shadowScale, 0, 0, Math.PI * 2); ctx.stroke();
   }
 
-  drawMonsterArt(ctx, type, p.x, p.y, shadowScale, timer, flash, isShiny, isDead, persp, walkBobY);
+  drawMonsterArt(ctx, type, p.x, p.y, shadowScale, timer, flash, isShiny, isDead);
   if (isWild && mObj) {
     const spec = MONSTER_SPECS[type];
     const barW = Math.max(26, Math.round(drawSz * 0.62));
