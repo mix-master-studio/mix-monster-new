@@ -1663,7 +1663,7 @@
         <div class="hud-bar-bg"><div class="hud-exp-fill" id="pExpBar" style="width:0%;"></div></div>
       </div>
       <div class="hud-gold-chip">🪙<span id="pGoldText">0</span>G</div>
-      <div class="hud-stat-chip">🐾<span id="partyCountText">1/3</span> 📖<span id="zukanCountText">1/240</span></div>
+      <div class="hud-stat-chip">🐾<span id="partyCountText">1/3</span> 📖<span id="zukanCountText">1/260</span></div>
     </div>
 
     <div class="mate-hud-strip" id="mateHudStrip"></div>
@@ -1682,7 +1682,7 @@
       <div class="modal-title">⚔️ パーティー（共闘メンバー）</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 8px; line-height:1.45;">No.1〜50・No.101〜120は近距離、No.51〜75は中距離、No.76〜100は遠距離攻撃！<br>プレイヤーのHPと攻撃力はパーティーの平均の半分になります（最低1体必要）。<br>※倒れると見た目が棺になり経験値が5%減少します。復活は都市の「⛪ 魂の神殿」へ！</p>
+    <p style="font-size:11px; color:#475569; margin:0 0 8px; line-height:1.45;">No.1〜50・No.101〜130は近距離、No.51〜75は中距離、No.76〜100は遠距離攻撃！<br>プレイヤーのHPと攻撃力はパーティーの平均の半分になります（最低1体必要）。<br>※倒れると見た目が棺になり経験値が5%減少します。復活は都市の「⛪ 魂の神殿」へ！</p>
     <div class="party-slots" id="partyModalSlots"></div>
   </div>
 </div>
@@ -1701,8 +1701,8 @@
       ・攻撃力：<b id="castleAtkVal">4</b> ／ 速度：<b id="castleSpdVal">100%</b><br>
       ・所持金：<b id="castleGoldVal">0 G</b> ／ 討伐数：<b id="castleKillVal">0</b>体<br>
       ・配合回数：<b id="castleMixVal">0</b>回 ／ 預かりボックス：<b id="castleBoxVal">0/36</b>体<br>
-      ・図鑑合計：<b id="castleTotalZukanVal">1/240</b>種（通常：<b id="castleZukanVal">1/100</b>種 ／ 🌈色違い：<b id="castleShinyVal">0/100</b>種）<br>
-      ・📖 ダンジョン図鑑（No.101〜）：<b id="castleDungeonZukanVal">0/40</b>種（通常：<b id="castleDungeonNormVal">0/20</b>種 ／ 🌈色違い：<b id="castleDungeonShinyVal">0/20</b>種）
+      ・図鑑合計：<b id="castleTotalZukanVal">1/260</b>種（通常：<b id="castleZukanVal">1/100</b>種 ／ 🌈色違い：<b id="castleShinyVal">0/100</b>種）<br>
+      ・📖 ダンジョン図鑑（No.101〜）：<b id="castleDungeonZukanVal">0/60</b>種（通常：<b id="castleDungeonNormVal">0/30</b>種 ／ 🌈色違い：<b id="castleDungeonShinyVal">0/30</b>種）
     </div>
   </div>
 </div>
@@ -1719,7 +1719,7 @@
       <span style="font-size:9.5px;">✨ 0.5%で色違い！誕生はLv.1</span>
     </div>
     <p class="mix-desc-note">
-      2体とゴールドで配合！誕生No.が高いほど費用上昇。<b>🔒鍵・⭐特別・⚔️No.101〜は選択不可。</b>失敗時は2体と費用を失います。
+      2体とゴールドで配合！誕生No.が高いほど費用上昇。<b>🔒鍵・⭐特別は選択不可（⚔️No.101〜を含む配合は全てNo.1になります）。</b>失敗時は2体と費用を失います。
     </p>
     <div id="mixCountWarn" class="mix-preview mix-fail-banner hidden">⚠️ 最低1体手元に残すため、配合には合計3体以上のモンスターが必要です！</div>
     <div id="mixSuspenseStage" class="mix-suspense-stage hidden">
@@ -1812,7 +1812,7 @@
     <div class="guide-grid-compact">
       <div class="guide-section">
         <div class="guide-title">⚓ 1. 港と冒険船＆ダンジョン</div>
-        北の「<b>⚓ エルディア港</b>」から全10ステージへ出航！西の塔「<b>⚔️ ダンジョン</b>」は1F〜20Fまであり、1F〜4FにNo.101〜120が出現します（No.101〜は配合不可）。
+        北の「<b>⚓ エルディア港</b>」から全10ステージへ出航！西の塔「<b>⚔️ ダンジョン</b>」は1F〜20Fまであり、1F〜6FにNo.101〜130が出現します（No.101〜を含む配合は全てNo.1になります）。
       </div>
       <div class="guide-section">
         <div class="guide-title">💧 2. 回復の泉・ポーション・毎日／土日イベント</div>
@@ -1849,7 +1849,7 @@
 <div id="zukanModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card fixed-list-modal">
     <div class="modal-head">
-      <div class="modal-title">📚 王立図書館 — 図鑑 <span id="zukanHeaderCount" style="color:#0284c7; font-size:12px;">1/240種</span></div>
+      <div class="modal-title">📚 王立図書館 — 図鑑 <span id="zukanHeaderCount" style="color:#0284c7; font-size:12px;">1/260種</span></div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
     <div class="zukan-tabs">
@@ -1859,7 +1859,7 @@
       <button class="zukan-tab-btn" id="zukanTabDungeonShiny" onclick="switchZukanMode('dungeonShiny')">🌈 No.101〜</button>
     </div>
     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-      <p id="zukanDescText" style="font-size:10px; color:#475569; margin:0; line-height:1.35; flex:1;">通常100種＋色違い100種＋ダンジョン40種の全240種類の図鑑です！No.1〜50は野生ドロップあり、No.51〜100は配合限定！</p>
+      <p id="zukanDescText" style="font-size:10px; color:#475569; margin:0; line-height:1.35; flex:1;">通常100種＋色違い100種＋ダンジョン60種の全260種類の図鑑です！No.1〜50は野生ドロップあり、No.51〜100は配合限定！</p>
       <button class="sort-btn active" id="zukanSortBtn" style="flex:0 0 auto; padding:6px 10px; font-size:10.5px; white-space:nowrap;" onclick="toggleZukanSort()">No. ↑</button>
     </div>
     <div class="zukan-grid scroll-list-area" id="zukanGrid"></div>
@@ -2061,8 +2061,8 @@ window.addEventListener('resize', syncViewportLayout);
 if (window.visualViewport) {
   window.visualViewport.addEventListener('resize', syncViewportLayout);
   window.visualViewport.addEventListener('scroll', syncViewportLayout);
-}
-// ==========================================
+  }
+  // ==========================================
 // UI・Canvas共通 Twemoji (SVG) 統一描画＆プリロード＆軽量Observer
 // ==========================================
 let twemojiReady = false;
@@ -2990,26 +2990,36 @@ const MONSTER_SPECS = {
   tsukuyomi:   { no: 98,  name: '月神ツクヨミ',         race: '謎系',   hp: 170000,atk: 12800,exp: 950000, baseLv: 180, color: '#c084fc', dark: '#312e81', scale: 1.50, recipe: '配合限定(STG10出現)：No.90×No.94' },
   ouroboros:   { no: 99,  name: '永劫竜ウロボロス',     race: '竜系',   hp: 195000,atk: 14200,exp: 1100000,baseLv: 190, color: '#fbbf24', dark: '#581c87', scale: 1.64, recipe: '配合限定(STG10出現)：No.49×No.93' },
   genesis:     { no: 100, name: '創世神ジェネシス',     race: '神聖系', hp: 240000,atk: 16800,exp: 1400000,baseLv: 200, color: '#ffffff', dark: '#eab308', scale: 1.68, recipe: '配合限定(STG10出現)：No.96×No.99 または No.50×No.98' },
-  d_skeleton:  { no: 101, name: 'スケルトン',           race: '謎系',   hp: 36,    atk: 7,    exp: 12,     baseLv: 1,   color: '#e2e8f0', dark: '#475569', scale: 1.00, recipe: 'ダンジョン1Fで出現（配合不可）' },
-  d_cyclops:   { no: 102, name: 'サイクロプス',         race: '悪魔系', hp: 44,    atk: 9,    exp: 16,     baseLv: 1,   color: '#fb923c', dark: '#9a3412', scale: 1.04, recipe: 'ダンジョン1Fで出現（配合不可）' },
-  d_floravore: { no: 103, name: 'フローラヴォア',       race: '自然系', hp: 56,    atk: 12,   exp: 22,     baseLv: 2,   color: '#4ade80', dark: '#166534', scale: 1.06, recipe: 'ダンジョン1Fで出現（配合不可）' },
-  d_centaur:   { no: 104, name: 'ケンタウルス',         race: '獣系',   hp: 66,    atk: 14,   exp: 28,     baseLv: 2,   color: '#a78bfa', dark: '#5b21b6', scale: 1.04, recipe: 'ダンジョン1Fで出現（配合不可）' },
-  d_dragon:    { no: 105, name: 'ドラゴン',             race: '竜系',   hp: 78,    atk: 16,   exp: 35,     baseLv: 3,   color: '#ef4444', dark: '#7f1d1d', scale: 1.08, recipe: 'ダンジョン1Fで出現（配合不可）' },
-  d_lizardman: { no: 106, name: 'リザードマン',         race: '竜系',   hp: 90,    atk: 19,   exp: 42,     baseLv: 4,   color: '#4ade80', dark: '#15803d', scale: 1.04, recipe: 'ダンジョン2Fで出現（配合不可）' },
-  d_cockatrice:{ no: 107, name: 'コカトリス',           race: '鳥系',   hp: 104,   atk: 21,   exp: 58,     baseLv: 5,   color: '#facc15', dark: '#a16207', scale: 1.12, recipe: 'ダンジョン2Fで出現（配合不可）' },
-  d_arachne:   { no: 108, name: 'アラクネ',             race: '虫系',   hp: 118,   atk: 23,   exp: 70,     baseLv: 6,   color: '#a855f7', dark: '#581c87', scale: 1.20, recipe: 'ダンジョン2Fで出現（配合不可）' },
-  d_livingarmor:{ no: 109,name: 'リビングアーマー',     race: '鉄系',   hp: 136,   atk: 25,   exp: 85,     baseLv: 7,   color: '#94a3b8', dark: '#334155', scale: 1.14, recipe: 'ダンジョン2Fで出現（配合不可）' },
-  d_chimera:   { no: 110, name: 'キマイラ',             race: '悪魔系', hp: 155,   atk: 28,   exp: 105,    baseLv: 8,   color: '#fb923c', dark: '#9a3412', scale: 1.38, recipe: 'ダンジョン2Fで出現（配合不可）' },
-  d_ghoul:     { no: 111, name: 'グール',               race: '悪魔系', hp: 180,   atk: 31,   exp: 130,    baseLv: 9,   color: '#84cc16', dark: '#365314', scale: 1.08, recipe: 'ダンジョン3Fで出現（配合不可）' },
-  d_mummy:     { no: 112, name: 'マミー',               race: '謎系',   hp: 205,   atk: 35,   exp: 160,    baseLv: 10,  color: '#fde68a', dark: '#92400e', scale: 1.10, recipe: 'ダンジョン3Fで出現（配合不可）' },
-  d_wight:     { no: 113, name: 'ワイト',               race: '謎系',   hp: 235,   atk: 39,   exp: 210,    baseLv: 12,  color: '#93c5fd', dark: '#1e3a8a', scale: 1.14, recipe: 'ダンジョン3Fで出現（配合不可）' },
-  d_banshee:   { no: 114, name: 'バンシー',             race: '謎系',   hp: 265,   atk: 43,   exp: 245,    baseLv: 13,  color: '#c084fc', dark: '#581c87', scale: 1.16, recipe: 'ダンジョン3Fで出現（配合不可）' },
-  d_hellhound: { no: 115, name: 'ヘルハウンド',         race: '獣系',   hp: 295,   atk: 47,   exp: 290,    baseLv: 14,  color: '#ef4444', dark: '#7f1d1d', scale: 1.24, recipe: 'ダンジョン3Fで出現（配合不可）' },
-  d_troll:     { no: 116, name: 'トロール',             race: '自然系', hp: 330,   atk: 51,   exp: 340,    baseLv: 15,  color: '#4ade80', dark: '#14532d', scale: 1.38, recipe: 'ダンジョン4Fで出現（配合不可）' },
-  d_ogre:      { no: 117, name: 'オーガ',               race: '悪魔系', hp: 370,   atk: 56,   exp: 410,    baseLv: 16,  color: '#fb923c', dark: '#9a3412', scale: 1.40, recipe: 'ダンジョン4Fで出現（配合不可）' },
-  d_manticore: { no: 118, name: 'マンティコア',         race: '獣系',   hp: 410,   atk: 61,   exp: 460,    baseLv: 17,  color: '#f59e0b', dark: '#78350f', scale: 1.36, recipe: 'ダンジョン4Fで出現（配合不可）' },
-  d_grimreaper:{ no: 119, name: 'グリムリーパー',       race: '謎系',   hp: 460,   atk: 67,   exp: 580,    baseLv: 19,  color: '#a855f7', dark: '#1e1b4b', scale: 1.32, recipe: 'ダンジョン4Fで出現（配合不可）' },
-  d_bonedragon:{ no: 120, name: 'ボーンドラゴン',       race: '竜系',   hp: 510,   atk: 74,   exp: 690,    baseLv: 20,  color: '#e2e8f0', dark: '#475569', scale: 1.48, recipe: 'ダンジョン4Fで出現（配合不可）' }
+  d_skeleton:  { no: 101, name: 'スケルトン',           race: '謎系',   hp: 36,    atk: 7,    exp: 12,     baseLv: 1,   color: '#e2e8f0', dark: '#475569', scale: 1.00, recipe: 'ダンジョン1Fで出現（配合時はNo.1になる）' },
+  d_cyclops:   { no: 102, name: 'サイクロプス',         race: '悪魔系', hp: 44,    atk: 9,    exp: 16,     baseLv: 1,   color: '#fb923c', dark: '#9a3412', scale: 1.04, recipe: 'ダンジョン1Fで出現（配合時はNo.1になる）' },
+  d_floravore: { no: 103, name: 'フローラヴォア',       race: '自然系', hp: 56,    atk: 12,   exp: 22,     baseLv: 2,   color: '#4ade80', dark: '#166534', scale: 1.06, recipe: 'ダンジョン1Fで出現（配合時はNo.1になる）' },
+  d_centaur:   { no: 104, name: 'ケンタウルス',         race: '獣系',   hp: 66,    atk: 14,   exp: 28,     baseLv: 2,   color: '#a78bfa', dark: '#5b21b6', scale: 1.04, recipe: 'ダンジョン1Fで出現（配合時はNo.1になる）' },
+  d_dragon:    { no: 105, name: 'ドラゴン',             race: '竜系',   hp: 78,    atk: 16,   exp: 35,     baseLv: 3,   color: '#ef4444', dark: '#7f1d1d', scale: 1.08, recipe: 'ダンジョン1Fで出現（配合時はNo.1になる）' },
+  d_lizardman: { no: 106, name: 'リザードマン',         race: '竜系',   hp: 90,    atk: 19,   exp: 42,     baseLv: 4,   color: '#4ade80', dark: '#15803d', scale: 1.04, recipe: 'ダンジョン2Fで出現（配合時はNo.1になる）' },
+  d_cockatrice:{ no: 107, name: 'コカトリス',           race: '鳥系',   hp: 104,   atk: 21,   exp: 58,     baseLv: 5,   color: '#facc15', dark: '#a16207', scale: 1.12, recipe: 'ダンジョン2Fで出現（配合時はNo.1になる）' },
+  d_arachne:   { no: 108, name: 'アラクネ',             race: '虫系',   hp: 118,   atk: 23,   exp: 70,     baseLv: 6,   color: '#a855f7', dark: '#581c87', scale: 1.20, recipe: 'ダンジョン2Fで出現（配合時はNo.1になる）' },
+  d_livingarmor:{ no: 109,name: 'リビングアーマー',     race: '鉄系',   hp: 136,   atk: 25,   exp: 85,     baseLv: 7,   color: '#94a3b8', dark: '#334155', scale: 1.14, recipe: 'ダンジョン2Fで出現（配合時はNo.1になる）' },
+  d_chimera:   { no: 110, name: 'キマイラ',             race: '悪魔系', hp: 155,   atk: 28,   exp: 105,    baseLv: 8,   color: '#fb923c', dark: '#9a3412', scale: 1.38, recipe: 'ダンジョン2Fで出現（配合時はNo.1になる）' },
+  d_ghoul:     { no: 111, name: 'グール',               race: '悪魔系', hp: 180,   atk: 31,   exp: 130,    baseLv: 9,   color: '#84cc16', dark: '#365314', scale: 1.08, recipe: 'ダンジョン3Fで出現（配合時はNo.1になる）' },
+  d_mummy:     { no: 112, name: 'マミー',               race: '謎系',   hp: 205,   atk: 35,   exp: 160,    baseLv: 10,  color: '#fde68a', dark: '#92400e', scale: 1.10, recipe: 'ダンジョン3Fで出現（配合時はNo.1になる）' },
+  d_wight:     { no: 113, name: 'ワイト',               race: '謎系',   hp: 235,   atk: 39,   exp: 210,    baseLv: 12,  color: '#93c5fd', dark: '#1e3a8a', scale: 1.14, recipe: 'ダンジョン3Fで出現（配合時はNo.1になる）' },
+  d_banshee:   { no: 114, name: 'バンシー',             race: '謎系',   hp: 265,   atk: 43,   exp: 245,    baseLv: 13,  color: '#c084fc', dark: '#581c87', scale: 1.16, recipe: 'ダンジョン3Fで出現（配合時はNo.1になる）' },
+  d_hellhound: { no: 115, name: 'ヘルハウンド',         race: '獣系',   hp: 295,   atk: 47,   exp: 290,    baseLv: 14,  color: '#ef4444', dark: '#7f1d1d', scale: 1.24, recipe: 'ダンジョン3Fで出現（配合時はNo.1になる）' },
+  d_troll:     { no: 116, name: 'トロール',             race: '自然系', hp: 330,   atk: 51,   exp: 340,    baseLv: 15,  color: '#4ade80', dark: '#14532d', scale: 1.38, recipe: 'ダンジョン4Fで出現（配合時はNo.1になる）' },
+  d_ogre:      { no: 117, name: 'オーガ',               race: '悪魔系', hp: 370,   atk: 56,   exp: 410,    baseLv: 16,  color: '#fb923c', dark: '#9a3412', scale: 1.40, recipe: 'ダンジョン4Fで出現（配合時はNo.1になる）' },
+  d_manticore: { no: 118, name: 'マンティコア',         race: '獣系',   hp: 410,   atk: 61,   exp: 460,    baseLv: 17,  color: '#f59e0b', dark: '#78350f', scale: 1.36, recipe: 'ダンジョン4Fで出現（配合時はNo.1になる）' },
+  d_grimreaper:{ no: 119, name: 'グリムリーパー',       race: '謎系',   hp: 460,   atk: 67,   exp: 580,    baseLv: 19,  color: '#a855f7', dark: '#1e1b4b', scale: 1.32, recipe: 'ダンジョン4Fで出現（配合時はNo.1になる）' },
+  d_bonedragon:{ no: 120, name: 'ボーンドラゴン',       race: '竜系',   hp: 510,   atk: 74,   exp: 690,    baseLv: 20,  color: '#e2e8f0', dark: '#475569', scale: 1.48, recipe: 'ダンジョン4Fで出現（配合時はNo.1になる）' },
+  d_mithrilgolem:{ no: 121, name: 'ミスリルゴーレム',   race: '鉄系',   hp: 550,   atk: 79,   exp: 780,    baseLv: 21,  color: '#cbd5e1', dark: '#334155', scale: 1.42, recipe: 'ダンジョン5Fで出現（配合時はNo.1になる）' },
+  d_necromancer: { no: 122, name: 'ネクロマンサー',     race: '謎系',   hp: 590,   atk: 84,   exp: 880,    baseLv: 22,  color: '#a855f7', dark: '#3b0764', scale: 1.20, recipe: 'ダンジョン5Fで出現（配合時はNo.1になる）' },
+  d_ifrit:       { no: 123, name: 'イフリート',         race: '悪魔系', hp: 635,   atk: 90,   exp: 990,    baseLv: 23,  color: '#f97316', dark: '#7c2d12', scale: 1.38, recipe: 'ダンジョン5Fで出現（配合時はNo.1になる）' },
+  d_chaosknight: { no: 124, name: 'カオスナイト',       race: '鉄系',   hp: 685,   atk: 96,   exp: 1110,   baseLv: 24,  color: '#6366f1', dark: '#1e1b4b', scale: 1.26, recipe: 'ダンジョン5Fで出現（配合時はNo.1になる）' },
+  d_darkpaladin: { no: 125, name: 'ダークパラディン',   race: '悪魔系', hp: 735,   atk: 102,  exp: 1240,   baseLv: 25,  color: '#9333ea', dark: '#1e1b4b', scale: 1.30, recipe: 'ダンジョン5Fで出現（配合時はNo.1になる）' },
+  d_archdemon:   { no: 126, name: 'アークデーモン',     race: '悪魔系', hp: 790,   atk: 109,  exp: 1380,   baseLv: 26,  color: '#dc2626', dark: '#450a0a', scale: 1.42, recipe: 'ダンジョン6Fで出現（配合時はNo.1になる）' },
+  d_astaroth:    { no: 127, name: 'アスタロト',         race: '悪魔系', hp: 845,   atk: 116,  exp: 1530,   baseLv: 27,  color: '#be123c', dark: '#4c0519', scale: 1.44, recipe: 'ダンジョン6Fで出現（配合時はNo.1になる）' },
+  d_mephisto:    { no: 128, name: 'メフィスト',         race: '悪魔系', hp: 905,   atk: 123,  exp: 1690,   baseLv: 28,  color: '#a855f7', dark: '#2e1065', scale: 1.34, recipe: 'ダンジョン6Fで出現（配合時はNo.1になる）' },
+  d_azazel:      { no: 129, name: 'アザゼル',           race: '悪魔系', hp: 965,   atk: 131,  exp: 1860,   baseLv: 29,  color: '#f43f5e', dark: '#4c0519', scale: 1.40, recipe: 'ダンジョン6Fで出現（配合時はNo.1になる）' },
+  d_diabolos:    { no: 130, name: 'ディアボロス',       race: '悪魔系', hp: 1030,  atk: 139,  exp: 2050,   baseLv: 30,  color: '#ef4444', dark: '#2e020d', scale: 1.50, recipe: 'ダンジョン6Fで出現（配合時はNo.1になる）' }
 };
 
 Object.values(MONSTER_SPECS).forEach(s => {
@@ -3372,6 +3382,9 @@ function isWeekendMixEvent() {
 }
 
 function getMixResult(typeA, typeB) {
+  if (isDungeonMonsterType(typeA) || isDungeonMonsterType(typeB)) {
+    return 'slime';
+  }
   const direct = `${typeA}+${typeB}`;
   const reverse = `${typeB}+${typeA}`;
   if (MIX_TABLE[direct]) return MIX_TABLE[direct];
@@ -3420,7 +3433,9 @@ const DUNGEON_FLOOR_POOLS = {
   1: ['d_skeleton', 'd_cyclops', 'd_floravore', 'd_centaur', 'd_dragon'],
   2: ['d_lizardman', 'd_cockatrice', 'd_arachne', 'd_livingarmor', 'd_chimera'],
   3: ['d_ghoul', 'd_mummy', 'd_wight', 'd_banshee', 'd_hellhound'],
-  4: ['d_troll', 'd_ogre', 'd_manticore', 'd_grimreaper', 'd_bonedragon']
+  4: ['d_troll', 'd_ogre', 'd_manticore', 'd_grimreaper', 'd_bonedragon'],
+  5: ['d_mithrilgolem', 'd_necromancer', 'd_ifrit', 'd_chaosknight', 'd_darkpaladin'],
+  6: ['d_archdemon', 'd_astaroth', 'd_mephisto', 'd_azazel', 'd_diabolos']
 };
 
 function isDungeonFloorTile(wx, wy) {
@@ -3690,8 +3705,7 @@ Object.keys(BASE_FIELD_FEATURES).forEach(k => {
     props: (src.props || []).map(pr => ({ x: pr.x * 2, y: pr.y * 2, kind: pr.kind }))
   };
 });
-
-let nextUid = 1;
+  let nextUid = 1;
 function createHench(type, lvOverride = null, isMixBorn = false, isShiny = false, isLocked = false, isStarter = false) {
   const spec = MONSTER_SPECS[type];
   const lv = Math.min(MONSTER_MAX_LV, Math.max(1, lvOverride || spec.baseLv));
@@ -4475,7 +4489,7 @@ function toggleAutoHunt() {
   playSe('ui');
   updateZoneUI();
   showOverlayToast(autoHunt ? '🔄 オート戦闘 ON' : '🔄 オート戦闘 OFF');
-        }
+}
   function setLog(msg) {
   const el = document.getElementById('logBox');
   if (el && el.dataset.lastLog !== msg) {
@@ -5110,7 +5124,17 @@ const MONSTER_DRAW_SIZE_OVERRIDE = {
   d_ogre: 80,
   d_manticore: 76,
   d_grimreaper: 68,
-  d_bonedragon: 94
+  d_bonedragon: 94,
+  d_mithrilgolem: 82,
+  d_necromancer: 56,
+  d_ifrit: 78,
+  d_chaosknight: 62,
+  d_darkpaladin: 66,
+  d_archdemon: 84,
+  d_astaroth: 86,
+  d_mephisto: 72,
+  d_azazel: 82,
+  d_diabolos: 96
 };
 
 function getMonsterDrawSize(type) {
@@ -5182,9 +5206,8 @@ function decodeGifBufferAsync(buf, highPriority = false) {
       setTimeout(pumpGifDecodeQueue, 0);
     }
   });
-}
-
-function lzwDecodeGif(minCodeSize, data, pixelCount) {
+  }
+  function lzwDecodeGif(minCodeSize, data, pixelCount) {
   const clearCode = 1 << minCodeSize;
   const eoiCode = clearCode + 1;
   let codeSize = minCodeSize + 1;
@@ -5255,8 +5278,9 @@ function lzwDecodeGif(minCodeSize, data, pixelCount) {
     oldCode = code;
   }
   return output;
-        }
-  function decodeGifBuffer(arrayBuffer) {
+}
+
+function decodeGifBuffer(arrayBuffer) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length < 13) throw new Error('GIF_TOO_SHORT');
   const sig = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5]);
@@ -5980,7 +6004,7 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   }
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
-              }
+}
   // ==========================================
 // UI & 施設モーダル制御
 // ==========================================
@@ -6730,7 +6754,7 @@ function updateMixPreviewAndButton() {
     }
   }
 
-  if (preview) preview.innerHTML = '配合したい2体を選択してください（<b>🔒鍵・⭐特別・⚔️No.101〜は選択不可</b>）';
+  if (preview) preview.innerHTML = '配合したい2体を選択してください（<b>🔒鍵・⭐特別は選択不可</b>／⚔️No.101〜を混ぜると全てNo.1）';
   if (execBtn) {
     execBtn.disabled = true;
     execBtn.textContent = '✨ 配合を実行する！';
@@ -6779,7 +6803,7 @@ function renderMixModal() {
     const div = document.createElement('div');
     const isSel = mixSelectedUids.includes(m.uid);
     const isDung = isDungeonMonsterType(m.type);
-    const isBlockedMix = Boolean(m.isLocked || m.isStarter || isDung);
+    const isBlockedMix = Boolean(m.isLocked || m.isStarter);
     div.dataset.uid = String(m.uid);
     div.className = 'slot' + (p ? ' party-slot' : '') + (m.isStarter ? ' starter-slot' : '') + (m.isShiny ? ' shiny-slot' : '') + (m.isLocked ? ' locked-slot' : '') + (isSel ? ' selected' : '');
     if (isBlockedMix) div.style.opacity = '0.78';
@@ -6791,9 +6815,9 @@ function renderMixModal() {
     const shinyHtml = m.isShiny ? `<div class="shiny-tag">🌈色違い</div>` : '';
     const protectTag = m.isStarter
       ? `<div style="font-size:7.5px; color:#b45309; font-weight:900;">⭐配合不可</div>`
-      : (isDung
-        ? `<div style="font-size:7.5px; color:#475569; font-weight:900;">⚔️配合不可</div>`
-        : (m.isLocked ? `<div style="font-size:7.5px; color:#b45309; font-weight:900;">🔒鍵保護中</div>` : ''));
+      : (m.isLocked
+        ? `<div style="font-size:7.5px; color:#b45309; font-weight:900;">🔒鍵保護中</div>`
+        : (isDung ? `<div style="font-size:7.5px; color:#475569; font-weight:900;">⚔️配合→No.1</div>` : ''));
     const deadTag = m.dead ? ' ⚰️棺' : '';
     info.innerHTML = `${shinyHtml}${protectTag}<div class="name">${tag}No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div><div class="lv">Lv.${m.lv}${deadTag}</div>`;
     div.appendChild(info);
@@ -6802,11 +6826,6 @@ function renderMixModal() {
       if (m.isStarter) {
         playSe('close');
         showOverlayToast('⭐ 特別な初期スライムはミックスに使用できません！');
-        return;
-      }
-      if (isDungeonMonsterType(m.type)) {
-        playSe('close');
-        showOverlayToast('⚔️ ダンジョンモンスター(No.101〜)は配合に使用できません！');
         return;
       }
       if (m.isLocked) {
@@ -6849,11 +6868,6 @@ function confirmMixInModal() {
     showOverlayToast('⭐ 特別な初期スライムはミックスに使用できません！');
     return;
   }
-  if (isDungeonMonsterType(a.mon.type) || isDungeonMonsterType(b.mon.type)) {
-    playSe('close');
-    showOverlayToast('⚔️ ダンジョンモンスター(No.101〜)は配合に使用できません！');
-    return;
-  }
   if (a.mon.isLocked || b.mon.isLocked) {
     playSe('close');
     showOverlayToast('🔒 鍵が付いているモンスターが含まれています！');
@@ -6884,7 +6898,7 @@ function confirmMixInModal() {
     'btn-mix',
     executeMixInModal
   );
-                                        }
+        }
   function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
@@ -6901,11 +6915,6 @@ function confirmMixInModal() {
   if (a.mon.isStarter || b.mon.isStarter) {
     playSe('close');
     showOverlayToast('⭐ 特別な初期スライムはミックスに使用できません！');
-    return;
-  }
-  if (isDungeonMonsterType(a.mon.type) || isDungeonMonsterType(b.mon.type)) {
-    playSe('close');
-    showOverlayToast('⚔️ ダンジョンモンスター(No.101〜)は配合に使用できません！');
     return;
   }
   if (a.mon.isLocked || b.mon.isLocked) {
@@ -7517,7 +7526,7 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
       ? `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr}${isShinyMode ? '(🌈+0.1)' : ''} ／ HP:${spec.hp} 攻:${spec.atk}</div>`
       : `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr}${isShinyMode ? '(🌈+0.1)' : ''} ／ 🪙配合:${mixCostStr}</div>`;
     const lineB = isDungeonMode
-      ? `<div style="font-size:9px; color:#059669; font-weight:800;">ドロップ:${dropRateStr} ／ 配合:不可</div>`
+      ? `<div style="font-size:9px; color:#059669; font-weight:800;">ドロップ:${dropRateStr} ／ 配合:No.1スライム</div>`
       : `<div style="font-size:9px; color:#059669; font-weight:800;">ドロップ:${dropRateStr} / 成功率:${mixRatePct}%</div>`;
     const txt = document.createElement('div');
     txt.innerHTML = `${badgeHtml}<div style="font-size:11px; font-weight:900; color:#1e293b;">No.${spec.no} ${spec.name}</div>` +
@@ -7597,13 +7606,13 @@ function renderZukanModal() {
   const descEl = document.getElementById('zukanDescText');
   if (descEl) {
     if (isDungeonShiny) {
-      descEl.textContent = '🌈 出現率 0.5% の希少なダンジョン専用「色違いモンスター」図鑑（No.101〜120）です！色違いは全て攻撃速度が +0.1 されます！';
+      descEl.textContent = '🌈 出現率 0.5% の希少なダンジョン専用「色違いモンスター」図鑑（No.101〜130）です！色違いは全て攻撃速度が +0.1 されます！';
     } else if (isDungeonNormal) {
-      descEl.textContent = '📖 ダンジョン専用モンスター図鑑（No.101〜120）です！色違いと合わせて全40種類！配合には使えませんが、土日はドロップ率が2倍になります！';
+      descEl.textContent = '📖 ダンジョン専用モンスター図鑑（No.101〜130）です！色違いと合わせて全60種類！配合すると全てNo.1になり、土日はドロップ率が2倍になります！';
     } else if (isShinyMode) {
       descEl.textContent = '🌈 出現率・配合誕生率 0.5% の希少な「色違いモンスター」専用図鑑（全100種）！色違いは全て攻撃速度が +0.1 されます！';
     } else {
-      descEl.textContent = '通常モンスター図鑑（全100種）です。色違いやNo.101〜と合わせて全240種類！No.1〜50は野生ドロップあり、No.51〜100は配合限定！';
+      descEl.textContent = '通常モンスター図鑑（全100種）です。色違いやNo.101〜と合わせて全260種類！No.1〜50は野生ドロップあり、No.51〜100は配合限定！';
     }
   }
 
@@ -7632,7 +7641,7 @@ function renderZukanModal() {
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-                                  }
+}
   // ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
@@ -8442,7 +8451,7 @@ canvas.addEventListener('wheel', e => {
   const delta = e.deltaY < 0 ? 0.12 : -0.12;
   adjustZoom(delta);
 }, { passive: false });
-function handlePointer(clientX, clientY) {
+  function handlePointer(clientX, clientY) {
   if (activeModal || isTitleActive || isEnteringField) return;
   const rect = canvas.getBoundingClientRect();
   const sx = (clientX - rect.left) * (viewW / rect.width);
@@ -10028,9 +10037,8 @@ function drawFieldBackdrop() {
       ctx.fillRect(cx - 16, cy - 4, 32, 4);
     }
   }
-}
-
-function getVisibleTileBounds(ms) {
+                            }
+  function getVisibleTileBounds(ms) {
   const corners = [
     screenToWorld(0, 0),
     screenToWorld(viewW, 0),
@@ -10790,9 +10798,8 @@ function drawDungeonStairs(posObj, isUp) {
     : (isUp ? `⬆️ ${currentDungeonFloor + 1}Fへ上がる` : `⬇️ ${currentDungeonFloor - 1}Fへ降りる`);
   const bgCol = isExit ? 'rgba(2, 132, 199, 0.92)' : (isUp ? 'rgba(180, 83, 9, 0.92)' : 'rgba(51, 65, 85, 0.92)');
   drawLabelPill(p.x, p.y - 68, label, bgCol);
-}
-
-function drawDungeonPillar(pl) {
+                         }
+  function drawDungeonPillar(pl) {
   const p = worldToScreen(pl.x, pl.y);
   const t = Date.now() * 0.006;
   ctx.fillStyle = 'rgba(2, 6, 23, 0.38)';
@@ -11602,9 +11609,8 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
       });
     }
   }
-}
-
-function drawGodRays() {
+        }
+  function drawGodRays() {
   ctx.save();
   const rg = ctx.createLinearGradient(0, 0, viewW * 0.75, viewH * 0.75);
   const col = currentZone === 'town' ? 'rgba(254, 249, 195, 0.09)' :
