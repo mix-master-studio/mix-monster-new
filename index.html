@@ -285,29 +285,106 @@
     border: 1px solid rgba(125, 211, 252, 0.45);
     border-radius: 10px;
     padding: 4px 9px;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 800;
-    line-height: 1.32;
+    line-height: 1.3;
     pointer-events: none;
     backdrop-filter: blur(4px);
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
   }
 
+  /* ===== 画面左端・チュートリアル兼ミッションガイド表示 ===== */
+  .mission-tracker-box {
+    position: absolute;
+    top: 82px;
+    left: 8px;
+    z-index: 7;
+    width: 214px;
+    max-width: calc(100% - 116px);
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.90));
+    border: 1.5px solid rgba(250, 204, 21, 0.78);
+    border-radius: 11px;
+    padding: 5px 8px;
+    color: #f8fafc;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(5px);
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    transition: transform 0.12s ease, border-color 0.2s ease;
+  }
+  .mission-tracker-box:active { transform: scale(0.97); }
+  .mission-tracker-box.claimable {
+    border-color: #fde047;
+    background: linear-gradient(135deg, rgba(120, 53, 15, 0.95), rgba(180, 83, 9, 0.92));
+    animation: btnGlowPulse 1.3s ease-in-out infinite alternate;
+  }
+  .mission-tracker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 8.5px;
+    font-weight: 900;
+    color: #fde047;
+    margin-bottom: 2px;
+  }
+  .mission-diff-pill {
+    font-size: 7.5px;
+    padding: 1px 5px;
+    border-radius: 999px;
+    font-weight: 900;
+    color: #ffffff;
+    background: #0284c7;
+    flex-shrink: 0;
+  }
+  .mission-diff-pill.easy { background: #16a34a; }
+  .mission-diff-pill.hard { background: linear-gradient(90deg, #dc2626, #9333ea); }
+  .mission-tracker-title {
+    font-size: 10px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.25;
+    margin-bottom: 3px;
+  }
+  .mission-tracker-sub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 8.5px;
+    font-weight: 800;
+    color: #bae6fd;
+  }
+  .mission-tracker-bar-bg {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 3px;
+  }
+  .mission-tracker-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #fde047);
+    transition: width 0.25s ease;
+  }
+
   .daily-event-badge {
-    position: absolute; top: 82px; right: 104px; z-index: 6;
+    position: absolute; top: 140px; right: 8px; z-index: 6;
     background: linear-gradient(135deg, rgba(234, 88, 12, 0.95), rgba(217, 119, 6, 0.95));
     color: #fef9c3;
     border: 1.5px solid #fde047;
     border-radius: 999px;
-    padding: 4px 9px;
-    font-size: 9.5px;
+    padding: 4px 8px;
+    font-size: 9px;
     font-weight: 900;
     line-height: 1.25;
     pointer-events: none;
     box-shadow: 0 4px 14px rgba(234, 88, 12, 0.55);
     animation: btnGlowPulse 1.5s ease-in-out infinite alternate;
     white-space: nowrap;
-    max-width: calc(100% - 112px);
+    max-width: 176px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -366,7 +443,7 @@
     100% { box-shadow: 0 0 16px rgba(250, 204, 21, 0.95); }
   }
 
-  /* ===== 画面右下アクションバー（エルディア港・回復の泉・船で水都へ戻る・オート・ポーション・全て同サイズ） ===== */
+  /* ===== 画面右下アクションバー（ミッション・エルディア港・回復の泉・水都へ戻る・オート・ポーション・全て同サイズ） ===== */
   .hud-action-bar {
     position: absolute;
     bottom: 8px;
@@ -375,30 +452,42 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 5px;
+    gap: 4px;
     max-width: calc(100% - 16px);
   }
   .hud-action-btn {
-    width: 102px;
-    height: 34px;
-    padding: 0 5px;
+    width: 82px;
+    height: 33px;
+    padding: 0 3px;
     border-radius: 999px;
-    border: 2px solid rgba(255, 255, 255, 0.72);
-    font-size: 10.5px;
+    border: 1.8px solid rgba(255, 255, 255, 0.72);
+    font-size: 9px;
     font-weight: 900;
+    letter-spacing: -0.25px;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 2px;
     white-space: nowrap;
     overflow: hidden;
     touch-action: manipulation;
     transition: transform 0.12s ease, opacity 0.15s ease;
     color: #ffffff;
+    flex-shrink: 0;
   }
   .hud-action-btn:active { transform: scale(0.94); }
+  .mission-hud-btn {
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.94), rgba(15, 23, 42, 0.94));
+    border-color: #fde047;
+    color: #fef9c3;
+  }
+  .mission-hud-btn.has-claimable {
+    background: linear-gradient(135deg, #f59e0b, #dc2626);
+    border-color: #ffffff;
+    animation: btnGlowPulse 1.3s ease-in-out infinite alternate;
+  }
   .port-hud-btn {
     background: linear-gradient(135deg, rgba(5, 150, 105, 0.94), rgba(15, 23, 42, 0.94));
     border-color: #6ee7b7;
@@ -523,6 +612,7 @@
   .interact-prompt.settings { background: linear-gradient(135deg, #475569, #1e293b); }
   .interact-prompt.potionshop { background: linear-gradient(135deg, #0891b2, #155e75); }
   .interact-prompt.dungeon { background: linear-gradient(135deg, #475569, #1e293b); }
+  .interact-prompt.titleshop { background: linear-gradient(135deg, #db2777, #9333ea); }
   @keyframes promptFloat {
     0%   { transform: translate(-50%, 0) scale(1); }
     100% { transform: translate(-50%, -4px) scale(1.03); }
@@ -1296,7 +1386,7 @@
     100% { transform: scale(1) rotate(0); opacity: 1; }
   }
 
-  /* ===== 復活所・初心者ガイド・ランキング掲示板・設定工房UI ===== */
+  /* ===== 復活所・初心者ガイド・ミッション・称号・ランキング掲示板・設定工房UI ===== */
   .revive-card {
     display: flex;
     align-items: center;
@@ -1308,36 +1398,68 @@
     padding: 8px 10px;
     margin-bottom: 7px;
   }
-  .guide-grid-compact {
+  .guide-tabs {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 4px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    margin-bottom: 8px;
   }
-  .guide-section {
-    background: #f8fafc;
+  .guide-tab-btn {
+    padding: 6px 6px;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 5px 8px;
-    margin-bottom: 0;
-    font-size: 9.4px;
-    line-height: 1.35;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 10.5px;
+    font-weight: 900;
+    cursor: pointer;
+    text-align: center;
+    touch-action: manipulation;
+  }
+  .guide-tab-btn.active {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    border-color: #4ade80;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(22, 163, 74, 0.3);
+  }
+  .guide-card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 10.5px;
+    line-height: 1.55;
     color: #334155;
   }
-  .guide-section b { color: #0f172a; }
-  .guide-title {
-    font-size: 10.4px;
+  .guide-card:last-child { margin-bottom: 0; }
+  .guide-card-head {
+    font-size: 11.5px;
     font-weight: 900;
     color: #0369a1;
-    margin-bottom: 1.5px;
+    margin-bottom: 4px;
+    padding-bottom: 3px;
+    border-bottom: 1px dashed #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 5px;
   }
+  .guide-list {
+    margin: 0;
+    padding-left: 16px;
+  }
+  .guide-list li {
+    margin-bottom: 3px;
+  }
+  .guide-list li:last-child { margin-bottom: 0; }
   .x-social-link {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     width: 100%;
-    padding: 7px 10px;
-    margin-top: 2px;
+    padding: 8px 10px;
+    margin-top: 6px;
     border-radius: 10px;
     border: 1.5px solid #38bdf8;
     border-bottom: 3px solid #020617;
@@ -1351,6 +1473,189 @@
     touch-action: manipulation;
   }
   .x-social-link:active { transform: translateY(1px); }
+
+  /* ===== ミッションモーダル用スタイル ===== */
+  .mission-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 7px;
+  }
+  .mission-tab-btn {
+    padding: 6px 3px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 900;
+    cursor: pointer;
+    text-align: center;
+    touch-action: manipulation;
+  }
+  .mission-tab-btn.active {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    border-color: #fbbf24;
+    color: #ffffff;
+  }
+  .mission-summary-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #fefce8, #fef3c7);
+    border: 1.5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 6px 10px;
+    margin-bottom: 7px;
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #92400e;
+  }
+  .mission-card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+  }
+  .mission-card.claimable {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.25);
+  }
+  .mission-card.claimed {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    opacity: 0.72;
+  }
+  .mission-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .mission-card-title {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #0f172a;
+  }
+  .mission-card-desc {
+    font-size: 9.8px;
+    color: #475569;
+    font-weight: 700;
+    line-height: 1.38;
+    margin-bottom: 5px;
+  }
+  .mission-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 5px;
+  }
+  .mission-reward-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 9.5px;
+    font-weight: 900;
+    color: #1e293b;
+  }
+  .mission-prog-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mission-prog-bg {
+    flex: 1;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .mission-prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #10b981);
+    transition: width 0.2s;
+  }
+  .mission-prog-txt {
+    font-size: 9.5px;
+    font-weight: 900;
+    color: #0284c7;
+    white-space: nowrap;
+  }
+
+  /* ===== 称号バッジ＆称号設定所スタイル ===== */
+  .title-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 900;
+    border: 1.5px solid #fbbf24;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #78350f;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .title-badge-pill.rainbow {
+    background: linear-gradient(90deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444);
+    background-size: 200% 100%;
+    color: #ffffff;
+    border-color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 10px rgba(236, 72, 153, 0.55);
+    animation: rainbowTitleShift 2.2s linear infinite;
+  }
+  @keyframes rainbowTitleShift {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  .title-equipped-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 1.5px solid #facc15;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    color: #f8fafc;
+  }
+  .title-item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+  }
+  .title-item-card.equipped {
+    border-color: #0284c7;
+    background: #f0f9ff;
+    box-shadow: 0 0 10px rgba(2, 132, 199, 0.22);
+  }
+  .title-item-card.rainbow-card {
+    border-color: #e879f9;
+    background: linear-gradient(135deg, #fdf4ff 0%, #fef9c3 50%, #ecfeff 100%);
+  }
+  .title-item-card.locked {
+    background: #f1f5f9;
+    opacity: 0.72;
+  }
+
   .board-my-score-card {
     background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
     border: 1.5px solid #facc15;
@@ -1618,7 +1923,20 @@
       <span id="areaBanner">🏰 水都エルディア・エルディア城広場</span>
     </div>
 
-    <div class="log-pill-overlay" id="logBox">Mix Monster Labへようこそ！北の港から冒険船で出発しよう！</div>
+    <div class="log-pill-overlay" id="logBox">Mix Monster Labへようこそ！まずは左のミッションを見ながら進もう！</div>
+
+    <div class="mission-tracker-box hidden" id="missionTrackerBox" onclick="onMissionTrackerClick()">
+      <div class="mission-tracker-head">
+        <span id="missionTrackerHeadLabel">🎯 次のミッション</span>
+        <span class="mission-diff-pill easy" id="missionTrackerDiff">簡単</span>
+      </div>
+      <div class="mission-tracker-title" id="missionTrackerTitle">エルディア港へ移動しよう</div>
+      <div class="mission-tracker-sub">
+        <span id="missionTrackerProg">0 / 1</span>
+        <span id="missionTrackerReward">🎁 300G</span>
+      </div>
+      <div class="mission-tracker-bar-bg"><div class="mission-tracker-bar-fill" id="missionTrackerBar" style="width:0%;"></div></div>
+    </div>
 
     <div class="daily-event-badge hidden" id="dailyEventBadge"></div>
 
@@ -1639,6 +1957,7 @@
     <button class="interact-prompt hidden" id="interactPrompt" onclick="triggerPromptAction()"></button>
 
     <div class="hud-action-bar">
+      <button class="hud-action-btn mission-hud-btn" id="missionHudBtn" onclick="openMissionModal()">🎯 ミッション</button>
       <button class="hud-action-btn port-hud-btn" id="portHudBtn" onclick="walkToTownHudTarget('gate')">⚓ エルディア港</button>
       <button class="hud-action-btn fountain-hud-btn" id="fountainHudBtn" onclick="walkToTownHudTarget('fountain')">💧 回復の泉</button>
       <button class="hud-action-btn return-ship-hud-btn hidden" id="returnShipHudBtn" onclick="returnToTownWalk()">⛵ 水都へ戻る</button>
@@ -1706,6 +2025,7 @@
     </div>
   </div>
 </div>
+
 <!-- ⚗️ ミックスラボモーダル（モンスター一覧を広く・HP/攻撃力非表示） -->
 <div id="mixModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card mix-modal-card">
@@ -1740,6 +2060,7 @@
     <button class="btn btn-mix" id="modalMixExecBtn" style="width:100%;" disabled onclick="confirmMixInModal()">✨ 配合を実行する！</button>
   </div>
 </div>
+
 <!-- 📦 モンスター預かり所モーダル（預かりボックス広々表示＆縦スクロール） -->
 <div id="storageModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card storage-modal-card">
@@ -1802,37 +2123,66 @@
   </div>
 </div>
 
-<!-- 🪧 初心者案内所（ガイド）モーダル（縦スクロールなし・1画面完結） -->
+<!-- 🎯 ミッションモーダル -->
+<div id="missionModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
+  <div class="modal-card fixed-list-modal">
+    <div class="modal-head">
+      <div class="modal-title">🎯 ミッション一覧</div>
+      <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
+    </div>
+    <div class="mission-summary-bar">
+      <span>🏆 達成数：<b id="missionClearCountText">0 / 0</b></span>
+      <button class="expand-box-btn" id="missionClaimAllBtn" onclick="claimAllMissions()" disabled>🎁 達成済みを一括受取</button>
+    </div>
+    <div class="mission-tabs" id="missionTabs">
+      <button class="mission-tab-btn active" data-tab="all" onclick="switchMissionTab('all')">🌟 すべて</button>
+      <button class="mission-tab-btn" data-tab="easy" onclick="switchMissionTab('easy')">🌱 簡単</button>
+      <button class="mission-tab-btn" data-tab="normal" onclick="switchMissionTab('normal')">⚔️ 普通</button>
+      <button class="mission-tab-btn" data-tab="hard" onclick="switchMissionTab('hard')">🔥 難しい</button>
+    </div>
+    <div class="scroll-list-area" id="missionListArea"></div>
+  </div>
+</div>
+
+<!-- 👑 称号設定所モーダル -->
+<div id="titleShopModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
+  <div class="modal-card fixed-list-modal">
+    <div class="modal-head">
+      <div class="modal-title">👑 称号設定所</div>
+      <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
+    </div>
+    <div class="title-equipped-box">
+      <div style="min-width:0; flex:1;">
+        <div style="font-size:9px; color:#94a3b8; font-weight:800;">現在装備中の称号（頭上・ランキングに表示）</div>
+        <div id="titleEquippedPreview" style="margin-top:4px;"></div>
+      </div>
+      <button class="btn btn-release" id="titleUnequipBtn" style="padding:6px 10px; font-size:10.5px; flex-shrink:0;" onclick="equipPlayerTitle(null)">外す</button>
+    </div>
+    <p style="font-size:10px; color:#475569; margin:0 0 6px; line-height:1.4;">ミッション報酬で手に入れた称号を設定できます！高難度ミッションの称号は🌈虹色に輝きます！</p>
+    <div class="scroll-list-area" id="titleListArea"></div>
+  </div>
+</div>
+
+<!-- 🪧 初心者案内所（項目別・見やすいガイド）モーダル -->
 <div id="guideModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
-  <div class="modal-card guide-no-scroll">
+  <div class="modal-card fixed-list-modal">
     <div class="modal-head">
       <div class="modal-title">🪧 初心者案内所 — 冒険ガイド</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <div class="guide-grid-compact">
-      <div class="guide-section">
-        <div class="guide-title">⚓ 1. 港と冒険船＆ダンジョン</div>
-        北の「<b>⚓ エルディア港</b>」から全10ステージへ出航！西の塔「<b>⚔️ ダンジョン</b>」は1F〜20Fまであり、1F〜6FにNo.101〜130が出現します（No.101〜を含む配合は全てNo.1になります）。
-      </div>
-      <div class="guide-section">
-        <div class="guide-title">💧 2. 回復の泉・ポーション・毎日／土日イベント</div>
-        「<b>💧 回復の泉</b>」でHP全回復！毎日 <b>8時・12時・20時</b> から1時間 <b>EXP＆G 2倍</b>！<b>土日は配合成功率+5%＆ステージ・ダンジョン共にドロップ率2倍！</b>
-      </div>
-      <div class="guide-section">
-        <div class="guide-title">⚰️ 3. 棺復活・色違い特典</div>
-        ・倒れると<b>棺</b>になり経験値5%減少。復活は「<b>⛪ 魂の神殿</b>」へ！（⭐特別スライムLv.10は配合・お別れ不可／復活無料）<br>
-        ・野生ドロップは<b>No.1(10%)〜No.50(0.1%)</b>、<b>No.51〜100は配合限定</b>！🌈色違いは全て<b>攻撃速度+0.1</b>！
-      </div>
-      <div class="guide-section">
-        <div class="guide-title">🏰 4. エルディア城・図書館・設定工房</div>
-        「<b>🏰 エルディア城</b>」で冒険レコード、「<b>📚 王立図書館</b>」で通常・色違い・No.101〜図鑑、「<b>⚙️ 設定工房</b>」で音量・引継ぎ・コード入力を行えます！
-      </div>
-      <a href="https://x.com/mixmonsterlab" target="_blank" rel="noopener noreferrer" class="x-social-link" onclick="playSe('ui')">
-        𝕏 Mix Monster Lab 公式アカウント (@mixmonsterlab) ↗
-      </a>
+    <div class="guide-tabs" id="guideTabs">
+      <button class="guide-tab-btn active" data-tab="mission" onclick="switchGuideTab('mission')">🎯 ミッション・称号</button>
+      <button class="guide-tab-btn" data-tab="mix" onclick="switchGuideTab('mix')">⚗️ ミックスラボ(配合)</button>
+      <button class="guide-tab-btn" data-tab="battle" onclick="switchGuideTab('battle')">⚓ 冒険・バトル</button>
+      <button class="guide-tab-btn" data-tab="town" onclick="switchGuideTab('town')">💧 回復・イベント</button>
     </div>
+    <div class="scroll-list-area" id="guideContentArea"></div>
+    <a href="https://x.com/mixmonsterlab" target="_blank" rel="noopener noreferrer" class="x-social-link" onclick="playSe('ui')">
+      𝕏 Mix Monster Lab 公式アカウント (@mixmonsterlab) ↗
+    </a>
   </div>
 </div>
+
 <!-- ⚓ エルディア港（船でエリア移動）モーダル -->
 <div id="gateModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
@@ -1865,6 +2215,7 @@
     <div class="zukan-grid scroll-list-area" id="zukanGrid"></div>
   </div>
 </div>
+
 <!-- 🏆 ランキング掲示板モーダル -->
 <div id="boardModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card fixed-list-modal board-fixed-modal">
@@ -2061,8 +2412,8 @@ window.addEventListener('resize', syncViewportLayout);
 if (window.visualViewport) {
   window.visualViewport.addEventListener('resize', syncViewportLayout);
   window.visualViewport.addEventListener('scroll', syncViewportLayout);
-  }
-  // ==========================================
+}
+// ==========================================
 // UI・Canvas共通 Twemoji (SVG) 統一描画＆プリロード＆軽量Observer
 // ==========================================
 let twemojiReady = false;
@@ -2078,7 +2429,7 @@ const PRELOAD_EMOJIS = [
   '🔓', '🧬', '🌈', '⚰️', '❓', '💡', '✏️', '👑', '🎵', '🎶',
   '🔔', '📊', '💾', '📂', '🗑️', '⚠️', '💥', '💓', '⚗️', '🆙',
   '⬆️', '⬇️', '💀', '🍃', '➕', '🗡️', '💫', '💰', '🎉', '⭐',
-  '🎁', '🌅', '☀️', '🌙', '🚪'
+  '🎁', '🌅', '☀️', '🌙', '🚪', '🎯', '🌱'
 ];
 const graphemeSegmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
   ? new Intl.Segmenter('ja', { granularity: 'grapheme' })
@@ -2347,7 +2698,7 @@ function screenToWorld(sx, sy) {
     y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2
   };
 }
-// ==========================================
+  // ==========================================
 // MP3 BGM（水都＆全10ステージ＆ダンジョン専用）＋ Web Audio API SE エンジン
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v3';
@@ -2672,6 +3023,8 @@ function startGameFromTitle() {
   syncViewportLayout();
   initTwemoji();
   updateDailyEventBadge(true);
+  if (typeof refreshMissionStates === 'function') refreshMissionStates();
+  if (typeof updateMissionTrackerUI === 'function') updateMissionTrackerUI();
   if (typeof preloadTownAssetGifs === 'function') preloadTownAssetGifs();
   if (typeof preloadInitialMonsterGifs === 'function') preloadInitialMonsterGifs();
   draw();
@@ -2886,7 +3239,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true 
 window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
-  // ==========================================
+// ==========================================
 // 全100種＋ダンジョンモンスター(No.101〜)図鑑データ
 // ==========================================
 const MONSTER_SPECS = {
@@ -3027,7 +3380,8 @@ Object.values(MONSTER_SPECS).forEach(s => {
   else if (s.no <= 100) s.baseLv = Math.min(MONSTER_MAX_LV, s.no);
   else s.baseLv = Math.max(1, s.baseLv);
 });
-  function getEffectiveMonsterNo(type) {
+
+function getEffectiveMonsterNo(type) {
   const spec = MONSTER_SPECS[type];
   if (!spec) return 1;
   return spec.no >= 101 ? (spec.no - 100) : spec.no;
@@ -3276,8 +3630,8 @@ function isFieldRoadTile(areaIdx, wx, wy) {
   const curveX = 21.5 + Math.sin(sy * 0.25) * 1.8;
   const curveY = 21.5 + Math.cos(sx * 0.22) * 1.8;
   return (Math.abs(sx - curveX) <= 1.0 && sy >= 6 && sy <= 39) || (Math.abs(sy - curveY) <= 0.95 && sx >= 7 && sx <= 36);
-}
-const MIX_TABLE = {
+    }
+  const MIX_TABLE = {
   'slime+slime': 'kingslime',
   'goblin+goblin': 'orc',
   'frog+bee': 'spider',
@@ -3488,6 +3842,7 @@ const townGuide      = { x: 17.2, y: 29.5, tx: 17.08, ty: 30.40, label: '🪧 �
 const townBoard      = { x: 26.8, y: 18.2, tx: 27.40, ty: 18.80, label: '🏆 ランキング掲示板' };
 const townSettings   = { x: 25.0, y: 38.0, tx: 23.60, ty: 37.60, label: '⚙️ 設定工房' };
 const townPotionShop = { x: 17.0, y: 9.5,  tx: 17.15, ty: 10.60, label: '🧪 ポーション屋' };
+const townTitleShop  = { x: 27.0, y: 9.5,  tx: 26.35, ty: 10.60, label: '👑 称号設定所' };
 const townDungeon    = { x: 6.0,  y: 18.0, tx: 6.80,  ty: 19.60, label: '⚔️ ダンジョン' };
 
 const TOWN_TRIGGERS = [
@@ -3499,6 +3854,7 @@ const TOWN_TRIGGERS = [
   { id: 'library',    x: townLibrary.tx,    y: townLibrary.ty,    r: 0.95 },
   { id: 'revive',     x: townRevive.tx,     y: townRevive.ty,     r: 0.95 },
   { id: 'potionshop', x: townPotionShop.tx, y: townPotionShop.ty, r: 0.95 },
+  { id: 'titleshop',  x: townTitleShop.tx,  y: townTitleShop.ty,  r: 0.95 },
   { id: 'guide',      x: townGuide.tx,      y: townGuide.ty,      r: 0.90 },
   { id: 'board',      x: townBoard.tx,      y: townBoard.ty,      r: 0.85 },
   { id: 'settings',   x: townSettings.tx,   y: townSettings.ty,   r: 0.95 },
@@ -3509,7 +3865,6 @@ const townHouses = [
   { x: 6.5,  y: 7.0,  kind: 'house', variant: 'A' },
   { x: 6.5,  y: 15.0, kind: 'house', variant: 'B' },
   { x: 13.5, y: 7.5,  kind: 'house', variant: 'B' },
-  { x: 27.0, y: 9.5,  kind: 'stall', variant: 'B' },
   { x: 30.5, y: 7.5,  kind: 'house', variant: 'A' },
   { x: 37.0, y: 7.5,  kind: 'house', variant: 'B' },
   { x: 37.0, y: 15.0, kind: 'stall', variant: 'A' },
@@ -3561,17 +3916,18 @@ const townNpcs = [
   { col: '#4ade80', hair: '#047857', sx: 14.8, sy: 18.2, x: 14.8, y: 18.2, chat: '図書館の書物には魔物の生態がぎっしり！', t: 3.1 },
   { col: '#facc15', hair: '#fef08a', sx: 25.4, sy: 22.8, x: 25.4, y: 22.8, chat: 'エルディア城では冒険レコードを確認できるよ！', t: 4.4 },
   { col: '#f43f5e', hair: '#1e293b', sx: 21.6, sy: 8.6,  x: 21.6, y: 8.6,  chat: '北の港には新しい大陸へ向かう船が停まっているぞ。', t: 2.3 },
-  { col: '#fb923c', hair: '#78350f', sx: 18.2, sy: 12.0, x: 18.2, y: 12.0, chat: 'ポーション屋ではいろんな数のポーションを買えるよ！', t: 5.2 },
+  { col: '#fb923c', hair: '#78350f', sx: 18.2, sy: 12.0, x: 18.2, y: 12.0, chat: '東の紅白屋台ではミッション報酬の称号を設定できるよ！', t: 5.2 },
   { col: '#0284c7', hair: '#fef08a', sx: 23.2, sy: 2.4,  x: 23.2, y: 2.4,  isStatic: true, isSailor: true, chat: '出航の準備は万端だ！船に乗るなら港へどうぞ！', t: 0 },
   { col: '#34d399', hair: '#451a03', sx: 8.1,  sy: 18.0, x: 8.1,  y: 18.0, isStatic: true, chat: '西のダンジョンは1F〜20Fまであるらしいぞ！', t: 1.2 },
   { col: '#60a5fa', hair: '#1e293b', sx: 7.2,  sy: 31.2, x: 7.2,  y: 31.2, chat: '水都の端までお散歩中だよ。', t: 3.7 },
-  { col: '#f472b6', hair: '#78350f', sx: 36.5, sy: 19.2, x: 36.5, y: 19.2, chat: '東通りにも素敵なお店が増えないかしら♪', t: 2.5 },
+  { col: '#f472b6', hair: '#78350f', sx: 36.5, sy: 19.2, x: 36.5, y: 19.2, chat: '難しいミッションの称号は虹色に輝くんですって！', t: 2.5 },
   { col: '#a78bfa', hair: '#fef08a', sx: 36.5, sy: 31.2, x: 36.5, y: 31.2, chat: '南の水路の先には設定工房があるんだって。', t: 4.9 },
   { col: '#fbbf24', hair: '#92400e', sx: 20.5, sy: 37.8, x: 20.5, y: 37.8, chat: '南端の工房で音量調整や引継ぎ・コード入力ができるぞ！', t: 0.9 }
 ];
 
 const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 80.4, label: '⚓ 帰還の港' };
-  const BASE_FIELD_FEATURES = {
+
+const BASE_FIELD_FEATURES = {
   0: {
     ponds: [{ x: 12.5, y: 16.0, rx: 2.1, ry: 1.5 }, { x: 30.5, y: 25.5, rx: 2.0, ry: 1.5 }, { x: 14.5, y: 30.0, rx: 1.8, ry: 1.3 }],
     rocks: [{ x: 11.0, y: 9.5 }, { x: 31.5, y: 10.5 }, { x: 27.5, y: 19.5 }, { x: 15.5, y: 27.0 }, { x: 24.5, y: 13.0 }, { x: 18.5, y: 33.5 }],
@@ -3705,6 +4061,272 @@ Object.keys(BASE_FIELD_FEATURES).forEach(k => {
     props: (src.props || []).map(pr => ({ x: pr.x * 2, y: pr.y * 2, kind: pr.kind }))
   };
 });
+
+// ==========================================
+// 称号＆ミッション定義データ
+// ==========================================
+const PLAYER_TITLES = {
+  t_mixer1:    { id: 't_mixer1',    name: '見習い配合師',   desc: '「ミックスラボで初めての配合」を達成で獲得', isRainbow: false },
+  t_mixer5:    { id: 't_mixer5',    name: '配合マイスター', desc: '「配合を5回実行」を達成で獲得', isRainbow: false },
+  t_slayer100: { id: 't_slayer100', name: '百戦錬磨の狩人', desc: '「モンスターを100体討伐」を達成で獲得', isRainbow: false },
+  t_zukan50:   { id: 't_zukan50',   name: 'モンスター博士', desc: '「図鑑を合計50種登録」を達成で獲得', isRainbow: false },
+  t_shiny:     { id: 't_shiny',     name: '虹色ハンター',   desc: '「色違いモンスターを仲間にする」を達成で獲得', isRainbow: true },
+  t_dungeon6:  { id: 't_dungeon6',  name: '深淵の征服者',   desc: '「ダンジョン6Fに到達」を達成で獲得', isRainbow: true },
+  t_alchemist: { id: 't_alchemist', name: '伝説の錬金術師', desc: '「配合を30回実行」を達成で獲得', isRainbow: true },
+  t_champion:  { id: 't_champion',  name: 'エルディアの覇者', desc: '「プレイヤーLv.100に到達」を達成で獲得', isRainbow: true },
+  t_genesis:   { id: 't_genesis',   name: '創世の創造神',   desc: '「No.100 創世神ジェネシスを図鑑登録」を達成で獲得', isRainbow: true },
+  t_zukan200:  { id: 't_zukan200',  name: '真・図鑑王',     desc: '「図鑑を合計200種登録」を達成で獲得', isRainbow: true }
+};
+
+function getTitleObj(titleId) {
+  return (titleId && PLAYER_TITLES[titleId]) ? PLAYER_TITLES[titleId] : null;
+}
+
+const MISSION_DEFS = [
+  // ===== 簡単（チュートリアル含む） =====
+  {
+    id: 'm_tut_port',
+    diff: 'easy',
+    isTutorial: true,
+    title: 'エルディア港へ移動しよう',
+    desc: '画面右下の「⚓ エルディア港」ボタンを押すか、北の桟橋の港へ移動しよう！',
+    target: 1,
+    getVal: () => missionFlags.visitedPort ? 1 : 0,
+    reward: { type: 'gold', amount: 300 }
+  },
+  {
+    id: 'm_tut_stage1',
+    diff: 'easy',
+    isTutorial: true,
+    title: '最初のステージへ出発しよう',
+    desc: 'エルディア港から「Stage 1：エメラルド草原」へ冒険船で出航しよう！',
+    target: 1,
+    getVal: () => missionFlags.visitedField ? 1 : 0,
+    reward: { type: 'potion', amount: 2 }
+  },
+  {
+    id: 'm_tut_kill5',
+    diff: 'easy',
+    isTutorial: true,
+    title: '野生モンスターを5体倒そう',
+    desc: 'ステージにいるモンスターをタップするか「🔄 オート」で5体討伐しよう！',
+    target: 5,
+    getVal: () => killCount,
+    reward: { type: 'gold', amount: 500 }
+  },
+  {
+    id: 'm_tut_recruit',
+    diff: 'easy',
+    isTutorial: true,
+    title: '新しいモンスターを仲間にしよう',
+    desc: 'モンスターを倒すと一定確率でドロップ！拾って新しい仲間を増やそう！',
+    target: 1,
+    getVal: () => (party.length + box.length >= 2 || discovered.length + shinyDiscovered.length >= 2 || mixCount >= 1) ? 1 : 0,
+    reward: { type: 'gold', amount: 800 }
+  },
+  {
+    id: 'm_tut_party3',
+    diff: 'easy',
+    isTutorial: true,
+    title: 'パーティーを3体に増やそう',
+    desc: '仲間を増やしてパーティーを上限の3体（満員）にしよう！',
+    target: 3,
+    getVal: () => party.length,
+    reward: { type: 'potion', amount: 3 }
+  },
+  {
+    id: 'm_tut_mix1',
+    diff: 'easy',
+    isTutorial: true,
+    title: 'ミックスラボで初めての配合をしよう',
+    desc: '街の「⚗️ ミックスラボ」でモンスター2体を選び、初めての配合を実行しよう！',
+    target: 1,
+    getVal: () => mixCount,
+    reward: { type: 'title', titleId: 't_mixer1' }
+  },
+  {
+    id: 'm_easy_fountain',
+    diff: 'easy',
+    isTutorial: false,
+    title: '回復の泉で仲間を癒やそう',
+    desc: '街の中央南にある「💧 回復の泉」の○に立ってHPを回復しよう！',
+    target: 1,
+    getVal: () => missionFlags.usedFountain ? 1 : 0,
+    reward: { type: 'potion', amount: 3 }
+  },
+  {
+    id: 'm_easy_title',
+    diff: 'easy',
+    isTutorial: false,
+    title: '称号設定所を訪れよう',
+    desc: '預かり所の北にある紅白の屋台「👑 称号設定所」に入ってみよう！',
+    target: 1,
+    getVal: () => missionFlags.visitedTitleShop ? 1 : 0,
+    reward: { type: 'gold', amount: 600 }
+  },
+  {
+    id: 'm_easy_lv5',
+    diff: 'easy',
+    isTutorial: false,
+    title: 'プレイヤーLv.5に到達しよう',
+    desc: 'モンスターを倒して経験値を稼ぎ、プレイヤーLv.5を目指そう！',
+    target: 5,
+    getVal: () => Math.max(player.lv, bestPlayerLv),
+    reward: { type: 'gold', amount: 1000 }
+  },
+  {
+    id: 'm_easy_kill25',
+    diff: 'easy',
+    isTutorial: false,
+    title: 'モンスターを25体倒そう',
+    desc: '冒険を続けて野生モンスターを合計25体討伐しよう！',
+    target: 25,
+    getVal: () => killCount,
+    reward: { type: 'potion', amount: 5 }
+  },
+  // ===== 普通 =====
+  {
+    id: 'm_norm_stage2',
+    diff: 'normal',
+    isTutorial: false,
+    title: 'Stage 2「翡翠の古代遺跡」へ出航しよう',
+    desc: 'プレイヤーLv.6以上に育てて、港からStage 2へ出発しよう！',
+    target: 1,
+    getVal: () => missionFlags.maxAreaReached >= 1 ? 1 : 0,
+    reward: { type: 'gold', amount: 2000 }
+  },
+  {
+    id: 'm_norm_dungeon1',
+    diff: 'normal',
+    isTutorial: false,
+    title: '西の「ダンジョン」に挑戦しよう',
+    desc: '街の西端にある塔「⚔️ ダンジョン」に入り、限定モンスターに出会おう！',
+    target: 1,
+    getVal: () => missionFlags.visitedDungeon ? 1 : 0,
+    reward: { type: 'potion', amount: 5 }
+  },
+  {
+    id: 'm_norm_mix5',
+    diff: 'normal',
+    isTutorial: false,
+    title: '配合を5回実行しよう',
+    desc: 'ミックスラボで合計5回の配合を行おう（成功・失敗問わずカウント）！',
+    target: 5,
+    getVal: () => mixCount,
+    reward: { type: 'title', titleId: 't_mixer5' }
+  },
+  {
+    id: 'm_norm_kill100',
+    diff: 'normal',
+    isTutorial: false,
+    title: 'モンスターを100体討伐しよう',
+    desc: '累計討伐数100体を達成して強力な狩人の称号を手に入れよう！',
+    target: 100,
+    getVal: () => killCount,
+    reward: { type: 'title', titleId: 't_slayer100' }
+  },
+  {
+    id: 'm_norm_zukan30',
+    diff: 'normal',
+    isTutorial: false,
+    title: '図鑑を合計30種登録しよう',
+    desc: '捕獲や配合で通常・色違い・ダンジョン図鑑の合計を30種以上にしよう！',
+    target: 30,
+    getVal: () => discovered.length + shinyDiscovered.length,
+    reward: { type: 'potion', amount: 10 }
+  },
+  {
+    id: 'm_norm_lv25',
+    diff: 'normal',
+    isTutorial: false,
+    title: 'プレイヤーLv.25に到達しよう',
+    desc: '冒険を重ねてプレイヤーLv.25を達成しよう！',
+    target: 25,
+    getVal: () => Math.max(player.lv, bestPlayerLv),
+    reward: { type: 'gold', amount: 5000 }
+  },
+  {
+    id: 'm_norm_zukan50',
+    diff: 'normal',
+    isTutorial: false,
+    title: '図鑑を合計50種登録しよう',
+    desc: '図鑑登録数を合計50種以上にして博士の称号を獲得しよう！',
+    target: 50,
+    getVal: () => discovered.length + shinyDiscovered.length,
+    reward: { type: 'title', titleId: 't_zukan50' }
+  },
+  // ===== 難しい（報酬は虹色称号など豪華報酬） =====
+  {
+    id: 'm_hard_shiny',
+    diff: 'hard',
+    isTutorial: false,
+    title: '🌈 色違いモンスターを仲間にしよう',
+    desc: '出現率・誕生率0.5%の激レア色違いを仲間にして図鑑に登録しよう！',
+    target: 1,
+    getVal: () => shinyDiscovered.length,
+    reward: { type: 'title', titleId: 't_shiny' }
+  },
+  {
+    id: 'm_hard_dungeon6',
+    diff: 'hard',
+    isTutorial: false,
+    title: 'ダンジョン 6F に到達しよう',
+    desc: '強力な魔物が巣食うダンジョンの第6階層に到達しよう！',
+    target: 6,
+    getVal: () => missionFlags.maxDungeonFloor,
+    reward: { type: 'title', titleId: 't_dungeon6' }
+  },
+  {
+    id: 'm_hard_mix30',
+    diff: 'hard',
+    isTutorial: false,
+    title: '配合を30回実行しよう',
+    desc: 'ミックスラボを極め、合計30回の配合を実行しよう！',
+    target: 30,
+    getVal: () => mixCount,
+    reward: { type: 'title', titleId: 't_alchemist' }
+  },
+  {
+    id: 'm_hard_kill500',
+    diff: 'hard',
+    isTutorial: false,
+    title: 'モンスターを500体討伐しよう',
+    desc: '果てしない戦闘を乗り越え、累計500体のモンスターを討伐しよう！',
+    target: 500,
+    getVal: () => killCount,
+    reward: { type: 'potion', amount: 20 }
+  },
+  {
+    id: 'm_hard_lv100',
+    diff: 'hard',
+    isTutorial: false,
+    title: 'プレイヤーLv.100に到達しよう',
+    desc: '強者の証であるプレイヤーLv.100の大台に到達しよう！',
+    target: 100,
+    getVal: () => Math.max(player.lv, bestPlayerLv),
+    reward: { type: 'title', titleId: 't_champion' }
+  },
+  {
+    id: 'm_hard_genesis',
+    diff: 'hard',
+    isTutorial: false,
+    title: 'No.100「創世神ジェネシス」を図鑑登録しよう',
+    desc: '配合を重ね、究極のモンスター「No.100 創世神ジェネシス」を生み出そう！',
+    target: 1,
+    getVal: () => (discovered.includes('genesis') || shinyDiscovered.includes('genesis')) ? 1 : 0,
+    reward: { type: 'title', titleId: 't_genesis' }
+  },
+  {
+    id: 'm_hard_zukan200',
+    diff: 'hard',
+    isTutorial: false,
+    title: '図鑑を合計200種登録しよう',
+    desc: '全260種の図鑑のうち、合計200種以上の登録を達成しよう！',
+    target: 200,
+    getVal: () => discovered.length + shinyDiscovered.length,
+    reward: { type: 'title', titleId: 't_zukan200' }
+  }
+];
   let nextUid = 1;
 function createHench(type, lvOverride = null, isMixBorn = false, isShiny = false, isLocked = false, isStarter = false) {
   const spec = MONSTER_SPECS[type];
@@ -3755,6 +4377,23 @@ let zukanRenderToken = 0;
 let playerName = 'エルディアの冒険者';
 let bestPlayerLv = 1;
 let publishedRanking = null;
+
+// ミッション＆称号システム状態
+let claimedMissions = [];
+let unlockedTitles = [];
+let equippedTitleId = null;
+let missionFlags = {
+  visitedPort: false,
+  visitedField: false,
+  usedFountain: false,
+  visitedTitleShop: false,
+  visitedDungeon: false,
+  maxAreaReached: 0,
+  maxDungeonFloor: 1
+};
+let activeMissionTab = 'all';
+let activeGuideTab = 'mission';
+let notifiedClaimableIds = new Set();
 
 // Firebase ランキング状態管理
 let rkMemoryCache = null;
@@ -3899,6 +4538,7 @@ function isBlocked(nx, ny) {
     if (Math.hypot(nx - townBoard.x, ny - townBoard.y) < 0.70) return true;
     if (Math.hypot(nx - townSettings.x, ny - townSettings.y) < 0.95) return true;
     if (Math.hypot(nx - townPotionShop.x, ny - townPotionShop.y) < 0.95) return true;
+    if (Math.hypot(nx - townTitleShop.x, ny - townTitleShop.y) < 0.95) return true;
     if (Math.hypot(nx - townDungeon.x, ny - townDungeon.y) < 0.98) return true;
     for (let h of townHouses) {
       if (Math.hypot(nx - h.x, ny - h.y) < 1.05) return true;
@@ -4074,6 +4714,7 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
   }
   return rawPts;
 }
+
 function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field' && currentZone !== 'dungeon') return;
   let pool = null;
@@ -4213,7 +4854,7 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
   if (customMsg) {
     setLog(customMsg);
   } else {
-    setLog(fromField ? '⛵ 船で水都エルディアに帰港！HP回復は城南の「💧 回復の泉」の○へ、棺の復活は「⛪ 魂の神殿」へ！' : '🏰 Mix Monster Labへようこそ！北の港から船で冒険へ！');
+    setLog(fromField ? '⛵ 船で水都エルディアに帰港！HP回復は城南の「💧 回復の泉」の○へ、棺の復活は「⛪ 魂の神殿」へ！' : '🏰 Mix Monster Labへようこそ！左のミッションガイドに沿って冒険しよう！');
   }
   if (!isTitleActive) draw();
 }
@@ -4240,6 +4881,9 @@ async function enterField(areaIdx) {
   currentAreaIdx = areaIdx;
   currentZone = 'field';
   fieldSessionId++;
+  missionFlags.visitedPort = true;
+  missionFlags.visitedField = true;
+  if (areaIdx > missionFlags.maxAreaReached) missionFlags.maxAreaReached = areaIdx;
   targetMonster = null;
   droppedItems = [];
   droppedCoins = [];
@@ -4314,6 +4958,8 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
   currentDungeonFloor = targetFloor;
   currentZone = 'dungeon';
   fieldSessionId++;
+  missionFlags.visitedDungeon = true;
+  if (targetFloor > missionFlags.maxDungeonFloor) missionFlags.maxDungeonFloor = targetFloor;
   if (!floorPool || floorPool.length === 0) autoHunt = false;
   targetMonster = null;
   droppedItems = [];
@@ -4490,7 +5136,8 @@ function toggleAutoHunt() {
   updateZoneUI();
   showOverlayToast(autoHunt ? '🔄 オート戦闘 ON' : '🔄 オート戦闘 OFF');
 }
-  function setLog(msg) {
+
+function setLog(msg) {
   const el = document.getElementById('logBox');
   if (el && el.dataset.lastLog !== msg) {
     el.dataset.lastLog = msg;
@@ -4527,7 +5174,8 @@ function buildSavePayload() {
     playerLv: player.lv, playerExp: player.exp, playerNextExp: player.nextExp,
     playerHp: player.hp, playerMaxHp: player.maxHp, playerAtk: player.atk,
     party, box, discovered, shinyDiscovered, killCount, mixCount, currentAreaIdx,
-    playerName, bestPlayerLv, publishedRanking
+    playerName, bestPlayerLv, publishedRanking,
+    claimedMissions, unlockedTitles, equippedTitleId, missionFlags
   };
 }
 
@@ -4566,6 +5214,25 @@ function applySaveDataObject(d) {
   } else {
     publishedRanking = null;
   }
+
+  const validMissionIds = new Set(MISSION_DEFS.map(m => m.id));
+  claimedMissions = Array.isArray(d.claimedMissions) ? Array.from(new Set(d.claimedMissions.filter(id => validMissionIds.has(id)))) : [];
+  unlockedTitles = Array.isArray(d.unlockedTitles) ? Array.from(new Set(d.unlockedTitles.filter(id => Boolean(PLAYER_TITLES[id])))) : [];
+  equippedTitleId = (typeof d.equippedTitleId === 'string' && PLAYER_TITLES[d.equippedTitleId] && unlockedTitles.includes(d.equippedTitleId))
+    ? d.equippedTitleId
+    : null;
+  const mf = (d.missionFlags && typeof d.missionFlags === 'object') ? d.missionFlags : {};
+  missionFlags = {
+    visitedPort: Boolean(mf.visitedPort) || killCount > 0 || currentAreaIdx > 0,
+    visitedField: Boolean(mf.visitedField) || killCount > 0 || currentAreaIdx > 0,
+    usedFountain: Boolean(mf.usedFountain),
+    visitedTitleShop: Boolean(mf.visitedTitleShop),
+    visitedDungeon: Boolean(mf.visitedDungeon) || discovered.some(k => isDungeonMonsterType(k)) || shinyDiscovered.some(k => isDungeonMonsterType(k)),
+    maxAreaReached: Math.max(currentAreaIdx || 0, typeof mf.maxAreaReached === 'number' ? mf.maxAreaReached : 0),
+    maxDungeonFloor: Math.max(1, typeof mf.maxDungeonFloor === 'number' ? mf.maxDungeonFloor : 1)
+  };
+  notifiedClaimableIds = new Set();
+
   if (party.length === 0 && box.length > 0) {
     party.push(box.shift());
   } else if (party.length === 0 && box.length === 0) {
@@ -4618,8 +5285,8 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
-}
-// ==========================================
+           }
+  // ==========================================
 // HD-2D 高精細ピクセルアートエンジン＆64x64 GIFモンスター／建物・船描画システム
 // ==========================================
 const PX_SPRITE_CACHE = new Map();
@@ -4868,6 +5535,7 @@ function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 
   const dy = Math.round(cy - dh * anchorY);
   targetCtx.drawImage(spriteCanvas, dx, dy, dw, dh);
 }
+
 function getHeroPixelSprite(dir, frame, swinging) {
   const f = frame ? 1 : 0;
   const sw = swinging ? 1 : 0;
@@ -5206,8 +5874,9 @@ function decodeGifBufferAsync(buf, highPriority = false) {
       setTimeout(pumpGifDecodeQueue, 0);
     }
   });
-  }
-  function lzwDecodeGif(minCodeSize, data, pixelCount) {
+}
+
+function lzwDecodeGif(minCodeSize, data, pixelCount) {
   const clearCode = 1 << minCodeSize;
   const eoiCode = clearCode + 1;
   let codeSize = minCodeSize + 1;
@@ -5441,9 +6110,8 @@ function decodeGifBuffer(arrayBuffer) {
     cumTimes.push(totalDuration);
   }
   return { width, height, frames, cumTimes, totalDuration: Math.max(100, totalDuration) };
-}
-
-function createFlashFrameCanvas(frameObj) {
+    }
+  function createFlashFrameCanvas(frameObj) {
   const srcCanvas = frameObj.canvas;
   const w = srcCanvas.width, h = srcCanvas.height;
   const outCv = document.createElement('canvas');
@@ -5765,6 +6433,7 @@ function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
   }
   return frameObj.canvas;
 }
+
 function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
   const r = 17 * Math.max(0.85, sc || 1.0) * radiusScale;
   const ry = r * 0.54;
@@ -6005,9 +6674,488 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
 }
-  // ==========================================
-// UI & 施設モーダル制御
+
 // ==========================================
+// UI・ミッション・称号・施設モーダル制御
+// ==========================================
+function buildTitleBadgeHtml(titleId, compact = false) {
+  const t = getTitleObj(titleId);
+  if (!t) return '';
+  const cls = 'title-badge-pill' + (t.isRainbow ? ' rainbow' : '');
+  const sty = compact ? 'padding:1px 5px; font-size:8px;' : '';
+  return `<span class="${cls}" style="${sty}">${t.isRainbow ? '🌈' : '👑'} ${escapeHtml(t.name)}</span>`;
+}
+
+function getMissionProgress(mDef) {
+  let raw = 0;
+  try { raw = mDef.getVal(); } catch (e) { raw = 0; }
+  const cur = Math.min(mDef.target, Math.max(0, Math.floor(raw)));
+  const isCompleted = cur >= mDef.target;
+  const isClaimed = claimedMissions.includes(mDef.id);
+  const isClaimable = isCompleted && !isClaimed;
+  return { cur, target: mDef.target, isCompleted, isClaimed, isClaimable };
+}
+
+function formatMissionRewardShort(reward) {
+  if (!reward) return '';
+  if (reward.type === 'gold') return `🪙${reward.amount.toLocaleString()}G`;
+  if (reward.type === 'potion') return `🧪×${reward.amount}`;
+  if (reward.type === 'title') {
+    const t = getTitleObj(reward.titleId);
+    return t ? `${t.isRainbow ? '🌈' : '👑'}${t.name}` : '👑称号';
+  }
+  return '';
+}
+
+function getTrackerTargetMission() {
+  for (let i = 0; i < MISSION_DEFS.length; i++) {
+    if (getMissionProgress(MISSION_DEFS[i]).isClaimable) {
+      return { mission: MISSION_DEFS[i], status: 'claimable' };
+    }
+  }
+  for (let i = 0; i < MISSION_DEFS.length; i++) {
+    const m = MISSION_DEFS[i];
+    if (m.isTutorial && !claimedMissions.includes(m.id)) {
+      return { mission: m, status: 'tutorial' };
+    }
+  }
+  const order = ['easy', 'normal', 'hard'];
+  for (let d = 0; d < order.length; d++) {
+    for (let i = 0; i < MISSION_DEFS.length; i++) {
+      const m = MISSION_DEFS[i];
+      if (m.diff === order[d] && !claimedMissions.includes(m.id)) {
+        return { mission: m, status: 'next' };
+      }
+    }
+  }
+  return null;
+}
+
+function updateMissionTrackerUI() {
+  const boxEl = document.getElementById('missionTrackerBox');
+  const hudBtn = document.getElementById('missionHudBtn');
+  let claimableCount = 0;
+  for (let i = 0; i < MISSION_DEFS.length; i++) {
+    if (getMissionProgress(MISSION_DEFS[i]).isClaimable) claimableCount++;
+  }
+  if (hudBtn) {
+    hudBtn.classList.toggle('has-claimable', claimableCount > 0);
+  }
+  if (!boxEl) return;
+  if (isTitleActive) {
+    boxEl.classList.add('hidden');
+    return;
+  }
+  boxEl.classList.remove('hidden');
+
+  const picked = getTrackerTargetMission();
+  const headEl = document.getElementById('missionTrackerHeadLabel');
+  const diffEl = document.getElementById('missionTrackerDiff');
+  const titleEl = document.getElementById('missionTrackerTitle');
+  const progEl = document.getElementById('missionTrackerProg');
+  const rewEl = document.getElementById('missionTrackerReward');
+  const barEl = document.getElementById('missionTrackerBar');
+
+  if (!picked) {
+    boxEl.classList.remove('claimable');
+    boxEl.dataset.trackerMissionId = '';
+    if (headEl) headEl.textContent = '🏆 ミッション制覇！';
+    if (diffEl) {
+      diffEl.textContent = '完了';
+      diffEl.className = 'mission-diff-pill easy';
+    }
+    if (titleEl) titleEl.textContent = '全ミッション達成おめでとう！';
+    if (progEl) progEl.textContent = `${MISSION_DEFS.length}/${MISSION_DEFS.length}`;
+    if (rewEl) rewEl.textContent = 'タップで一覧';
+    if (barEl) barEl.style.width = '100%';
+    return;
+  }
+
+  const m = picked.mission;
+  const st = getMissionProgress(m);
+  boxEl.dataset.trackerMissionId = m.id;
+  boxEl.classList.toggle('claimable', st.isClaimable);
+
+  if (headEl) {
+    if (st.isClaimable) headEl.textContent = '🎁 達成！タップで受取';
+    else if (m.isTutorial) headEl.textContent = '🌱 チュートリアル';
+    else headEl.textContent = '🎯 次のミッション';
+  }
+  if (diffEl) {
+    diffEl.textContent = m.diff === 'easy' ? '簡単' : (m.diff === 'normal' ? '普通' : '難しい');
+    diffEl.className = 'mission-diff-pill ' + (m.diff === 'easy' ? 'easy' : (m.diff === 'hard' ? 'hard' : ''));
+  }
+  if (titleEl) titleEl.textContent = m.title;
+  if (progEl) progEl.textContent = `${st.cur} / ${st.target}`;
+  if (rewEl) rewEl.textContent = `報酬:${formatMissionRewardShort(m.reward)}`;
+  if (barEl) barEl.style.width = `${Math.round((st.cur / Math.max(1, st.target)) * 100)}%`;
+}
+
+function refreshMissionStates(silent = false) {
+  let newlyCompleted = null;
+  for (let i = 0; i < MISSION_DEFS.length; i++) {
+    const m = MISSION_DEFS[i];
+    const st = getMissionProgress(m);
+    if (st.isClaimable && !notifiedClaimableIds.has(m.id)) {
+      notifiedClaimableIds.add(m.id);
+      if (!newlyCompleted) newlyCompleted = m;
+    }
+  }
+  if (newlyCompleted && !silent && !isTitleActive) {
+    playSe('drop');
+    showOverlayToast(`🎯 ミッション達成！「${newlyCompleted.title}」報酬を受取ろう！`);
+  }
+  updateMissionTrackerUI();
+}
+
+function onMissionTrackerClick() {
+  const boxEl = document.getElementById('missionTrackerBox');
+  const mId = boxEl ? boxEl.dataset.trackerMissionId : '';
+  if (mId) {
+    const mDef = MISSION_DEFS.find(m => m.id === mId);
+    if (mDef && getMissionProgress(mDef).isClaimable) {
+      claimMissionReward(mId);
+      return;
+    }
+  }
+  openMissionModal();
+}
+
+function openMissionModal() {
+  playSe('ui');
+  activeModal = 'mission';
+  pendingFacility = null;
+  renderMissionModal();
+  const modal = document.getElementById('missionModal');
+  if (modal) modal.classList.remove('hidden');
+}
+
+function switchMissionTab(tab) {
+  activeMissionTab = (tab === 'easy' || tab === 'normal' || tab === 'hard') ? tab : 'all';
+  playSe('ui');
+  renderMissionModal();
+}
+
+function applySingleMissionReward(mDef) {
+  if (!mDef || claimedMissions.includes(mDef.id)) return '';
+  if (!getMissionProgress(mDef).isCompleted) return '';
+  claimedMissions.push(mDef.id);
+  const r = mDef.reward;
+  if (r.type === 'gold') {
+    gold += r.amount;
+    return `🪙 ${r.amount.toLocaleString()} G`;
+  }
+  if (r.type === 'potion') {
+    const before = potions;
+    potions = Math.min(MAX_POTIONS, potions + r.amount);
+    const added = potions - before;
+    return `🧪 ポーション×${added > 0 ? added : r.amount}`;
+  }
+  if (r.type === 'title') {
+    if (!unlockedTitles.includes(r.titleId)) unlockedTitles.push(r.titleId);
+    const t = getTitleObj(r.titleId);
+    return t ? `${t.isRainbow ? '🌈' : '👑'}称号「${t.name}」` : '👑称号';
+  }
+  return '';
+}
+
+function claimMissionReward(missionId) {
+  const mDef = MISSION_DEFS.find(m => m.id === missionId);
+  if (!mDef) return;
+  const st = getMissionProgress(mDef);
+  if (!st.isClaimable) return;
+
+  const rewardStr = applySingleMissionReward(mDef);
+  playSe('get');
+  effects.push({ x: player.x, y: player.y, text: `🎁 ${rewardStr}`, color: '#fde047', life: 52 });
+  if (mDef.reward.type === 'title') {
+    showOverlayToast(`🎁 ${rewardStr} を獲得！東の「👑 称号設定所」で装備しよう！`);
+    setLog(`🎯 ミッション「${mDef.title}」達成！${rewardStr} を獲得！預かり所北の屋台「👑 称号設定所」で設定できます！`);
+  } else {
+    showOverlayToast(`🎁 ミッション達成！${rewardStr} を受け取りました！`);
+    setLog(`🎯 ミッション「${mDef.title}」達成！報酬 ${rewardStr} を受け取った！`);
+  }
+  saveGame();
+  refreshMissionStates(true);
+  renderAllUI();
+}
+
+function claimAllMissions() {
+  const targets = MISSION_DEFS.filter(m => getMissionProgress(m).isClaimable);
+  if (targets.length === 0) return;
+  let gotTitle = false;
+  const rewardTexts = [];
+  targets.forEach(m => {
+    const txt = applySingleMissionReward(m);
+    if (txt) rewardTexts.push(txt);
+    if (m.reward.type === 'title') gotTitle = true;
+  });
+  playSe('get');
+  showOverlayToast(`🎁 ${targets.length}件のミッション報酬を受け取りました！`);
+  setLog(`🎯 ${targets.length}件の報酬（${rewardTexts.slice(0, 3).join('・')}${rewardTexts.length > 3 ? ' 他' : ''}）を受け取った！${gotTitle ? '称号は「👑 称号設定所」で装備できます！' : ''}`);
+  saveGame();
+  refreshMissionStates(true);
+  renderAllUI();
+}
+
+function renderMissionModal() {
+  const listEl = document.getElementById('missionListArea');
+  const clearEl = document.getElementById('missionClearCountText');
+  const claimAllBtn = document.getElementById('missionClaimAllBtn');
+  const tabsEl = document.getElementById('missionTabs');
+  if (!listEl) return;
+
+  if (tabsEl) {
+    Array.from(tabsEl.querySelectorAll('.mission-tab-btn')).forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === activeMissionTab);
+    });
+  }
+
+  let claimableTotal = 0;
+  let clearedTotal = 0;
+  MISSION_DEFS.forEach(m => {
+    const st = getMissionProgress(m);
+    if (st.isClaimed) clearedTotal++;
+    if (st.isClaimable) claimableTotal++;
+  });
+  if (clearEl) clearEl.textContent = `${clearedTotal} / ${MISSION_DEFS.length}`;
+  if (claimAllBtn) {
+    claimAllBtn.disabled = claimableTotal === 0;
+    claimAllBtn.textContent = claimableTotal > 0 ? `🎁 一括受取 (${claimableTotal}件)` : '🎁 一括受取';
+  }
+
+  const filtered = MISSION_DEFS.filter(m => activeMissionTab === 'all' || m.diff === activeMissionTab);
+  filtered.sort((a, b) => {
+    const sa = getMissionProgress(a);
+    const sb = getMissionProgress(b);
+    const rank = st => (st.isClaimable ? 0 : (!st.isClaimed ? 1 : 2));
+    return rank(sa) - rank(sb);
+  });
+
+  listEl.innerHTML = '';
+  filtered.forEach(m => {
+    const st = getMissionProgress(m);
+    const card = document.createElement('div');
+    card.className = 'mission-card' + (st.isClaimable ? ' claimable' : (st.isClaimed ? ' claimed' : ''));
+
+    const diffLabel = m.diff === 'easy' ? (m.isTutorial ? '初級・チュートリアル' : '簡単') : (m.diff === 'normal' ? '普通' : '難しい');
+    const diffCls = m.diff === 'easy' ? 'easy' : (m.diff === 'hard' ? 'hard' : '');
+    const pct = Math.round((st.cur / Math.max(1, st.target)) * 100);
+
+    let rewardBadgeHtml = '';
+    if (m.reward.type === 'title') {
+      rewardBadgeHtml = `<span style="font-size:9.5px; font-weight:900; color:#475569;">報酬：</span>${buildTitleBadgeHtml(m.reward.titleId)}`;
+    } else {
+      rewardBadgeHtml = `<span class="mission-reward-pill">🎁 報酬：${formatMissionRewardShort(m.reward)}</span>`;
+    }
+
+    card.innerHTML =
+      `<div class="mission-card-head">` +
+        `<div class="mission-card-title">${st.isClaimed ? '✅ ' : (st.isClaimable ? '🎁 ' : '🎯 ')}${escapeHtml(m.title)}</div>` +
+        `<span class="mission-diff-pill ${diffCls}">${diffLabel}</span>` +
+      `</div>` +
+      `<div class="mission-card-desc">${escapeHtml(m.desc)}</div>` +
+      `<div class="mission-prog-wrap">` +
+        `<div class="mission-prog-bg"><div class="mission-prog-fill" style="width:${pct}%;"></div></div>` +
+        `<span class="mission-prog-txt">${st.cur} / ${st.target}</span>` +
+      `</div>`;
+
+    const foot = document.createElement('div');
+    foot.className = 'mission-card-foot';
+    const rewDiv = document.createElement('div');
+    rewDiv.innerHTML = rewardBadgeHtml;
+    foot.appendChild(rewDiv);
+
+    const btn = document.createElement('button');
+    btn.style.cssText = 'padding:5px 10px; font-size:10px; flex-shrink:0;';
+    if (st.isClaimed) {
+      btn.className = 'btn btn-release';
+      btn.disabled = true;
+      btn.textContent = '✓ 受取済';
+    } else if (st.isClaimable) {
+      btn.className = 'btn btn-mix';
+      btn.textContent = '🎁 受取';
+      btn.onclick = () => claimMissionReward(m.id);
+    } else {
+      btn.className = 'btn btn-swap';
+      btn.disabled = true;
+      btn.textContent = '進行中';
+    }
+    foot.appendChild(btn);
+    card.appendChild(foot);
+    listEl.appendChild(card);
+  });
+}
+
+function openTitleShopModal() {
+  playSe('ui');
+  activeModal = 'titleshop';
+  pendingFacility = null;
+  missionFlags.visitedTitleShop = true;
+  saveGame();
+  refreshMissionStates(false);
+  renderTitleShopModal();
+  const modal = document.getElementById('titleShopModal');
+  if (modal) modal.classList.remove('hidden');
+}
+
+function equipPlayerTitle(titleId) {
+  if (titleId && !unlockedTitles.includes(titleId)) {
+    playSe('close');
+    showOverlayToast('🔒 まだ獲得していない称号です！');
+    return;
+  }
+  equippedTitleId = titleId || null;
+  playSe('ui');
+  saveGame();
+  const t = getTitleObj(equippedTitleId);
+  if (t) {
+    showOverlayToast(`👑 称号「${t.name}」を頭上に設定しました！`);
+    setLog(`👑 称号「${t.isRainbow ? '🌈' : ''}${t.name}」を設定！プレイヤーの頭上に表示されます（ランキング公開時にも反映）。`);
+  } else {
+    showOverlayToast('称号を外しました');
+  }
+  renderTitleShopModal();
+  if (!isTitleActive) draw();
+}
+
+function renderTitleShopModal() {
+  const prevEl = document.getElementById('titleEquippedPreview');
+  const unequipBtn = document.getElementById('titleUnequipBtn');
+  const listEl = document.getElementById('titleListArea');
+  if (prevEl) {
+    prevEl.innerHTML = equippedTitleId
+      ? buildTitleBadgeHtml(equippedTitleId)
+      : '<span style="font-size:11px; color:#cbd5e1; font-weight:800;">未設定（称号なし）</span>';
+  }
+  if (unequipBtn) unequipBtn.disabled = !equippedTitleId;
+  if (!listEl) return;
+
+  listEl.innerHTML = '';
+  Object.values(PLAYER_TITLES).forEach(t => {
+    const owned = unlockedTitles.includes(t.id);
+    const isEq = equippedTitleId === t.id;
+    const card = document.createElement('div');
+    card.className = 'title-item-card' + (isEq ? ' equipped' : '') + (owned && t.isRainbow ? ' rainbow-card' : '') + (!owned ? ' locked' : '');
+
+    const left = document.createElement('div');
+    left.style.cssText = 'min-width:0; flex:1;';
+    left.innerHTML = `<div>${buildTitleBadgeHtml(t.id)}</div>` +
+      `<div style="font-size:9.5px; color:#475569; font-weight:800; margin-top:4px;">${owned ? '✨ 獲得済み！' : '🔒 '}${escapeHtml(t.desc)}</div>`;
+    card.appendChild(left);
+
+    const btn = document.createElement('button');
+    btn.style.cssText = 'padding:6px 10px; font-size:10px; flex-shrink:0;';
+    if (!owned) {
+      btn.className = 'btn btn-release';
+      btn.disabled = true;
+      btn.textContent = '未獲得';
+    } else if (isEq) {
+      btn.className = 'btn btn-gate';
+      btn.disabled = true;
+      btn.textContent = '✓ 設定中';
+    } else {
+      btn.className = 'btn btn-swap';
+      btn.textContent = '設定する';
+      btn.onclick = () => equipPlayerTitle(t.id);
+    }
+    card.appendChild(btn);
+    listEl.appendChild(card);
+  });
+}
+
+function switchGuideTab(tab) {
+  activeGuideTab = ['mission', 'mix', 'battle', 'town'].includes(tab) ? tab : 'mission';
+  playSe('ui');
+  renderGuideModal();
+}
+
+function renderGuideModal() {
+  const tabsEl = document.getElementById('guideTabs');
+  const area = document.getElementById('guideContentArea');
+  if (tabsEl) {
+    Array.from(tabsEl.querySelectorAll('.guide-tab-btn')).forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === activeGuideTab);
+    });
+  }
+  if (!area) return;
+
+  if (activeGuideTab === 'mission') {
+    area.innerHTML =
+      `<div class="guide-card">` +
+        `<div class="guide-card-head">🎯 1. 画面端のミッションガイド＆ボタン</div>` +
+        `<ul class="guide-list">` +
+          `<li>画面左上の<b>ミッション表示</b>を見れば、次にやるべき目標が一目で分かります！</li>` +
+          `<li>画面右下の「<b>🎯 ミッション</b>」ボタンから、<b>簡単・普通・難しい</b>全ミッションの確認と報酬受取ができます。</li>` +
+          `<li>条件を達成したら左のガイドかミッション画面をタップして、<b>ゴールド・ポーション・称号</b>を受け取りましょう！</li>` +
+        `</ul>` +
+      `</div>` +
+      `<div class="guide-card">` +
+        `<div class="guide-card-head">👑 2. 称号の獲得と設定方法</div>` +
+        `<ul class="guide-list">` +
+          `<li>特定のミッションを達成すると、報酬として「<b>称号</b>」が手に入ります。</li>` +
+          `<li>難しいミッション報酬の称号は<b>🌈 虹色にキラキラ光る</b>特別な称号です！</li>` +
+          `<li>街の東側（預かり所の北）にある紅白屋台「<b>👑 称号設定所</b>」で称号を設定すると、<b>プレイヤーの頭上</b>と<b>ランキング掲示板</b>に表示されます！</li>` +
+        `</ul>` +
+      `</div>`;
+  } else if (activeGuideTab === 'mix') {
+    area.innerHTML =
+      `<div class="guide-card">` +
+        `<div class="guide-card-head">⚗️ 1. ミックスラボ（配合）の基本</div>` +
+        `<ul class="guide-list">` +
+          `<li>街の西側にある「<b>⚗️ ミックスラボ</b>」では、手持ちモンスター<b>2体＋ゴールド</b>を使って新しいモンスターを生み出せます。</li>` +
+          `<li>誕生するモンスターは<b>Lv.1</b>になり、配合生まれの証「🧬」とステータス強化ボーナスが付きます！</li>` +
+          `<li><b>0.5%</b>の確率で攻撃速度+0.1の<b>🌈色違い</b>が誕生することもあります！</li>` +
+        `</ul>` +
+      `</div>` +
+      `<div class="guide-card">` +
+        `<div class="guide-card-head">⚠️ 2. 成功率・特別ルール・保護機能</div>` +
+        `<ul class="guide-list">` +
+          `<li><b>No.51〜100</b>のモンスターは野生ドロップしない<b>配合限定</b>です（配合レシピは📚王立図書館で確認できます）。</li>` +
+          `<li><b>失敗リスク：</b>成功率に外れると選んだ2体と費用は消滅します。大切なモンスターは右上の「<b>🔒 鍵ボタン</b>」で保護しましょう！</li>` +
+          `<li><b>特別ルール：</b>⭐初期スライムは配合不可／⚔️ダンジョンモンスター（No.101〜）を混ぜると結果は必ずNo.1になります。</li>` +
+          `<li><b>🎉 土日イベント：</b>毎週土日は配合成功率が<b>＋5%</b>アップ！</li>` +
+        `</ul>` +
+      `</div>`;
+  } else if (activeGuideTab === 'battle') {
+    area.innerHTML =
+      `<div class="guide-card">` +
+        `<div class="guide-card-head">⚓ 1. 冒険船でステージ＆ダンジョンへ</div>` +
+        `<ul class="guide-list">` +
+          `<li>北の「<b>⚓ エルディア港</b>」から冒険船で<b>全10ステージ</b>へ出航できます。</li>` +
+          `<li>西の塔「<b>⚔️ ダンジョン</b>」は1F〜20Fまであり、<b>1F〜6FにはNo.101〜130</b>の限定モンスターが出現します！</li>` +
+          `<li>冒険中は右下の「<b>🔄 オート</b>」をONにすると、自動で敵と戦ってコインや仲間を拾い集めます。</li>` +
+        `</ul>` +
+      `</div>` +
+      `<div class="guide-card">` +
+        `<div class="guide-card-head">⚔️ 2. バトル・攻撃タイプ・ドロップ</div>` +
+        `<ul class="guide-list">` +
+          `<li>味方モンスターは <b>近距離（No.1〜50・101〜）</b>／<b>中距離（No.51〜75）</b>／<b>遠距離（No.76〜100）</b> の3タイプに分かれています。</li>` +
+          `<li>プレイヤーのHPと攻撃力は「パーティーの平均の半分」になるため、強い仲間を編成するほど主人公も強くなります！</li>` +
+          `<li>野生ドロップは<b>No.1(10%)〜No.50(0.1%)</b>（ダンジョン1F〜6Fも同様）。<b>土日はドロップ率2倍！</b></li>` +
+        `</ul>` +
+      `</div>`;
+  } else {
+    area.innerHTML =
+      `<div class="guide-card">` +
+        `<div class="guide-card-head">💧 1. 回復・ポーション・棺の復活</div>` +
+        `<ul class="guide-list">` +
+          `<li>「<b>💧 回復の泉</b>」の○に立つと、プレイヤーと生きている仲間のHPが全回復します。</li>` +
+          `<li>HPが0になると仲間は<b>棺</b>になり経験値が5%減少します。復活は街の「<b>⛪ 魂の神殿</b>」で行えます（⭐初期スライムは復活無料！）。</li>` +
+          `<li>「<b>🧪 ポーション屋</b>」で買ったポーション（1本100G）は、戦闘中でも右下ボタンからHP割合が最も低い味方を20%回復できます。</li>` +
+        `</ul>` +
+      `</div>` +
+      `<div class="guide-card">` +
+        `<div class="guide-card-head">🔥 2. お得イベント＆街の便利施設</div>` +
+        `<ul class="guide-list">` +
+          `<li><b>毎日イベント：</b>毎日 <b>8時・12時・20時</b> から1時間、討伐の<b>EXP＆ゴールドが2倍</b>！</li>` +
+          `<li><b>土日イベント：</b>毎週土日は <b>ドロップ率2倍 ＆ 配合成功率＋5%</b>！</li>` +
+          `<li><b>街の施設：</b>「🏰 エルディア城」で記録確認、「📚 王立図書館」で図鑑260種確認、「🏆 掲示板」で全国ランキング参加、「⚙️ 設定工房」で音量・引継ぎ・コード入力が可能です！</li>` +
+        `</ul>` +
+      `</div>`;
+  }
+}
+
 function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
   const modal = document.getElementById('confirmModal');
   const tEl = document.getElementById('confirmTitle');
@@ -6117,6 +7265,7 @@ function redeemGiftCode() {
     player.nextExp = getPlayerNextExp(PLAYER_MAX_LV);
     syncBestPlayerLv();
     saveGame();
+    refreshMissionStates(false);
     renderAllUI();
     inp.value = '';
     playSe('mixSuccess');
@@ -6192,6 +7341,7 @@ function executeImportSaveData() {
     closeImportModal();
     closeFacilityModal();
     enterTown(false, '📂 セーブデータを復元しました！');
+    refreshMissionStates(true);
     playSe('get');
     showOverlayToast('📂 セーブデータを復元しました！');
   } catch (e) {
@@ -6204,7 +7354,7 @@ function confirmResetSaveData() {
   playSe('ui');
   openConfirmModal(
     '🗑️ セーブデータ初期化の確認',
-    '現在の進行状況・所持モンスター・図鑑・ゴールドを<b>すべて初期化</b>して最初からやり直しますか？<br><br><span style="color:#dc2626; font-size:10.5px;">※この操作は取り消せません。必要なら先に書き出しを行ってください。</span>',
+    '現在の進行状況・所持モンスター・図鑑・ゴールド・ミッション・称号を<b>すべて初期化</b>して最初からやり直しますか？<br><br><span style="color:#dc2626; font-size:10.5px;">※この操作は取り消せません。必要なら先に書き出しを行ってください。</span>',
     '🗑️ はい、初期化する',
     'btn-danger',
     () => {
@@ -6220,6 +7370,19 @@ function confirmResetSaveData() {
       playerName = 'エルディアの冒険者';
       bestPlayerLv = 1;
       publishedRanking = null;
+      claimedMissions = [];
+      unlockedTitles = [];
+      equippedTitleId = null;
+      missionFlags = {
+        visitedPort: false,
+        visitedField: false,
+        usedFountain: false,
+        visitedTitleShop: false,
+        visitedDungeon: false,
+        maxAreaReached: 0,
+        maxDungeonFloor: 1
+      };
+      notifiedClaimableIds = new Set();
       killCount = 0;
       mixCount = 0;
       currentAreaIdx = 0;
@@ -6231,13 +7394,13 @@ function confirmResetSaveData() {
       closeFacilityModal();
       enterTown(false, '🗑️ セーブデータを初期化し、新しい冒険を開始しました！');
       saveGame();
+      refreshMissionStates(true);
       playSe('close');
       showOverlayToast('🗑️ セーブデータを初期化しました');
     }
   );
-}
-
-function usePotion() {
+  }
+  function usePotion() {
   if (potions <= 0) {
     playSe('close');
     showOverlayToast('⚠️ ポーションを持っていません！（ポーション屋やステージで入手）');
@@ -6353,6 +7516,11 @@ function buyPotionsMax() {
 }
 
 function healAtFountain(instant = false) {
+  if (!missionFlags.usedFountain) {
+    missionFlags.usedFountain = true;
+    saveGame();
+    refreshMissionStates(false);
+  }
   let healedAny = false;
   let hasDead = false;
   if (player.hp < player.maxHp) {
@@ -6409,6 +7577,7 @@ function walkToFacility(which) {
     settings: townSettings,
     fountain: townFountain,
     potionshop: townPotionShop,
+    titleshop: townTitleShop,
     dungeon: townDungeon
   }[which];
   if (!mapObj) return;
@@ -6441,7 +7610,7 @@ function triggerPromptAction() {
       enterDungeon(1, 'enter');
       return;
     }
-    if (['castle', 'gate', 'mix', 'storage', 'library', 'revive', 'guide', 'board', 'settings', 'potionshop'].includes(nearbyPromptId)) {
+    if (['castle', 'gate', 'mix', 'storage', 'library', 'revive', 'guide', 'board', 'settings', 'potionshop', 'titleshop'].includes(nearbyPromptId)) {
       openFacilityModal(nearbyPromptId);
     }
   } else if (currentZone === 'dungeon') {
@@ -6482,6 +7651,10 @@ function openFacilityModal(which) {
     openBoardModal();
     return;
   }
+  if (which === 'titleshop') {
+    openTitleShopModal();
+    return;
+  }
   activeModal = which;
   if (which === 'mix') {
     isMixingAnim = false;
@@ -6511,9 +7684,15 @@ function openFacilityModal(which) {
     const modal = document.getElementById('potionShopModal');
     if (modal) modal.classList.remove('hidden');
   } else if (which === 'guide') {
+    renderGuideModal();
     const modal = document.getElementById('guideModal');
     if (modal) modal.classList.remove('hidden');
   } else if (which === 'gate') {
+    if (!missionFlags.visitedPort) {
+      missionFlags.visitedPort = true;
+      saveGame();
+      refreshMissionStates(false);
+    }
     renderGateModal();
     const modal = document.getElementById('gateModal');
     if (modal) modal.classList.remove('hidden');
@@ -6531,7 +7710,7 @@ function closeFacilityModal() {
     clearInterval(rkRefreshTimerId);
     rkRefreshTimerId = null;
   }
-  ['partyModal', 'castleModal', 'mixModal', 'storageModal', 'reviveModal', 'potionShopModal', 'guideModal', 'gateModal', 'zukanModal', 'boardModal', 'dataModal'].forEach(id => {
+  ['partyModal', 'castleModal', 'mixModal', 'storageModal', 'reviveModal', 'potionShopModal', 'missionModal', 'titleShopModal', 'guideModal', 'gateModal', 'zukanModal', 'boardModal', 'dataModal'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
   });
@@ -6679,6 +7858,7 @@ function renderPartyModal() {
     }
   }
 }
+
 function renderCastleModal() {
   syncBestPlayerLv();
   const cLv = document.getElementById('castleLvVal');
@@ -6898,8 +8078,9 @@ function confirmMixInModal() {
     'btn-mix',
     executeMixInModal
   );
-        }
-  function executeMixInModal() {
+}
+
+function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
   if ((party.length + box.length) < 3) {
@@ -7076,12 +8257,12 @@ function confirmMixInModal() {
       applyAudioVolumes();
     }, 650);
     if (closeBtn) closeBtn.disabled = false;
+    refreshMissionStates(false);
     renderMixModal();
     renderAllUI();
   }, 2250);
-}
-
-function expandStorageCapacity() {
+  }
+  function expandStorageCapacity() {
   if (boxCapacity >= MAX_BOX_CAPACITY) return;
   const cost = getBoxExpandCost();
   if (gold < cost) {
@@ -7541,6 +8722,7 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
   }
   return card;
 }
+
 function renderZukanModal() {
   const zGrid = document.getElementById('zukanGrid');
   if (!zGrid) return;
@@ -7642,7 +8824,8 @@ function renderZukanModal() {
     requestAnimationFrame(appendChunk);
   }
 }
-  // ==========================================
+
+// ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
 let rkLastErrorType = null;
@@ -7722,6 +8905,8 @@ function normalizeRankingEntry(raw) {
   const rawZk = (raw.zukanCount === null || raw.zukanCount === undefined) ? NaN : parseInt(raw.zukanCount, 10);
   const zukanCount = (Number.isFinite(rawZk) && rawZk >= 0) ? Math.min(400, rawZk) : null;
   const updatedAt = parseInt(raw.updatedAt, 10) || 0;
+  const rawTitleId = typeof raw.titleId === 'string' ? raw.titleId.trim() : '';
+  const titleId = (rawTitleId && PLAYER_TITLES[rawTitleId]) ? rawTitleId : null;
   const rawParty = Array.isArray(raw.party) ? raw.party : [];
   const normParty = rawParty
     .filter(pm => pm && MONSTER_SPECS[pm.type])
@@ -7733,7 +8918,7 @@ function normalizeRankingEntry(raw) {
       isMixBorn: Boolean(pm.isMixBorn)
     }));
   if (!uid || normParty.length === 0) return null;
-  return { uid, name, bestLv, zukanCount, party: normParty, updatedAt };
+  return { uid, name, bestLv, zukanCount, titleId, party: normParty, updatedAt };
 }
 
 function sortAndTrimRankingEntries(entries) {
@@ -7806,6 +8991,7 @@ function decodeFirestoreDoc(doc) {
   const name = (f.name && f.name.stringValue) ? f.name.stringValue : '冒険者';
   const bestLv = f.bestLv ? parseInt(f.bestLv.integerValue || f.bestLv.doubleValue || '1', 10) : 1;
   const zukanCount = f.zukanCount ? parseInt(f.zukanCount.integerValue || f.zukanCount.doubleValue || '0', 10) : null;
+  const titleId = (f.titleId && f.titleId.stringValue) ? f.titleId.stringValue : '';
   const updatedAt = f.updatedAt ? parseInt(f.updatedAt.integerValue || '0', 10) : 0;
   const arrVals = (f.party && f.party.arrayValue && Array.isArray(f.party.arrayValue.values)) ? f.party.arrayValue.values : [];
   const partyList = arrVals.map(v => {
@@ -7818,7 +9004,7 @@ function decodeFirestoreDoc(doc) {
       isMixBorn: mf.isMixBorn ? Boolean(mf.isMixBorn.booleanValue) : false
     };
   }).filter(Boolean);
-  return normalizeRankingEntry({ uid, name, bestLv, zukanCount, party: partyList, updatedAt });
+  return normalizeRankingEntry({ uid, name, bestLv, zukanCount, titleId, party: partyList, updatedAt });
 }
 
 function fetchRankingsFromFirestore(forceRefresh = false) {
@@ -7953,6 +9139,7 @@ async function patchRankingToFirestore(entry) {
   const safeName = String(entry.name || 'エルディアの冒険者').trim().slice(0, 16) || 'エルディアの冒険者';
   const lvInt = Math.max(1, Math.min(PLAYER_MAX_LV, parseInt(entry.bestLv, 10) || 1));
   const zkInt = Math.max(0, Math.min(400, parseInt(entry.zukanCount, 10) || 0));
+  const safeTitleId = (entry.titleId && PLAYER_TITLES[entry.titleId]) ? String(entry.titleId) : '';
   const nowTs = Date.now();
   const normParty = (Array.isArray(entry.party) ? entry.party : [])
     .filter(pm => pm && MONSTER_SPECS[pm.type])
@@ -7971,6 +9158,7 @@ async function patchRankingToFirestore(entry) {
       name: { stringValue: safeName },
       bestLv: { integerValue: String(lvInt) },
       zukanCount: { integerValue: String(zkInt) },
+      titleId: { stringValue: safeTitleId },
       party: {
         arrayValue: {
           values: normParty.map(pm => ({
@@ -8002,7 +9190,7 @@ async function patchRankingToFirestore(entry) {
     err.errText = text;
     throw err;
   }
-  return { uid, name: safeName, bestLv: lvInt, zukanCount: zkInt, party: normParty, updatedAt: nowTs };
+  return { uid, name: safeName, bestLv: lvInt, zukanCount: zkInt, titleId: safeTitleId || null, party: normParty, updatedAt: nowTs };
 }
 
 async function saveRankingPlayerName() {
@@ -8043,6 +9231,7 @@ async function saveRankingPlayerName() {
         name: playerName,
         bestLv: publishedRanking.bestLv,
         zukanCount: curZk,
+        titleId: equippedTitleId || publishedRanking.titleId || '',
         party: publishedRanking.party
       });
       publishedRanking = updated;
@@ -8115,6 +9304,7 @@ async function publishToRankingBoard() {
       name: playerName || 'エルディアの冒険者',
       bestLv: player.lv,
       zukanCount: totalZukanFound,
+      titleId: equippedTitleId || '',
       party: curParty.map(m => ({
         type: m.type,
         lv: m.lv,
@@ -8128,7 +9318,7 @@ async function publishToRankingBoard() {
     playSe('get');
     saveGame();
     showOverlayToast(`🏆 ${savedDoc.name} (Lv.${savedDoc.bestLv} / 図鑑${savedDoc.zukanCount}/${totalZukanMax}) をランキングに公開しました！`);
-    setLog(`🏆 ランキング掲示板に「${savedDoc.name} (Lv.${savedDoc.bestLv} / 図鑑${savedDoc.zukanCount}/${totalZukanMax}種)」と現在のパーティーを公開した！`);
+    setLog(`🏆 ランキング掲示板に「${savedDoc.name} (Lv.${savedDoc.bestLv} / 図鑑${savedDoc.zukanCount}/${totalZukanMax}種)」と現在のパーティー・称号を公開した！`);
   } catch (err) {
     const st = err && err.status ? err.status : 0;
     const msg = (err && (err.errText || err.message)) ? String(err.errText || err.message) : '';
@@ -8175,7 +9365,7 @@ function renderBoardModal() {
   }
   if (pubBtn) {
     pubBtn.disabled = rkIsSubmitting;
-    pubBtn.textContent = rkIsSubmitting ? '⏳ ランキングへ送信中…' : '🏆 Lvと図鑑・パーティーをランキングに公開！';
+    pubBtn.textContent = rkIsSubmitting ? '⏳ ランキングへ送信中…' : '🏆 Lvと図鑑・称号・パーティーをランキングに公開！';
   }
   updateRefreshBtnCooldownUI();
 
@@ -8184,9 +9374,10 @@ function renderBoardModal() {
   const pubZkText = (publishedRanking && typeof publishedRanking.zukanCount === 'number')
     ? ` / 図鑑${publishedRanking.zukanCount}/${totalZukanMax}`
     : '';
+  const myTitleHtml = equippedTitleId ? ` ${buildTitleBadgeHtml(equippedTitleId, true)}` : '';
 
   myCard.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">` +
-    `<div style="min-width:0;"><div style="font-size:8.5px; color:#fde047; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">👑 ${escapeHtml(playerName)}</div>` +
+    `<div style="min-width:0;"><div style="font-size:8.5px; color:#fde047; font-weight:900; display:flex; align-items:center; gap:4px; flex-wrap:wrap;"><span>👑 ${escapeHtml(playerName)}</span>${myTitleHtml}</div>` +
     `<div style="font-size:13px; font-weight:900; color:#ffffff; line-height:1.15;">現在 Lv.${player.lv}</div></div>` +
     `<div style="text-align:right; font-size:8.5px; color:#cbd5e1; line-height:1.25; flex-shrink:0;">${publishedRanking ? `公開中：Lv.${publishedRanking.bestLv}${pubZkText}` : '未公開'}<br>討伐 ${killCount}体 / 図鑑 ${totalZukanFound}/${totalZukanMax}種</div></div>`;
 
@@ -8217,7 +9408,7 @@ function renderBoardModal() {
     return;
   }
   if (entries.length === 0) {
-    list.innerHTML = `<div style="text-align:center; padding:20px 10px; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:12px; font-size:11px; color:#64748b; font-weight:800;">🏆 まだランキングデータがありません。<br>「Lvと図鑑・パーティーをランキングに公開！」から一番乗りで登録しよう！</div>`;
+    list.innerHTML = `<div style="text-align:center; padding:20px 10px; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:12px; font-size:11px; color:#64748b; font-weight:800;">🏆 まだランキングデータがありません。<br>「Lvと図鑑・称号・パーティーをランキングに公開！」から一番乗りで登録しよう！</div>`;
     return;
   }
 
@@ -8228,11 +9419,12 @@ function renderBoardModal() {
     row.className = 'board-row' + (rank === 1 ? ' top1' : '') + (isMe ? ' is-me' : '');
 
     const zkDisp = typeof entry.zukanCount === 'number' ? `${entry.zukanCount}/${totalZukanMax}種` : `-/${totalZukanMax}種`;
+    const entryTitleHtml = entry.titleId ? buildTitleBadgeHtml(entry.titleId, true) : '';
 
     const head = document.createElement('div');
     head.className = 'board-row-head';
     head.innerHTML = `<div style="display:flex; align-items:center; min-width:0;"><span class="board-rank-badge">${rank}</span>` +
-      `<div style="min-width:0;"><div style="font-size:10.5px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(entry.name)}${isMe ? ' <span style="color:#0284c7; font-size:8.5px;">(あなた)</span>' : ''}</div>` +
+      `<div style="min-width:0;"><div style="font-size:10.5px; font-weight:900; color:#0f172a; display:flex; align-items:center; gap:4px; flex-wrap:wrap;"><span>${escapeHtml(entry.name)}${isMe ? ' <span style="color:#0284c7; font-size:8.5px;">(あなた)</span>' : ''}</span>${entryTitleHtml}</div>` +
       `<div style="font-size:8px; color:#64748b; line-height:1.15;">パ ${entry.party.length}体</div></div></div>` +
       `<div class="board-row-zukan">📖 ${zkDisp}</div>` +
       `<div style="text-align:right; flex-shrink:0; line-height:1.15;"><div style="color:#d97706; font-size:12px; font-weight:900;">Lv.${entry.bestLv}</div></div>`;
@@ -8266,8 +9458,7 @@ function renderBoardModal() {
     list.appendChild(row);
   });
 }
-
-function renderDataModal() {
+  function renderDataModal() {
   syncAudioUI();
 }
 
@@ -8384,6 +9575,7 @@ function renderAllUI() {
   if (pExpB && pExpB.style.width !== expW) pExpB.style.width = expW;
 
   renderMateHudStrip();
+  refreshMissionStates(isTitleActive);
 
   if (activeModal === 'party') renderPartyModal();
   if (activeModal === 'castle') renderCastleModal();
@@ -8391,6 +9583,9 @@ function renderAllUI() {
   if (activeModal === 'storage') renderStorageModal();
   if (activeModal === 'revive') renderReviveModal();
   if (activeModal === 'potionshop') renderPotionShopModal();
+  if (activeModal === 'mission') renderMissionModal();
+  if (activeModal === 'titleshop') renderTitleShopModal();
+  if (activeModal === 'guide') renderGuideModal();
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
@@ -8451,7 +9646,8 @@ canvas.addEventListener('wheel', e => {
   const delta = e.deltaY < 0 ? 0.12 : -0.12;
   adjustZoom(delta);
 }, { passive: false });
-  function handlePointer(clientX, clientY) {
+
+function handlePointer(clientX, clientY) {
   if (activeModal || isTitleActive || isEnteringField) return;
   const rect = canvas.getBoundingClientRect();
   const sx = (clientX - rect.left) * (viewW / rect.width);
@@ -8472,6 +9668,7 @@ canvas.addEventListener('wheel', e => {
       { id: 'board',      obj: townBoard,      r: 42 },
       { id: 'settings',   obj: townSettings,   r: 48 },
       { id: 'potionshop', obj: townPotionShop, r: 46 },
+      { id: 'titleshop',  obj: townTitleShop,  r: 46 },
       { id: 'dungeon',    obj: townDungeon,    r: 58 }
     ];
     for (let f of facs) {
@@ -8600,7 +9797,8 @@ canvas.addEventListener('mousedown', e => {
   if (Date.now() - lastTouchTapTime < 450) return;
   if (e.button === 0) handlePointer(e.clientX, e.clientY);
 });
-  function getDirection8(dx, dy) {
+
+function getDirection8(dx, dy) {
   const angle = Math.atan2((dx + dy) * 0.5, dx - dy) * 180 / Math.PI;
   if (angle >= -22.5 && angle < 22.5) return 6;
   if (angle >= 22.5 && angle < 67.5) return 7;
@@ -8854,6 +10052,8 @@ function updateInteractPrompt() {
       nextId = 'revive'; label = '⛪ 魂の神殿（復活所）に入る'; cls = 'revive';
     } else if (Math.hypot(player.x - townPotionShop.tx, player.y - townPotionShop.ty) <= 1.6) {
       nextId = 'potionshop'; label = '🧪 ポーション屋で買う'; cls = 'potionshop';
+    } else if (Math.hypot(player.x - townTitleShop.tx, player.y - townTitleShop.ty) <= 1.6) {
+      nextId = 'titleshop'; label = '👑 称号設定所に入る'; cls = 'titleshop';
     } else if (Math.hypot(player.x - townGuide.tx, player.y - townGuide.ty) <= 1.55) {
       nextId = 'guide'; label = '🪧 初心者案内所を見る'; cls = 'guide';
     } else if (Math.hypot(player.x - townBoard.tx, player.y - townBoard.ty) <= 1.55) {
@@ -8999,8 +10199,7 @@ function updateMonsterMoveTilt(entity, moveDx, moveDy) {
     entity.moveTilt = 0;
   }
 }
-
-function update() {
+  function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
 
@@ -9686,8 +10885,9 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-        }
-  // ==========================================
+}
+
+// ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・立体地形描画システム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -10037,7 +11237,7 @@ function drawFieldBackdrop() {
       ctx.fillRect(cx - 16, cy - 4, 32, 4);
     }
   }
-                            }
+        }
   function getVisibleTileBounds(ms) {
   const corners = [
     screenToWorld(0, 0),
@@ -10457,6 +11657,7 @@ function drawFacilityIconBadge(x, y, kind) {
     library:    { bg: '#4338ca', border: '#fde047', emoji: '📚' },
     revive:     { bg: '#1d4ed8', border: '#7dd3fc', emoji: '⛪' },
     potionshop: { bg: '#0891b2', border: '#67e8f9', emoji: '🧪' },
+    titleshop:  { bg: '#db2777', border: '#fde047', emoji: '👑' },
     guide:      { bg: '#15803d', border: '#fde047', emoji: '🪧' },
     board:      { bg: '#b45309', border: '#fef08a', emoji: '🏆' },
     settings:   { bg: '#334155', border: '#94a3b8', emoji: '⚙️' },
@@ -10511,8 +11712,9 @@ function drawLabelPill(x, y, text, bgColor) {
     align: 'center'
   });
   ctx.restore();
-      }
-  function drawTownHouse(h) {
+}
+
+function drawTownHouse(h) {
   const t = Date.now() * 0.001;
   const p = worldToScreen(h.x, h.y);
   ctx.fillStyle = 'rgba(45, 27, 14, 0.25)';
@@ -10547,6 +11749,7 @@ function drawDungeonBuilding() {
     drawLabelPill(p.x, p.y - 209, '土日イベント開催中！ドロップ率 2倍！', 'rgba(147, 51, 234, 0.95)');
   }
 }
+
 function drawPotionShopBuilding() {
   const t = Date.now() * 0.001;
   const p = worldToScreen(townPotionShop.x, townPotionShop.y);
@@ -10564,6 +11767,25 @@ function drawPotionShopBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 76, 'potionshop');
   drawLabelPill(p.x, p.y - 96, '🧪 ポーション屋', 'rgba(8, 145, 178, 0.94)');
+}
+
+function drawTitleShopBuilding() {
+  const t = Date.now() * 0.001;
+  const p = worldToScreen(townTitleShop.x, townTitleShop.y);
+  const matP = worldToScreen(townTitleShop.tx, townTitleShop.ty);
+
+  ctx.strokeStyle = 'rgba(236, 72, 153, 0.94)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 16, 8, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(253, 224, 71, 0.88)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 10 + Math.sin(Date.now() * 0.004) * 1.2, 5 + Math.sin(Date.now() * 0.004) * 0.6, 0, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.fillStyle = 'rgba(131, 24, 67, 0.28)';
+  ctx.beginPath(); ctx.ellipse(Math.round(p.x + 6), Math.round(p.y + 9), 32, 15, 0, 0, Math.PI * 2); ctx.fill();
+
+  drawAssetGifOrFallback('stallB', p.x, p.y + 12, 84, t + townTitleShop.x * 0.3, null, 0.90);
+
+  drawFacilityIconBadge(p.x, p.y - 76, 'titleshop');
+  drawLabelPill(p.x, p.y - 96, '👑 称号設定所', 'rgba(190, 24, 93, 0.94)');
 }
 
 function drawTownCastle() {
@@ -10798,8 +12020,9 @@ function drawDungeonStairs(posObj, isUp) {
     : (isUp ? `⬆️ ${currentDungeonFloor + 1}Fへ上がる` : `⬇️ ${currentDungeonFloor - 1}Fへ降りる`);
   const bgCol = isExit ? 'rgba(2, 132, 199, 0.92)' : (isUp ? 'rgba(180, 83, 9, 0.92)' : 'rgba(51, 65, 85, 0.92)');
   drawLabelPill(p.x, p.y - 68, label, bgCol);
-                         }
-  function drawDungeonPillar(pl) {
+}
+
+function drawDungeonPillar(pl) {
   const p = worldToScreen(pl.x, pl.y);
   const t = Date.now() * 0.006;
   ctx.fillStyle = 'rgba(2, 6, 23, 0.38)';
@@ -10971,9 +12194,8 @@ function drawTownFountain() {
 
   drawFacilityIconBadge(p.x, p.y - 74, 'fountain');
   drawLabelPill(p.x, p.y - 94, '💧 回復の泉（HP回復）', 'rgba(2, 132, 199, 0.90)');
-}
-
-function getTreePixelSprite(kind) {
+      }
+  function getTreePixelSprite(kind) {
   const key = `tree_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(52, 62);
@@ -11515,8 +12737,64 @@ function drawDropItem(c) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(rx - 2, fy - 6, 4, 12);
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
-           }
-  function drawPlayer() {
+}
+
+function drawPlayerTitleBadge(px, py) {
+  const tObj = getTitleObj(equippedTitleId);
+  if (!tObj) return;
+  ctx.save();
+  const label = `${tObj.isRainbow ? '🌈' : '👑'}${tObj.name}`;
+  const fontStr = `900 8.5px ${GAME_FONT_FAMILY}`;
+  const emojiSize = 9;
+  const textW = measureRichTextWidth(ctx, label, fontStr, emojiSize);
+  const w = Math.ceil(textW) + 10;
+  const h = 14;
+  const bx = Math.round(px);
+  const by = Math.round(py - 56);
+
+  if (tObj.isRainbow) {
+    const t = Date.now() * 0.002;
+    const hue = (t * 95) % 360;
+    const grad = ctx.createLinearGradient(bx - w / 2, by, bx + w / 2, by);
+    grad.addColorStop(0, `hsl(${hue}, 95%, 55%)`);
+    grad.addColorStop(0.33, `hsl(${(hue + 90) % 360}, 95%, 55%)`);
+    grad.addColorStop(0.66, `hsl(${(hue + 180) % 360}, 95%, 55%)`);
+    grad.addColorStop(1, `hsl(${(hue + 270) % 360}, 95%, 55%)`);
+    ctx.shadowColor = `hsl(${hue}, 100%, 70%)`;
+    ctx.shadowBlur = 8;
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.4;
+    roundRectPath(ctx, bx - w / 2, by - h / 2, w, h, 7);
+    ctx.fill();
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    drawRichText(ctx, label, bx, by + 0.5, {
+      font: fontStr,
+      emojiSize: emojiSize,
+      fillStyle: '#ffffff',
+      strokeStyle: 'rgba(15, 23, 42, 0.85)',
+      lineWidth: 2.2,
+      align: 'center'
+    });
+  } else {
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 1.2;
+    roundRectPath(ctx, bx - w / 2, by - h / 2, w, h, 7);
+    ctx.fill();
+    ctx.stroke();
+    drawRichText(ctx, label, bx, by + 0.5, {
+      font: fontStr,
+      emojiSize: emojiSize,
+      fillStyle: '#fef08a',
+      align: 'center'
+    });
+  }
+  ctx.restore();
+}
+
+function drawPlayer() {
   const p = worldToScreen(player.x, player.y);
   const isMoving = Math.hypot(player.targetX - player.x, player.targetY - player.y) > 0.08 && player.walkFrame > 0;
   const frame = isMoving ? (Math.floor(player.walkFrame * 1.4) % 2) : 0;
@@ -11527,6 +12805,7 @@ function drawDropItem(c) {
 
   const sprite = getHeroPixelSprite(player.dir, frame, swinging);
   drawPixelSprite(ctx, sprite, p.x, p.y + 8, 1.72 * (32 / sprite.width), 0.5, 0.88);
+  drawPlayerTitleBadge(p.x, p.y);
 }
 
 function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
@@ -11609,8 +12888,9 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
       });
     }
   }
-        }
-  function drawGodRays() {
+}
+
+function drawGodRays() {
   ctx.save();
   const rg = ctx.createLinearGradient(0, 0, viewW * 0.75, viewH * 0.75);
   const col = currentZone === 'town' ? 'rgba(254, 249, 195, 0.09)' :
@@ -11702,7 +12982,7 @@ function getDungeonMinimapCanvas(floor, w, h) {
 }
 
 function getTownMinimapCanvas(w, h) {
-  const key = `mm_town_v4_${w}_${h}`;
+  const key = `mm_town_v5_${w}_${h}`;
   if (MINIMAP_SHAPE_CACHE.has(key)) return MINIMAP_SHAPE_CACHE.get(key);
   const cv = document.createElement('canvas');
   cv.width = w;
@@ -11738,6 +13018,7 @@ function getTownMinimapCanvas(w, h) {
   drawStaticDot(townLibrary.x, townLibrary.y, '#818cf8', 2.8);
   drawStaticDot(townRevive.x, townRevive.y, '#38bdf8', 2.8);
   drawStaticDot(townPotionShop.x, townPotionShop.y, '#06b6d4', 2.5);
+  drawStaticDot(townTitleShop.x, townTitleShop.y, '#ec4899', 2.5);
   drawStaticDot(townGuide.x, townGuide.y, '#4ade80', 2.5);
   drawStaticDot(townBoard.x, townBoard.y, '#facc15', 2.5);
   drawStaticDot(townFountain.x, townFountain.y, '#38bdf8', 2.6);
@@ -11857,6 +13138,7 @@ function draw() {
     renderList.push({ depth: townLibrary.x + townLibrary.y, fn: drawLibraryBuilding });
     renderList.push({ depth: townRevive.x + townRevive.y, fn: drawReviveBuilding });
     renderList.push({ depth: townPotionShop.x + townPotionShop.y, fn: drawPotionShopBuilding });
+    renderList.push({ depth: townTitleShop.x + townTitleShop.y, fn: drawTitleShopBuilding });
     renderList.push({ depth: townGuide.x + townGuide.y, fn: drawGuideBuilding });
     renderList.push({ depth: townBoard.x + townBoard.y, fn: drawBoardObject });
     renderList.push({ depth: townSettings.x + townSettings.y, fn: drawSettingsBuilding });
@@ -12025,6 +13307,7 @@ updateDailyEventBadge(false);
 preloadTownAssetGifs();
 preloadInitialMonsterGifs();
 enterTown(false);
+refreshMissionStates(true);
 loop();
 </script>
   <div style="position: fixed; bottom: 0; left: 0; width: 100%; height: 50px; display: flex; justify-content: center; align-items: center; z-index: 9999; background: rgba(0,0,0,0.6);">
