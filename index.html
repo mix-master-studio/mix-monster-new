@@ -296,15 +296,15 @@
   /* ===== 画面左端・チュートリアル兼ミッションガイド表示 ===== */
   .mission-tracker-box {
     position: absolute;
-    top: 82px;
+    top: 78px;
     left: 8px;
     z-index: 7;
     width: 214px;
     max-width: calc(100% - 116px);
     background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.90));
     border: 1.5px solid rgba(250, 204, 21, 0.78);
-    border-radius: 11px;
-    padding: 5px 8px;
+    border-radius: 10px;
+    padding: 3px 7px;
     color: #f8fafc;
     box-shadow: 0 5px 16px rgba(0, 0, 0, 0.42);
     backdrop-filter: blur(5px);
@@ -324,14 +324,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 4px;
-    font-size: 8.5px;
+    font-size: 8px;
     font-weight: 900;
     color: #fde047;
-    margin-bottom: 2px;
+    line-height: 1.15;
+    margin-bottom: 1px;
   }
   .mission-diff-pill {
-    font-size: 7.5px;
-    padding: 1px 5px;
+    font-size: 7px;
+    padding: 0.5px 5px;
     border-radius: 999px;
     font-weight: 900;
     color: #ffffff;
@@ -341,28 +342,29 @@
   .mission-diff-pill.easy { background: #16a34a; }
   .mission-diff-pill.hard { background: linear-gradient(90deg, #dc2626, #9333ea); }
   .mission-tracker-title {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 900;
     color: #ffffff;
-    line-height: 1.25;
-    margin-bottom: 3px;
+    line-height: 1.15;
+    margin-bottom: 2px;
   }
   .mission-tracker-sub {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 4px;
-    font-size: 8.5px;
+    font-size: 8px;
     font-weight: 800;
     color: #bae6fd;
+    line-height: 1.15;
   }
   .mission-tracker-bar-bg {
     width: 100%;
-    height: 4px;
+    height: 3px;
     background: rgba(255, 255, 255, 0.16);
     border-radius: 999px;
     overflow: hidden;
-    margin-top: 3px;
+    margin-top: 2px;
   }
   .mission-tracker-bar-fill {
     height: 100%;
@@ -371,22 +373,20 @@
   }
 
   .daily-event-badge {
-    position: absolute; top: 140px; right: 8px; z-index: 6;
+    position: absolute; top: 142px; right: 8px; z-index: 6;
     background: linear-gradient(135deg, rgba(234, 88, 12, 0.95), rgba(217, 119, 6, 0.95));
     color: #fef9c3;
     border: 1.5px solid #fde047;
     border-radius: 999px;
-    padding: 4px 8px;
-    font-size: 9px;
+    padding: 3px 8px;
+    font-size: 8.5px;
     font-weight: 900;
     line-height: 1.25;
     pointer-events: none;
     box-shadow: 0 4px 14px rgba(234, 88, 12, 0.55);
     animation: btnGlowPulse 1.5s ease-in-out infinite alternate;
     white-space: nowrap;
-    max-width: 176px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    max-width: calc(100% - 16px);
   }
 
   .minimap-wrap {
@@ -2082,7 +2082,7 @@
       <div class="modal-title">⚔️ パーティー（共闘メンバー）</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <p style="font-size:11px; color:#475569; margin:0 0 8px; line-height:1.45;">No.1〜50・No.101〜124は近距離、No.51〜75・No.125〜150は中距離、No.76〜100は遠距離攻撃！<br>プレイヤーのHPと攻撃力はパーティーの平均の半分になります（最低1体必要）。<br>※倒れると見た目が棺になり経験値が5%減少します。復活は都市の「⛪ 魂の神殿」へ！</p>
+    <p style="font-size:11px; color:#475569; margin:0 0 8px; line-height:1.45;">No.1〜50・No.101〜125は近距離、No.51〜75・No.126〜150は中距離、No.76〜100は遠距離攻撃！<br>プレイヤーのHPと攻撃力はパーティーの平均の半分になります（最低1体必要）。<br>※倒れると見た目が棺になり経験値が5%減少します。復活は都市の「⛪ 魂の神殿」へ！</p>
     <div class="party-slots" id="partyModalSlots"></div>
   </div>
 </div>
@@ -2779,7 +2779,7 @@ function screenToWorld(sx, sy) {
     y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2
   };
 }
-  // ==========================================
+// ==========================================
 // MP3 BGM（水都＆全10ステージ＆ダンジョン専用）＋ Web Audio API SE エンジン
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v3';
@@ -3126,8 +3126,7 @@ function startGameFromTitle() {
     setTimeout(() => scr.classList.add('hidden'), 360);
   }
 }
-
-function startBgmTrack(trackKey) {
+  function startBgmTrack(trackKey) {
   if (isTitleActive || !trackKey) return;
   const mp3File = BGM_MP3_FILES[trackKey];
   if (!mp3File) return;
@@ -3494,7 +3493,7 @@ function isDungeonMonsterType(type) {
 
 function getAttackRangeType(type) {
   const spec = MONSTER_SPECS[type];
-  if (spec && spec.no >= 125 && spec.no <= 150) return 'mid';
+  if (spec && spec.no >= 126 && spec.no <= 150) return 'mid';
   const no = getEffectiveMonsterNo(type);
   if (no <= 50) return 'melee';
   if (no <= 75) return 'mid';
@@ -3872,9 +3871,8 @@ function getMonsterDropRate(type) {
   if (no >= 51) return 0;
   if (no <= 1) return 0.10;
   return 0.10 * Math.pow(0.01, (no - 1) / 49);
-}
-
-const TOWN_MAP = { w: 44, h: 44 };
+    }
+  const TOWN_MAP = { w: 44, h: 44 };
 const FIELD_MAP = { w: 88, h: 88 };
 const DUNGEON_MAP = { w: 44, h: 44 };
 const DUNGEON_CENTER = { x: 22.0, y: 22.0, r: 17.0 };
@@ -4556,8 +4554,7 @@ function syncPlayerStatsFromParty(healToFull = false) {
 }
 
 syncPlayerStatsFromParty(true);
-
-function initAmbientParticles() {
+  function initAmbientParticles() {
   ambientParticles = [];
   for (let i = 0; i < 36; i++) {
     ambientParticles.push({
@@ -4621,8 +4618,9 @@ function snapCameraToPlayer() {
   const raw = worldToScreenRaw(player.x, player.y);
   camX = raw.x;
   camY = raw.y;
-    }
-  function isBlocked(nx, ny) {
+}
+
+function isBlocked(nx, ny) {
   const ms = getMapSize();
   if (currentZone === 'town') {
     const onPier = (ny >= 0.25 && ny <= 4.3 && (nx >= 19.2 && nx <= 24.8));
@@ -5286,9 +5284,8 @@ function saveGame() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(buildSavePayload()));
   } catch (e) {}
-}
-
-function applySaveDataObject(d) {
+    }
+  function applySaveDataObject(d) {
   if (!d || typeof d !== 'object') return false;
   if (typeof d.nextUid === 'number') nextUid = d.nextUid;
   if (typeof d.gold === 'number') gold = Math.max(0, Math.floor(d.gold));
@@ -5923,7 +5920,7 @@ function getMonsterGifCandidates(type) {
     return ['No.6 キラービー _.gif', 'No.6 キラービー.gif'];
   }
   if (spec.no === 104) {
-    return ['No.104ケンタウルス.gif', 'No.104ミノタウロス.gif', 'No.104 ケンタウルス.gif', 'No.104 ミノタウロス.gif'];
+    return ['No.104ケンタウルス.gif', 'No.104ミノタウルス.gif', 'No.104 ケンタウルス.gif', 'No.104 ミノタウロス.gif'];
   }
   if (spec.no >= 111) {
     return [`No.${spec.no} ${spec.name}.gif`, `No.${spec.no}${spec.name}.gif`];
@@ -6050,9 +6047,8 @@ function lzwDecodeGif(minCodeSize, data, pixelCount) {
     oldCode = code;
   }
   return output;
-}
-
-function decodeGifBuffer(arrayBuffer) {
+    }
+  function decodeGifBuffer(arrayBuffer) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length < 13) throw new Error('GIF_TOO_SHORT');
   const sig = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5]);
@@ -6778,8 +6774,7 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
 }
-
-// ==========================================
+  // ==========================================
 // UI・ミッション・称号・施設モーダル制御
 // ==========================================
 function buildTitleBadgeHtml(titleId, compact = false) {
@@ -7239,7 +7234,7 @@ function renderGuideModal() {
       `<div class="guide-card">` +
         `<div class="guide-card-head">⚔️ 2. バトル・攻撃タイプ・ドロップ</div>` +
         `<ul class="guide-list">` +
-          `<li>味方モンスターは <b>近距離（No.1〜50・101〜124）</b>／<b>中距離（No.51〜75・125〜150）</b>／<b>遠距離（No.76〜100）</b> の3タイプに分かれています。</li>` +
+          `<li>味方モンスターは <b>近距離（No.1〜50・101〜125）</b>／<b>中距離（No.51〜75・126〜150）</b>／<b>遠距離（No.76〜100）</b> の3タイプに分かれています。</li>` +
           `<li>プレイヤーのHPと攻撃力は「パーティーの平均の半分」になるため、強い仲間を編成するほど主人公も強くなります！</li>` +
           `<li>野生ドロップは<b>No.1(10%)〜No.50(0.1%)</b>（ダンジョン1F〜6Fも同様）。<b>土日はドロップ率2倍！</b></li>` +
         `</ul>` +
@@ -7509,9 +7504,8 @@ function confirmResetSaveData() {
       showOverlayToast('🗑️ セーブデータを初期化しました');
     }
   );
-}
-
-function usePotion() {
+      }
+  function usePotion() {
   if (potions <= 0) {
     playSe('close');
     showOverlayToast('⚠️ ポーションを持っていません！（ポーション屋やステージで入手）');
@@ -8189,8 +8183,7 @@ function confirmMixInModal() {
     executeMixInModal
   );
 }
-
-function executeMixInModal() {
+  function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
   if ((party.length + box.length) < 3) {
@@ -9647,9 +9640,8 @@ function renderMateHudStrip() {
     if (hpFill && hpFill.style.width !== hpW) hpFill.style.width = hpW;
     if (expFill && expFill.style.width !== expW) expFill.style.width = expW;
   }
-}
-
-function setHudTextIfChanged(id, val) {
+    }
+  function setHudTextIfChanged(id, val) {
   const el = document.getElementById(id);
   const str = String(val);
   if (el && el.dataset.lastVal !== str) {
@@ -10412,8 +10404,7 @@ function update() {
         }
       }
     }
-  }
-
+      }
   party.forEach((mate, idx) => {
     if (typeof mate.wx !== 'number') mate.wx = player.x;
     if (typeof mate.wy !== 'number') mate.wy = player.y;
@@ -11215,9 +11206,8 @@ function drawWaterBackground() {
     ctx.fillStyle = '#38bdf8';
     ctx.fillRect(bx + (dir > 0 ? 2 : -8), by - 6, 8, 2);
   });
-}
-
-function drawWaterRipples() {
+          }
+  function drawWaterRipples() {
   const t = Date.now() * 0.0028;
   for (let i = 0; i < 64; i++) {
     const wx = ((i * 2.9 + Math.sin(t + i) * 0.6) % 50) - 5;
@@ -11959,9 +11949,8 @@ function drawStorageBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 96, 'storage');
   drawLabelPill(p.x, p.y - 116, '📦 預かり所', 'rgba(3, 105, 161, 0.92)');
-}
-
-function drawLibraryBuilding() {
+      }
+  function drawLibraryBuilding() {
   const p = worldToScreen(townLibrary.x, townLibrary.y);
   const matP = worldToScreen(townLibrary.tx, townLibrary.ty);
 
@@ -12690,9 +12679,8 @@ function getStagePropPixelSprite(kind) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-}
-
-function drawFieldProp(pr) {
+      }
+  function drawFieldProp(pr) {
   const p = worldToScreen(pr.x, pr.y);
   const t = Date.now() * 0.004;
 
@@ -13410,7 +13398,6 @@ function draw() {
   for (let i = 0; i < renderList.length; i++) {
     renderList[i].fn();
   }
-
   for (let i = 0; i < slashEffects.length; i++) {
     const sl = slashEffects[i];
     const sp = worldToScreen(sl.x, sl.y);
