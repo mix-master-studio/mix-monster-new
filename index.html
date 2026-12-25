@@ -278,16 +278,16 @@
   .zone-tag.dungeon { background: linear-gradient(135deg, #6366f1, #4338ca); }
 
   .log-pill-overlay {
-    position: absolute; top: 38px; left: 8px; z-index: 5;
+    position: absolute; top: 35px; left: 8px; z-index: 5;
     max-width: calc(100% - 112px);
     background: rgba(15, 23, 42, 0.84);
     color: #e0f2fe;
     border: 1px solid rgba(125, 211, 252, 0.45);
-    border-radius: 10px;
-    padding: 4px 9px;
-    font-size: 9.5px;
+    border-radius: 8px;
+    padding: 2.5px 7px;
+    font-size: 8px;
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.18;
     pointer-events: none;
     backdrop-filter: blur(4px);
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
@@ -296,7 +296,7 @@
   /* ===== 画面左端・チュートリアル兼ミッションガイド表示 ===== */
   .mission-tracker-box {
     position: absolute;
-    top: 78px;
+    top: 79px;
     left: 8px;
     z-index: 7;
     width: 214px;
@@ -1587,8 +1587,8 @@
     font-weight: 900;
     color: #0284c7;
     white-space: nowrap;
-    }
-  /* ===== 称号バッジ＆称号設定所スタイル（多彩なデザインバリエーション） ===== */
+  }
+  /* ===== 称号バッジ＆称号設定所スタイル（全16称号すべて別色デザイン） ===== */
   .title-badge-pill {
     display: inline-flex;
     align-items: center;
@@ -1630,11 +1630,18 @@
     box-shadow: 0 2px 8px rgba(147, 51, 234, 0.35);
   }
   .title-badge-pill.style-crimson {
-    background: linear-gradient(135deg, #dc2626, #ea580c);
-    border-color: #fde047;
-    color: #fff7ed;
+    background: linear-gradient(135deg, #dc2626, #be123c);
+    border-color: #fda4af;
+    color: #fff1f2;
     text-shadow: 0 1px 2px rgba(69, 10, 10, 0.8);
     box-shadow: 0 2px 8px rgba(220, 38, 38, 0.38);
+  }
+  .title-badge-pill.style-amber {
+    background: linear-gradient(135deg, #fb923c, #d97706);
+    border-color: #fef3c7;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(124, 45, 18, 0.8);
+    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.40);
   }
   .title-badge-pill.style-sapphire {
     background: linear-gradient(135deg, #1d4ed8, #0284c7);
@@ -1642,6 +1649,13 @@
     color: #f0f9ff;
     text-shadow: 0 1px 2px rgba(15, 23, 42, 0.75);
     box-shadow: 0 2px 8px rgba(2, 132, 199, 0.38);
+  }
+  .title-badge-pill.style-sky {
+    background: linear-gradient(135deg, #38bdf8, #06b6d4);
+    border-color: #e0f2fe;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(8, 51, 68, 0.75);
+    box-shadow: 0 2px 8px rgba(6, 182, 212, 0.42);
   }
   .title-badge-pill.rainbow,
   .title-badge-pill.style-rainbow {
@@ -1671,6 +1685,15 @@
     box-shadow: 0 0 10px rgba(244, 114, 182, 0.55);
     animation: rainbowTitleShift 2.5s linear infinite;
   }
+  .title-badge-pill.style-indigo {
+    background: linear-gradient(110deg, #312e81, #4f46e5, #818cf8, #312e81);
+    background-size: 220% 100%;
+    border-color: #c7d2fe;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.9);
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.55);
+    animation: rainbowTitleShift 2.5s linear infinite;
+  }
   .title-badge-pill.style-imperial {
     background: linear-gradient(110deg, #1e3a8a, #0284c7, #facc15, #1e40af, #1e3a8a);
     background-size: 220% 100%;
@@ -1688,6 +1711,15 @@
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
     box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
     animation: rainbowTitleShift 2.4s linear infinite;
+  }
+  .title-badge-pill.style-celestial {
+    background: linear-gradient(110deg, #ffffff, #fef08a, #f59e0b, #fef9c3, #ffffff);
+    background-size: 220% 100%;
+    border-color: #fde047;
+    color: #78350f;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 12px rgba(253, 224, 71, 0.7);
+    animation: rainbowTitleShift 2.3s linear infinite;
   }
   .title-badge-pill.style-galaxy {
     background: linear-gradient(110deg, #090d16, #312e81, #7e22ce, #eab308, #090d16);
@@ -1738,18 +1770,21 @@
   .title-item-card.card-gold { border-color: #f59e0b; background: linear-gradient(135deg, #fefce8, #fef3c7); }
   .title-item-card.card-emerald { border-color: #10b981; background: linear-gradient(135deg, #ecfdf5, #d1fae5); }
   .title-item-card.card-alchemy { border-color: #c084fc; background: linear-gradient(135deg, #faf5ff, #eef2ff); }
-  .title-item-card.card-crimson { border-color: #f87171; background: linear-gradient(135deg, #fef2f2, #fff7ed); }
+  .title-item-card.card-crimson { border-color: #f43f5e; background: linear-gradient(135deg, #fff1f2, #ffe4e6); }
+  .title-item-card.card-amber { border-color: #fb923c; background: linear-gradient(135deg, #fff7ed, #fef3c7); }
   .title-item-card.card-sapphire { border-color: #60a5fa; background: linear-gradient(135deg, #eff6ff, #f0f9ff); }
+  .title-item-card.card-sky { border-color: #22d3ee; background: linear-gradient(135deg, #ecfeff, #f0f9ff); }
   .title-item-card.card-abyss { border-color: #a855f7; background: linear-gradient(135deg, #faf5ff, #fff1f2); }
   .title-item-card.card-goldrose { border-color: #f472b6; background: linear-gradient(135deg, #fffbeb, #fdf2f8); }
+  .title-item-card.card-indigo { border-color: #818cf8; background: linear-gradient(135deg, #eef2ff, #e0e7ff); }
   .title-item-card.card-imperial { border-color: #fbbf24; background: linear-gradient(135deg, #eff6ff, #fefce8); }
   .title-item-card.card-aurora { border-color: #38bdf8; background: linear-gradient(135deg, #ecfeff, #fefce8); }
+  .title-item-card.card-celestial { border-color: #fde047; background: linear-gradient(135deg, #ffffff, #fef9c3); }
   .title-item-card.card-galaxy { border-color: #818cf8; background: linear-gradient(135deg, #eef2ff, #faf5ff); }
   .title-item-card.locked {
     background: #f1f5f9;
     opacity: 0.72;
   }
-
   .board-my-score-card {
     background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
     border: 1.5px solid #facc15;
@@ -2506,8 +2541,8 @@ window.addEventListener('resize', syncViewportLayout);
 if (window.visualViewport) {
   window.visualViewport.addEventListener('resize', syncViewportLayout);
   window.visualViewport.addEventListener('scroll', syncViewportLayout);
-}
-// ==========================================
+  }
+  // ==========================================
 // UI・Canvas共通 Twemoji (SVG) 統一描画＆プリロード＆軽量Observer
 // ==========================================
 let twemojiReady = false;
@@ -3139,7 +3174,8 @@ function startGameFromTitle() {
     setTimeout(() => scr.classList.add('hidden'), 360);
   }
 }
-  function startBgmTrack(trackKey) {
+
+function startBgmTrack(trackKey) {
   if (isTitleActive || !trackKey) return;
   const mp3File = BGM_MP3_FILES[trackKey];
   if (!mp3File) return;
@@ -3332,7 +3368,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true 
 window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
-// ==========================================
+  // ==========================================
 // 全100種＋ダンジョンモンスター(No.101〜150)図鑑データ
 // ==========================================
 const MONSTER_SPECS = {
@@ -3476,18 +3512,18 @@ const MONSTER_SPECS = {
   d_beelzebub:   { no: 138, name: 'ベルゼブブ',         race: '虫系',   hp: 1630,  atk: 212,  exp: 3980,   baseLv: 38,  color: '#22c55e', dark: '#14532d', scale: 1.42, recipe: 'ダンジョン8Fで出現（配合時はNo.1になる）' },
   d_thanatos:    { no: 139, name: 'タナトス',           race: '謎系',   hp: 1715,  atk: 222,  exp: 4280,   baseLv: 39,  color: '#6366f1', dark: '#1e1b4b', scale: 1.42, recipe: 'ダンジョン8Fで出現（配合時はNo.1になる）' },
   d_nemesis:     { no: 140, name: 'ネメシス',           race: '神聖系', hp: 1805,  atk: 232,  exp: 4580,   baseLv: 40,  color: '#38bdf8', dark: '#1e3a8a', scale: 1.44, recipe: 'ダンジョン8Fで出現（配合時はNo.1になる）' },
-  d_tiamat:      { no: 141, name: 'ティアマト',         race: '竜系',   hp: 1890,  atk: 242,  exp: 4750,   baseLv: 41,  color: '#0284c7', dark: '#082f49', scale: 1.52, recipe: 'ダンジョン9Fで出現予定（配合時はNo.1になる）' },
-  d_hades:       { no: 142, name: '冥王ハデス',         race: '悪魔系', hp: 1975,  atk: 252,  exp: 4920,   baseLv: 42,  color: '#9333ea', dark: '#1e1b4b', scale: 1.46, recipe: 'ダンジョン9Fで出現予定（配合時はNo.1になる）' },
-  d_astraldragon:{ no: 143, name: 'アストラルドラゴン', race: '竜系',   hp: 2060,  atk: 262,  exp: 5090,   baseLv: 43,  color: '#818cf8', dark: '#312e81', scale: 1.54, recipe: 'ダンジョン9Fで出現予定（配合時はNo.1になる）' },
-  d_omega:       { no: 144, name: '暴走機神オメガ',     race: '鉄系',   hp: 2145,  atk: 272,  exp: 5260,   baseLv: 44,  color: '#ef4444', dark: '#1e293b', scale: 1.56, recipe: 'ダンジョン9Fで出現予定（配合時はNo.1になる）' },
-  d_satan:       { no: 145, name: '魔王サタン',         race: '悪魔系', hp: 2235,  atk: 282,  exp: 5430,   baseLv: 45,  color: '#be123c', dark: '#2e020d', scale: 1.54, recipe: 'ダンジョン9Fで出現予定（配合時はNo.1になる）' },
-  d_voiddragon:  { no: 146, name: '虚無竜ヴォイド',     race: '竜系',   hp: 2325,  atk: 292,  exp: 5600,   baseLv: 46,  color: '#a855f7', dark: '#0f172a', scale: 1.56, recipe: 'ダンジョン10Fで出現予定（配合時はNo.1になる）' },
-  d_azathoth:    { no: 147, name: '外神アザトース',     race: '謎系',   hp: 2415,  atk: 302,  exp: 5760,   baseLv: 47,  color: '#c084fc', dark: '#2e1065', scale: 1.58, recipe: 'ダンジョン10Fで出現予定（配合時はNo.1になる）' },
-  d_ragnarok:    { no: 148, name: '終焉神ラグナロク',   race: '神聖系', hp: 2510,  atk: 312,  exp: 5910,   baseLv: 48,  color: '#facc15', dark: '#7c2d12', scale: 1.58, recipe: 'ダンジョン10Fで出現予定（配合時はNo.1になる）' },
-  d_chaosgod:    { no: 149, name: '混沌神カオス',       race: '謎系',   hp: 2605,  atk: 321,  exp: 6060,   baseLv: 49,  color: '#f43f5e', dark: '#1e1b4b', scale: 1.60, recipe: 'ダンジョン10Fで出現予定（配合時はNo.1になる）' },
-  d_apocalypse:  { no: 150, name: '破滅神アポカリプス', race: '悪魔系', hp: 2700,  atk: 330,  exp: 6200,   baseLv: 50,  color: '#fbbf24', dark: '#450a0a', scale: 1.64, recipe: 'ダンジョン10Fで出現予定（配合時はNo.1になる）' }
+  d_tiamat:      { no: 141, name: 'ティアマト',         race: '竜系',   hp: 1890,  atk: 242,  exp: 4750,   baseLv: 41,  color: '#0284c7', dark: '#082f49', scale: 1.52, recipe: 'ダンジョン9Fで出現（配合時はNo.1になる）' },
+  d_hades:       { no: 142, name: '冥王ハデス',         race: '悪魔系', hp: 1975,  atk: 252,  exp: 4920,   baseLv: 42,  color: '#9333ea', dark: '#1e1b4b', scale: 1.46, recipe: 'ダンジョン9Fで出現（配合時はNo.1になる）' },
+  d_astraldragon:{ no: 143, name: 'アストラルドラゴン', race: '竜系',   hp: 2060,  atk: 262,  exp: 5090,   baseLv: 43,  color: '#818cf8', dark: '#312e81', scale: 1.54, recipe: 'ダンジョン9Fで出現（配合時はNo.1になる）' },
+  d_omega:       { no: 144, name: '暴走機神オメガ',     race: '鉄系',   hp: 2145,  atk: 272,  exp: 5260,   baseLv: 44,  color: '#ef4444', dark: '#1e293b', scale: 1.56, recipe: 'ダンジョン9Fで出現（配合時はNo.1になる）' },
+  d_satan:       { no: 145, name: '魔王サタン',         race: '悪魔系', hp: 2235,  atk: 282,  exp: 5430,   baseLv: 45,  color: '#be123c', dark: '#2e020d', scale: 1.54, recipe: 'ダンジョン9Fで出現（配合時はNo.1になる）' },
+  d_voiddragon:  { no: 146, name: '虚無竜ヴォイド',     race: '竜系',   hp: 2325,  atk: 292,  exp: 5600,   baseLv: 46,  color: '#a855f7', dark: '#0f172a', scale: 1.56, recipe: 'ダンジョン10Fで出現（配合時はNo.1になる）' },
+  d_azathoth:    { no: 147, name: '外神アザトース',     race: '謎系',   hp: 2415,  atk: 302,  exp: 5760,   baseLv: 47,  color: '#c084fc', dark: '#2e1065', scale: 1.58, recipe: 'ダンジョン10Fで出現（配合時はNo.1になる）' },
+  d_ragnarok:    { no: 148, name: '終焉神ラグナロク',   race: '神聖系', hp: 2510,  atk: 312,  exp: 5910,   baseLv: 48,  color: '#facc15', dark: '#7c2d12', scale: 1.58, recipe: 'ダンジョン10Fで出現（配合時はNo.1になる）' },
+  d_chaosgod:    { no: 149, name: '混沌神カオス',       race: '謎系',   hp: 2605,  atk: 321,  exp: 6060,   baseLv: 49,  color: '#f43f5e', dark: '#1e1b4b', scale: 1.60, recipe: 'ダンジョン10Fで出現（配合時はNo.1になる）' },
+  d_apocalypse:  { no: 150, name: '破滅神アポカリプス', race: '悪魔系', hp: 2700,  atk: 330,  exp: 6200,   baseLv: 50,  color: '#fbbf24', dark: '#450a0a', scale: 1.64, recipe: 'ダンジョン10Fで出現（配合時はNo.1になる）' }
 };
-  Object.values(MONSTER_SPECS).forEach(s => {
+Object.values(MONSTER_SPECS).forEach(s => {
   if (s.no <= 50) s.baseLv = Math.min(50, s.baseLv);
   else if (s.no <= 100) s.baseLv = Math.min(MONSTER_MAX_LV, s.no);
   else s.baseLv = Math.max(1, s.baseLv);
@@ -3529,14 +3565,21 @@ function getMonsterAtkCooldown(type, isMelee, isShiny = false) {
   const no = getEffectiveMonsterNo(type);
   const base = isMelee ? 46 : 50;
   const normalCd = Math.max(10, Math.round(base - (no - 1) * 0.36)) * 2;
-  if (!isShiny) return normalCd;
-  const shinyRate = (60 / normalCd) + 0.1;
-  return Math.max(6, Math.round(60 / shinyRate));
+  const bonusRate = (isDungeonMonsterType(type) ? 0.1 : 0) + (isShiny ? 0.2 : 0);
+  if (bonusRate <= 0) return normalCd;
+  const finalRate = (60 / normalCd) + bonusRate;
+  return Math.max(6, Math.round(60 / finalRate));
 }
 
 function getMonsterSpeedLabel(type, isShiny = false) {
   const normalCd = getMonsterAtkCooldown(type, getAttackRangeType(type) === 'melee', false);
-  const rate = (60 / normalCd) + (isShiny ? 0.1 : 0);
+  const baseNoBonusCd = (() => {
+    const no = getEffectiveMonsterNo(type);
+    const base = getAttackRangeType(type) === 'melee' ? 46 : 50;
+    return Math.max(10, Math.round(base - (no - 1) * 0.36)) * 2;
+  })();
+  const bonusRate = (isDungeonMonsterType(type) ? 0.1 : 0) + (isShiny ? 0.2 : 0);
+  const rate = (60 / baseNoBonusCd) + bonusRate;
   return rate.toFixed(1) + '回/秒';
 }
 
@@ -3843,7 +3886,7 @@ const MIX_TABLE = {
   'amaterasu+ouroboros': 'genesis',
   'odin+tsukuyomi': 'genesis'
 };
-  function isWeekendMixEvent() {
+function isWeekendMixEvent() {
   const day = new Date().getDay();
   return day === 0 || day === 6;
 }
@@ -3903,7 +3946,9 @@ const DUNGEON_FLOOR_POOLS = {
   5: ['d_mithrilgolem', 'd_necromancer', 'd_ifrit', 'd_chaosknight', 'd_darkpaladin'],
   6: ['d_archdemon', 'd_astaroth', 'd_mephisto', 'd_azazel', 'd_diabolos'],
   7: ['d_jormungandr', 'd_hecatoncheir', 'd_fafnir', 'd_nidhogg', 'd_typhon'],
-  8: ['d_abaddon', 'd_samael', 'd_beelzebub', 'd_thanatos', 'd_nemesis']
+  8: ['d_abaddon', 'd_samael', 'd_beelzebub', 'd_thanatos', 'd_nemesis'],
+  9: ['d_tiamat', 'd_hades', 'd_astraldragon', 'd_omega', 'd_satan'],
+  10: ['d_voiddragon', 'd_azathoth', 'd_ragnarok', 'd_chaosgod', 'd_apocalypse']
 };
 
 function isDungeonFloorTile(wx, wy) {
@@ -4040,8 +4085,7 @@ const townNpcs = [
 ];
 
 const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 80.4, label: '⚓ 帰還の港' };
-
-const BASE_FIELD_FEATURES = {
+  const BASE_FIELD_FEATURES = {
   0: {
     ponds: [{ x: 12.5, y: 16.0, rx: 2.1, ry: 1.5 }, { x: 30.5, y: 25.5, rx: 2.0, ry: 1.5 }, { x: 14.5, y: 30.0, rx: 1.8, ry: 1.3 }],
     rocks: [{ x: 11.0, y: 9.5 }, { x: 31.5, y: 10.5 }, { x: 27.5, y: 19.5 }, { x: 15.5, y: 27.0 }, { x: 24.5, y: 13.0 }, { x: 18.5, y: 33.5 }],
@@ -4180,22 +4224,22 @@ Object.keys(BASE_FIELD_FEATURES).forEach(k => {
 // 称号＆ミッション定義データ
 // ==========================================
 const PLAYER_TITLES = {
-  t_mixer1:     { id: 't_mixer1',     name: '見習い配合師',     desc: '「ミックスラボで初めての配合」を達成で獲得',         isRainbow: false, styleKey: 'mint',     icon: '🧪' },
-  t_merchant:   { id: 't_merchant',   name: 'ゴールドハンター', desc: '「大金持ちへの第一歩」を達成で獲得',               isRainbow: false, styleKey: 'gold',     icon: '🪙' },
-  t_mixer5:     { id: 't_mixer5',     name: '配合マイスター',   desc: '「配合を5回実行」を達成で獲得',                   isRainbow: false, styleKey: 'alchemy',  icon: '🧬' },
-  t_slayer100:  { id: 't_slayer100',  name: '百戦錬磨の狩人',   desc: '「モンスターを100体討伐」を達成で獲得',           isRainbow: false, styleKey: 'crimson',  icon: '⚔️' },
-  t_zukan50:    { id: 't_zukan50',    name: 'モンスター博士',   desc: '「図鑑を合計50種登録」を達成で獲得',              isRainbow: false, styleKey: 'sapphire', icon: '📚' },
-  t_skyexplorer:{ id: 't_skyexplorer',name: '蒼穹の冒険家',     desc: '「Stage 5「星屑の天空神殿」へ出航」を達成で獲得', isRainbow: false, styleKey: 'sapphire', icon: '🌌' },
-  t_abysswalker:{ id: 't_abysswalker',name: '奈落の踏破者',     desc: '「ダンジョン8Fに到達」を達成で獲得',              isRainbow: false, styleKey: 'emerald',  icon: '🗝️' },
-  t_slayer300:  { id: 't_slayer300',  name: '歴戦の討伐王',     desc: '「モンスターを300体討伐」を達成で獲得',           isRainbow: false, styleKey: 'crimson',  icon: '🗡️' },
-  t_shiny:      { id: 't_shiny',      name: '虹色ハンター',     desc: '「色違いモンスターを仲間にする」を達成で獲得',     isRainbow: true,  styleKey: 'rainbow',  icon: '🌈' },
-  t_dungeon6:   { id: 't_dungeon6',   name: '深淵の征服者',     desc: '「ダンジョン6F以降で50体討伐」を達成で獲得',       isRainbow: true,  styleKey: 'abyss',    icon: '👿' },
-  t_alchemist:  { id: 't_alchemist',  name: '伝説の錬金術師',   desc: '「配合を30回実行」を達成で獲得',                  isRainbow: true,  styleKey: 'goldrose', icon: '⚗️' },
-  t_zukan100:   { id: 't_zukan100',   name: '博識の賢者',       desc: '「図鑑を合計100種登録」を達成で獲得',             isRainbow: true,  styleKey: 'imperial', icon: '📖' },
-  t_champion:   { id: 't_champion',   name: 'エルディアの覇者', desc: '「プレイヤーLv.100に到達」を達成で獲得',          isRainbow: true,  styleKey: 'imperial', icon: '👑' },
-  t_sanctuary:  { id: 't_sanctuary',  name: '聖域の守護者',     desc: '「最終ステージ「創世の光の聖域」へ出航」で獲得',   isRainbow: true,  styleKey: 'aurora',   icon: '✨' },
-  t_genesis:    { id: 't_genesis',    name: '創世の創造神',     desc: '「No.100 創世神ジェネシスを図鑑登録」を達成で獲得', isRainbow: true,  styleKey: 'aurora',   icon: '🌟' },
-  t_zukan200:   { id: 't_zukan200',   name: '真・図鑑王',       desc: '「図鑑を合計200種登録」を達成で獲得',             isRainbow: true,  styleKey: 'galaxy',   icon: '🪐' }
+  t_mixer1:     { id: 't_mixer1',     name: '見習い配合師',     desc: '「ミックスラボで初めての配合」を達成で獲得',         isRainbow: false, styleKey: 'mint',      icon: '🧪' },
+  t_merchant:   { id: 't_merchant',   name: 'ゴールドハンター', desc: '「大金持ちへの第一歩」を達成で獲得',               isRainbow: false, styleKey: 'gold',      icon: '🪙' },
+  t_mixer5:     { id: 't_mixer5',     name: '配合マイスター',   desc: '「配合を5回実行」を達成で獲得',                   isRainbow: false, styleKey: 'alchemy',   icon: '🧬' },
+  t_slayer100:  { id: 't_slayer100',  name: '百戦錬磨の狩人',   desc: '「モンスターを100体討伐」を達成で獲得',           isRainbow: false, styleKey: 'crimson',   icon: '⚔️' },
+  t_zukan50:    { id: 't_zukan50',    name: 'モンスター博士',   desc: '「図鑑を合計50種登録」を達成で獲得',              isRainbow: false, styleKey: 'sapphire',  icon: '📚' },
+  t_skyexplorer:{ id: 't_skyexplorer',name: '蒼穹の冒険家',     desc: '「Stage 5「星屑の天空神殿」へ出航」を達成で獲得', isRainbow: false, styleKey: 'sky',       icon: '🌌' },
+  t_abysswalker:{ id: 't_abysswalker',name: '奈落の踏破者',     desc: '「ダンジョン8Fに到達」を達成で獲得',              isRainbow: false, styleKey: 'emerald',   icon: '🗝️' },
+  t_slayer300:  { id: 't_slayer300',  name: '歴戦の討伐王',     desc: '「モンスターを300体討伐」を達成で獲得',           isRainbow: false, styleKey: 'amber',     icon: '🗡️' },
+  t_shiny:      { id: 't_shiny',      name: '虹色ハンター',     desc: '「色違いモンスターを仲間にする」を達成で獲得',     isRainbow: true,  styleKey: 'rainbow',   icon: '🌈' },
+  t_dungeon6:   { id: 't_dungeon6',   name: '深淵の征服者',     desc: '「ダンジョン6F以降で50体討伐」を達成で獲得',       isRainbow: true,  styleKey: 'abyss',     icon: '👿' },
+  t_alchemist:  { id: 't_alchemist',  name: '伝説の錬金術師',   desc: '「配合を30回実行」を達成で獲得',                  isRainbow: true,  styleKey: 'goldrose',  icon: '⚗️' },
+  t_zukan100:   { id: 't_zukan100',   name: '博識の賢者',       desc: '「図鑑を合計100種登録」を達成で獲得',             isRainbow: true,  styleKey: 'indigo',    icon: '📖' },
+  t_champion:   { id: 't_champion',   name: 'エルディアの覇者', desc: '「プレイヤーLv.100に到達」を達成で獲得',          isRainbow: true,  styleKey: 'imperial',  icon: '👑' },
+  t_sanctuary:  { id: 't_sanctuary',  name: '聖域の守護者',     desc: '「最終ステージ「創世の光の聖域」へ出航」で獲得',   isRainbow: true,  styleKey: 'aurora',    icon: '✨' },
+  t_genesis:    { id: 't_genesis',    name: '創世の創造神',     desc: '「No.100 創世神ジェネシスを図鑑登録」を達成で獲得', isRainbow: true,  styleKey: 'celestial', icon: '🌟' },
+  t_zukan200:   { id: 't_zukan200',   name: '真・図鑑王',       desc: '「図鑑を合計200種登録」を達成で獲得',             isRainbow: true,  styleKey: 'galaxy',    icon: '🪐' }
 };
 
 function getTitleObj(titleId) {
@@ -4507,7 +4551,7 @@ const MISSION_DEFS = [
     reward: { type: 'title', titleId: 't_zukan200' }
   }
 ];
-  let nextUid = 1;
+let nextUid = 1;
 function createHench(type, lvOverride = null, isMixBorn = false, isShiny = false, isLocked = false, isStarter = false) {
   const spec = MONSTER_SPECS[type];
   const lv = Math.min(MONSTER_MAX_LV, Math.max(1, lvOverride || spec.baseLv));
@@ -4634,7 +4678,7 @@ function syncPlayerStatsFromParty(healToFull = false) {
 }
 
 syncPlayerStatsFromParty(true);
-  function initAmbientParticles() {
+function initAmbientParticles() {
   ambientParticles = [];
   for (let i = 0; i < 36; i++) {
     ambientParticles.push({
@@ -4860,7 +4904,7 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     for (let i = 0; i < 8; i++) {
       const dx = dirs[i][0], dy = dirs[i][1];
       const nx = cx + dx, ny = cy + dy;
-      if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+      if (nx < 0 || nx >= w || ny >= h) continue;
       const nIdx = ny * w + nx;
       if (visited[nIdx]) continue;
       if (isBlockedForPath(nx + 0.5, ny + 0.5, avoidFacilityId)) continue;
@@ -4944,7 +4988,8 @@ function spawnMonster(typeOverride = null) {
   const wanderSpeed = Number((1.35 * scaleFactor * (0.85 + Math.random() * 0.35)).toFixed(2));
   const chaseSpeed = Number((2.55 * scaleFactor * (0.90 + Math.random() * 0.20)).toFixed(2));
   const normalWildCd = Math.max(24, 78 - Math.floor(effNo * 0.5)) * 2;
-  const wildAtkCd = isShiny ? Math.max(8, Math.round(60 / ((60 / normalWildCd) + 0.1))) : normalWildCd;
+  const bonusWildRate = (currentZone === 'dungeon' || isDungeonMonsterType(type) ? 0.1 : 0) + (isShiny ? 0.2 : 0);
+  const wildAtkCd = bonusWildRate > 0 ? Math.max(8, Math.round(60 / ((60 / normalWildCd) + bonusWildRate))) : normalWildCd;
   if (typeof ensureMonsterGifLoaded === 'function') ensureMonsterGifLoaded(type);
   wildMonsters.push({
     type, x, y, sx: x, sy: y,
@@ -4998,7 +5043,7 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
     insideTriggerId = 'gate';
   } else {
     player.x = 22.0;
-    player.y = 31.2;
+    player.y: 31.2;
     insideTriggerId = null;
   }
   player.targetX = player.x;
@@ -5038,9 +5083,8 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
     setLog(fromField ? '⛵ 船で水都エルディアに帰港！HP回復は城南の「💧 回復の泉」の○へ、棺の復活は「⛪ 魂の神殿」へ！' : '🏰 Mix Monster Labへようこそ！左のミッションガイドに沿って冒険しよう！');
   }
   if (!isTitleActive) draw();
-}
-
-async function enterField(areaIdx) {
+      }
+  async function enterField(areaIdx) {
   if (isEnteringField) return;
   isEnteringField = true;
   closeFacilityModal();
@@ -5364,8 +5408,9 @@ function saveGame() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(buildSavePayload()));
   } catch (e) {}
-        }
-  function applySaveDataObject(d) {
+}
+
+function applySaveDataObject(d) {
   if (!d || typeof d !== 'object') return false;
   if (typeof d.nextUid === 'number') nextUid = d.nextUid;
   if (typeof d.gold === 'number') gold = Math.max(0, Math.floor(d.gold));
@@ -5855,7 +5900,7 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-      }
+          }
   // ==========================================
 // 64×64 GIFモンスター＆建物・船デコーダ／静止画ポートレートエンジン
 // ==========================================
@@ -5992,7 +6037,17 @@ const MONSTER_DRAW_SIZE_OVERRIDE = {
   d_samael: 78,
   d_beelzebub: 84,
   d_thanatos: 74,
-  d_nemesis: 76
+  d_nemesis: 76,
+  d_tiamat: 92,
+  d_hades: 86,
+  d_astraldragon: 94,
+  d_omega: 96,
+  d_satan: 96,
+  d_voiddragon: 98,
+  d_azathoth: 100,
+  d_ragnarok: 102,
+  d_chaosgod: 106,
+  d_apocalypse: 112
 };
 
 function getMonsterDrawSize(type) {
@@ -6138,7 +6193,8 @@ function lzwDecodeGif(minCodeSize, data, pixelCount) {
   }
   return output;
 }
-  function decodeGifBuffer(arrayBuffer) {
+
+function decodeGifBuffer(arrayBuffer) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length < 13) throw new Error('GIF_TOO_SHORT');
   const sig = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5]);
@@ -6721,9 +6777,8 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
     c.fillRect(px, py, 2, 2);
   }
   c.restore();
-}
-
-function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0) {
+  }
+  function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0) {
   if (isDead) {
     const coffinFrame = Math.floor(Date.now() * 0.003) % 2;
     const coffinSprite = getCoffinPixelSprite(isShiny, coffinFrame);
@@ -6863,8 +6918,8 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   }
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
-    }
-  // ==========================================
+}
+// ==========================================
 // UI・ミッション・称号・施設モーダル制御
 // ==========================================
 function buildTitleBadgeHtml(titleId, compact = false) {
@@ -6999,7 +7054,8 @@ function refreshMissionStates(silent = false) {
   }
   updateMissionTrackerUI();
 }
-  function onMissionTrackerClick() {
+
+function onMissionTrackerClick() {
   const boxEl = document.getElementById('missionTrackerBox');
   const mId = boxEl ? boxEl.dataset.trackerMissionId : '';
   if (mId) {
@@ -7299,7 +7355,7 @@ function renderGuideModal() {
         `<ul class="guide-list">` +
           `<li>街の西側にある「<b>⚗️ ミックスラボ</b>」では、手持ちモンスター<b>2体＋ゴールド</b>を使って新しいモンスターを生み出せます。</li>` +
           `<li>誕生するモンスターは<b>Lv.1</b>になり、配合生まれの証「🧬」とステータス強化ボーナスが付きます！</li>` +
-          `<li><b>0.5%</b>の確率で攻撃速度+0.1の<b>🌈色違い</b>が誕生することもあります！</li>` +
+          `<li><b>0.5%</b>の確率で攻撃速度+0.2の<b>🌈色違い</b>が誕生することもあります！</li>` +
         `</ul>` +
       `</div>` +
       `<div class="guide-card">` +
@@ -7317,7 +7373,7 @@ function renderGuideModal() {
         `<div class="guide-card-head">⚓ 1. 冒険船でステージ＆ダンジョンへ</div>` +
         `<ul class="guide-list">` +
           `<li>北の「<b>⚓ エルディア港</b>」から冒険船で<b>全10ステージ</b>へ出航できます。</li>` +
-          `<li>西の塔「<b>⚔️ ダンジョン</b>」は1F〜10Fまであり、<b>1F〜8FにはNo.101〜140</b>の限定モンスターが出現します！（9F〜10FのNo.141〜150は準備中）</li>` +
+          `<li>西の塔「<b>⚔️ ダンジョン</b>」は1F〜10Fまであり、<b>1F〜10FにはNo.101〜150</b>の限定モンスターが出現します！（ダンジョンモンスターは攻撃速度<b>+0.1</b>）</li>` +
           `<li>冒険中は右下の「<b>🔄 オート</b>」をONにすると、自動で敵と戦ってコインや仲間を拾い集めます。</li>` +
         `</ul>` +
       `</div>` +
@@ -7326,7 +7382,7 @@ function renderGuideModal() {
         `<ul class="guide-list">` +
           `<li>味方モンスターは <b>近距離（No.1〜50・101〜125）</b>／<b>中距離（No.51〜75・126〜150）</b>／<b>遠距離（No.76〜100）</b> の3タイプに分かれています。</li>` +
           `<li>プレイヤーのHPと攻撃力は「パーティーの平均の半分」になるため、強い仲間を編成するほど主人公も強くなります！</li>` +
-          `<li>野生ドロップは<b>No.1(10%)〜No.50(0.1%)</b>（ダンジョン1F〜8Fも同様）。<b>土日はドロップ率2倍！</b></li>` +
+          `<li>野生ドロップは<b>No.1(10%)〜No.50(0.1%)</b>（ダンジョン1F〜10Fも同様）。<b>土日はドロップ率2倍！</b></li>` +
         `</ul>` +
       `</div>`;
   } else {
@@ -7502,9 +7558,8 @@ function downloadSaveFile(jsonStr) {
   } catch (e) {
     prompt('以下のセーブデータをコピーして保存してください：', jsonStr);
   }
-}
-
-function openImportSaveModal() {
+  }
+  function openImportSaveModal() {
   playSe('ui');
   const area = document.getElementById('importJsonArea');
   if (area) area.value = '';
@@ -7595,7 +7650,8 @@ function confirmResetSaveData() {
     }
   );
 }
-  function usePotion() {
+
+function usePotion() {
   if (potions <= 0) {
     playSe('close');
     showOverlayToast('⚠️ ポーションを持っていません！（ポーション屋やステージで入手）');
@@ -7911,7 +7967,8 @@ function closeFacilityModal() {
   });
   if (!isTitleActive) draw();
 }
-  function findHenchLoc(uid) {
+
+function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
   if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
   const bIdx = box.findIndex(m => m.uid === uid);
@@ -8006,6 +8063,7 @@ function renderPartyModal() {
       const spec = MONSTER_SPECS[m.type];
       const roleTag = getAttackRangeLabel(m.type);
       const spdText = getMonsterSpeedLabel(m.type, m.isShiny);
+      const speedNote = (isDungeonMonsterType(m.type) ? '(⚔️+0.1)' : '') + (m.isShiny ? '(🌈+0.2)' : '');
       const div = document.createElement('div');
       div.className = 'slot party-slot' + (m.isStarter ? ' starter-slot' : '') + (m.isShiny ? ' shiny-slot' : '') + (m.isLocked ? ' locked-slot' : '');
       if (m.dead) div.style.opacity = '0.78';
@@ -8020,7 +8078,7 @@ function renderPartyModal() {
         `<div class="lv">Lv.${m.lv}/${MONSTER_MAX_LV} (${roleTag})</div>` +
         `<div class="meta">${m.dead ? '⚰️棺(戦闘不能)' : `HP:${Math.ceil(m.hp)}/${m.maxHp}`} 攻:${m.atk}</div>` +
         `<div class="meta" style="color:#0284c7;">EXP:${expStr}</div>` +
-        `<div class="meta" style="color:#d97706;">⚡速度:${spdText}${m.isShiny ? '(🌈+0.1)' : ''}</div>`;
+        `<div class="meta" style="color:#d97706;">⚡速度:${spdText}${speedNote}</div>`;
       div.appendChild(info);
       if (party.length > 1) {
         const orderRow = document.createElement('div');
@@ -8476,6 +8534,7 @@ function expandStorageCapacity() {
 
 function buildStorageStatHtml(m, spec, isPartyCompact = false) {
   const spdText = getMonsterSpeedLabel(m.type, m.isShiny);
+  const speedNote = (isDungeonMonsterType(m.type) ? '(⚔️+0.1)' : '') + (m.isShiny ? '(🌈+0.2)' : '');
   if (isPartyCompact) {
     const rType = getAttackRangeType(m.type);
     const roleShort = rType === 'melee' ? '近' : (rType === 'mid' ? '中' : '遠');
@@ -8492,7 +8551,7 @@ function buildStorageStatHtml(m, spec, isPartyCompact = false) {
     `<div class="lv">Lv.${m.lv} (${roleTag})</div>` +
     `<div class="meta">${m.dead ? '⚰️棺(戦闘不能)' : `HP:${Math.ceil(m.hp)}/${m.maxHp}`} 攻:${m.atk}</div>` +
     `<div class="meta" style="color:#0284c7;">EXP:${expStr}</div>` +
-    `<div class="meta" style="color:#d97706;">⚡速度:${spdText}${m.isShiny ? '(🌈+0.1)' : ''}</div>`;
+    `<div class="meta" style="color:#d97706;">⚡速度:${spdText}${speedNote}</div>`;
 }
 
 function renderStorageModal() {
@@ -8894,12 +8953,13 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
     const mixCostStr = getMixCost(key).toLocaleString() + 'G';
     const roleStr = getAttackRangeLabel(key);
     const spdStr = getMonsterSpeedLabel(key, useShinyImg);
+    const speedNote = (isDungeonMode ? '(⚔️+0.1)' : '') + (isShinyMode ? '(🌈+0.2)' : '');
     const badgeHtml = isShinyMode
       ? `<div class="shiny-tag">🌈色違い図鑑登録</div>`
       : (hasShiny ? `<div class="shiny-tag">🌈色違い発見済</div>` : '');
     const lineA = isDungeonMode
-      ? `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr}${isShinyMode ? '(🌈+0.1)' : ''} ／ HP:${spec.hp} 攻:${spec.atk}</div>`
-      : `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr}${isShinyMode ? '(🌈+0.1)' : ''} ／ 🪙配合:${mixCostStr}</div>`;
+      ? `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr}${speedNote} ／ HP:${spec.hp} 攻:${spec.atk}</div>`
+      : `<div style="font-size:9px; color:#d97706; font-weight:800;">⚡速度:${spdStr}${speedNote} ／ 🪙配合:${mixCostStr}</div>`;
     const lineB = isDungeonMode
       ? `<div style="font-size:9px; color:#059669; font-weight:800;">ドロップ:${dropRateStr} ／ 配合:No.1スライム</div>`
       : `<div style="font-size:9px; color:#059669; font-weight:800;">ドロップ:${dropRateStr} / 成功率:${mixRatePct}%</div>`;
@@ -8912,7 +8972,7 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
   } else {
     card.innerHTML = `<div style="font-size:24px; padding:10px 0;">${isShinyMode ? '🌈' : '📖'}</div>` +
       `<div style="font-size:11px; font-weight:900; color:#64748b;">No.${spec.no} ${isShinyMode ? '色違い ？？？' : '？？？'}</div>` +
-      `<div style="font-size:9px; color:#64748b; margin-top:3px;">💡 ${isShinyMode ? '色違い確率0.5%(速度+0.1)！ ' : ''}${spec.recipe}</div>`;
+      `<div style="font-size:9px; color:#64748b; margin-top:3px;">💡 ${isShinyMode ? '色違い確率0.5%(速度+0.2)！ ' : (isDungeonMode ? 'ダンジョンモンスター(速度+0.1)！ ' : '')}${spec.recipe}</div>`;
   }
   return card;
 }
@@ -8982,11 +9042,11 @@ function renderZukanModal() {
   const descEl = document.getElementById('zukanDescText');
   if (descEl) {
     if (isDungeonShiny) {
-      descEl.textContent = '🌈 出現率 0.5% の希少なダンジョン専用「色違いモンスター」図鑑（No.101〜150）です！色違いは全て攻撃速度が +0.1 されます！';
+      descEl.textContent = '🌈 出現率 0.5% の希少なダンジョン専用「色違いモンスター」図鑑（No.101〜150）です！ダンジョンモンスターは攻撃速度 +0.1、色違いはさらに +0.2 されます！';
     } else if (isDungeonNormal) {
-      descEl.textContent = '📖 ダンジョン専用モンスター図鑑（No.101〜150）です！色違いと合わせて全100種類！配合すると全てNo.1になり、土日はドロップ率が2倍になります！';
+      descEl.textContent = '📖 ダンジョン専用モンスター図鑑（No.101〜150）です！色違いと合わせて全100種類！攻撃速度が +0.1 され、配合すると全てNo.1に、土日はドロップ率が2倍になります！';
     } else if (isShinyMode) {
-      descEl.textContent = '🌈 出現率・配合誕生率 0.5% の希少な「色違いモンスター」専用図鑑（全100種）！色違いは全て攻撃速度が +0.1 されます！';
+      descEl.textContent = '🌈 出現率・配合誕生率 0.5% の希少な「色違いモンスター」専用図鑑（全100種）！色違いは全て攻撃速度が +0.2 されます！';
     } else {
       descEl.textContent = '通常モンスター図鑑（全100種）です。色違いやNo.101〜と合わせて全300種類！No.1〜50は野生ドロップあり、No.51〜100は配合限定！';
     }
@@ -9017,7 +9077,7 @@ function renderZukanModal() {
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-      }
+    }
   // ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
@@ -9783,7 +9843,7 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-      }
+    }
   let targetMonster = null;
 let clickMarker = null;
 const keys = {};
@@ -10002,7 +10062,8 @@ function getDirection8(dx, dy) {
   if (angle >= -112.5 && angle < -67.5) return 4;
   return 5;
 }
-  function awardExp(expAmount) {
+
+function awardExp(expAmount) {
   if (player.lv < PLAYER_MAX_LV) {
     player.exp += expAmount;
     let leveledUp = false;
@@ -10979,7 +11040,8 @@ function update() {
         }
         if (vDist <= atkRange && m.atkCd <= 0 && !onPier(vx, vy)) {
           const normalWildCd = Math.max(24, 78 - Math.floor(effNo * 0.5)) * 2;
-          m.atkCd = m.isShiny ? Math.max(8, Math.round(60 / ((60 / normalWildCd) + 0.1))) : normalWildCd;
+          const bonusWildRate = (currentZone === 'dungeon' || isDungeonMonsterType(m.type) ? 0.1 : 0) + (m.isShiny ? 0.2 : 0);
+          m.atkCd = bonusWildRate > 0 ? Math.max(8, Math.round(60 / ((60 / normalWildCd) + bonusWildRate))) : normalWildCd;
           if (eRangeType === 'melee') {
             const died = applyEnemyDamageToTarget(m.atk, aggroMate);
             if (died) return;
@@ -11080,8 +11142,8 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-        }
-  // ==========================================
+}
+// ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・立体地形描画システム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -11296,8 +11358,9 @@ function drawWaterBackground() {
     ctx.fillStyle = '#38bdf8';
     ctx.fillRect(bx + (dir > 0 ? 2 : -8), by - 6, 8, 2);
   });
-          }
-  function drawWaterRipples() {
+}
+
+function drawWaterRipples() {
   const t = Date.now() * 0.0028;
   for (let i = 0; i < 64; i++) {
     const wx = ((i * 2.9 + Math.sin(t + i) * 0.6) % 50) - 5;
@@ -11350,8 +11413,9 @@ function drawDungeonBackdrop() {
     dungeonBgCacheCv = cv;
   }
   ctx.drawImage(dungeonBgCacheCv, 0, 0);
-          }
-  function drawFieldBackdrop() {
+}
+
+function drawFieldBackdrop() {
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const key = `${currentAreaIdx}_${viewW}x${viewH}`;
   if (!fieldBgCacheCv || fieldBgCacheKey !== key) {
@@ -11429,9 +11493,8 @@ function drawDungeonBackdrop() {
       ctx.fillRect(cx - 16, cy - 4, 32, 4);
     }
   }
-}
-
-function getVisibleTileBounds(ms) {
+          }
+  function getVisibleTileBounds(ms) {
   const corners = [
     screenToWorld(0, 0),
     screenToWorld(viewW, 0),
@@ -12038,8 +12101,9 @@ function drawStorageBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 96, 'storage');
   drawLabelPill(p.x, p.y - 116, '📦 預かり所', 'rgba(3, 105, 161, 0.92)');
-      }
-  function drawLibraryBuilding() {
+}
+
+function drawLibraryBuilding() {
   const p = worldToScreen(townLibrary.x, townLibrary.y);
   const matP = worldToScreen(townLibrary.tx, townLibrary.ty);
 
@@ -12131,8 +12195,9 @@ function drawSettingsBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 96, 'settings');
   drawLabelPill(p.x, p.y - 116, '⚙️ 設定工房', 'rgba(51, 65, 85, 0.94)');
-    }
-  function drawPortAndShip(portObj, isReturnPort) {
+}
+
+function drawPortAndShip(portObj, isReturnPort) {
   const p = worldToScreen(portObj.x, portObj.y);
   const matP = worldToScreen(portObj.tx, portObj.ty);
   const t = Date.now() * 0.004;
@@ -12385,9 +12450,8 @@ function drawTownFountain() {
 
   drawFacilityIconBadge(p.x, p.y - 74, 'fountain');
   drawLabelPill(p.x, p.y - 94, '💧 回復の泉（HP回復）', 'rgba(2, 132, 199, 0.90)');
-}
-
-function getTreePixelSprite(kind) {
+      }
+  function getTreePixelSprite(kind) {
   const key = `tree_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(52, 62);
@@ -12768,8 +12832,9 @@ function getStagePropPixelSprite(kind) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-      }
-  function drawFieldProp(pr) {
+}
+
+function drawFieldProp(pr) {
   const p = worldToScreen(pr.x, pr.y);
   const t = Date.now() * 0.004;
 
@@ -12858,8 +12923,9 @@ function drawLamp(l) {
   glow.addColorStop(0, 'rgba(254, 240, 138, 0.95)'); glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
   ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(rx, ry - 32, 26, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fef08a'; ctx.fillRect(rx - 3, ry - 35, 6, 6);
-  }
-  function drawDropCoin(c) {
+}
+
+function drawDropCoin(c) {
   const p = worldToScreen(c.x, c.y);
   const rx = Math.round(p.x);
   const fy = Math.round(p.y - 6 + Math.sin(c.phase) * 2.5);
@@ -12941,11 +13007,11 @@ function drawPlayerTitleBadge(px, py) {
   const w = Math.ceil(textW) + 10;
   const h = 14;
   const bx = Math.round(px);
-  const by = Math.round(py - 56);
+  const by = Math.round(py - 59);
   const sk = tObj.styleKey || (tObj.isRainbow ? 'rainbow' : 'default');
   const t = Date.now() * 0.002;
 
-  if (sk === 'rainbow' || sk === 'abyss' || sk === 'goldrose' || sk === 'imperial' || sk === 'aurora' || sk === 'galaxy') {
+  if (sk === 'rainbow' || sk === 'abyss' || sk === 'goldrose' || sk === 'indigo' || sk === 'imperial' || sk === 'aurora' || sk === 'celestial' || sk === 'galaxy') {
     const grad = ctx.createLinearGradient(bx - w / 2, by, bx + w / 2, by);
     let borderCol = '#ffffff';
     let glowCol = '#fde047';
@@ -12977,6 +13043,15 @@ function drawPlayerTitleBadge(px, py) {
       borderCol = '#fef9c3';
       glowCol = '#f472b6';
       strokeCol = 'rgba(131, 24, 67, 0.88)';
+    } else if (sk === 'indigo') {
+      const p = 0.5 + 0.5 * Math.sin(t * 2.1);
+      grad.addColorStop(0, '#312e81');
+      grad.addColorStop(0.3 + p * 0.25, '#4f46e5');
+      grad.addColorStop(0.75, '#818cf8');
+      grad.addColorStop(1, '#312e81');
+      borderCol = '#c7d2fe';
+      glowCol = '#818cf8';
+      textCol = '#ffffff';
     } else if (sk === 'imperial') {
       const p = 0.5 + 0.5 * Math.sin(t * 2.0);
       grad.addColorStop(0, '#1e3a8a');
@@ -12995,6 +13070,16 @@ function drawPlayerTitleBadge(px, py) {
       glowCol = '#38bdf8';
       textCol = '#0f172a';
       strokeCol = 'rgba(255, 255, 255, 0.85)';
+    } else if (sk === 'celestial') {
+      const p = 0.5 + 0.5 * Math.sin(t * 2.2);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.25 + p * 0.2, '#fef08a');
+      grad.addColorStop(0.65, '#f59e0b');
+      grad.addColorStop(1, '#fef9c3');
+      borderCol = '#fde047';
+      glowCol = '#fde047';
+      textCol = '#78350f';
+      strokeCol = 'rgba(255, 255, 255, 0.95)';
     } else {
       const p = 0.5 + 0.5 * Math.sin(t * 1.9);
       grad.addColorStop(0, '#090d16');
@@ -13052,16 +13137,28 @@ function drawPlayerTitleBadge(px, py) {
       strokeCol = 'rgba(46, 16, 101, 0.8)';
     } else if (sk === 'crimson') {
       grad.addColorStop(0, '#dc2626');
-      grad.addColorStop(1, '#ea580c');
-      borderCol = '#fde047';
-      textCol = '#fff7ed';
+      grad.addColorStop(1, '#be123c');
+      borderCol = '#fda4af';
+      textCol = '#fff1f2';
       strokeCol = 'rgba(69, 10, 10, 0.85)';
+    } else if (sk === 'amber') {
+      grad.addColorStop(0, '#fb923c');
+      grad.addColorStop(1, '#d97706');
+      borderCol = '#fef3c7';
+      textCol = '#ffffff';
+      strokeCol = 'rgba(124, 45, 18, 0.8)';
     } else if (sk === 'sapphire') {
       grad.addColorStop(0, '#1d4ed8');
       grad.addColorStop(1, '#0284c7');
       borderCol = '#bae6fd';
       textCol = '#f0f9ff';
       strokeCol = 'rgba(15, 23, 42, 0.85)';
+    } else if (sk === 'sky') {
+      grad.addColorStop(0, '#38bdf8');
+      grad.addColorStop(1, '#06b6d4');
+      borderCol = '#e0f2fe';
+      textCol = '#ffffff';
+      strokeCol = 'rgba(8, 51, 68, 0.75)';
     } else {
       grad.addColorStop(0, 'rgba(15, 23, 42, 0.86)');
       grad.addColorStop(1, 'rgba(30, 41, 59, 0.86)');
@@ -13095,6 +13192,23 @@ function drawPlayer() {
 
   const sprite = getHeroPixelSprite(player.dir, frame, swinging);
   drawPixelSprite(ctx, sprite, p.x, p.y + 8, 1.72 * (32 / sprite.width), 0.5, 0.88);
+
+  const barW = 30;
+  const barY = Math.round(p.y - 48);
+  const barX = Math.round(p.x - barW / 2);
+  const hpRatio = Math.max(0, Math.min(1, player.hp / Math.max(1, player.maxHp)));
+  const expRatio = player.lv >= PLAYER_MAX_LV ? 1 : Math.max(0, Math.min(1, player.exp / Math.max(1, player.nextExp)));
+  ctx.fillStyle = 'rgba(15,23,42,0.88)';
+  ctx.fillRect(barX - 1, barY - 1, barW + 2, 9);
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(barX, barY, barW, 3.5);
+  ctx.fillStyle = '#4ade80';
+  ctx.fillRect(barX, barY, Math.round(barW * hpRatio), 3.5);
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(barX, barY + 4.5, barW, 2.5);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillRect(barX, barY + 4.5, Math.round(barW * expRatio), 2.5);
+
   drawPlayerTitleBadge(p.x, p.y);
 }
 
@@ -13192,9 +13306,8 @@ function drawGodRays() {
   ctx.fillStyle = rg;
   ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(viewW * 0.45, 0); ctx.lineTo(viewW * 0.95, viewH); ctx.lineTo(viewW * 0.18, viewH); ctx.closePath(); ctx.fill();
   ctx.restore();
-}
-
-const MINIMAP_SHAPE_CACHE = new Map();
+    }
+  const MINIMAP_SHAPE_CACHE = new Map();
 const FRAME_RENDER_LIST = [];
 
 function getFieldMinimapCanvas(areaIdx, w, h) {
