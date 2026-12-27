@@ -1471,7 +1471,6 @@
     touch-action: manipulation;
   }
   .x-social-link:active { transform: translateY(1px); }
-
   /* ===== ミッションモーダル用スタイル ===== */
   .mission-tabs {
     display: grid;
@@ -2154,7 +2153,6 @@
     </div>
   </div>
 </div>
-
 <!-- ⚗️ ミックスラボモーダル（モンスター一覧を広く・HP/攻撃力非表示） -->
 <div id="mixModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card mix-modal-card">
@@ -2541,8 +2539,8 @@ window.addEventListener('resize', syncViewportLayout);
 if (window.visualViewport) {
   window.visualViewport.addEventListener('resize', syncViewportLayout);
   window.visualViewport.addEventListener('scroll', syncViewportLayout);
-  }
-  // ==========================================
+}
+// ==========================================
 // UI・Canvas共通 Twemoji (SVG) 統一描画＆プリロード＆軽量Observer
 // ==========================================
 let twemojiReady = false;
@@ -3098,8 +3096,7 @@ function playTestSe() {
   ensureAudioContext();
   playSe('get');
 }
-
-function playSynthTone(freq, dur, type, vol, targetGain, delay = 0, slideToFreq = null) {
+  function playSynthTone(freq, dur, type, vol, targetGain, delay = 0, slideToFreq = null) {
   const c = audioState.ctx;
   if (!c || !targetGain || c.state !== 'running') return;
   const t0 = c.currentTime + Math.max(0.015, delay);
@@ -3368,7 +3365,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true 
 window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
-  // ==========================================
+// ==========================================
 // 全100種＋ダンジョンモンスター(No.101〜150)図鑑データ
 // ==========================================
 const MONSTER_SPECS = {
@@ -3787,8 +3784,8 @@ function isFieldRoadTile(areaIdx, wx, wy) {
   const curveX = 21.5 + Math.sin(sy * 0.25) * 1.8;
   const curveY = 21.5 + Math.cos(sx * 0.22) * 1.8;
   return (Math.abs(sx - curveX) <= 1.0 && sy >= 6 && sy <= 39) || (Math.abs(sy - curveY) <= 0.95 && sx >= 7 && sx <= 36);
-}
-const MIX_TABLE = {
+    }
+  const MIX_TABLE = {
   'slime+slime': 'kingslime',
   'goblin+goblin': 'orc',
   'frog+bee': 'spider',
@@ -4569,6 +4566,10 @@ function createHench(type, lvOverride = null, isMixBorn = false, isShiny = false
     wx: player ? player.x : 22.0,
     wy: player ? player.y : 31.2,
     lungeTimer: 0,
+    atkAnimTimer: 0,
+    atkAnimMax: 16,
+    atkDirX: 0,
+    atkDirY: 0,
     moveTilt: 0,
     walkPhase: Math.random() * 6,
     dead: false
@@ -4636,6 +4637,7 @@ let droppedPotions = [];
 let projectiles = [];
 let enemyProjectiles = [];
 let slashEffects = [];
+let monsterAttackEffects = [];
 let effects = [];
 let ambientParticles = [];
 let stepParticles = [];
@@ -4678,7 +4680,7 @@ function syncPlayerStatsFromParty(healToFull = false) {
 }
 
 syncPlayerStatsFromParty(true);
-function initAmbientParticles() {
+  function initAmbientParticles() {
   ambientParticles = [];
   for (let i = 0; i < 36; i++) {
     ambientParticles.push({
@@ -4983,7 +4985,8 @@ function spawnMonster(typeOverride = null) {
   const spec = MONSTER_SPECS[type];
   const effNo = getEffectiveMonsterNo(type);
   const isShiny = Math.random() < SHINY_RATE;
-  const isHostile = Math.random() < 0.22;
+  const hostileRate = currentZone === 'dungeon' ? 0.40 : 0.22;
+  const isHostile = Math.random() < hostileRate;
   const scaleFactor = Math.max(0.75, 1.35 - ((spec.scale || 1.0) - 1.0) * 0.7);
   const wanderSpeed = Number((1.35 * scaleFactor * (0.85 + Math.random() * 0.35)).toFixed(2));
   const chaseSpeed = Number((2.55 * scaleFactor * (0.90 + Math.random() * 0.20)).toFixed(2));
@@ -5005,6 +5008,10 @@ function spawnMonster(typeOverride = null) {
     chaseSpeed,
     timer: Math.random() * 6, hurtTimer: 0,
     atkCd: wildAtkCd,
+    atkAnimTimer: 0,
+    atkAnimMax: 16,
+    atkDirX: 0,
+    atkDirY: 0,
     isAggro: false,
     firstAttackerUid: null,
     skipUntil: 0,
@@ -5029,6 +5036,7 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
   projectiles = [];
   enemyProjectiles = [];
   slashEffects = [];
+  monsterAttackEffects = [];
   stepParticles = [];
   pendingFacility = null;
   stuckFrames = 0;
@@ -5058,6 +5066,10 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
     m.wx = player.x;
     m.wy = player.y;
     m.lungeTimer = 0;
+    m.atkAnimTimer = 0;
+    m.atkAnimMax = 16;
+    m.atkDirX = 0;
+    m.atkDirY = 0;
     m.atkCd = 0;
     m.path = null;
     m.pathGoal = '';
@@ -5083,8 +5095,8 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
     setLog(fromField ? '⛵ 船で水都エルディアに帰港！HP回復は城南の「💧 回復の泉」の○へ、棺の復活は「⛪ 魂の神殿」へ！' : '🏰 Mix Monster Labへようこそ！左のミッションガイドに沿って冒険しよう！');
   }
   if (!isTitleActive) draw();
-      }
-  async function enterField(areaIdx) {
+}
+async function enterField(areaIdx) {
   if (isEnteringField) return;
   isEnteringField = true;
   closeFacilityModal();
@@ -5116,6 +5128,7 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
   projectiles = [];
   enemyProjectiles = [];
   slashEffects = [];
+  monsterAttackEffects = [];
   stepParticles = [];
   pendingFacility = null;
   stuckFrames = 0;
@@ -5131,6 +5144,10 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
     m.wx = player.x;
     m.wy = player.y;
     m.lungeTimer = 0;
+    m.atkAnimTimer = 0;
+    m.atkAnimMax = 16;
+    m.atkDirX = 0;
+    m.atkDirY = 0;
     m.atkCd = 0;
     m.path = null;
     m.pathGoal = '';
@@ -5193,6 +5210,7 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
   projectiles = [];
   enemyProjectiles = [];
   slashEffects = [];
+  monsterAttackEffects = [];
   stepParticles = [];
   pendingFacility = null;
   stuckFrames = 0;
@@ -5216,6 +5234,10 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
     m.wx = player.x;
     m.wy = player.y;
     m.lungeTimer = 0;
+    m.atkAnimTimer = 0;
+    m.atkAnimMax = 16;
+    m.atkDirX = 0;
+    m.atkDirY = 0;
     m.atkCd = 0;
     m.path = null;
     m.pathGoal = '';
@@ -5478,6 +5500,10 @@ function applySaveDataObject(d) {
     if (typeof m.wx !== 'number') m.wx = player.x;
     if (typeof m.wy !== 'number') m.wy = player.y;
     if (typeof m.lungeTimer !== 'number') m.lungeTimer = 0;
+    if (typeof m.atkAnimTimer !== 'number') m.atkAnimTimer = 0;
+    if (typeof m.atkAnimMax !== 'number') m.atkAnimMax = 16;
+    if (typeof m.atkDirX !== 'number') m.atkDirX = 0;
+    if (typeof m.atkDirY !== 'number') m.atkDirY = 0;
     if (typeof m.atkCd !== 'number') m.atkCd = 0;
     m.moveTilt = 0;
     if (typeof m.walkPhase !== 'number') m.walkPhase = Math.random() * 6;
@@ -5493,6 +5519,10 @@ function applySaveDataObject(d) {
     m.dead = Boolean(m.dead) || m.hp <= 0;
     if (m.dead) m.hp = 0;
     if (typeof m.atkCd !== 'number') m.atkCd = 0;
+    if (typeof m.atkAnimTimer !== 'number') m.atkAnimTimer = 0;
+    if (typeof m.atkAnimMax !== 'number') m.atkAnimMax = 16;
+    if (typeof m.atkDirX !== 'number') m.atkDirX = 0;
+    if (typeof m.atkDirY !== 'number') m.atkDirY = 0;
     m.moveTilt = 0;
     if (typeof m.walkPhase !== 'number') m.walkPhase = Math.random() * 6;
   });
@@ -5511,8 +5541,8 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
-}
-// ==========================================
+    }
+  // ==========================================
 // HD-2D 高精細ピクセルアートエンジン＆64x64 GIFモンスター／建物・船描画システム
 // ==========================================
 const PX_SPRITE_CACHE = new Map();
@@ -5900,8 +5930,8 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-          }
-  // ==========================================
+}
+// ==========================================
 // 64×64 GIFモンスター＆建物・船デコーダ／静止画ポートレートエンジン
 // ==========================================
 const MONSTER_GIF_CACHE = new Map();
@@ -6405,9 +6435,8 @@ function createRainbowFrameCanvas(frameObj, phase) {
   }
   oc.putImageData(new ImageData(d, w, h), 0, 0);
   return outCv;
-}
-
-function ensureAssetGifLoaded(assetKey) {
+              }
+  function ensureAssetGifLoaded(assetKey) {
   const cands = TOWN_ASSET_GIFS[assetKey];
   if (!cands || cands.length === 0) return;
   const existing = ASSET_GIF_CACHE.get(assetKey);
@@ -6777,8 +6806,8 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
     c.fillRect(px, py, 2, 2);
   }
   c.restore();
-  }
-  function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0) {
+}
+function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0, atkOffsetX = 0, atkOffsetY = 0, atkScaleX = 1, atkScaleY = 1) {
   if (isDead) {
     const coffinFrame = Math.floor(Date.now() * 0.003) % 2;
     const coffinSprite = getCoffinPixelSprite(isShiny, coffinFrame);
@@ -6799,16 +6828,17 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
   const frameCv = getMonsterGifFrameCanvas(type, timer, flashWhite, isShiny);
 
   c.save();
-  c.translate(cx, cy);
+  c.translate(cx + atkOffsetX, cy + atkOffsetY);
   if (isShiny) {
     drawShinyMagicCircle(c, timer, circleScale, 7, 1.0);
   }
 
   c.save();
   const pivotY = 8;
-  if (tiltAngle !== 0 || walkBobY !== 0) {
+  if (tiltAngle !== 0 || walkBobY !== 0 || atkScaleX !== 1 || atkScaleY !== 1) {
     c.translate(0, pivotY + walkBobY);
     if (tiltAngle !== 0) c.rotate(tiltAngle);
+    if (atkScaleX !== 1 || atkScaleY !== 1) c.scale(atkScaleX, atkScaleY);
     c.translate(0, -pivotY);
   }
   drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius);
@@ -7233,9 +7263,8 @@ function renderMissionModal() {
     card.appendChild(foot);
     listEl.appendChild(card);
   });
-}
-
-function openTitleShopModal() {
+  }
+  function openTitleShopModal() {
   playSe('ui');
   activeModal = 'titleshop';
   pendingFacility = null;
@@ -7558,8 +7587,8 @@ function downloadSaveFile(jsonStr) {
   } catch (e) {
     prompt('以下のセーブデータをコピーして保存してください：', jsonStr);
   }
-  }
-  function openImportSaveModal() {
+}
+function openImportSaveModal() {
   playSe('ui');
   const area = document.getElementById('importJsonArea');
   if (area) area.value = '';
@@ -7966,9 +7995,8 @@ function closeFacilityModal() {
     if (el) el.classList.add('hidden');
   });
   if (!isTitleActive) draw();
-}
-
-function findHenchLoc(uid) {
+  }
+  function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
   if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
   const bIdx = box.findIndex(m => m.uid === uid);
@@ -8331,7 +8359,7 @@ function confirmMixInModal() {
     executeMixInModal
   );
 }
-  function executeMixInModal() {
+function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
   if ((party.length + box.length) < 3) {
@@ -8394,6 +8422,10 @@ function confirmMixInModal() {
       promoted.wy = player.y;
       promoted.atkCd = 0;
       promoted.lungeTimer = 0;
+      promoted.atkAnimTimer = 0;
+      promoted.atkAnimMax = 16;
+      promoted.atkDirX = 0;
+      promoted.atkDirY = 0;
       promoted.moveTilt = 0;
       promoted.dead = Boolean(promoted.dead) || promoted.hp <= 0;
       if (promoted.dead) promoted.hp = 0;
@@ -8604,6 +8636,7 @@ function renderStorageModal() {
         party.splice(i, 1);
         m.atkCd = 0;
         m.lungeTimer = 0;
+        m.atkAnimTimer = 0;
         m.moveTilt = 0;
         m.path = null;
         box.push(m);
@@ -8654,6 +8687,10 @@ function renderStorageModal() {
         m.wx = player.x;
         m.wy = player.y;
         m.lungeTimer = 0;
+        m.atkAnimTimer = 0;
+        m.atkAnimMax = 16;
+        m.atkDirX = 0;
+        m.atkDirY = 0;
         m.atkCd = 0;
         m.moveTilt = 0;
         m.path = null;
@@ -8705,9 +8742,8 @@ function renderStorageModal() {
     });
     bGrid.appendChild(frag);
   }
-}
-
-function renderReviveModal() {
+    }
+  function renderReviveModal() {
   const goldEl = document.getElementById('reviveGoldText');
   if (goldEl) goldEl.textContent = `${gold.toLocaleString()} G`;
   const listEl = document.getElementById('reviveList');
@@ -8795,6 +8831,7 @@ function reviveOneMonster(uid) {
   m.hp = m.maxHp;
   m.atkCd = 0;
   m.lungeTimer = 0;
+  m.atkAnimTimer = 0;
   m.moveTilt = 0;
   syncPlayerStatsFromParty(false);
   playSe('revive');
@@ -8825,6 +8862,7 @@ function reviveAllMonsters() {
     m.hp = m.maxHp;
     m.atkCd = 0;
     m.lungeTimer = 0;
+    m.atkAnimTimer = 0;
     m.moveTilt = 0;
   });
   syncPlayerStatsFromParty(false);
@@ -9077,8 +9115,8 @@ function renderZukanModal() {
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-    }
-  // ==========================================
+}
+// ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
 let rkLastErrorType = null;
@@ -9444,9 +9482,8 @@ async function patchRankingToFirestore(entry) {
     throw err;
   }
   return { uid, name: safeName, bestLv: lvInt, zukanCount: zkInt, titleId: safeTitleId || null, party: normParty, updatedAt: nowTs };
-}
-
-async function saveRankingPlayerName() {
+  }
+  async function saveRankingPlayerName() {
   if (rkIsSubmitting) return;
   const cdLeft = getNameChangeCooldownLeftMs();
   if (cdLeft > 0) {
@@ -9843,8 +9880,8 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-    }
-  let targetMonster = null;
+}
+let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
@@ -10106,6 +10143,7 @@ function killPartyMate(mate) {
   mate.dead = true;
   mate.atkCd = 0;
   mate.lungeTimer = 0;
+  mate.atkAnimTimer = 0;
   mate.moveTilt = 0;
   mate.exp = Math.floor(mate.exp * 0.95);
   const spec = MONSTER_SPECS[mate.type];
@@ -10179,9 +10217,8 @@ function findNonOverlappingDropPos(baseX, baseY) {
     x: baseX + (Math.random() - 0.5) * 1.4,
     y: baseY + (Math.random() - 0.5) * 1.4
   };
-}
-
-function damageWildMonster(mon, dmg, color, attackerMate = null) {
+  }
+  function damageWildMonster(mon, dmg, color, attackerMate = null) {
   if (!wildMonsters.includes(mon)) return;
   mon.isAggro = true;
   if (attackerMate && !attackerMate.dead && !mon.firstAttackerUid) {
@@ -10253,6 +10290,40 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
   } else {
     playSe('hit');
   }
+}
+
+function triggerMonsterAttackMotion(entity, fromX, fromY, toX, toY, duration = 16) {
+  if (!entity) return;
+  const dx = toX - fromX;
+  const dy = toY - fromY;
+  const dist = Math.hypot(dx, dy) || 1;
+  entity.atkAnimMax = duration;
+  entity.atkAnimTimer = duration;
+  entity.atkDirX = dx / dist;
+  entity.atkDirY = dy / dist;
+}
+
+function spawnMonsterAttackEffect(type, startX, startY, targetX, targetY, kind = 'melee', isShiny = false) {
+  if (monsterAttackEffects.length > 48) {
+    monsterAttackEffects.shift();
+  }
+  const spec = MONSTER_SPECS[type];
+  const race = spec ? spec.race : '水系';
+  const life = kind === 'hit' ? 14 : (kind === 'melee' ? 18 : 13);
+  monsterAttackEffects.push({
+    race,
+    color: spec ? spec.color : '#38bdf8',
+    dark: spec ? spec.dark : '#0369a1',
+    isShiny: Boolean(isShiny),
+    kind,
+    sx: startX,
+    sy: startY,
+    tx: targetX,
+    ty: targetY,
+    life,
+    maxLife: life,
+    seed: Math.random() * 100
+  });
 }
 
 function tryMovePlayerWithCheck(dx, dy, step, checkFn) {
@@ -10555,7 +10626,7 @@ function update() {
         }
       }
     }
-      }
+  }
   party.forEach((mate, idx) => {
     if (typeof mate.wx !== 'number') mate.wx = player.x;
     if (typeof mate.wy !== 'number') mate.wy = player.y;
@@ -10564,6 +10635,7 @@ function update() {
     const prevMateY = mate.wy;
     if (mate.atkCd > 0) mate.atkCd--;
     if (mate.lungeTimer > 0) mate.lungeTimer--;
+    if (mate.atkAnimTimer > 0) mate.atkAnimTimer--;
 
     const spec = MONSTER_SPECS[mate.type];
     const rangeType = getAttackRangeType(mate.type);
@@ -10578,6 +10650,7 @@ function update() {
       mate.dead = true;
       mate.hp = 0;
       mate.moveTilt = 0;
+      mate.atkAnimTimer = 0;
       const fdist = Math.hypot(formPos.x - mate.wx, formPos.y - mate.wy);
       if (fdist > 8.5) {
         mate.wx = player.x;
@@ -10610,11 +10683,8 @@ function update() {
         mate.atkCd = getMonsterAtkCooldown(mate.type, true, mate.isShiny);
         mate.lungeTimer = 10;
         const tRef = targetMonster;
-        slashEffects.push({
-          x: tRef.x, y: tRef.y,
-          angle: Math.atan2(tRef.y - mate.wy, tRef.x - mate.wx),
-          color: spec.color, life: 12, maxLife: 12
-        });
+        triggerMonsterAttackMotion(mate, mate.wx, mate.wy, tRef.x, tRef.y, 16);
+        spawnMonsterAttackEffect(mate.type, mate.wx, mate.wy, tRef.x, tRef.y, 'melee', mate.isShiny);
         damageWildMonster(tRef, mate.atk, spec.color, mate);
       }
     } else if (isBattleZone && rangeType === 'mid' && targetMonster && wildMonsters.includes(targetMonster)) {
@@ -10632,10 +10702,13 @@ function update() {
       if (enemyDist <= 2.75 && mate.atkCd <= 0) {
         mate.atkCd = getMonsterAtkCooldown(mate.type, false, mate.isShiny);
         playSe('magic');
+        triggerMonsterAttackMotion(mate, mate.wx, mate.wy, targetMonster.x, targetMonster.y, 15);
+        spawnMonsterAttackEffect(mate.type, mate.wx, mate.wy, targetMonster.x, targetMonster.y, 'midCast', mate.isShiny);
         projectiles.push({
-          x: mate.wx, y: mate.wy, target: targetMonster,
-          dmg: mate.atk, color: spec.color, coreColor: '#fef08a', size: 5.0,
-          attackerMate: mate
+          x: mate.wx, y: mate.wy, prevX: mate.wx, prevY: mate.wy, target: targetMonster,
+          dmg: mate.atk, color: spec.color, dark: spec.dark, coreColor: '#fef08a', size: 5.5,
+          race: spec.race, rangeType: 'mid', isShiny: Boolean(mate.isShiny),
+          age: 0, trail: [], attackerMate: mate
         });
       }
     } else {
@@ -10652,10 +10725,13 @@ function update() {
         if (Math.hypot(targetMonster.x - mate.wx, targetMonster.y - mate.wy) <= 4.8) {
           mate.atkCd = getMonsterAtkCooldown(mate.type, false, mate.isShiny);
           playSe('magic');
+          triggerMonsterAttackMotion(mate, mate.wx, mate.wy, targetMonster.x, targetMonster.y, 15);
+          spawnMonsterAttackEffect(mate.type, mate.wx, mate.wy, targetMonster.x, targetMonster.y, 'rangedCast', mate.isShiny);
           projectiles.push({
-            x: mate.wx, y: mate.wy, target: targetMonster,
-            dmg: mate.atk, color: spec.color, coreColor: '#ffffff', size: 6.0,
-            attackerMate: mate
+            x: mate.wx, y: mate.wy, prevX: mate.wx, prevY: mate.wy, target: targetMonster,
+            dmg: mate.atk, color: spec.color, dark: spec.dark, coreColor: '#ffffff', size: 6.5,
+            race: spec.race, rangeType: 'ranged', isShiny: Boolean(mate.isShiny),
+            age: 0, trail: [], attackerMate: mate
           });
         }
       }
@@ -10782,7 +10858,6 @@ function update() {
   const targetCam = worldToScreenRaw(player.x, player.y);
   camX += (targetCam.x - camX) * 0.16;
   camY += (targetCam.y - camY) * 0.16;
-
   if (currentZone === 'town') {
     townNpcs.forEach(npc => {
       if (npc.isStatic) {
@@ -10862,9 +10937,17 @@ function update() {
     for (let i = projectiles.length - 1; i >= 0; i--) {
       const pr = projectiles[i];
       if (!wildMonsters.includes(pr.target)) { projectiles.splice(i, 1); continue; }
+      pr.prevX = pr.x;
+      pr.prevY = pr.y;
+      pr.age = (pr.age || 0) + 1;
+      if (!pr.trail) pr.trail = [];
+      pr.trail.push({ x: pr.x, y: pr.y });
+      if (pr.trail.length > 7) pr.trail.shift();
       const pdx = pr.target.x - pr.x, pdy = pr.target.y - pr.y;
       const pdist = Math.hypot(pdx, pdy);
       if (pdist < 0.28) {
+        const hitType = pr.attackerMate ? pr.attackerMate.type : 'slime';
+        spawnMonsterAttackEffect(hitType, pr.prevX, pr.prevY, pr.target.x, pr.target.y, 'hit', pr.isShiny);
         damageWildMonster(pr.target, pr.dmg, pr.coreColor === '#fde047' ? '#fde047' : '#ffffff', pr.attackerMate || null);
         projectiles.splice(i, 1);
       } else {
@@ -10888,9 +10971,16 @@ function update() {
         enemyProjectiles.splice(i, 1);
         continue;
       }
+      pr.prevX = pr.x;
+      pr.prevY = pr.y;
+      pr.age = (pr.age || 0) + 1;
+      if (!pr.trail) pr.trail = [];
+      pr.trail.push({ x: pr.x, y: pr.y });
+      if (pr.trail.length > 7) pr.trail.shift();
       const pdx = tx - pr.x, pdy = ty - pr.y;
       const pdist = Math.hypot(pdx, pdy);
       if (pdist < 0.34) {
+        spawnMonsterAttackEffect(pr.sourceType || 'slime', pr.prevX, pr.prevY, tx, ty, 'hit', pr.isShiny);
         enemyProjectiles.splice(i, 1);
         const died = applyEnemyDamageToTarget(pr.atk, pr.targetMate);
         if (died) return;
@@ -10973,6 +11063,7 @@ function update() {
       const prevMy = m.y;
       if (m.hurtTimer > 0) m.hurtTimer--;
       if (m.atkCd > 0) m.atkCd--;
+      if (m.atkAnimTimer > 0) m.atkAnimTimer--;
       const effNo = getEffectiveMonsterNo(m.type);
       const spec = MONSTER_SPECS[m.type];
       const eRangeType = getAttackRangeType(m.type);
@@ -11042,19 +11133,31 @@ function update() {
           const normalWildCd = Math.max(24, 78 - Math.floor(effNo * 0.5)) * 2;
           const bonusWildRate = (currentZone === 'dungeon' || isDungeonMonsterType(m.type) ? 0.1 : 0) + (m.isShiny ? 0.2 : 0);
           m.atkCd = bonusWildRate > 0 ? Math.max(8, Math.round(60 / ((60 / normalWildCd) + bonusWildRate))) : normalWildCd;
+          triggerMonsterAttackMotion(m, m.x, m.y, vx, vy, 16);
           if (eRangeType === 'melee') {
+            spawnMonsterAttackEffect(m.type, m.x, m.y, vx, vy, 'melee', m.isShiny);
             const died = applyEnemyDamageToTarget(m.atk, aggroMate);
             if (died) return;
           } else {
             playSe('magic');
+            spawnMonsterAttackEffect(m.type, m.x, m.y, vx, vy, eRangeType === 'ranged' ? 'rangedCast' : 'midCast', m.isShiny);
             enemyProjectiles.push({
               x: m.x,
               y: m.y,
+              prevX: m.x,
+              prevY: m.y,
               targetMate: aggroMate,
               atk: m.atk,
               color: spec.color,
+              dark: spec.dark,
               coreColor: eRangeType === 'ranged' ? '#fda4af' : '#fde047',
-              size: eRangeType === 'ranged' ? 6.0 : 5.0,
+              size: eRangeType === 'ranged' ? 6.5 : 5.5,
+              race: spec.race,
+              rangeType: eRangeType,
+              sourceType: m.type,
+              isShiny: Boolean(m.isShiny),
+              age: 0,
+              trail: [],
               life: 160
             });
           }
@@ -11136,6 +11239,10 @@ function update() {
   for (let i = slashEffects.length - 1; i >= 0; i--) {
     slashEffects[i].life--;
     if (slashEffects[i].life <= 0) slashEffects.splice(i, 1);
+  }
+  for (let i = monsterAttackEffects.length - 1; i >= 0; i--) {
+    monsterAttackEffects[i].life--;
+    if (monsterAttackEffects[i].life <= 0) monsterAttackEffects.splice(i, 1);
   }
   for (let i = effects.length - 1; i >= 0; i--) {
     effects[i].life--;
@@ -12361,9 +12468,8 @@ function getNpcPixelSprite(npc, frame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-}
-
-function drawTownNpc(npc) {
+                       }
+  function drawTownNpc(npc) {
   const p = worldToScreen(npc.x, npc.y);
   const rx = Math.round(p.x), ry = Math.round(p.y);
   const frame = npc.isStatic ? 0 : (Math.floor(npc.t * 4) % 2);
@@ -12450,8 +12556,8 @@ function drawTownFountain() {
 
   drawFacilityIconBadge(p.x, p.y - 74, 'fountain');
   drawLabelPill(p.x, p.y - 94, '💧 回復の泉（HP回復）', 'rgba(2, 132, 199, 0.90)');
-      }
-  function getTreePixelSprite(kind) {
+}
+function getTreePixelSprite(kind) {
   const key = `tree_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(52, 62);
@@ -12995,7 +13101,143 @@ function drawDropItem(c) {
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
 }
 
-function drawPlayerTitleBadge(px, py) {
+function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
+  if (isShiny) {
+    const hue = (Date.now() * 0.36) % 360;
+    return {
+      core: '#ffffff',
+      light: `hsl(${hue}, 100%, 76%)`,
+      mid: `hsl(${(hue + 75) % 360}, 95%, 60%)`,
+      dark: `hsl(${(hue + 170) % 360}, 90%, 42%)`,
+      accent: `hsl(${(hue + 240) % 360}, 100%, 74%)`
+    };
+  }
+  switch (race) {
+    case '水系': return { core: '#ffffff', light: '#e0f2fe', mid: '#38bdf8', dark: '#0284c7', accent: '#67e8f9' };
+    case '獣系': return { core: '#ffffff', light: '#fef08a', mid: '#fb923c', dark: '#c2410c', accent: '#f97316' };
+    case '自然系': return { core: '#fef9c3', light: '#bbf7d0', mid: '#4ade80', dark: '#15803d', accent: '#a3e635' };
+    case '悪魔系': return { core: '#fdf4ff', light: '#f0abfc', mid: '#a855f7', dark: '#4c0519', accent: '#e11d48' };
+    case '虫系': return { core: '#fef9c3', light: '#d9f99d', mid: '#84cc16', dark: '#3f6212', accent: '#c084fc' };
+    case '鳥系': return { core: '#ffffff', light: '#e0f2fe', mid: '#7dd3fc', dark: '#0369a1', accent: '#fde047' };
+    case '鉄系': return { core: '#ffffff', light: '#f1f5f9', mid: '#94a3b8', dark: '#334155', accent: '#f59e0b' };
+    case '謎系': return { core: '#ffffff', light: '#e0e7ff', mid: '#818cf8', dark: '#3730a3', accent: '#f472b6' };
+    case '竜系': return { core: '#ffffff', light: '#fde047', mid: '#f97316', dark: '#991b1b', accent: '#ef4444' };
+    case '神聖系': return { core: '#ffffff', light: '#fef9c3', mid: '#fde047', dark: '#b45309', accent: '#38bdf8' };
+    default: return { core: '#ffffff', light: '#fef08a', mid: fallbackCol || '#38bdf8', dark: fallbackDark || '#0369a1', accent: '#ffffff' };
+  }
+}
+
+function drawFancyProjectile(pr, isEnemy) {
+  const sp = worldToScreen(pr.x, pr.y);
+  const cx = Math.round(sp.x);
+  const cy = Math.round(sp.y - 14);
+  const pal = getRaceAttackPalette(pr.race, pr.color, pr.dark, pr.isShiny);
+  const isRanged = pr.rangeType === 'ranged';
+  const age = pr.age || 0;
+
+  let ang = 0;
+  if (typeof pr.prevX === 'number' && typeof pr.prevY === 'number' && (pr.prevX !== pr.x || pr.prevY !== pr.y)) {
+    const pSp = worldToScreen(pr.prevX, pr.prevY);
+    ang = Math.atan2(sp.y - pSp.y, sp.x - pSp.x);
+  } else if (pr.trail && pr.trail.length > 0) {
+    const t0 = worldToScreen(pr.trail[0].x, pr.trail[0].y);
+    ang = Math.atan2(sp.y - t0.y, sp.x - t0.x);
+  }
+
+  // ドット軌跡（エネルギー尾）を描画
+  if (pr.trail && pr.trail.length > 0) {
+    for (let i = 0; i < pr.trail.length; i++) {
+      const tr = pr.trail[i];
+      const tp = worldToScreen(tr.x, tr.y);
+      const frac = (i + 1) / (pr.trail.length + 1);
+      const sz = Math.max(2, Math.round((isRanged ? 5 : 4) * frac));
+      const jitX = Math.round(Math.sin(age * 0.7 + i * 2.1) * (1 - frac) * 4);
+      const jitY = Math.round(Math.cos(age * 0.8 + i * 1.9) * (1 - frac) * 3);
+      ctx.save();
+      ctx.globalAlpha = 0.25 + frac * 0.55;
+      ctx.fillStyle = i % 2 === 0 ? pal.mid : pal.accent;
+      ctx.fillRect(Math.round(tp.x - sz / 2) + jitX, Math.round(tp.y - 14 - sz / 2) + jitY, sz, sz);
+      if (isRanged && i >= pr.trail.length - 2) {
+        ctx.fillStyle = pal.light;
+        ctx.fillRect(Math.round(tp.x - 1), Math.round(tp.y - 15), 2, 2);
+      }
+      ctx.restore();
+    }
+  }
+
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // 柔らかいピクセル発光ベース
+  const glowR = isRanged ? 15 : 11;
+  const g = ctx.createRadialGradient(0, 0, 1, 0, 0, glowR);
+  g.addColorStop(0, pal.light);
+  g.addColorStop(0.55, pal.mid);
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.globalAlpha = 0.55;
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(0, 0, glowR, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // 遠距離攻撃は回転衛星ドット（オービタル粒子）付き
+  if (isRanged) {
+    const rot = age * 0.34;
+    for (let k = 0; k < 4; k++) {
+      const a = rot + (k * Math.PI) / 2;
+      const ox = Math.round(Math.cos(a) * 8);
+      const oy = Math.round(Math.sin(a) * 6);
+      ctx.fillStyle = k % 2 === 0 ? pal.accent : pal.light;
+      ctx.fillRect(ox - 1, oy - 1, 3, 3);
+    }
+  }
+
+  ctx.rotate(ang);
+  const edgeCol = isEnemy ? '#7f1d1d' : pal.dark;
+
+  if (isRanged) {
+    // 遠距離：煌びやかなドットエネルギーランス／スピアオーブ
+    ctx.fillStyle = edgeCol;
+    ctx.fillRect(-7, -5, 13, 10);
+    ctx.fillRect(6, -3, 4, 6);
+    ctx.fillRect(-10, -2, 3, 4);
+
+    ctx.fillStyle = pal.mid;
+    ctx.fillRect(-6, -4, 12, 8);
+    ctx.fillRect(6, -2, 3, 4);
+    ctx.fillRect(-9, -1, 3, 2);
+
+    // 上下の翼ドット
+    ctx.fillStyle = pal.accent;
+    ctx.fillRect(-4, -7, 4, 2);
+    ctx.fillRect(-4, 5, 4, 2);
+
+    // 光るコア
+    ctx.fillStyle = pal.light;
+    ctx.fillRect(-3, -2, 8, 4);
+    ctx.fillStyle = pal.core;
+    ctx.fillRect(-1, -1, 6, 2);
+  } else {
+    // 中距離：キレのある菱形・矢じりドット弾
+    ctx.fillStyle = edgeCol;
+    ctx.fillRect(-5, -4, 9, 8);
+    ctx.fillRect(4, -2, 3, 4);
+
+    ctx.fillStyle = pal.mid;
+    ctx.fillRect(-4, -3, 8, 6);
+    ctx.fillRect(4, -1, 2, 2);
+
+    ctx.fillStyle = pal.accent;
+    ctx.fillRect(-6, -2, 2, 1);
+    ctx.fillRect(-6, 1, 2, 1);
+
+    ctx.fillStyle = pal.light;
+    ctx.fillRect(-2, -2, 5, 4);
+    ctx.fillStyle = pal.core;
+    ctx.fillRect(0, -1, 4, 2);
+  }
+  ctx.restore();
+      }
+  function drawPlayerTitleBadge(px, py) {
   const tObj = getTitleObj(equippedTitleId);
   if (!tObj) return;
   ctx.save();
@@ -13220,9 +13462,37 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   const isShiny = isWild ? Boolean(mObj && mObj.isShiny) : Boolean(mateObj && mateObj.isShiny);
   const isDead = Boolean(!isWild && mateObj && mateObj.dead);
   const isStarter = Boolean(!isWild && mateObj && mateObj.isStarter);
+  const actor = isWild ? mObj : mateObj;
+
+  let atkOffX = 0, atkOffY = 0, atkTilt = 0, atkScaleX = 1, atkScaleY = 1;
+  if (!isDead && actor && actor.atkAnimTimer > 0) {
+    const maxT = actor.atkAnimMax || 16;
+    const prog = 1 - actor.atkAnimTimer / maxT;
+    const adx = actor.atkDirX || 0;
+    const ady = actor.atkDirY || 0;
+    const sdx = (adx - ady) * (TILE_W / 2);
+    const sdy = (adx + ady) * (TILE_H / 2);
+    const slen = Math.hypot(sdx, sdy) || 1;
+    const ux = sdx / slen;
+    const uy = sdy / slen;
+    let thrust = 0;
+    if (prog < 0.22) {
+      thrust = -0.35 * (prog / 0.22);
+    } else if (prog < 0.50) {
+      thrust = -0.35 + 1.35 * ((prog - 0.22) / 0.28);
+    } else {
+      thrust = 1.0 * (1 - (prog - 0.50) / 0.50);
+    }
+    const reach = Math.min(18, Math.max(10, Math.round(drawSz * 0.24)));
+    atkOffX = Math.round(ux * thrust * reach);
+    atkOffY = Math.round(uy * thrust * reach - Math.sin(Math.min(1, prog) * Math.PI) * 5);
+    atkTilt = (ux >= 0 ? 1 : -1) * thrust * 0.22;
+    atkScaleX = 1 + Math.max(0, thrust) * 0.14;
+    atkScaleY = 1 - Math.max(0, thrust) * 0.10;
+  }
 
   ctx.fillStyle = 'rgba(15,23,42,0.30)';
-  ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 13.5 * shadowScale, 6.2 * shadowScale, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(Math.round(p.x + atkOffX * 0.5), Math.round(p.y + 8), 13.5 * shadowScale, 6.2 * shadowScale, 0, 0, Math.PI * 2); ctx.fill();
 
   if (!isWild) {
     ctx.strokeStyle = isDead ? 'rgba(239, 68, 68, 0.78)' : (isStarter ? 'rgba(251, 191, 36, 0.92)' : 'rgba(56, 189, 248, 0.80)');
@@ -13230,7 +13500,7 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
     ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 15.2 * shadowScale, 7.2 * shadowScale, 0, 0, Math.PI * 2); ctx.stroke();
   }
 
-  drawMonsterArt(ctx, type, p.x, p.y, shadowScale, timer, flash, isShiny, isDead);
+  drawMonsterArt(ctx, type, p.x, p.y, shadowScale, timer, flash, isShiny, isDead, atkTilt, 0, atkOffX, atkOffY, atkScaleX, atkScaleY);
   if (isWild && mObj) {
     const spec = MONSTER_SPECS[type];
     const barW = Math.max(26, Math.round(drawSz * 0.62));
@@ -13294,6 +13564,205 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   }
 }
 
+function drawMonsterAttackEffect(ef) {
+  const pFrom = worldToScreen(ef.sx, ef.sy);
+  const pTo = worldToScreen(ef.tx, ef.ty);
+  const dx = pTo.x - pFrom.x;
+  const dy = pTo.y - pFrom.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  const ang = Math.atan2(dy, dx);
+  const prog = 1 - ef.life / ef.maxLife;
+  const pal = getRaceAttackPalette(ef.race, ef.color, ef.dark, ef.isShiny);
+
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, Math.min(1, (ef.life / ef.maxLife) * 1.25));
+
+  if (ef.kind === 'hit' || ef.kind === 'midCast' || ef.kind === 'rangedCast') {
+    const ox = ef.kind === 'hit' ? pTo.x : pFrom.x;
+    const oy = (ef.kind === 'hit' ? pTo.y : pFrom.y) - 12;
+    ctx.translate(Math.round(ox), Math.round(oy));
+    ctx.rotate(ang);
+
+    const spreadCount = ef.kind === 'hit' ? 9 : (ef.kind === 'rangedCast' ? 7 : 5);
+    const maxPush = ef.kind === 'hit' ? 22 : 18;
+    const baseForward = ef.kind === 'hit' ? 4 : 8;
+    for (let i = 0; i < spreadCount; i++) {
+      const fan = (i - (spreadCount - 1) / 2) * 0.28 + Math.sin(ef.seed + i * 1.7) * 0.12;
+      const d = baseForward + prog * maxPush * (0.72 + (i % 3) * 0.16);
+      const px = Math.round(Math.cos(fan) * d);
+      const py = Math.round(Math.sin(fan) * d);
+      const sz = (i % 3 === 0) ? 4 : ((i % 2 === 0) ? 3 : 2);
+      ctx.fillStyle = (i === Math.floor(spreadCount / 2)) ? pal.core : ((i % 2 === 0) ? pal.mid : pal.accent);
+      ctx.fillRect(px - 1, py - 1, sz, sz);
+    }
+    const ringX = Math.round(baseForward + prog * 7);
+    ctx.fillStyle = pal.light;
+    ctx.fillRect(ringX - 1, -5 - Math.round(prog * 3), 2, 3);
+    ctx.fillRect(ringX - 1, 3 + Math.round(prog * 3), 2, 3);
+    ctx.restore();
+    return;
+  }
+
+  // 近距離攻撃：攻撃相手方向へ伸びる種族別ドットエフェクト
+  const reachPx = Math.min(26, Math.max(14, dist * 0.65));
+  const originX = Math.round(pFrom.x + (dx / dist) * Math.min(14, dist * 0.32));
+  const originY = Math.round(pFrom.y - 12 + (dy / dist) * Math.min(14, dist * 0.32));
+  ctx.translate(originX, originY);
+  ctx.rotate(ang);
+
+  const push = Math.round(prog * reachPx);
+  switch (ef.race) {
+    case '水系': {
+      // 前方へ噴き出す水流ウェーブ＆水しぶきドット
+      for (let i = -2; i <= 2; i++) {
+        const arcX = Math.round(push * (1 - Math.abs(i) * 0.14)) + 4;
+        const arcY = Math.round(i * (3.5 + prog * 2.2));
+        ctx.fillStyle = pal.dark;
+        ctx.fillRect(arcX - 1, arcY - 2, 5, 5);
+        ctx.fillStyle = i === 0 ? pal.core : pal.mid;
+        ctx.fillRect(arcX, arcY - 1, 4, 3);
+      }
+      for (let k = 0; k < 6; k++) {
+        const sprA = (k - 2.5) * 0.24;
+        const sprD = 6 + prog * (reachPx + 10) * (0.7 + (k % 2) * 0.25);
+        ctx.fillStyle = k % 2 === 0 ? pal.light : pal.accent;
+        ctx.fillRect(Math.round(Math.cos(sprA) * sprD), Math.round(Math.sin(sprA) * sprD), 3, 3);
+      }
+      break;
+    }
+    case '獣系': {
+      // 相手方向へ走る3本の鋭い爪痕ドット
+      [-5, 0, 5].forEach((rowY, idx) => {
+        const len = 10 + Math.round(prog * 14);
+        const startX = 2 + idx * 2;
+        for (let s = 0; s < len; s += 2) {
+          const tFrac = s / len;
+          const cx = startX + s;
+          const cy = rowY + Math.round((tFrac - 0.5) * 2);
+          ctx.fillStyle = tFrac > 0.65 ? pal.core : (idx === 1 ? pal.light : pal.mid);
+          ctx.fillRect(cx, cy, 3, 2);
+        }
+      });
+      break;
+    }
+    case '自然系': {
+      // 相手方向へ飛び散る木の葉＆茨スパイクドット
+      for (let i = 0; i < 7; i++) {
+        const fan = (i - 3) * 0.22;
+        const d = 4 + prog * (reachPx + 6) * (0.65 + (i % 3) * 0.16);
+        const lx = Math.round(Math.cos(fan) * d);
+        const ly = Math.round(Math.sin(fan) * d);
+        ctx.fillStyle = pal.dark;
+        ctx.fillRect(lx - 1, ly - 1, 5, 3);
+        ctx.fillStyle = i % 2 === 0 ? pal.mid : pal.accent;
+        ctx.fillRect(lx, ly - 1, 3, 2);
+      }
+      ctx.fillStyle = pal.core;
+      ctx.fillRect(push + 4, -1, 5, 2);
+      break;
+    }
+    case '悪魔系': {
+      // 暗黒のクロス爪＋紅紫魔炎ドット
+      for (let s = 0; s < 14; s += 2) {
+        const fx = 4 + Math.round(prog * 10) + s;
+        const fy = Math.round(s * 0.5 - 3.5);
+        ctx.fillStyle = pal.dark;
+        ctx.fillRect(fx - 1, fy - 1, 4, 4);
+        ctx.fillStyle = pal.mid;
+        ctx.fillRect(fx, fy, 3, 3);
+        ctx.fillStyle = pal.accent;
+        ctx.fillRect(fx, -fy, 3, 3);
+      }
+      ctx.fillStyle = pal.core;
+      ctx.fillRect(push + 6, -1, 3, 3);
+      break;
+    }
+    case '虫系': {
+      // 高速3連毒針刺突ドット
+      [[-4, 4], [0, 0], [4, 2]].forEach(([ny, off], idx) => {
+        const nx = 4 + off + Math.round(prog * (reachPx + 4));
+        ctx.fillStyle = pal.dark;
+        ctx.fillRect(nx - 6, ny - 1, 10, 3);
+        ctx.fillStyle = idx === 1 ? pal.core : pal.mid;
+        ctx.fillRect(nx - 4, ny, 8, 2);
+        ctx.fillStyle = pal.accent;
+        ctx.fillRect(nx + 4, ny, 2, 2);
+      });
+      break;
+    }
+    case '鳥系': {
+      // 相手方向へ飛ぶ三日月ウインドカッター＆羽根ドット
+      for (let i = -3; i <= 3; i++) {
+        const wx = push + 8 - Math.abs(i) * 2;
+        const wy = i * 3;
+        ctx.fillStyle = Math.abs(i) <= 1 ? pal.core : pal.mid;
+        ctx.fillRect(wx, wy - 1, 4, 3);
+      }
+      ctx.fillStyle = pal.accent;
+      ctx.fillRect(push - 2, -9, 3, 2);
+      ctx.fillRect(push - 2, 8, 3, 2);
+      break;
+    }
+    case '鉄系': {
+      // 重厚な鋼鉄ブロック衝撃波＋黄金火花ドット
+      ctx.fillStyle = pal.dark;
+      ctx.fillRect(push + 1, -7, 7, 14);
+      ctx.fillStyle = pal.mid;
+      ctx.fillRect(push + 2, -6, 5, 12);
+      ctx.fillStyle = pal.core;
+      ctx.fillRect(push + 4, -4, 3, 8);
+      for (let k = 0; k < 4; k++) {
+        const sy = (k - 1.5) * 6;
+        ctx.fillStyle = pal.accent;
+        ctx.fillRect(push + 9 + (k % 2) * 3, Math.round(sy), 3, 2);
+      }
+      break;
+    }
+    case '謎系': {
+      // 相手方向へ連なるサイキック菱形ルーン・ドット
+      for (let r = 0; r < 3; r++) {
+        const rx = 5 + r * 6 + Math.round(prog * 10);
+        const h = 5 - r;
+        ctx.fillStyle = r === 2 ? pal.core : (r === 1 ? pal.accent : pal.mid);
+        ctx.fillRect(rx - 1, -h, 3, h * 2);
+        ctx.fillRect(rx - h, -1, h * 2, 3);
+      }
+      break;
+    }
+    case '竜系': {
+      // 相手方向へ吹き抜ける紅蓮炎ブレスドット
+      for (let i = 0; i < 8; i++) {
+        const fan = (i - 3.5) * 0.19;
+        const d = 4 + prog * (reachPx + 8) * (0.65 + (i % 3) * 0.16);
+        const fx = Math.round(Math.cos(fan) * d);
+        const fy = Math.round(Math.sin(fan) * d);
+        ctx.fillStyle = pal.dark;
+        ctx.fillRect(fx - 2, fy - 2, 6, 6);
+        ctx.fillStyle = i % 2 === 0 ? pal.mid : pal.accent;
+        ctx.fillRect(fx - 1, fy - 1, 4, 4);
+        ctx.fillStyle = pal.core;
+        ctx.fillRect(fx, fy, 2, 2);
+      }
+      break;
+    }
+    default: {
+      // 神聖系：十字聖光フラッシュ＆黄金粒子ドット
+      const hx = push + 7;
+      ctx.fillStyle = pal.mid;
+      ctx.fillRect(hx - 6, -2, 13, 4);
+      ctx.fillRect(hx - 2, -7, 4, 14);
+      ctx.fillStyle = pal.core;
+      ctx.fillRect(hx - 4, -1, 9, 2);
+      ctx.fillRect(hx - 1, -5, 2, 10);
+      ctx.fillStyle = pal.accent;
+      ctx.fillRect(hx + 5, -6, 3, 3);
+      ctx.fillRect(hx + 5, 4, 3, 3);
+      break;
+    }
+  }
+  ctx.restore();
+}
+
 function drawGodRays() {
   ctx.save();
   const rg = ctx.createLinearGradient(0, 0, viewW * 0.75, viewH * 0.75);
@@ -13306,8 +13775,8 @@ function drawGodRays() {
   ctx.fillStyle = rg;
   ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(viewW * 0.45, 0); ctx.lineTo(viewW * 0.95, viewH); ctx.lineTo(viewW * 0.18, viewH); ctx.closePath(); ctx.fill();
   ctx.restore();
-    }
-  const MINIMAP_SHAPE_CACHE = new Map();
+}
+const MINIMAP_SHAPE_CACHE = new Map();
 const FRAME_RENDER_LIST = [];
 
 function getFieldMinimapCanvas(areaIdx, w, h) {
@@ -13586,20 +14055,8 @@ function draw() {
   const now = Date.now() * 0.002;
   for (let i = 0; i < party.length; i++) {
     const mate = party[i];
-    let mx = typeof mate.wx === 'number' ? mate.wx : player.x;
-    let my = typeof mate.wy === 'number' ? mate.wy : player.y;
-    if (!mate.dead && mate.lungeTimer > 0 && targetMonster) {
-      const lx = targetMonster.x - mx;
-      const ly = targetMonster.y - my;
-      const ld = Math.hypot(lx, ly) || 1;
-      const lungeRatio = Math.sin((mate.lungeTimer / 10) * Math.PI) * 0.35;
-      const nx = mx + (lx / ld) * lungeRatio;
-      const ny = my + (ly / ld) * lungeRatio;
-      if (!isBlocked(nx, ny)) {
-        mx = nx;
-        my = ny;
-      }
-    }
+    const mx = typeof mate.wx === 'number' ? mate.wx : player.x;
+    const my = typeof mate.wy === 'number' ? mate.wy : player.y;
     renderList.push({
       depth: mx + my,
       fn: () => drawMonsterSprite(mate.type, mx, my, mate.dead ? 0 : (now + mate.bobOffset), false, null, mate)
@@ -13631,27 +14088,16 @@ function draw() {
     ctx.restore();
   }
 
+  for (let i = 0; i < monsterAttackEffects.length; i++) {
+    drawMonsterAttackEffect(monsterAttackEffects[i]);
+  }
+
   for (let i = 0; i < projectiles.length; i++) {
-    const pr = projectiles[i];
-    const sp = worldToScreen(pr.x, pr.y);
-    const g = ctx.createRadialGradient(sp.x, sp.y - 14, 1, sp.x, sp.y - 14, pr.size * 1.8);
-    g.addColorStop(0, pr.coreColor);
-    g.addColorStop(0.5, pr.color);
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(sp.x, sp.y - 14, pr.size * 1.8, 0, Math.PI * 2); ctx.fill();
+    drawFancyProjectile(projectiles[i], false);
   }
 
   for (let i = 0; i < enemyProjectiles.length; i++) {
-    const pr = enemyProjectiles[i];
-    const sp = worldToScreen(pr.x, pr.y);
-    const g = ctx.createRadialGradient(sp.x, sp.y - 14, 1, sp.x, sp.y - 14, pr.size * 1.9);
-    g.addColorStop(0, pr.coreColor);
-    g.addColorStop(0.45, '#ef4444');
-    g.addColorStop(0.75, pr.color);
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(sp.x, sp.y - 14, pr.size * 1.9, 0, Math.PI * 2); ctx.fill();
+    drawFancyProjectile(enemyProjectiles[i], true);
   }
 
   for (let i = 0; i < effects.length; i++) {
