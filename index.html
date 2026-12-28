@@ -1650,7 +1650,7 @@
     color: #ffffff;
     text-shadow: 0 1px 2px rgba(8, 51, 68, 0.75);
     box-shadow: 0 2px 8px rgba(6, 182, 212, 0.42);
-    }
+  }
   .title-badge-pill.rainbow,
   .title-badge-pill.style-rainbow {
     background: linear-gradient(90deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444);
@@ -2480,29 +2480,30 @@ let viewW = 540, viewH = 580, canvasDpr = 1;
 let lastCanvasBoxW = 0, lastCanvasBoxH = 0, lastCanvasBoxDpr = 0;
 
 function getCanvasDpr() {
-  return Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+  return Math.min(3, Math.max(1, window.devicePixelRatio || 1));
 }
 
 function resizeGameCanvas() {
   const boxEl = document.getElementById('canvasBox');
   if (!boxEl) return false;
-  const rawW = boxEl.clientWidth;
-  const rawH = boxEl.clientHeight;
+  const rect = boxEl.getBoundingClientRect();
+  const rawW = rect.width > 0 ? rect.width : boxEl.clientWidth;
+  const rawH = rect.height > 0 ? rect.height : boxEl.clientHeight;
   if (rawW <= 0 || rawH <= 0) return false;
-  const w = Math.max(240, Math.floor(rawW));
-  const h = Math.max(200, Math.floor(rawH));
   const dpr = getCanvasDpr();
-  if (w === lastCanvasBoxW && h === lastCanvasBoxH && dpr === lastCanvasBoxDpr) {
+  const targetW = Math.max(240, Math.round(rawW * dpr));
+  const targetH = Math.max(200, Math.round(rawH * dpr));
+  const w = targetW / dpr;
+  const h = targetH / dpr;
+  if (targetW === lastCanvasBoxW && targetH === lastCanvasBoxH && dpr === lastCanvasBoxDpr) {
     return false;
   }
-  lastCanvasBoxW = w;
-  lastCanvasBoxH = h;
+  lastCanvasBoxW = targetW;
+  lastCanvasBoxH = targetH;
   lastCanvasBoxDpr = dpr;
   viewW = w;
   viewH = h;
   canvasDpr = dpr;
-  const targetW = Math.round(w * dpr);
-  const targetH = Math.round(h * dpr);
   if (canvas.width !== targetW || canvas.height !== targetH) {
     canvas.width = targetW;
     canvas.height = targetH;
@@ -2702,6 +2703,8 @@ function drawRichText(c, text, x, y, opts = {}) {
   const emGap = layout.emGap;
 
   c.save();
+  c.imageSmoothingEnabled = true;
+  c.imageSmoothingQuality = 'high';
   c.font = fontStr;
   c.textAlign = 'left';
   c.textBaseline = 'middle';
@@ -4991,7 +4994,7 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     rawPts[rawPts.length - 1] = { x: goalX, y: goalY };
   }
   return rawPts;
-                        }
+    }
   function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field' && currentZone !== 'dungeon') return;
   let pool = null;
@@ -5891,8 +5894,7 @@ class PixelCanvas {
     return cv;
   }
 }
-
-function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 0.5, anchorY = 0.88) {
+  function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 0.5, anchorY = 0.88) {
   if (!spriteCanvas || !spriteCanvas.width || !spriteCanvas.height) return;
   const dw = Math.round(spriteCanvas.width * pixelScale);
   const dh = Math.round(spriteCanvas.height * pixelScale);
@@ -6040,8 +6042,8 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-      }
-  // ==========================================
+}
+// ==========================================
 // 64×64 GIFモンスター＆建物・船デコーダ／静止画ポートレートエンジン
 // ==========================================
 const MONSTER_GIF_CACHE = new Map();
@@ -6742,15 +6744,24 @@ function drawAssetGifOrFallback(assetKey, cx, cy, targetMaxSize, timerSec, fallb
       const dh = Math.round(ih * sc);
       const dx = Math.round(cx - dw * 0.5);
       const dy = Math.round(cy - dh * anchorY);
-      ctx.drawImage(frame, dx, dy, dw, dh);
+      const curScale = (typeof camZoom === 'number' && camZoom > 0.01) ? camZoom : 1.0;
+      const physDw = dw * canvasDpr * curScale;
+      if (iw > physDw * 1.15) {
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(frame, dx, dy, dw, dh);
+        ctx.restore();
+      } else {
+        ctx.drawImage(frame, dx, dy, dw, dh);
+      }
       return true;
     }
   }
   if (fallbackFn) fallbackFn();
   return false;
 }
-
-function onMonsterGifReady(type) {
+  function onMonsterGifReady(type) {
   for (const key of PORTRAIT_URL_CACHE.keys()) {
     if (key.startsWith(`${type}_`)) PORTRAIT_URL_CACHE.delete(key);
   }
@@ -6922,7 +6933,7 @@ function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
   }
   return frameObj.canvas;
 }
-  function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
+function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
   const r = 17 * Math.max(0.85, sc || 1.0) * radiusScale;
   const ry = r * 0.54;
   const rot = timer * 1.4;
@@ -7404,7 +7415,7 @@ function claimMissionReward(missionId) {
 }
 
 function claimAllMissions() {
-  const targets = MISSION_DEFS.filter(m => getMissionProgress(m).isClaimable);
+  const targets = MISSION_DEFS.filter(m => getMissionProgress(m.id ? m : m).isClaimable);
   if (targets.length === 0) return;
   let gotTitle = false;
   const rewardTexts = [];
@@ -7510,9 +7521,8 @@ function renderMissionModal() {
     frag.appendChild(card);
   });
   listEl.appendChild(frag);
-}
-
-function openTitleShopModal() {
+    }
+  function openTitleShopModal() {
   playSe('ui');
   activeModal = 'titleshop';
   pendingFacility = null;
@@ -7887,8 +7897,8 @@ function executeImportSaveData() {
     playSe('mixFail');
     showOverlayToast('❌ JSONの形式が正しくありません！');
   }
-                           }
-  function confirmResetSaveData() {
+}
+function confirmResetSaveData() {
   playSe('ui');
   openConfirmModal(
     '🗑️ セーブデータ初期化の確認',
@@ -8258,8 +8268,7 @@ function closeFacilityModal() {
   });
   if (!isTitleActive) draw();
 }
-
-function findHenchLoc(uid) {
+  function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
   if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
   const bIdx = box.findIndex(m => m.uid === uid);
@@ -8808,8 +8817,8 @@ function executeMixInModal() {
     renderMixModal();
     renderAllUI();
   }, 2250);
-      }
-  function expandStorageCapacity() {
+}
+function expandStorageCapacity() {
   if (boxCapacity >= MAX_BOX_CAPACITY) return;
   const cost = getBoxExpandCost();
   if (gold < cost) {
@@ -9137,9 +9146,8 @@ function reviveAllMonsters() {
   saveGame(true);
   renderReviveModal();
   renderAllUI();
-}
-
-function renderGateModal() {
+          }
+  function renderGateModal() {
   const list = document.getElementById('gateAreaList');
   if (!list) return;
   list.innerHTML = '';
@@ -9630,8 +9638,8 @@ function fetchRankingsFromFirestore(forceRefresh = false) {
     });
 
   return rkInflightFetch;
-    }
-  function ensureRankingLoadedOnOpen() {
+}
+function ensureRankingLoadedOnOpen() {
   const cache = loadRankingCache();
   if (!cache || !isRankingCacheFresh(cache)) {
     fetchRankingsFromFirestore(false);
@@ -10028,9 +10036,8 @@ function renderBoardModal() {
     frag.appendChild(row);
   });
   list.appendChild(frag);
-}
-
-function renderDataModal() {
+              }
+  function renderDataModal() {
   syncAudioUI();
 }
 
@@ -10517,8 +10524,8 @@ function findNonOverlappingDropPos(baseX, baseY) {
     x: baseX + (Math.random() - 0.5) * 1.4,
     y: baseY + (Math.random() - 0.5) * 1.4
   };
-      }
-  function damageWildMonster(mon, dmg, color, attackerMate = null) {
+}
+function damageWildMonster(mon, dmg, color, attackerMate = null) {
   if (!wildMonsters.includes(mon)) return;
   mon.isAggro = true;
   if (attackerMate && !attackerMate.dead && !mon.firstAttackerUid) {
@@ -10846,9 +10853,8 @@ function findNearestUnexpired(arr, nowMs) {
     }
   }
   return best;
-}
-
-function update() {
+                       }
+  function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
   if (!Number.isFinite(player.x) || !Number.isFinite(player.y)) {
@@ -11563,8 +11569,8 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-    }
-  // ==========================================
+}
+// ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・チャンク地形キャッシュシステム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -11574,7 +11580,7 @@ let bgCacheCv = null;
 let bgCacheKey = '';
 
 const TERRAIN_CHUNK_SIZE = 512;
-const TERRAIN_CHUNK_PAD = 1;
+const TERRAIN_CHUNK_PAD = 2;
 const TERRAIN_CHUNK_CACHE = new Map();
 let terrainCacheMapKey = '';
 
@@ -11585,41 +11591,41 @@ function tileHash(x, y) {
 }
 
 function getIsoPixelTile(kind, variant) {
-  const v = variant & 3;
-  const key = `tile_hd3_${kind}_${v}`;
+  const v = variant & 7;
+  const key = `tile_hd4_${kind}_${v}`;
   if (PX_TILE_CACHE.has(key)) return PX_TILE_CACHE.get(key);
 
   const w = 54, h = 32;
   const p = new PixelCanvas(w, h);
   const palettes = {
-    plaza:  { base: '#f3e1b4', hi: '#f9ebca', shd: '#e9d39d', edge: '#d3b574' },
-    road:   { base: '#e8d4a7', hi: '#f1e1bc', shd: '#dec692', edge: '#c3a76e' },
-    turf:   { base: '#ddc898', hi: '#e6d5ab', shd: '#d3bd8c', edge: '#bfa675', grass: '#74d692', grassD: '#38b566' },
+    plaza:  { base: '#f3e1b4', hi: '#f8e9c6', shd: '#ebd7a2', edge: '#d3b574' },
+    road:   { base: '#e8d4a7', hi: '#efe0ba', shd: '#dfc896', edge: '#c3a76e' },
+    turf:   { base: '#ddc898', hi: '#e5d4aa', shd: '#d4be8e', edge: '#bfa675', grass: '#74d692', grassD: '#38b566' },
     pier:   { base: '#b45309', hi: '#cc6e0c', shd: '#96430d', edge: '#5c2405' },
     canal:  { base: '#0ea5e9', hi: '#7dd3fc', shd: '#0284c7', edge: '#38bdf8' },
     canalBridge: { base: '#d97706', hi: '#f6d57a', shd: '#9a470e', edge: '#fde68a' },
-    dungeonFloor: { base: '#627084', hi: '#7f8fa4', shd: '#4e5b6e', edge: '#2c3747' },
-    dungeonPath:  { base: '#49566a', hi: '#64748b', shd: '#394557', edge: '#202936' },
-    area0:  { base: '#4ea86d', hi: '#5ec07f', shd: '#42955e', edge: '#2d7545' },
-    road0:  { base: '#e2cc97', hi: '#ebd9aa', shd: '#d5bd84', edge: '#b89d65' },
-    area1:  { base: '#42766f', hi: '#518880', shd: '#37645e', edge: '#244743' },
-    road1:  { base: '#94a3b8', hi: '#aebbc9', shd: '#7f8ea3', edge: '#5a6a80' },
-    area2:  { base: '#7acdf5', hi: '#a3defa', shd: '#5cbdeb', edge: '#2899d6' },
-    road2:  { base: '#e4f4fe', hi: '#f4fafe', shd: '#d1eafc', edge: '#9bd8fa' },
-    area3:  { base: '#4e2d32', hi: '#613940', shd: '#402428', edge: '#2d1619' },
-    road3:  { base: '#8a3418', hi: '#a44323', shd: '#732912', edge: '#4d1809' },
-    area4:  { base: '#3d349e', hi: '#4e44b5', shd: '#322a86', edge: '#231f5c' },
-    road4:  { base: '#ddd6fe', hi: '#e9e4fe', shd: '#cec2fc', edge: '#b29cfa' },
-    area5:  { base: '#3b1c63', hi: '#4d277d', shd: '#301552', edge: '#210d3b' },
-    road5:  { base: '#4ade80', hi: '#69e596', shd: '#35c96b', edge: '#1d9149' },
-    area6:  { base: '#1d4ed8', hi: '#3a6be8', shd: '#1b43b5', edge: '#13286b' },
-    road6:  { base: '#fef08a', hi: '#fef6ae', shd: '#f3db6b', edge: '#bfa035' },
-    area7:  { base: '#0e7490', hi: '#1695b5', shd: '#115f76', edge: '#0a4052' },
-    road7:  { base: '#a5f3fc', hi: '#cdf8fe', shd: '#86e8f6', edge: '#29b6cb' },
-    area8:  { base: '#6b112c', hi: '#8c1639', shd: '#570a21', edge: '#360412' },
-    road8:  { base: '#fda4af', hi: '#fec4cc', shd: '#f58494', edge: '#be3b52' },
-    area9:  { base: '#ca8a04', hi: '#e2ae26', shd: '#b27806', edge: '#85530e' },
-    road9:  { base: '#fefce8', hi: '#ffffff', shd: '#fef2a4', edge: '#e0b829' }
+    dungeonFloor: { base: '#627084', hi: '#708096', shd: '#546276', edge: '#2c3747' },
+    dungeonPath:  { base: '#49566a', hi: '#57667d', shd: '#3e4a5c', edge: '#202936' },
+    area0:  { base: '#4ea86d', hi: '#59b879', shd: '#459a62', edge: '#2d7545' },
+    road0:  { base: '#e2cc97', hi: '#ead8aa', shd: '#d8c088', edge: '#b89d65' },
+    area1:  { base: '#42766f', hi: '#4e857e', shd: '#396861', edge: '#244743' },
+    road1:  { base: '#94a3b8', hi: '#a6b4c4', shd: '#8493a8', edge: '#5a6a80' },
+    area2:  { base: '#7acdf5', hi: '#96d9fa', shd: '#63c0ed', edge: '#2899d6' },
+    road2:  { base: '#e4f4fe', hi: '#f2f9fe', shd: '#d4ecfc', edge: '#9bd8fa' },
+    area3:  { base: '#4e2d32', hi: '#5d373d', shd: '#42252a', edge: '#2d1619' },
+    road3:  { base: '#8a3418', hi: '#9e4021', shd: '#762a13', edge: '#4d1809' },
+    area4:  { base: '#3d349e', hi: '#4a40af', shd: '#332b8a', edge: '#231f5c' },
+    road4:  { base: '#ddd6fe', hi: '#e7e1fe', shd: '#d0c4fc', edge: '#b29cfa' },
+    area5:  { base: '#3b1c63', hi: '#4a2578', shd: '#311654', edge: '#210d3b' },
+    road5:  { base: '#4ade80', hi: '#62e391', shd: '#38cb6e', edge: '#1d9149' },
+    area6:  { base: '#1d4ed8', hi: '#3466e5', shd: '#1a45be', edge: '#13286b' },
+    road6:  { base: '#fef08a', hi: '#fef5aa', shd: '#f5de70', edge: '#bfa035' },
+    area7:  { base: '#0e7490', hi: '#158ead', shd: '#106279', edge: '#0a4052' },
+    road7:  { base: '#a5f3fc', hi: '#c4f7fe', shd: '#8ce9f7', edge: '#29b6cb' },
+    area8:  { base: '#6b112c', hi: '#821536', shd: '#590b22', edge: '#360412' },
+    road8:  { base: '#fda4af', hi: '#febec6', shd: '#f68a99', edge: '#be3b52' },
+    area9:  { base: '#ca8a04', hi: '#dda61e', shd: '#b57a05', edge: '#85530e' },
+    road9:  { base: '#fefce8', hi: '#ffffff', shd: '#fef3aa', edge: '#e0b829' }
   };
   const pal = palettes[kind] || palettes.area0;
   const isDungeonTile = (kind === 'dungeonFloor' || kind === 'dungeonPath');
@@ -11631,110 +11637,77 @@ function getIsoPixelTile(kind, variant) {
       const normDist = Math.abs(dxIso) + Math.abs(dyIso);
       if (normDist > 1.035) continue;
 
+      const gx = px >> 1, gy = py >> 1;
+      const r = tileHash(gx * 7 + v * 31, gy * 11 + v * 17);
+      let col = pal.base;
+
       if (isDungeonTile) {
-        const u = Math.max(0, Math.min(0.9999, (dxIso + dyIso) * 0.5 + 0.5));
-        const vIso = Math.max(0, Math.min(0.9999, (dyIso - dxIso) * 0.5 + 0.5));
-        const row = Math.floor(vIso * 2);
-        const bv = (vIso * 2) - row;
-        const uShifted = (u * 2 + (row % 2 === 1 ? 0.5 : 0)) % 2;
-        const colIdx = Math.floor(uShifted);
-        const bu = uShifted - colIdx;
-
-        const brickHash = tileHash(colIdx * 13 + v * 7, row * 19 + v * 11);
-        let col = pal.base;
-
-        if (bu < 0.095 || bv < 0.135) {
-          col = pal.edge;
-        } else if (bv < 0.24 || bu < 0.17) {
-          col = pal.hi;
-        } else if (bv > 0.86 || bu > 0.88) {
-          col = pal.shd;
-        } else {
-          if (brickHash > 0.72) col = kind === 'dungeonFloor' ? '#6a798e' : '#515f73';
-          else if (brickHash < 0.26) col = kind === 'dungeonFloor' ? '#59677b' : '#414e61';
-          const gx = px >> 2, gy = py >> 2;
-          const tex = tileHash(gx * 5 + colIdx * 3 + v * 17, gy * 7 + row * 11);
-          if (tex > 0.88 && bv > 0.30 && bv < 0.76) col = pal.hi;
-          else if (tex < 0.10 && bv > 0.35 && bv < 0.80) col = pal.shd;
-        }
+        if (r > 0.87) col = pal.hi;
+        else if (r < 0.13) col = pal.shd;
+        else if (r > 0.62 && r < 0.66 && (px & 1) === 0 && (py & 1) === 0) col = pal.shd;
         p.dot(px, py, col);
         continue;
       }
 
-      const gx = (px / 4) | 0, gy = (py / 3) | 0;
-      const r = tileHash(gx * 3 + v * 17, gy * 5 + v * 11);
-      let col = pal.base;
-      if (normDist < 0.88) {
-        if (r > 0.82) col = pal.hi;
-        else if (r < 0.16) col = pal.shd;
-      }
+      if (r > 0.86) col = pal.hi;
+      else if (r < 0.14) col = pal.shd;
 
       if (kind === 'pier' || kind === 'canalBridge') {
         if ((px + py * 2) % 8 === 0) col = pal.edge;
         else if ((px + py * 2) % 8 === 1) col = pal.hi;
         if ((px % 13 === 0) && (py % 6 === 2)) col = '#fef08a';
       } else if (kind === 'plaza') {
-        const dx = Math.abs(px - 26.5), dy = Math.abs(py - 15.5);
-        if (Math.abs(dx - 13) < 0.75 || Math.abs(dy - 7.5) < 0.75) col = pal.shd;
-        if (Math.abs(dx + dy - 12) < 0.9) col = pal.hi;
-        if (dx < 1.6 && dy < 1.2) col = '#f6d56f';
-      } else if (kind === 'road' || kind === 'road1' || kind === 'road0') {
-        if ((gx + gy) % 4 === 0 && r > 0.65) col = pal.shd;
-        else if (r > 0.90) col = pal.hi;
+        if (r > 0.96 && (px & 1) === 0 && (py & 1) === 0) col = '#f6d56f';
+      } else if (kind === 'road' || kind.startsWith('road')) {
+        if (r > 0.93) col = pal.hi;
+        else if (r < 0.08) col = pal.shd;
       } else if (kind === 'turf') {
-        if (normDist < 0.82) {
-          if (r > 0.86) col = pal.grass;
-          else if (r > 0.80) col = pal.grassD;
-          if (v === 2 && Math.abs(px - 26) <= 1 && Math.abs(py - 14) <= 1) col = '#f8fafc';
-        }
+        if (r > 0.91 && r < 0.95) col = pal.grass;
+        else if (r > 0.95) col = pal.grassD;
+        if (v === 2 && Math.abs(px - 26) <= 1 && Math.abs(py - 14) <= 1) col = '#f8fafc';
       } else if (kind === 'canal') {
         if ((py % 6 === 0) && Math.abs(px - 26 + ((py + v * 5) % 8) - 4) < 5) col = pal.hi;
         else if ((py % 6 === 1) && r > 0.70) col = pal.edge;
         else if (r < 0.24) col = pal.shd;
       } else if (kind === 'area0' || kind === 'area5') {
-        if (normDist < 0.84 && r > 0.88 && py > 6 && py < 25) {
+        if (r > 0.92 && py > 5 && py < 27) {
           col = kind === 'area5' ? '#a855f7' : '#73d18f';
         }
-        if (kind === 'area0' && v === 3 && Math.abs(px - 26) <= 1 && Math.abs(py - 15) <= 1) {
+        if (kind === 'area0' && (v === 3 || v === 6) && Math.abs(px - 26) <= 1 && Math.abs(py - 15) <= 1) {
           col = (px === 26 && py === 15) ? '#f97316' : '#fef08a';
         }
-        if (kind === 'area5' && v === 1 && (px === 26 || px === 27) && py >= 14 && py <= 16) col = '#f0abfc';
+        if (kind === 'area5' && (v === 1 || v === 5) && (px === 26 || px === 27) && py >= 14 && py <= 16) col = '#f0abfc';
       } else if (kind === 'area1' || kind === 'area7') {
-        if (normDist < 0.88 && ((gx + gy) % 5 === 0)) col = pal.shd;
-        if (v === 2 && px >= 23 && px <= 29 && py >= 14 && py <= 17 && (gx + gy) % 2 === 0) {
+        if ((v === 2 || v === 5) && r > 0.95 && py > 8 && py < 24) {
           col = kind === 'area7' ? '#67e8f9' : '#2dd4bf';
         }
       } else if (kind === 'area2') {
-        if (v === 1 && ((Math.abs(px - 26) === Math.abs(py - 15) && Math.abs(px - 26) <= 2) || (px === 26 && Math.abs(py - 15) <= 2))) {
+        if ((v === 1 || v === 4) && ((Math.abs(px - 26) === Math.abs(py - 15) && Math.abs(px - 26) <= 2) || (px === 26 && Math.abs(py - 15) <= 2))) {
           col = '#f8fcff';
-        } else if (v === 3 && normDist < 0.72 && (px >> 2) % 4 === 0 && (py >> 2) % 3 === 0) {
-          col = '#5bbceb';
+        } else if (r > 0.94) {
+          col = '#f0f9ff';
         }
       } else if (kind === 'area3' || kind === 'area8') {
-        if (v >= 2 && Math.abs(px - (18 + v * 4) + Math.sin(py * 0.4) * 2) <= 1.2 && py >= 8 && py <= 22) {
+        if (v >= 5 && Math.abs(px - (18 + (v & 3) * 4) + Math.sin(py * 0.4) * 2) <= 1.0 && py >= 8 && py <= 22) {
           col = (kind === 'area8') ? (py % 2 === 0 ? '#f43f5e' : '#fda4af') : (py % 2 === 0 ? '#fb923c' : '#fde047');
         }
       } else if (kind === 'area4' || kind === 'area6' || kind === 'area9') {
-        const dx = Math.abs(px - 26.5), dy = Math.abs(py - 15.5);
-        if (Math.abs(dx / 20 + dy / 11 - 0.72) < 0.08) col = pal.hi;
-        else if (normDist < 0.82 && r > 0.92) col = '#ffffff';
-      } else if (kind === 'road4' || kind === 'road6' || kind === 'road9') {
-        if ((px === 26 || px === 27) && py % 4 === 0) col = '#fde047';
+        if (r > 0.95) col = '#ffffff';
+        else if (r > 0.91) col = '#fef08a';
       }
       p.dot(px, py, col);
     }
   }
 
-  if (PX_TILE_CACHE.size >= 48) {
+  if (PX_TILE_CACHE.size >= 96) {
     const oldest = PX_TILE_CACHE.keys().next().value;
     if (oldest !== undefined) PX_TILE_CACHE.delete(oldest);
   }
   const cv = p.toCanvas();
   PX_TILE_CACHE.set(key, cv);
   return cv;
-}
-
-function getOrBuildBgCache(key, drawStaticFn) {
+        }
+  function getOrBuildBgCache(key, drawStaticFn) {
   if (bgCacheCv && bgCacheKey === key && bgCacheCv.width > 0 && bgCacheCv.height > 0) {
     return bgCacheCv;
   }
@@ -11928,7 +11901,7 @@ function getFieldCliffPalette(areaIdx) {
 
 function drawIsoPixelTileTo(c, ox, oy, wx, wy, kind, dy = 0) {
   const raw = worldToScreenRaw(wx, wy);
-  const v = Math.floor(tileHash(wx, wy) * 4) & 3;
+  const v = Math.floor(tileHash(wx, wy) * 8) & 7;
   const tile = getIsoPixelTile(kind, v);
   c.drawImage(tile, Math.round(raw.x - ox - TILE_W / 2), Math.round(raw.y - oy + dy), TILE_W, TILE_H);
 }
@@ -12151,7 +12124,7 @@ function getChunkTileBounds(ox, oy, sz, ms) {
     y1: Math.min(ms.h - 1, Math.ceil(Math.max(c0.y, c1.y, c2.y, c3.y)) + 2)
   };
 }
-  function getOrBuildTerrainChunk(cx, cy) {
+function getOrBuildTerrainChunk(cx, cy) {
   const key = `${terrainCacheMapKey}_${cx}_${cy}`;
   if (TERRAIN_CHUNK_CACHE.has(key)) {
     const existing = TERRAIN_CHUNK_CACHE.get(key);
@@ -12443,17 +12416,14 @@ function drawMapBase() {
     ? (Math.round((-camY + viewH * 0.5) * canvasDpr) / canvasDpr)
     : (-camY + viewH * 0.5);
 
-  if (!isUnitZoom) {
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'low';
-  }
+  ctx.imageSmoothingEnabled = false;
+  const bleed = isUnitZoom ? 0 : Math.min(1.5, 0.75 / z);
   for (let cy = cy0; cy <= cy1; cy++) {
     for (let cx = cx0; cx <= cx1; cx++) {
       const chunkCv = getOrBuildTerrainChunk(cx, cy);
-      ctx.drawImage(chunkCv, pad, pad, sz, sz, cx * sz + offX, cy * sz + offY, sz, sz);
+      ctx.drawImage(chunkCv, pad, pad, sz + bleed, sz + bleed, cx * sz + offX, cy * sz + offY, sz + bleed, sz + bleed);
     }
   }
-  ctx.imageSmoothingEnabled = false;
 
   drawDynamicTerrainEffects();
 }
@@ -12513,6 +12483,8 @@ function drawFacilityIconBadge(x, y, kind) {
   const st = styles[kind] || styles.gate;
 
   ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.fillStyle = st.bg;
   ctx.strokeStyle = st.border;
   ctx.lineWidth = 2;
@@ -12537,12 +12509,13 @@ function drawFacilityIconBadge(x, y, kind) {
 const PILL_SPRITE_CACHE = new Map();
 function drawLabelPill(x, y, text, bgColor) {
   const bg = bgColor || 'rgba(15, 23, 42, 0.88)';
-  const key = `${text}|${bg}`;
+  const dpr = getCanvasDpr();
+  const key = `${text}|${bg}|${dpr}`;
   let cached = PILL_SPRITE_CACHE.get(key);
 
   if (!cached || !cached.cv || cached.cv.width <= 0) {
-    const fontStr = `900 10.5px ${GAME_FONT_FAMILY}`;
-    const emojiSize = 11.5;
+    const fontStr = `900 11px ${GAME_FONT_FAMILY}`;
+    const emojiSize = 12;
     const layout = measureRichTextLayout(ctx, text, fontStr, emojiSize);
     let allEmojisReady = true;
     for (let i = 0; i < layout.segs.length; i++) {
@@ -12556,17 +12529,18 @@ function drawLabelPill(x, y, text, bgColor) {
     }
     const padX = 9;
     const w = Math.ceil(layout.totalW) + padX * 2;
-    const h = 20;
-    const dpr = getCanvasDpr();
+    const h = 22;
     const cv = document.createElement('canvas');
     cv.width = Math.ceil((w + 4) * dpr);
     cv.height = Math.ceil((h + 4) * dpr);
     const pc = cv.getContext('2d');
     pc.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pc.imageSmoothingEnabled = true;
+    pc.imageSmoothingQuality = 'high';
     pc.fillStyle = bg;
-    pc.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+    pc.strokeStyle = 'rgba(255, 255, 255, 0.82)';
     pc.lineWidth = 1.2;
-    roundRectPath(pc, 2, 2, w, h, 10);
+    roundRectPath(pc, 2, 2, w, h, 11);
     pc.fill();
     pc.stroke();
     drawRichText(pc, text, 2 + w * 0.5, 2 + h * 0.5 + 0.5, {
@@ -12585,7 +12559,13 @@ function drawLabelPill(x, y, text, bgColor) {
     }
   }
 
-  ctx.drawImage(cached.cv, Math.round(x - cached.w * 0.5), Math.round(y - cached.h * 0.5), cached.w, cached.h);
+  ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  const px = Math.round((x - cached.w * 0.5) * dpr) / dpr;
+  const py = Math.round((y - cached.h * 0.5) * dpr) / dpr;
+  ctx.drawImage(cached.cv, px, py, cached.w, cached.h);
+  ctx.restore();
 }
 
 function drawTownHouse(h) {
@@ -12711,7 +12691,7 @@ function drawMixBuilding() {
   if (isWeekendMixEvent()) {
     drawLabelPill(p.x, p.y - 141, '土日イベント開催中！ 配合成功率 +5% !', 'rgba(225, 29, 72, 0.95)');
   }
-}
+                            }
   function drawStorageBuilding() {
   const p = worldToScreen(townStorage.x, townStorage.y);
   if (!isScreenObjVisible(p.x, p.y, 90, 140, 40)) return;
@@ -12994,29 +12974,32 @@ function getNpcPixelSprite(npc, frame) {
 
 const NPC_CHAT_CACHE = new Map();
 function getNpcChatSprite(text, isSailor) {
-  const key = `${isSailor ? 1 : 0}|${text}`;
-  if (NPC_CHAT_CACHE.has(key)) return NPC_CHAT_CACHE.get(key);
   const dpr = getCanvasDpr();
+  const key = `${isSailor ? 1 : 0}|${dpr}|${text}`;
+  if (NPC_CHAT_CACHE.has(key)) return NPC_CHAT_CACHE.get(key);
   ctx.save();
-  ctx.font = `800 9px ${GAME_FONT_FAMILY}`;
+  ctx.font = `800 9.5px ${GAME_FONT_FAMILY}`;
   const cw = Math.ceil(ctx.measureText(text).width) + 12;
   ctx.restore();
-  const ch = 16;
+  const ch = 18;
   const cv = document.createElement('canvas');
   cv.width = Math.ceil((cw + 4) * dpr);
   cv.height = Math.ceil((ch + 4) * dpr);
   const pc = cv.getContext('2d');
   pc.setTransform(dpr, 0, 0, dpr, 0, 0);
-  pc.fillStyle = 'rgba(255, 255, 255, 0.94)';
+  pc.imageSmoothingEnabled = true;
+  pc.imageSmoothingQuality = 'high';
+  pc.fillStyle = 'rgba(255, 255, 255, 0.96)';
   pc.strokeStyle = isSailor ? '#0284c7' : '#334155';
   pc.lineWidth = 1.2;
   roundRectPath(pc, 2, 2, cw, ch, 6);
   pc.fill();
   pc.stroke();
-  pc.font = `800 9px ${GAME_FONT_FAMILY}`;
+  pc.font = `800 9.5px ${GAME_FONT_FAMILY}`;
   pc.textAlign = 'center';
+  pc.textBaseline = 'middle';
   pc.fillStyle = '#0f172a';
-  pc.fillText(text, 2 + cw * 0.5, 13);
+  pc.fillText(text, 2 + cw * 0.5, 2 + ch * 0.5 + 0.5);
   const res = { cv, w: cw + 4, h: ch + 4 };
   if (NPC_CHAT_CACHE.size >= 32) {
     const oldest = NPC_CHAT_CACHE.keys().next().value;
@@ -13040,7 +13023,12 @@ function drawTownNpc(npc) {
   const chatPhase = Math.floor((Date.now() * 0.0004 + npc.sx) % (npc.isSailor ? 3 : 4));
   if (chatPhase === 0) {
     const sp = getNpcChatSprite(npc.chat, npc.isSailor);
-    ctx.drawImage(sp.cv, Math.round(rx - sp.w * 0.5), ry - 56, sp.w, sp.h);
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    const sx = Math.round((rx - sp.w * 0.5) * canvasDpr) / canvasDpr;
+    ctx.drawImage(sp.cv, sx, ry - 58, sp.w, sp.h);
+    ctx.restore();
   }
 }
 
@@ -13248,7 +13236,7 @@ function drawFieldPillar(pl) {
     ctx.fillRect(Math.round(p.x - 4), cy - 2, 8, 4);
   }
 }
-  function getStagePropPixelSprite(kind) {
+function getStagePropPixelSprite(kind) {
   const key = `sprop_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
 
@@ -13605,9 +13593,13 @@ function drawDropPotion(pItem) {
   ctx.drawImage(glowCv, rx - 14, fy - 14);
   const img = getTwemojiImage('🧪');
   if (img && img.loaded) {
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     try {
       ctx.drawImage(img, rx - 9, fy - 9, 18, 18);
     } catch (e) {}
+    ctx.restore();
   } else {
     ctx.save();
     ctx.font = `15px ${GAME_FONT_FAMILY}`;
@@ -13645,7 +13637,7 @@ function drawDropItem(c) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(rx - 2, fy - 6, 4, 12);
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
-}
+              }
   function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
   if (isShiny) {
     const hue = Math.floor(Date.now() * 0.36) % 360;
@@ -13793,15 +13785,17 @@ function drawPlayerTitleBadge(px, py) {
   const tObj = getTitleObj(equippedTitleId);
   if (!tObj) return;
   ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   const icon = tObj.icon || (tObj.isRainbow ? '🌈' : '👑');
   const label = `${icon}${tObj.name}`;
-  const fontStr = `900 8.5px ${GAME_FONT_FAMILY}`;
-  const emojiSize = 9;
+  const fontStr = `900 9.5px ${GAME_FONT_FAMILY}`;
+  const emojiSize = 10;
   const textW = measureRichTextWidth(ctx, label, fontStr, emojiSize);
-  const w = Math.ceil(textW) + 10;
-  const h = 14;
-  const bx = Math.round(px);
-  const by = Math.round(py - 59);
+  const w = Math.ceil(textW) + 12;
+  const h = 16;
+  const bx = Math.round(px * canvasDpr) / canvasDpr;
+  const by = Math.round((py - 60) * canvasDpr) / canvasDpr;
   const sk = tObj.styleKey || (tObj.isRainbow ? 'rainbow' : 'default');
   const t = Date.now() * 0.002;
 
@@ -13810,7 +13804,7 @@ function drawPlayerTitleBadge(px, py) {
     let borderCol = '#ffffff';
     let glowCol = '#fde047';
     let textCol = '#ffffff';
-    let strokeCol = 'rgba(15, 23, 42, 0.85)';
+    let strokeCol = 'rgba(15, 23, 42, 0.90)';
 
     if (sk === 'rainbow') {
       const hue = Math.floor(t * 95) % 360;
@@ -13836,7 +13830,7 @@ function drawPlayerTitleBadge(px, py) {
       grad.addColorStop(1, '#db2777');
       borderCol = '#fef9c3';
       glowCol = '#f472b6';
-      strokeCol = 'rgba(131, 24, 67, 0.88)';
+      strokeCol = 'rgba(131, 24, 67, 0.90)';
     } else if (sk === 'indigo') {
       const p = 0.5 + 0.5 * Math.sin(t * 2.1);
       grad.addColorStop(0, '#312e81');
@@ -13863,7 +13857,7 @@ function drawPlayerTitleBadge(px, py) {
       borderCol = '#ffffff';
       glowCol = '#38bdf8';
       textCol = '#0f172a';
-      strokeCol = 'rgba(255, 255, 255, 0.85)';
+      strokeCol = 'rgba(255, 255, 255, 0.90)';
     } else if (sk === 'celestial') {
       const p = 0.5 + 0.5 * Math.sin(t * 2.2);
       grad.addColorStop(0, '#ffffff');
@@ -13888,14 +13882,14 @@ function drawPlayerTitleBadge(px, py) {
     ctx.globalAlpha = 0.36;
     ctx.strokeStyle = glowCol;
     ctx.lineWidth = 3.4;
-    roundRectPath(ctx, bx - w / 2 - 1, by - h / 2 - 1, w + 2, h + 2, 8);
+    roundRectPath(ctx, bx - w / 2 - 1, by - h / 2 - 1, w + 2, h + 2, 9);
     ctx.stroke();
     ctx.globalAlpha = 1;
 
     ctx.fillStyle = grad;
     ctx.strokeStyle = borderCol;
     ctx.lineWidth = 1.4;
-    roundRectPath(ctx, bx - w / 2, by - h / 2, w, h, 7);
+    roundRectPath(ctx, bx - w / 2, by - h / 2, w, h, 8);
     ctx.fill();
     ctx.stroke();
     drawRichText(ctx, label, bx, by + 0.5, {
@@ -13903,7 +13897,7 @@ function drawPlayerTitleBadge(px, py) {
       emojiSize: emojiSize,
       fillStyle: textCol,
       strokeStyle: strokeCol,
-      lineWidth: 2.2,
+      lineWidth: 2.4,
       align: 'center'
     });
   } else {
@@ -13926,45 +13920,45 @@ function drawPlayerTitleBadge(px, py) {
       grad.addColorStop(1, '#10b981');
       borderCol = '#a7f3d0';
       textCol = '#ecfdf5';
-      strokeCol = 'rgba(6, 78, 59, 0.8)';
+      strokeCol = 'rgba(6, 78, 59, 0.85)';
     } else if (sk === 'alchemy') {
       grad.addColorStop(0, '#6d28d9');
       grad.addColorStop(1, '#a855f7');
       borderCol = '#e9d5ff';
       textCol = '#ffffff';
-      strokeCol = 'rgba(46, 16, 101, 0.8)';
+      strokeCol = 'rgba(46, 16, 101, 0.85)';
     } else if (sk === 'crimson') {
       grad.addColorStop(0, '#dc2626');
       grad.addColorStop(1, '#be123c');
       borderCol = '#fda4af';
       textCol = '#fff1f2';
-      strokeCol = 'rgba(69, 10, 10, 0.85)';
+      strokeCol = 'rgba(69, 10, 10, 0.88)';
     } else if (sk === 'amber') {
       grad.addColorStop(0, '#fb923c');
       grad.addColorStop(1, '#d97706');
       borderCol = '#fef3c7';
       textCol = '#ffffff';
-      strokeCol = 'rgba(124, 45, 18, 0.8)';
+      strokeCol = 'rgba(124, 45, 18, 0.85)';
     } else if (sk === 'sapphire') {
       grad.addColorStop(0, '#1d4ed8');
       grad.addColorStop(1, '#0284c7');
       borderCol = '#bae6fd';
       textCol = '#f0f9ff';
-      strokeCol = 'rgba(15, 23, 42, 0.85)';
+      strokeCol = 'rgba(15, 23, 42, 0.88)';
     } else if (sk === 'sky') {
       grad.addColorStop(0, '#38bdf8');
       grad.addColorStop(1, '#06b6d4');
       borderCol = '#e0f2fe';
       textCol = '#ffffff';
-      strokeCol = 'rgba(8, 51, 68, 0.75)';
+      strokeCol = 'rgba(8, 51, 68, 0.80)';
     } else {
-      grad.addColorStop(0, 'rgba(15, 23, 42, 0.86)');
-      grad.addColorStop(1, 'rgba(30, 41, 59, 0.86)');
+      grad.addColorStop(0, 'rgba(15, 23, 42, 0.88)');
+      grad.addColorStop(1, 'rgba(30, 41, 59, 0.88)');
     }
     ctx.fillStyle = grad;
     ctx.strokeStyle = borderCol;
     ctx.lineWidth = 1.3;
-    roundRectPath(ctx, bx - w / 2, by - h / 2, w, h, 7);
+    roundRectPath(ctx, bx - w / 2, by - h / 2, w, h, 8);
     ctx.fill();
     ctx.stroke();
     drawRichText(ctx, label, bx, by + 0.5, {
@@ -13972,7 +13966,7 @@ function drawPlayerTitleBadge(px, py) {
       emojiSize: emojiSize,
       fillStyle: textCol,
       strokeStyle: strokeCol,
-      lineWidth: strokeCol ? 2.0 : 0,
+      lineWidth: strokeCol ? 2.2 : 0,
       align: 'center'
     });
   }
@@ -14009,14 +14003,15 @@ function drawPlayer() {
 
   drawPlayerTitleBadge(p.x, p.y);
 }
-  const MONSTER_LABEL_CACHE = new Map();
+const MONSTER_LABEL_CACHE = new Map();
 function getMonsterLabelSprite(type, isShiny) {
-  const key = `${type}_${isShiny ? 1 : 0}_${canvasDpr}`;
+  const dpr = getCanvasDpr();
+  const key = `${type}_${isShiny ? 1 : 0}_${dpr}`;
   if (MONSTER_LABEL_CACHE.has(key)) return MONSTER_LABEL_CACHE.get(key);
   const spec = MONSTER_SPECS[type];
   const nameLabel = `${isShiny ? '🌈' : ''}No.${spec.no} ${spec.name}`;
-  const fontStr = `900 8.5px ${GAME_FONT_FAMILY}`;
-  const emojiSize = 9;
+  const fontStr = `900 9.5px ${GAME_FONT_FAMILY}`;
+  const emojiSize = 10;
   const layout = measureRichTextLayout(ctx, nameLabel, fontStr, emojiSize);
   let allReady = true;
   if (isShiny) {
@@ -14024,27 +14019,28 @@ function getMonsterLabelSprite(type, isShiny) {
     if (!emImg || (!emImg.loaded && !emImg.failed)) allReady = false;
   }
   const w = Math.ceil(layout.totalW) + 8;
-  const h = 16;
-  const dpr = getCanvasDpr();
+  const h = 18;
   const cv = document.createElement('canvas');
   cv.width = Math.ceil(w * dpr);
   cv.height = Math.ceil(h * dpr);
   const lc = cv.getContext('2d');
   lc.setTransform(dpr, 0, 0, dpr, 0, 0);
+  lc.imageSmoothingEnabled = true;
+  lc.imageSmoothingQuality = 'high';
   if (isShiny) {
     drawRichText(lc, nameLabel, w * 0.5, h * 0.5, {
       font: fontStr,
       emojiSize: emojiSize,
       fillStyle: '#f9a8d4',
       strokeStyle: '#0f172a',
-      lineWidth: 2.6,
+      lineWidth: 2.8,
       align: 'center'
     });
   } else {
     lc.font = fontStr;
     lc.textAlign = 'center';
     lc.textBaseline = 'middle';
-    lc.lineWidth = 2.6;
+    lc.lineWidth = 2.8;
     lc.lineJoin = 'round';
     lc.strokeStyle = '#0f172a';
     lc.strokeText(nameLabel, w * 0.5, h * 0.5);
@@ -14115,9 +14111,15 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
     const barW = Math.max(26, Math.round(drawSz * 0.62));
     const barY = Math.round(p.y - drawSz * 0.90 - 4);
     const barX = Math.round(p.x - barW / 2);
-    const labelY = barY - 7;
+    const labelY = barY - 8;
     const lblSp = getMonsterLabelSprite(type, mObj.isShiny);
-    ctx.drawImage(lblSp.cv, Math.round(p.x - lblSp.w * 0.5), Math.round(labelY - lblSp.h * 0.5), lblSp.w, lblSp.h);
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    const lx = Math.round((p.x - lblSp.w * 0.5) * canvasDpr) / canvasDpr;
+    const ly = Math.round((labelY - lblSp.h * 0.5) * canvasDpr) / canvasDpr;
+    ctx.drawImage(lblSp.cv, lx, ly, lblSp.w, lblSp.h);
+    ctx.restore();
 
     ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(barX, barY, barW, 4.5);
     ctx.fillStyle = isShiny ? '#e879f9' : '#4ade80';
@@ -14658,6 +14660,12 @@ function draw() {
   if (!Number.isFinite(camX) || !Number.isFinite(camY)) snapCameraToPlayer();
   if (!Number.isFinite(camZoom) || camZoom <= 0.1) camZoom = 1.0;
 
+  const origCamX = camX, origCamY = camY;
+  const z = camZoom > 0.01 ? camZoom : 1.0;
+  const snapStep = canvasDpr * z;
+  camX = Math.round(camX * snapStep) / snapStep;
+  camY = Math.round(camY * snapStep) / snapStep;
+
   ctx.save();
   try {
     ctx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
@@ -14807,8 +14815,8 @@ function draw() {
     for (let i = 0; i < effects.length; i++) {
       const ef = effects[i];
       const ep = worldToScreen(ef.x, ef.y);
-      const tx = Math.round(ep.x);
-      const ty = Math.round(ep.y - 36 - (45 - ef.life) * 0.4);
+      const tx = Math.round(ep.x * canvasDpr) / canvasDpr;
+      const ty = Math.round((ep.y - 36 - (45 - ef.life) * 0.4) * canvasDpr) / canvasDpr;
       drawRichText(ctx, ef.text, tx, ty, {
         font: `900 13px ${GAME_FONT_FAMILY}`,
         emojiSize: 13.5,
@@ -14837,6 +14845,8 @@ function draw() {
     drawMinimap();
   } catch (err) {
   } finally {
+    camX = origCamX;
+    camY = origCamY;
     ctx.restore();
   }
 }
