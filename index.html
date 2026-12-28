@@ -2356,13 +2356,12 @@
     </div>
     <div class="panel-title">
       <span>👑 プレイヤー レベルランキング（TOP 50）</span>
-      <button class="expand-box-btn" id="refreshRankingBtn" style="padding:2px 7px; font-size:9px;" onclick="manualRefreshRankingBoard()">🔄 更新</button>
+      <button class="expand-box-btn" id="refreshRankingBtn" style="padding:2px 7px; font-size:9px;" onclick="manualRefreshRankingBoard()"><span class="rk-btn-icon">🔄</span> <span class="rk-btn-txt">更新</span></button>
     </div>
     <div id="boardQuotaBanner" class="board-quota-banner hidden"></div>
     <div id="boardRankingList" class="scroll-list-area"></div>
   </div>
 </div>
-
 <!-- ⚙️ 設定工房（音量・プレゼントコード・データ引継ぎ・初期化）モーダル -->
 <div id="dataModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
@@ -2481,8 +2480,7 @@ let viewW = 540, viewH = 580, canvasDpr = 1;
 let lastCanvasBoxW = 0, lastCanvasBoxH = 0, lastCanvasBoxDpr = 0;
 
 function getCanvasDpr() {
-  // 高DPR端末（2.625x / 3x等）でもネイティブ解像度に一致させて移動時の縦線・モアレを抑える
-  return Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+  return Math.min(2, Math.max(1, window.devicePixelRatio || 1));
 }
 
 function resizeGameCanvas() {
@@ -2511,6 +2509,9 @@ function resizeGameCanvas() {
   }
   if (typeof godRaysCacheCv !== 'undefined') {
     godRaysCacheCv = null;
+  }
+  if (typeof bgCacheCv !== 'undefined') {
+    bgCacheCv = null;
   }
   return true;
 }
@@ -2964,7 +2965,8 @@ function pauseAllMp3Bgm(resetTime = false) {
     } catch (e) {}
   });
 }
-  function loadAudioSettings() {
+
+function loadAudioSettings() {
   try {
     const raw = localStorage.getItem(AUDIO_SAVE_KEY);
     if (!raw) return;
@@ -3127,6 +3129,7 @@ function playTestSe() {
   ensureAudioContext();
   playSe('get');
 }
+
 function playSynthTone(freq, dur, type, vol, targetGain, delay = 0, slideToFreq = null) {
   const c = audioState.ctx;
   if (!c || !targetGain || c.state !== 'running') return;
@@ -3202,7 +3205,8 @@ function startGameFromTitle() {
     setTimeout(() => scr.classList.add('hidden'), 360);
   }
 }
-  function startBgmTrack(trackKey) {
+
+function startBgmTrack(trackKey) {
   if (isTitleActive || !trackKey) return;
   const mp3File = BGM_MP3_FILES[trackKey];
   if (!mp3File) return;
@@ -3401,7 +3405,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true 
 window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
-// ==========================================
+  // ==========================================
 // 全100種＋ダンジョンモンスター(No.101〜150)図鑑データ
 // ==========================================
 const MONSTER_SPECS = {
@@ -3917,7 +3921,7 @@ const MIX_TABLE = {
   'amaterasu+ouroboros': 'genesis',
   'odin+tsukuyomi': 'genesis'
 };
-  function isWeekendMixEvent() {
+function isWeekendMixEvent() {
   const day = new Date().getDay();
   return day === 0 || day === 6;
 }
@@ -4114,8 +4118,7 @@ const townNpcs = [
   { col: '#a78bfa', hair: '#fef08a', sx: 36.5, sy: 31.2, x: 36.5, y: 31.2, chat: '南の水路の先には設定工房があるんだって。', t: 4.9 },
   { col: '#fbbf24', hair: '#92400e', sx: 20.5, sy: 37.8, x: 20.5, y: 37.8, chat: '南端の工房で音量調整や引継ぎ・コード入力ができるぞ！', t: 0.9 }
 ];
-
-const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 80.4, label: '⚓ 帰還の港' };
+  const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 80.4, label: '⚓ 帰還の港' };
 const BASE_FIELD_FEATURES = {
   0: {
     ponds: [{ x: 12.5, y: 16.0, rx: 2.1, ry: 1.5 }, { x: 30.5, y: 25.5, rx: 2.0, ry: 1.5 }, { x: 14.5, y: 30.0, rx: 1.8, ry: 1.3 }],
@@ -4715,11 +4718,12 @@ function syncPlayerStatsFromParty(healToFull = false) {
 }
 
 syncPlayerStatsFromParty(true);
-  function initAmbientParticles() {
+
+function initAmbientParticles() {
   ambientParticles = [];
   const w = Math.max(240, viewW || 540);
   const h = Math.max(200, viewH || 580);
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 14; i++) {
     ambientParticles.push({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -4733,7 +4737,7 @@ syncPlayerStatsFromParty(true);
 initAmbientParticles();
 
 function spawnStepParticle(wx, wy, color) {
-  if (stepParticles.length > 32) return;
+  if (stepParticles.length > 24) return;
   stepParticles.push({
     x: wx + (Math.random() - 0.5) * 0.25,
     y: wy + (Math.random() - 0.5) * 0.25,
@@ -4987,9 +4991,8 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     rawPts[rawPts.length - 1] = { x: goalX, y: goalY };
   }
   return rawPts;
-}
-
-function spawnMonster(typeOverride = null) {
+                        }
+  function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field' && currentZone !== 'dungeon') return;
   let pool = null;
   if (currentZone === 'dungeon') {
@@ -5144,7 +5147,8 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
   }
   if (!isTitleActive) draw();
 }
-  async function enterField(areaIdx) {
+
+async function enterField(areaIdx) {
   if (isEnteringField) return;
   isEnteringField = true;
   closeFacilityModal();
@@ -5517,7 +5521,8 @@ window.addEventListener('pagehide', () => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && saveDirtyPending) flushSaveGameNow();
 });
-  function applySaveDataObject(d) {
+
+function applySaveDataObject(d) {
   if (!d || typeof d !== 'object') return false;
   if (typeof d.nextUid === 'number') nextUid = d.nextUid;
   if (typeof d.gold === 'number') gold = Math.max(0, Math.floor(d.gold));
@@ -5628,7 +5633,7 @@ function loadGame() {
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
 }
-  // ==========================================
+// ==========================================
 // HD-2D 高精細ピクセルアートエンジン＆64x64 GIFモンスター／建物・船描画システム
 // ==========================================
 const PX_SPRITE_CACHE = new Map();
@@ -5895,8 +5900,9 @@ function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 
   const dx = Math.round(cx - dw * anchorX);
   const dy = Math.round(cy - dh * anchorY);
   targetCtx.drawImage(spriteCanvas, dx, dy, dw, dh);
-    }
-  function getHeroPixelSprite(dir, frame, swinging) {
+}
+
+function getHeroPixelSprite(dir, frame, swinging) {
   const f = frame ? 1 : 0;
   const sw = swinging ? 1 : 0;
   const key = `hero_hd_${dir}_${f}_${sw}`;
@@ -6034,8 +6040,8 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-}
-// ==========================================
+      }
+  // ==========================================
 // 64×64 GIFモンスター＆建物・船デコーダ／静止画ポートレートエンジン
 // ==========================================
 const MONSTER_GIF_CACHE = new Map();
@@ -6255,8 +6261,9 @@ function decodeGifBufferAsync(buf, highPriority = false) {
       setTimeout(pumpGifDecodeQueue, 0);
     }
   });
-      }
-  function lzwDecodeGif(minCodeSize, data, pixelCount) {
+}
+
+function lzwDecodeGif(minCodeSize, data, pixelCount) {
   const clearCode = 1 << minCodeSize;
   const eoiCode = clearCode + 1;
   let codeSize = minCodeSize + 1;
@@ -6610,6 +6617,11 @@ function releaseUnusedZoneCaches(targetZone) {
   if (typeof GLOW_SPRITE_CACHE !== 'undefined') GLOW_SPRITE_CACHE.clear();
   if (typeof PX_TILE_CACHE !== 'undefined') PX_TILE_CACHE.clear();
   if (typeof MINIMAP_SHAPE_CACHE !== 'undefined') MINIMAP_SHAPE_CACHE.clear();
+  if (typeof MONSTER_LABEL_CACHE !== 'undefined') MONSTER_LABEL_CACHE.clear();
+  if (typeof NPC_CHAT_CACHE !== 'undefined') NPC_CHAT_CACHE.clear();
+  if (typeof TOWN_MINIMAP_BG_CACHE !== 'undefined') TOWN_MINIMAP_BG_CACHE = null;
+  if (typeof bgCacheCv !== 'undefined') bgCacheCv = null;
+  if (typeof godRaysCacheCv !== 'undefined') godRaysCacheCv = null;
   if (targetZone !== 'town') {
     for (const [k, entry] of ASSET_GIF_CACHE.entries()) {
       if (targetZone === 'field' && k === 'shipB') continue;
@@ -7026,8 +7038,9 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
     c.fillRect(px, py, 2, 2);
   }
   c.restore();
-      }
-  function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0, atkOffsetX = 0, atkOffsetY = 0, atkScaleX = 1, atkScaleY = 1) {
+}
+
+function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0, atkOffsetX = 0, atkOffsetY = 0, atkScaleX = 1, atkScaleY = 1) {
   if (isDead) {
     const coffinFrame = Math.floor(Date.now() * 0.003) % 2;
     const coffinSprite = getCoffinPixelSprite(isShiny, coffinFrame);
@@ -7498,6 +7511,7 @@ function renderMissionModal() {
   });
   listEl.appendChild(frag);
 }
+
 function openTitleShopModal() {
   playSe('ui');
   activeModal = 'titleshop';
@@ -7758,8 +7772,9 @@ function openDataModal() {
   renderDataModal();
   const modal = document.getElementById('dataModal');
   if (modal) modal.classList.remove('hidden');
-  }
-  function redeemGiftCode() {
+}
+
+function redeemGiftCode() {
   const inp = document.getElementById('giftCodeInput');
   if (!inp) return;
   const code = inp.value.trim();
@@ -7833,6 +7848,7 @@ function downloadSaveFile(jsonStr) {
     prompt('以下のセーブデータをコピーして保存してください：', jsonStr);
   }
 }
+
 function openImportSaveModal() {
   playSe('ui');
   const area = document.getElementById('importJsonArea');
@@ -7871,7 +7887,7 @@ function executeImportSaveData() {
     playSe('mixFail');
     showOverlayToast('❌ JSONの形式が正しくありません！');
   }
-}
+                           }
   function confirmResetSaveData() {
   playSe('ui');
   openConfirmModal(
@@ -8242,7 +8258,8 @@ function closeFacilityModal() {
   });
   if (!isTitleActive) draw();
 }
-  function findHenchLoc(uid) {
+
+function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
   if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
   const bIdx = box.findIndex(m => m.uid === uid);
@@ -8476,7 +8493,8 @@ function refreshMixGridSelectionClasses() {
     sl.classList.toggle('selected', mixSelectedUids.includes(uid));
   });
 }
-  function renderMixModal() {
+
+function renderMixModal() {
   const mixGoldEl = document.getElementById('mixGoldText');
   if (mixGoldEl) mixGoldEl.textContent = `${gold.toLocaleString()} G`;
 
@@ -8603,8 +8621,9 @@ function confirmMixInModal() {
     'btn-mix',
     executeMixInModal
   );
-    }
-  function executeMixInModal() {
+}
+
+function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
   if ((party.length + box.length) < 3) {
@@ -8789,9 +8808,8 @@ function confirmMixInModal() {
     renderMixModal();
     renderAllUI();
   }, 2250);
-}
-
-function expandStorageCapacity() {
+      }
+  function expandStorageCapacity() {
   if (boxCapacity >= MAX_BOX_CAPACITY) return;
   const cost = getBoxExpandCost();
   if (gold < cost) {
@@ -8988,6 +9006,7 @@ function renderStorageModal() {
     bGrid.appendChild(frag);
   }
 }
+
 function renderReviveModal() {
   const goldEl = document.getElementById('reviveGoldText');
   if (goldEl) goldEl.textContent = `${gold.toLocaleString()} G`;
@@ -9146,7 +9165,8 @@ function renderGateModal() {
     list.appendChild(card);
   });
 }
-  function formatDropRatePct(rate) {
+
+function formatDropRatePct(rate) {
   if (rate <= 0) return 'なし(配合限定)';
   const pct = rate * 100;
   if (pct >= 0.01) return pct.toFixed(3).replace(/\.?0+$/, '') + '%';
@@ -9258,7 +9278,8 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
   }
   return card;
 }
-  function renderZukanModal() {
+
+function renderZukanModal() {
   const zGrid = document.getElementById('zukanGrid');
   if (!zGrid) return;
   const token = ++zukanRenderToken;
@@ -9359,7 +9380,7 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
     requestAnimationFrame(appendChunk);
   }
 }
-  // ==========================================
+// ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
 let rkLastErrorType = null;
@@ -9609,9 +9630,8 @@ function fetchRankingsFromFirestore(forceRefresh = false) {
     });
 
   return rkInflightFetch;
-}
-
-function ensureRankingLoadedOnOpen() {
+    }
+  function ensureRankingLoadedOnOpen() {
   const cache = loadRankingCache();
   if (!cache || !isRankingCacheFresh(cache)) {
     fetchRankingsFromFirestore(false);
@@ -9633,15 +9653,26 @@ function updateRefreshBtnCooldownUI() {
   if (!btn) return;
   const elapsed = Date.now() - rkLastManualRefreshAt;
   const remMs = Math.max(0, RANKING_REFRESH_CD_MS - elapsed);
+  let nextDisabled = false;
+  let nextTxt = '更新';
   if (rkIsLoading) {
-    btn.disabled = true;
-    btn.textContent = '🔄 読込中';
+    nextDisabled = true;
+    nextTxt = '読込中';
   } else if (remMs > 0) {
-    btn.disabled = true;
-    btn.textContent = `🔄 ${Math.ceil(remMs / 1000)}s`;
-  } else {
-    btn.disabled = false;
-    btn.textContent = '🔄 更新';
+    nextDisabled = true;
+    nextTxt = `${Math.ceil(remMs / 1000)}s`;
+  }
+  if (btn.disabled !== nextDisabled) {
+    btn.disabled = nextDisabled;
+  }
+  let iconSpan = btn.querySelector('.rk-btn-icon');
+  let txtSpan = btn.querySelector('.rk-btn-txt');
+  if (!iconSpan || !txtSpan) {
+    btn.innerHTML = '<span class="rk-btn-icon">🔄</span> <span class="rk-btn-txt"></span>';
+    txtSpan = btn.querySelector('.rk-btn-txt');
+  }
+  if (txtSpan && txtSpan.textContent !== nextTxt) {
+    txtSpan.textContent = nextTxt;
   }
 }
 
@@ -9726,6 +9757,7 @@ async function patchRankingToFirestore(entry) {
   }
   return { uid, name: safeName, bestLv: lvInt, zukanCount: zkInt, titleId: safeTitleId || null, party: normParty, updatedAt: nowTs };
 }
+
 async function saveRankingPlayerName() {
   if (rkIsSubmitting) return;
   const cdLeft = getNameChangeCooldownLeftMs();
@@ -9898,7 +9930,11 @@ function renderBoardModal() {
   }
   if (pubBtn) {
     pubBtn.disabled = rkIsSubmitting;
-    pubBtn.textContent = rkIsSubmitting ? '⏳ ランキングへ送信中…' : '🏆 Lvと図鑑・称号・パーティーをランキングに公開！';
+    const pubTxt = rkIsSubmitting ? '⏳ ランキングへ送信中…' : '🏆 Lvと図鑑・称号・パーティーをランキングに公開！';
+    if (pubBtn.dataset.lastTxt !== pubTxt) {
+      pubBtn.dataset.lastTxt = pubTxt;
+      pubBtn.textContent = pubTxt;
+    }
   }
   updateRefreshBtnCooldownUI();
 
@@ -10073,8 +10109,9 @@ function renderMateHudStrip() {
     if (hpFill && hpFill.style.width !== hpW) hpFill.style.width = hpW;
     if (expFill && expFill.style.width !== expW) expFill.style.width = expW;
   }
-      }
-  function setHudTextIfChanged(id, val) {
+}
+
+function setHudTextIfChanged(id, val) {
   const el = document.getElementById(id);
   const str = String(val);
   if (el && el.dataset.lastVal !== str) {
@@ -10132,8 +10169,9 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-      }
-  let targetMonster = null;
+}
+
+let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
@@ -10479,8 +10517,8 @@ function findNonOverlappingDropPos(baseX, baseY) {
     x: baseX + (Math.random() - 0.5) * 1.4,
     y: baseY + (Math.random() - 0.5) * 1.4
   };
-}
-function damageWildMonster(mon, dmg, color, attackerMate = null) {
+      }
+  function damageWildMonster(mon, dmg, color, attackerMate = null) {
   if (!wildMonsters.includes(mon)) return;
   mon.isAggro = true;
   if (attackerMate && !attackerMate.dead && !mon.firstAttackerUid) {
@@ -10809,7 +10847,8 @@ function findNearestUnexpired(arr, nowMs) {
   }
   return best;
 }
-  function update() {
+
+function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
   if (!Number.isFinite(player.x) || !Number.isFinite(player.y)) {
@@ -10893,6 +10932,7 @@ function findNearestUnexpired(arr, nowMs) {
       }
     }
   }
+
   party.forEach((mate, idx) => {
     if (typeof mate.wx !== 'number') mate.wx = player.x;
     if (typeof mate.wy !== 'number') mate.wy = player.y;
@@ -11005,7 +11045,8 @@ function findNearestUnexpired(arr, nowMs) {
 
     updateMonsterMoveTilt(mate, mate.wx - prevMateX, mate.wy - prevMateY);
   });
-    if (player.attackTimer > 0) player.attackTimer--;
+
+  if (player.attackTimer > 0) player.attackTimer--;
 
   const goalDx = player.targetX - player.x, goalDy = player.targetY - player.y;
   const goalDist = Math.hypot(goalDx, goalDy);
@@ -11121,6 +11162,7 @@ function findNearestUnexpired(arr, nowMs) {
     lastProgressY = player.y;
     clearPlayerPath();
   }
+
   const targetCam = worldToScreenRaw(player.x, player.y);
   if (Number.isFinite(targetCam.x) && Number.isFinite(targetCam.y)) {
     camX += (targetCam.x - camX) * 0.16;
@@ -11128,7 +11170,8 @@ function findNearestUnexpired(arr, nowMs) {
   }
   if (!Number.isFinite(camX) || !Number.isFinite(camY)) {
     snapCameraToPlayer();
-}
+  }
+
   if (currentZone === 'town') {
     townNpcs.forEach(npc => {
       if (npc.isStatic) {
@@ -11520,15 +11563,18 @@ function findNearestUnexpired(arr, nowMs) {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-}
-// ==========================================
+    }
+  // ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・チャンク地形キャッシュシステム
 // ==========================================
 const PX_TILE_CACHE = new Map();
 let godRaysCacheCv = null;
+let godRaysCacheKey = '';
+let bgCacheCv = null;
+let bgCacheKey = '';
 
 const TERRAIN_CHUNK_SIZE = 512;
-const TERRAIN_CHUNK_OVERLAP = 2;
+const TERRAIN_CHUNK_PAD = 1;
 const TERRAIN_CHUNK_CACHE = new Map();
 let terrainCacheMapKey = '';
 
@@ -11540,40 +11586,40 @@ function tileHash(x, y) {
 
 function getIsoPixelTile(kind, variant) {
   const v = variant & 3;
-  const key = `tile_hd2_${kind}_${v}`;
+  const key = `tile_hd3_${kind}_${v}`;
   if (PX_TILE_CACHE.has(key)) return PX_TILE_CACHE.get(key);
 
   const w = 54, h = 32;
   const p = new PixelCanvas(w, h);
   const palettes = {
-    plaza:  { base: '#f7e5b6', hi: '#fff5d6', shd: '#e5cd92', edge: '#c8a35e' },
-    road:   { base: '#ebd8ab', hi: '#f6e9c8', shd: '#d9c28f', edge: '#b59960' },
-    turf:   { base: '#dfcb9b', hi: '#ece0bc', shd: '#cfb887', edge: '#b89f6d', grass: '#86efac', grassD: '#22c55e' },
-    pier:   { base: '#b45309', hi: '#d97706', shd: '#92400e', edge: '#451a03' },
-    canal:  { base: '#06b6d4', hi: '#e0f2fe', shd: '#0284c7', edge: '#67e8f9' },
-    canalBridge: { base: '#d97706', hi: '#fde68a', shd: '#92400e', edge: '#fef3c7' },
-    dungeonFloor: { base: '#627084', hi: '#8e9db2', shd: '#465366', edge: '#252f3d' },
-    dungeonPath:  { base: '#49566a', hi: '#708096', shd: '#343f50', edge: '#1b232e' },
-    area0:  { base: '#4ea86d', hi: '#68cf8b', shd: '#3c8e58', edge: '#27673d' },
-    road0:  { base: '#e2cc97', hi: '#f2e1b6', shd: '#ceb47c', edge: '#ad925a' },
-    area1:  { base: '#42766f', hi: '#5a948c', shd: '#335d57', edge: '#1e3f3b' },
-    road1:  { base: '#94a3b8', hi: '#cbd5e1', shd: '#728297', edge: '#475569' },
-    area2:  { base: '#6bc6f2', hi: '#b8e8fd', shd: '#48b6ec', edge: '#0284c7' },
-    road2:  { base: '#e0f2fe', hi: '#f8fcff', shd: '#c4e6fc', edge: '#7dd3fc' },
-    area3:  { base: '#4e2d32', hi: '#6b3e45', shd: '#3b2024', edge: '#291316' },
-    road3:  { base: '#8a3418', hi: '#b34b27', shd: '#69240f', edge: '#431407' },
-    area4:  { base: '#3d349e', hi: '#584dc6', shd: '#2f2780', edge: '#1e1b4b' },
-    road4:  { base: '#ddd6fe', hi: '#efeafd', shd: '#c6b8fb', edge: '#a78bfa' },
-    area5:  { base: '#3b1c63', hi: '#58308b', shd: '#2a124b', edge: '#1a0930' },
-    road5:  { base: '#4ade80', hi: '#7be8a3', shd: '#2bc464', edge: '#15803d' },
-    area6:  { base: '#1d4ed8', hi: '#4b82f2', shd: '#1b3f9d', edge: '#0f172a' },
-    road6:  { base: '#fef08a', hi: '#fef8be', shd: '#ebd151', edge: '#a16207' },
-    area7:  { base: '#0e7490', hi: '#1cb4cf', shd: '#135d73', edge: '#083344' },
-    road7:  { base: '#a5f3fc', hi: '#dcfbfe', shd: '#76e3f4', edge: '#0891b2' },
-    area8:  { base: '#6b112c', hi: '#a31740', shd: '#4f071c', edge: '#2e020d' },
-    road8:  { base: '#fda4af', hi: '#ffd4da', shd: '#f16c82', edge: '#9f1239' },
-    area9:  { base: '#ca8a04', hi: '#f2cb3a', shd: '#a87006', edge: '#713f12' },
-    road9:  { base: '#fefce8', hi: '#ffffff', shd: '#fef08a', edge: '#eab308' }
+    plaza:  { base: '#f3e1b4', hi: '#f9ebca', shd: '#e9d39d', edge: '#d3b574' },
+    road:   { base: '#e8d4a7', hi: '#f1e1bc', shd: '#dec692', edge: '#c3a76e' },
+    turf:   { base: '#ddc898', hi: '#e6d5ab', shd: '#d3bd8c', edge: '#bfa675', grass: '#74d692', grassD: '#38b566' },
+    pier:   { base: '#b45309', hi: '#cc6e0c', shd: '#96430d', edge: '#5c2405' },
+    canal:  { base: '#0ea5e9', hi: '#7dd3fc', shd: '#0284c7', edge: '#38bdf8' },
+    canalBridge: { base: '#d97706', hi: '#f6d57a', shd: '#9a470e', edge: '#fde68a' },
+    dungeonFloor: { base: '#627084', hi: '#7f8fa4', shd: '#4e5b6e', edge: '#2c3747' },
+    dungeonPath:  { base: '#49566a', hi: '#64748b', shd: '#394557', edge: '#202936' },
+    area0:  { base: '#4ea86d', hi: '#5ec07f', shd: '#42955e', edge: '#2d7545' },
+    road0:  { base: '#e2cc97', hi: '#ebd9aa', shd: '#d5bd84', edge: '#b89d65' },
+    area1:  { base: '#42766f', hi: '#518880', shd: '#37645e', edge: '#244743' },
+    road1:  { base: '#94a3b8', hi: '#aebbc9', shd: '#7f8ea3', edge: '#5a6a80' },
+    area2:  { base: '#7acdf5', hi: '#a3defa', shd: '#5cbdeb', edge: '#2899d6' },
+    road2:  { base: '#e4f4fe', hi: '#f4fafe', shd: '#d1eafc', edge: '#9bd8fa' },
+    area3:  { base: '#4e2d32', hi: '#613940', shd: '#402428', edge: '#2d1619' },
+    road3:  { base: '#8a3418', hi: '#a44323', shd: '#732912', edge: '#4d1809' },
+    area4:  { base: '#3d349e', hi: '#4e44b5', shd: '#322a86', edge: '#231f5c' },
+    road4:  { base: '#ddd6fe', hi: '#e9e4fe', shd: '#cec2fc', edge: '#b29cfa' },
+    area5:  { base: '#3b1c63', hi: '#4d277d', shd: '#301552', edge: '#210d3b' },
+    road5:  { base: '#4ade80', hi: '#69e596', shd: '#35c96b', edge: '#1d9149' },
+    area6:  { base: '#1d4ed8', hi: '#3a6be8', shd: '#1b43b5', edge: '#13286b' },
+    road6:  { base: '#fef08a', hi: '#fef6ae', shd: '#f3db6b', edge: '#bfa035' },
+    area7:  { base: '#0e7490', hi: '#1695b5', shd: '#115f76', edge: '#0a4052' },
+    road7:  { base: '#a5f3fc', hi: '#cdf8fe', shd: '#86e8f6', edge: '#29b6cb' },
+    area8:  { base: '#6b112c', hi: '#8c1639', shd: '#570a21', edge: '#360412' },
+    road8:  { base: '#fda4af', hi: '#fec4cc', shd: '#f58494', edge: '#be3b52' },
+    area9:  { base: '#ca8a04', hi: '#e2ae26', shd: '#b27806', edge: '#85530e' },
+    road9:  { base: '#fefce8', hi: '#ffffff', shd: '#fef2a4', edge: '#e0b829' }
   };
   const pal = palettes[kind] || palettes.area0;
   const isDungeonTile = (kind === 'dungeonFloor' || kind === 'dungeonPath');
@@ -11583,10 +11629,9 @@ function getIsoPixelTile(kind, variant) {
       const dxIso = (px - 26.5) / 27.0;
       const dyIso = (py - 15.5) / 16.0;
       const normDist = Math.abs(dxIso) + Math.abs(dyIso);
-      if (normDist > 1.045) continue;
+      if (normDist > 1.035) continue;
 
       if (isDungeonTile) {
-        // 階段と調和するシームレスなアイソメトリック石レンガ模様
         const u = Math.max(0, Math.min(0.9999, (dxIso + dyIso) * 0.5 + 0.5));
         const vIso = Math.max(0, Math.min(0.9999, (dyIso - dxIso) * 0.5 + 0.5));
         const row = Math.floor(vIso * 2);
@@ -11600,35 +11645,29 @@ function getIsoPixelTile(kind, variant) {
 
         if (bu < 0.095 || bv < 0.135) {
           col = pal.edge;
-        } else if (bv < 0.25 || bu < 0.18) {
+        } else if (bv < 0.24 || bu < 0.17) {
           col = pal.hi;
-        } else if (bv > 0.85 || bu > 0.88) {
+        } else if (bv > 0.86 || bu > 0.88) {
           col = pal.shd;
         } else {
-          if (brickHash > 0.72) col = kind === 'dungeonFloor' ? '#6d7c92' : '#536176';
-          else if (brickHash < 0.26) col = kind === 'dungeonFloor' ? '#58667a' : '#404c5f';
-          // 石レンガ表面の自然な風合い・小さな欠け（2pxクラスタ）
-          const gx = px >> 1, gy = py >> 1;
+          if (brickHash > 0.72) col = kind === 'dungeonFloor' ? '#6a798e' : '#515f73';
+          else if (brickHash < 0.26) col = kind === 'dungeonFloor' ? '#59677b' : '#414e61';
+          const gx = px >> 2, gy = py >> 2;
           const tex = tileHash(gx * 5 + colIdx * 3 + v * 17, gy * 7 + row * 11);
-          if (tex > 0.89 && bv > 0.30 && bv < 0.76) {
-            col = pal.hi;
-          } else if (tex < 0.09 && bv > 0.35 && bv < 0.80) {
-            col = pal.shd;
-          }
-          if (v >= 2 && bv > 0.45 && bv < 0.54 && bu > 0.30 && bu < 0.65 && brickHash > 0.55) {
-            col = pal.edge;
-          }
+          if (tex > 0.88 && bv > 0.30 && bv < 0.76) col = pal.hi;
+          else if (tex < 0.10 && bv > 0.35 && bv < 0.80) col = pal.shd;
         }
         p.dot(px, py, col);
         continue;
       }
 
-      // 移動時にごわごわ・縦線が出ないよう2x2クラスターベースの穏やかなテクスチャを使用
-      const gx = px >> 1, gy = py >> 1;
+      const gx = (px / 4) | 0, gy = (py / 3) | 0;
       const r = tileHash(gx * 3 + v * 17, gy * 5 + v * 11);
       let col = pal.base;
-      if (r > 0.78) col = pal.hi;
-      else if (r < 0.20) col = pal.shd;
+      if (normDist < 0.88) {
+        if (r > 0.82) col = pal.hi;
+        else if (r < 0.16) col = pal.shd;
+      }
 
       if (kind === 'pier' || kind === 'canalBridge') {
         if ((px + py * 2) % 8 === 0) col = pal.edge;
@@ -11636,43 +11675,41 @@ function getIsoPixelTile(kind, variant) {
         if ((px % 13 === 0) && (py % 6 === 2)) col = '#fef08a';
       } else if (kind === 'plaza') {
         const dx = Math.abs(px - 26.5), dy = Math.abs(py - 15.5);
-        if (Math.abs(dx - 13) < 0.8 || Math.abs(dy - 7.5) < 0.8) col = pal.shd;
-        if (Math.abs(dx + dy - 12) < 1.0) col = pal.hi;
-        if (dx < 2 && dy < 1.5) col = '#fde047';
+        if (Math.abs(dx - 13) < 0.75 || Math.abs(dy - 7.5) < 0.75) col = pal.shd;
+        if (Math.abs(dx + dy - 12) < 0.9) col = pal.hi;
+        if (dx < 1.6 && dy < 1.2) col = '#f6d56f';
       } else if (kind === 'road' || kind === 'road1' || kind === 'road0') {
-        if ((gx + gy) % 5 === 0 && r > 0.55) col = pal.shd;
-        if (r > 0.88) col = pal.hi;
+        if ((gx + gy) % 4 === 0 && r > 0.65) col = pal.shd;
+        else if (r > 0.90) col = pal.hi;
       } else if (kind === 'turf') {
-        if (r > 0.87) col = pal.grass;
-        else if (r > 0.82) col = pal.grassD;
-        if (v === 2 && Math.abs(px - 26) <= 1 && Math.abs(py - 14) <= 1) col = '#ffffff';
+        if (normDist < 0.82) {
+          if (r > 0.86) col = pal.grass;
+          else if (r > 0.80) col = pal.grassD;
+          if (v === 2 && Math.abs(px - 26) <= 1 && Math.abs(py - 14) <= 1) col = '#f8fafc';
+        }
       } else if (kind === 'canal') {
-        if ((py % 5 === 0) && Math.abs(px - 26 + ((py + v * 5) % 8) - 4) < 6) col = pal.hi;
-        else if ((py % 5 === 1) && r > 0.58) col = '#ffffff';
-        else if (r > 0.78) col = pal.edge;
+        if ((py % 6 === 0) && Math.abs(px - 26 + ((py + v * 5) % 8) - 4) < 5) col = pal.hi;
+        else if ((py % 6 === 1) && r > 0.70) col = pal.edge;
+        else if (r < 0.24) col = pal.shd;
       } else if (kind === 'area0' || kind === 'area5') {
-        if (r > 0.87 && py > 5 && py < 26) {
-          col = kind === 'area5' ? '#c084fc' : '#86efac';
+        if (normDist < 0.84 && r > 0.88 && py > 6 && py < 25) {
+          col = kind === 'area5' ? '#a855f7' : '#73d18f';
         }
         if (kind === 'area0' && v === 3 && Math.abs(px - 26) <= 1 && Math.abs(py - 15) <= 1) {
           col = (px === 26 && py === 15) ? '#f97316' : '#fef08a';
         }
         if (kind === 'area5' && v === 1 && (px === 26 || px === 27) && py >= 14 && py <= 16) col = '#f0abfc';
       } else if (kind === 'area1' || kind === 'area7') {
-        if ((gx + gy) % 6 === 0 || (gx - gy + 32) % 7 === 0) col = pal.shd;
-        if (v === 2 && px >= 22 && px <= 30 && py >= 13 && py <= 17 && (gx + gy) % 2 === 0) {
+        if (normDist < 0.88 && ((gx + gy) % 5 === 0)) col = pal.shd;
+        if (v === 2 && px >= 23 && px <= 29 && py >= 14 && py <= 17 && (gx + gy) % 2 === 0) {
           col = kind === 'area7' ? '#67e8f9' : '#2dd4bf';
         }
       } else if (kind === 'area2') {
-        // 雪原のノイズを抑えて滑らかな雪面＋結晶アクセントにする
-        if (r > 0.88) col = '#e0f2fe';
-        else if (r > 0.72) col = pal.hi;
-        else if (r < 0.16) col = pal.shd;
-        else col = pal.base;
         if (v === 1 && ((Math.abs(px - 26) === Math.abs(py - 15) && Math.abs(px - 26) <= 2) || (px === 26 && Math.abs(py - 15) <= 2))) {
-          col = '#ffffff';
+          col = '#f8fcff';
+        } else if (v === 3 && normDist < 0.72 && (px >> 2) % 4 === 0 && (py >> 2) % 3 === 0) {
+          col = '#5bbceb';
         }
-        if (v === 3 && gx % 5 === 0 && gy % 3 === 0) col = '#38bdf8';
       } else if (kind === 'area3' || kind === 'area8') {
         if (v >= 2 && Math.abs(px - (18 + v * 4) + Math.sin(py * 0.4) * 2) <= 1.2 && py >= 8 && py <= 22) {
           col = (kind === 'area8') ? (py % 2 === 0 ? '#f43f5e' : '#fda4af') : (py % 2 === 0 ? '#fb923c' : '#fde047');
@@ -11680,7 +11717,7 @@ function getIsoPixelTile(kind, variant) {
       } else if (kind === 'area4' || kind === 'area6' || kind === 'area9') {
         const dx = Math.abs(px - 26.5), dy = Math.abs(py - 15.5);
         if (Math.abs(dx / 20 + dy / 11 - 0.72) < 0.08) col = pal.hi;
-        if (r > 0.90) col = '#ffffff';
+        else if (normDist < 0.82 && r > 0.92) col = '#ffffff';
       } else if (kind === 'road4' || kind === 'road6' || kind === 'road9') {
         if ((px === 26 || px === 27) && py % 4 === 0) col = '#fde047';
       }
@@ -11697,45 +11734,60 @@ function getIsoPixelTile(kind, variant) {
   return cv;
 }
 
-function drawWaterBackground() {
-  const g = ctx.createLinearGradient(0, 0, 0, viewH);
-  g.addColorStop(0, '#38bdf8');
-  g.addColorStop(0.16, '#0ea5e9');
-  g.addColorStop(0.42, '#06b6d4');
-  g.addColorStop(0.76, '#0284c7');
-  g.addColorStop(1, '#0369a1');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, viewW, viewH);
-
-  const sunGlow = ctx.createRadialGradient(viewW * 0.5, viewH * 0.14, 14, viewW * 0.5, viewH * 0.34, viewW * 0.75);
-  sunGlow.addColorStop(0, 'rgba(224, 242, 254, 0.55)');
-  sunGlow.addColorStop(0.45, 'rgba(103, 232, 249, 0.28)');
-  sunGlow.addColorStop(1, 'rgba(6, 182, 212, 0)');
-  ctx.fillStyle = sunGlow;
-  ctx.fillRect(0, 0, viewW, viewH);
-
-  ctx.fillStyle = '#0284c7';
-  const ridge = [0, 26, 56, 34, 92, 18, 134, 29, 180, 14, 240, 28, 310, 16, 380, 26, 460, 18, 540, 28];
-  ctx.beginPath();
-  ctx.moveTo(0, 74);
-  for (let i = 0; i < ridge.length; i += 2) {
-    ctx.lineTo(Math.round((ridge[i] / 540) * viewW), Math.round(ridge[i + 1] + 24));
+function getOrBuildBgCache(key, drawStaticFn) {
+  if (bgCacheCv && bgCacheKey === key && bgCacheCv.width > 0 && bgCacheCv.height > 0) {
+    return bgCacheCv;
   }
-  ctx.lineTo(viewW, 74);
-  ctx.closePath();
-  ctx.fill();
+  const dpr = canvasDpr || 1;
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(viewW * dpr));
+  cv.height = Math.max(1, Math.round(viewH * dpr));
+  const c = cv.getContext('2d');
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawStaticFn(c);
+  bgCacheCv = cv;
+  bgCacheKey = key;
+  return cv;
+}
+
+function drawWaterBackground() {
+  const key = `town_${viewW}_${viewH}_${canvasDpr}`;
+  const cached = getOrBuildBgCache(key, (c) => {
+    const g = c.createLinearGradient(0, 0, 0, viewH);
+    g.addColorStop(0, '#38bdf8');
+    g.addColorStop(0.16, '#0ea5e9');
+    g.addColorStop(0.42, '#06b6d4');
+    g.addColorStop(0.76, '#0284c7');
+    g.addColorStop(1, '#0369a1');
+    c.fillStyle = g;
+    c.fillRect(0, 0, viewW, viewH);
+
+    const sunGlow = c.createRadialGradient(viewW * 0.5, viewH * 0.14, 14, viewW * 0.5, viewH * 0.34, viewW * 0.75);
+    sunGlow.addColorStop(0, 'rgba(224, 242, 254, 0.55)');
+    sunGlow.addColorStop(0.45, 'rgba(103, 232, 249, 0.28)');
+    sunGlow.addColorStop(1, 'rgba(6, 182, 212, 0)');
+    c.fillStyle = sunGlow;
+    c.fillRect(0, 0, viewW, viewH);
+
+    c.fillStyle = '#0284c7';
+    const ridge = [0, 26, 56, 34, 92, 18, 134, 29, 180, 14, 240, 28, 310, 16, 380, 26, 460, 18, 540, 28];
+    c.beginPath();
+    c.moveTo(0, 74);
+    for (let i = 0; i < ridge.length; i += 2) {
+      c.lineTo(Math.round((ridge[i] / 540) * viewW), Math.round(ridge[i + 1] + 24));
+    }
+    c.lineTo(viewW, 74);
+    c.closePath();
+    c.fill();
+  });
+  ctx.drawImage(cached, 0, 0, viewW, viewH);
 
   const t = Date.now() * 0.0005;
-  for (let i = 0; i < 16; i++) {
-    const sx = Math.round(((i * 38 + Math.sin(t * 1.4 + i) * 16) % viewW) / 2) * 2;
-    const sy = Math.round((44 + (i % 5) * 9) / 2) * 2;
-    ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 255, 255, 0.55)' : 'rgba(186, 230, 253, 0.42)';
+  for (let i = 0; i < 8; i++) {
+    const sx = Math.round(((i * 74 + Math.sin(t * 1.4 + i) * 16) % viewW) / 2) * 2;
+    const sy = Math.round((44 + (i % 4) * 10) / 2) * 2;
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.48)' : 'rgba(186, 230, 253, 0.38)';
     ctx.fillRect(sx, sy, 12, 2);
-    if (i % 4 === 0 && Math.sin(t * 4 + i) > 0.2) {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(sx + 5, sy - 2, 2, 6);
-      ctx.fillRect(sx + 3, sy, 6, 2);
-    }
   }
 
   [[0.14, 0.20, 1], [0.84, 0.78, -1], [0.22, 0.80, 1], [0.82, 0.24, -1]].forEach(([sx, sy, dir]) => {
@@ -11755,67 +11807,66 @@ function drawWaterBackground() {
 }
 
 function drawWaterRipples() {
-  const t = Date.now() * 0.0028;
-  for (let i = 0; i < 36; i++) {
-    const wx = ((i * 4.7 + Math.sin(t + i) * 0.6) % 50) - 5;
-    const wy = ((i * 5.3 + Math.cos(t * 0.85 + i) * 0.6) % 50) - 5;
+  const t = Date.now() * 0.0024;
+  for (let i = 0; i < 20; i++) {
+    const wx = ((i * 7.3 + Math.sin(t + i) * 0.5) % 50) - 5;
+    const wy = ((i * 8.1 + Math.cos(t * 0.85 + i) * 0.5) % 50) - 5;
+    if (wx >= 4 && wx <= 40 && wy >= 4 && wy <= 40) continue;
     const sp = worldToScreen(wx, wy);
     if (sp.x < -30 || sp.x > viewW + 30 || sp.y < -30 || sp.y > viewH + 30) continue;
     const rx = Math.round(sp.x / 2) * 2;
     const ry = Math.round(sp.y / 2) * 2;
 
-    if (i % 3 === 0) {
-      ctx.fillStyle = 'rgba(103, 232, 249, 0.36)';
+    if (i % 2 === 0) {
+      ctx.fillStyle = 'rgba(103, 232, 249, 0.34)';
       ctx.fillRect(rx - 14, ry - 2, 26, 4);
     }
-    ctx.fillStyle = 'rgba(224, 242, 254, 0.65)';
+    ctx.fillStyle = 'rgba(224, 242, 254, 0.55)';
     ctx.fillRect(rx - 10, ry, 18, 2);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
-    ctx.fillRect(rx - 4, ry - 2, 8, 2);
-
-    if (i % 5 === 0 && Math.sin(t * 2.2 + i) > 0.35) {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(rx, ry - 4, 2, 6);
-      ctx.fillRect(rx - 2, ry - 2, 6, 2);
-    }
   }
 }
 
 function drawDungeonBackdrop() {
-  const bgGrad = ctx.createLinearGradient(0, 0, 0, viewH);
-  bgGrad.addColorStop(0, '#0f172a');
-  bgGrad.addColorStop(0.5, '#1e293b');
-  bgGrad.addColorStop(1, '#090d16');
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, viewW, viewH);
+  const key = `dungeon_${viewW}_${viewH}_${canvasDpr}`;
+  const cached = getOrBuildBgCache(key, (c) => {
+    const bgGrad = c.createLinearGradient(0, 0, 0, viewH);
+    bgGrad.addColorStop(0, '#0f172a');
+    bgGrad.addColorStop(0.5, '#1e293b');
+    bgGrad.addColorStop(1, '#090d16');
+    c.fillStyle = bgGrad;
+    c.fillRect(0, 0, viewW, viewH);
+  });
+  ctx.drawImage(cached, 0, 0, viewW, viewH);
 }
-  function drawFieldBackdrop() {
+
+function drawFieldBackdrop() {
   const area = AREAS[currentAreaIdx] || AREAS[0];
-  const bgGrad = ctx.createLinearGradient(0, 0, 0, viewH);
-  bgGrad.addColorStop(0, area.skyTop);
-  bgGrad.addColorStop(1, area.skyBot);
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, viewW, viewH);
-  if (currentAreaIdx === 8) {
-    ctx.fillStyle = '#be123c';
-    ctx.beginPath(); ctx.arc(Math.round(viewW * 0.82), 54, 24, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fb7185';
-    ctx.beginPath(); ctx.arc(Math.round(viewW * 0.82) - 4, 50, 14, 0, Math.PI * 2); ctx.fill();
-  }
+  const key = `field_${currentAreaIdx}_${viewW}_${viewH}_${canvasDpr}`;
+  const cached = getOrBuildBgCache(key, (c) => {
+    const bgGrad = c.createLinearGradient(0, 0, 0, viewH);
+    bgGrad.addColorStop(0, area.skyTop);
+    bgGrad.addColorStop(1, area.skyBot);
+    c.fillStyle = bgGrad;
+    c.fillRect(0, 0, viewW, viewH);
+    if (currentAreaIdx === 8) {
+      c.fillStyle = '#be123c';
+      c.beginPath(); c.arc(Math.round(viewW * 0.82), 54, 24, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#fb7185';
+      c.beginPath(); c.arc(Math.round(viewW * 0.82) - 4, 50, 14, 0, Math.PI * 2); c.fill();
+    }
+    if (currentAreaIdx === 4 || currentAreaIdx === 6 || currentAreaIdx === 9) {
+      for (let i = 0; i < 18; i++) {
+        const sx = Math.round(((i * 83) % viewW) / 2) * 2;
+        const sy = Math.round(((i * 57) % viewH) / 2) * 2;
+        c.fillStyle = i % 3 === 0 ? '#fef08a' : 'rgba(224, 231, 255, 0.45)';
+        c.fillRect(sx, sy, 2, 2);
+      }
+    }
+  });
+  ctx.drawImage(cached, 0, 0, viewW, viewH);
 
   const t = Date.now() * 0.001;
   if (currentAreaIdx === 4 || currentAreaIdx === 6 || currentAreaIdx === 9) {
-    for (let i = 0; i < 24; i++) {
-      const sx = Math.round(((i * 83) % viewW) / 2) * 2;
-      const sy = Math.round(((i * 57) % viewH) / 2) * 2;
-      const on = Math.sin(t * 2.5 + i) > 0;
-      ctx.fillStyle = on ? '#fef08a' : 'rgba(224, 231, 255, 0.45)';
-      ctx.fillRect(sx, sy, 2, 2);
-      if (i % 5 === 0 && on) {
-        ctx.fillRect(sx - 2, sy, 6, 2);
-        ctx.fillRect(sx, sy - 2, 2, 6);
-      }
-    }
     [[0.14, 0.72], [0.86, 0.24], [0.82, 0.84], [0.18, 0.22]].forEach(([fx, fy], i) => {
       const x = Math.round((viewW * fx) / 2) * 2;
       const y = Math.round((viewH * fy + Math.sin(t + i) * 4) / 2) * 2;
@@ -11827,32 +11878,32 @@ function drawDungeonBackdrop() {
       ctx.fillRect(x - 18, y - 2, 36, 4);
     });
   } else if (currentAreaIdx === 2 || currentAreaIdx === 7) {
-    for (let i = 0; i < 14; i++) {
-      const ax = Math.round((i * (viewW / 14)) / 2) * 2;
+    for (let i = 0; i < 10; i++) {
+      const ax = Math.round((i * (viewW / 10)) / 2) * 2;
       const ay = Math.round((24 + Math.sin(t * 1.3 + i * 0.5) * 14) / 2) * 2;
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(110, 231, 183, 0.20)' : 'rgba(56, 189, 248, 0.20)';
-      ctx.fillRect(ax, ay, Math.ceil(viewW / 14), 40);
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(110, 231, 183, 0.16)' : 'rgba(56, 189, 248, 0.16)';
+      ctx.fillRect(ax, ay, Math.ceil(viewW / 10), 36);
     }
     if (currentAreaIdx === 7) {
-      ctx.strokeStyle = 'rgba(165, 243, 252, 0.45)';
-      for (let i = 0; i < 12; i++) {
-        const bx = Math.round(((i * 53 + Math.sin(t + i) * 8) % viewW) / 2) * 2;
-        const by = Math.round(((viewH - ((t * 24 + i * 47) % viewH))) / 2) * 2;
+      ctx.strokeStyle = 'rgba(165, 243, 252, 0.42)';
+      for (let i = 0; i < 8; i++) {
+        const bx = Math.round(((i * 67 + Math.sin(t + i) * 8) % viewW) / 2) * 2;
+        const by = Math.round(((viewH - ((t * 24 + i * 57) % viewH))) / 2) * 2;
         ctx.strokeRect(bx, by, 4, 4);
       }
     }
   } else if (currentAreaIdx === 3 || currentAreaIdx === 8) {
-    for (let i = 0; i < 14; i++) {
-      const ex = Math.round(((i * 61 + Math.sin(t + i) * 12) % viewW) / 2) * 2;
-      const ey = Math.round(((viewH - ((t * 28 + i * 43) % viewH))) / 2) * 2;
+    for (let i = 0; i < 10; i++) {
+      const ex = Math.round(((i * 71 + Math.sin(t + i) * 12) % viewW) / 2) * 2;
+      const ey = Math.round(((viewH - ((t * 28 + i * 53) % viewH))) / 2) * 2;
       ctx.fillStyle = currentAreaIdx === 8 ? '#f43f5e' : (i % 2 === 0 ? '#fb923c' : '#fde047');
       ctx.fillRect(ex, ey, 2, 2);
     }
   } else {
-    ctx.fillStyle = currentAreaIdx === 5 ? 'rgba(192, 132, 252, 0.14)' : 'rgba(255, 255, 255, 0.10)';
-    for (let i = 0; i < 5; i++) {
-      const cx = Math.round((((i * 140 + t * 10) % (viewW + 120)) - 60) / 2) * 2;
-      const cy = Math.round((viewH * (0.12 + i * 0.16)) / 2) * 2;
+    ctx.fillStyle = currentAreaIdx === 5 ? 'rgba(192, 132, 252, 0.12)' : 'rgba(255, 255, 255, 0.08)';
+    for (let i = 0; i < 4; i++) {
+      const cx = Math.round((((i * 150 + t * 10) % (viewW + 120)) - 60) / 2) * 2;
+      const cy = Math.round((viewH * (0.14 + i * 0.18)) / 2) * 2;
       ctx.fillRect(cx - 24, cy, 48, 8);
       ctx.fillRect(cx - 16, cy - 4, 32, 4);
     }
@@ -11940,13 +11991,11 @@ function drawDungeonBackWallTo(c, ox, oy, wx, wy, side) {
     c.strokeStyle = '#252f3d';
     c.lineWidth = 1.4;
     c.stroke();
-    // 上端の明るい石ベベル
     c.strokeStyle = '#94a3b8';
     c.lineWidth = 1.5;
     c.beginPath();
     c.moveTo(x1 + 1, y1 - wallH + 1); c.lineTo(x2 - 1, y2 - wallH + 1);
     c.stroke();
-    // 石レンガの横目地（2段）と縦目地
     c.strokeStyle = '#252f3d';
     c.lineWidth = 1.1;
     c.beginPath();
@@ -11986,8 +12035,54 @@ function drawDungeonBackWallTo(c, ox, oy, wx, wy, side) {
     c.fillStyle = '#526075';
     c.fillRect(Math.round((x1 + x2) / 2) - 4, Math.round((y1 + y2) / 2) - wallH + 5, 8, 3);
   }
-                           }
-  function drawTownCliffEdgesTo(c, ox, oy, ms) {
+}
+
+function drawCityWallSegmentTo(c, ox, oy, wx1, wy1, wx2, wy2) {
+  const r1 = worldToScreenRaw(wx1, wy1), r2 = worldToScreenRaw(wx2, wy2);
+  const x1 = r1.x - ox, y1 = r1.y - oy;
+  const x2 = r2.x - ox, y2 = r2.y - oy;
+  c.fillStyle = '#c8b07d';
+  c.strokeStyle = '#5c4628';
+  c.lineWidth = 1.5;
+  c.beginPath();
+  c.moveTo(Math.round(x1), Math.round(y1)); c.lineTo(Math.round(x2), Math.round(y2));
+  c.lineTo(Math.round(x2), Math.round(y2 - 14)); c.lineTo(Math.round(x1), Math.round(y1 - 14));
+  c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#e6d3a7';
+  c.fillRect(Math.round(x1 - 3), Math.round(y1 - 17), 6, 4);
+  c.strokeRect(Math.round(x1 - 3), Math.round(y1 - 17), 6, 4);
+}
+
+function drawTownCityWallsTo(c, ox, oy, ms, vb) {
+  const wxStart = Math.max(4, vb.x0);
+  const wxEnd = Math.min(ms.w - 5, vb.x1);
+  const wyStart = Math.max(4, vb.y0);
+  const wyEnd = Math.min(ms.h - 5, vb.y1);
+  if (vb.y0 <= 5 && vb.y1 >= 3) {
+    for (let wx = wxStart; wx <= wxEnd; wx++) {
+      if (!(wx >= 19 && wx <= 24)) {
+        drawCityWallSegmentTo(c, ox, oy, wx, 4, wx + 1, 4);
+      }
+    }
+  }
+  if (vb.x0 <= 5 && vb.x1 >= 3) {
+    for (let wy = wyStart; wy <= wyEnd; wy++) {
+      drawCityWallSegmentTo(c, ox, oy, 4, wy, 4, wy + 1);
+    }
+  }
+  if (vb.x0 <= ms.w - 3 && vb.x1 >= ms.w - 5) {
+    for (let wy = wyStart; wy <= wyEnd; wy++) {
+      drawCityWallSegmentTo(c, ox, oy, ms.w - 4, wy, ms.w - 4, wy + 1);
+    }
+  }
+  if (vb.y0 <= ms.h - 3 && vb.y1 >= ms.h - 5) {
+    for (let wx = wxStart; wx <= wxEnd; wx++) {
+      drawCityWallSegmentTo(c, ox, oy, wx, ms.h - 4, wx + 1, ms.h - 4);
+    }
+  }
+}
+
+function drawTownCliffEdgesTo(c, ox, oy, ms) {
   const start = 4;
   const endW = ms.w - 4;
   const endH = ms.h - 4;
@@ -12044,7 +12139,7 @@ function getChunkTileBounds(ox, oy, sz, ms) {
     x: (rx / (TILE_W / 2) + ry / (TILE_H / 2)) / 2,
     y: (ry / (TILE_H / 2) - rx / (TILE_W / 2)) / 2
   });
-  const padPx = 96;
+  const padPx = 120;
   const c0 = toW(ox - padPx, oy - padPx);
   const c1 = toW(ox + sz + padPx, oy - padPx);
   const c2 = toW(ox - padPx, oy + sz + padPx);
@@ -12056,8 +12151,7 @@ function getChunkTileBounds(ox, oy, sz, ms) {
     y1: Math.min(ms.h - 1, Math.ceil(Math.max(c0.y, c1.y, c2.y, c3.y)) + 2)
   };
 }
-
-function getOrBuildTerrainChunk(cx, cy) {
+  function getOrBuildTerrainChunk(cx, cy) {
   const key = `${terrainCacheMapKey}_${cx}_${cy}`;
   if (TERRAIN_CHUNK_CACHE.has(key)) {
     const existing = TERRAIN_CHUNK_CACHE.get(key);
@@ -12070,15 +12164,16 @@ function getOrBuildTerrainChunk(cx, cy) {
   }
 
   const sz = TERRAIN_CHUNK_SIZE;
-  const fullSz = sz + TERRAIN_CHUNK_OVERLAP;
+  const pad = TERRAIN_CHUNK_PAD;
+  const fullSz = sz + pad * 2;
   const cv = document.createElement('canvas');
   cv.width = fullSz;
   cv.height = fullSz;
   const c = cv.getContext('2d');
   c.imageSmoothingEnabled = false;
 
-  const ox = cx * sz;
-  const oy = cy * sz;
+  const ox = cx * sz - pad;
+  const oy = cy * sz - pad;
   const ms = getMapSize();
   const vb = getChunkTileBounds(ox, oy, fullSz, ms);
 
@@ -12143,6 +12238,7 @@ function getOrBuildTerrainChunk(cx, cy) {
       c.fillStyle = (deg % 30 === 0) ? '#f59e0b' : '#bae6fd';
       c.fillRect(mx2 - 1, my2 - 1, 3, 2);
     }
+    drawTownCityWallsTo(c, ox, oy, ms, vb);
   } else if (currentZone === 'dungeon') {
     const minSum = vb.x0 + vb.y0;
     const maxSum = vb.x1 + vb.y1;
@@ -12247,7 +12343,7 @@ function getOrBuildTerrainChunk(cx, cy) {
     }
   }
 
-  if (TERRAIN_CHUNK_CACHE.size >= 10) {
+  if (TERRAIN_CHUNK_CACHE.size >= 16) {
     const oldestKey = TERRAIN_CHUNK_CACHE.keys().next().value;
     if (oldestKey !== undefined) TERRAIN_CHUNK_CACHE.delete(oldestKey);
   }
@@ -12278,14 +12374,6 @@ function drawDynamicTerrainEffects() {
       const vy = Math.round(pB.y + (pR.y - pB.y) * u);
       ctx.fillRect(vx - 1, vy + 4 + Math.round(((t * 11 + k * 4) % (depth - 8))), 2, 4);
     }
-    const phase = Math.floor(t * 2);
-    ctx.fillStyle = '#ffffff';
-    [[9.5, 8], [10.5, 16], [9.5, 26], [33.5, 9], [34.5, 17], [33.5, 27], [15, 35.5], [27, 36.5]].forEach(([cx, cy], idx) => {
-      if ((idx + phase) % 2 === 0) {
-        const sp = worldToScreen(cx, cy);
-        ctx.fillRect(Math.round(sp.x - 4), Math.round(sp.y + 6), 8, 2);
-      }
-    });
   } else if (currentZone === 'dungeon') {
     const dp = worldToScreen(DUNGEON_CENTER.x, DUNGEON_CENTER.y);
     ctx.save();
@@ -12317,7 +12405,7 @@ function drawDynamicTerrainEffects() {
           ctx.fillStyle = '#fde047';
           ctx.fillRect(cx - 8 + Math.round(Math.sin(t + pd.x) * 6), cy - 2, 6, 4);
         } else {
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = '#e0f2fe';
           ctx.fillRect(cx - 6 + Math.round(Math.sin(t + pd.x) * 4), cy - 2, 8, 2);
         }
       }
@@ -12342,6 +12430,7 @@ function drawMapBase() {
   const rawMaxY = camY + halfH;
 
   const sz = TERRAIN_CHUNK_SIZE;
+  const pad = TERRAIN_CHUNK_PAD;
   const cx0 = Math.floor(rawMinX / sz);
   const cx1 = Math.floor(rawMaxX / sz);
   const cy0 = Math.floor(rawMinY / sz);
@@ -12361,14 +12450,15 @@ function drawMapBase() {
   for (let cy = cy0; cy <= cy1; cy++) {
     for (let cx = cx0; cx <= cx1; cx++) {
       const chunkCv = getOrBuildTerrainChunk(cx, cy);
-      ctx.drawImage(chunkCv, cx * sz + offX, cy * sz + offY);
+      ctx.drawImage(chunkCv, pad, pad, sz, sz, cx * sz + offX, cy * sz + offY, sz, sz);
     }
   }
   ctx.imageSmoothingEnabled = false;
 
   drawDynamicTerrainEffects();
 }
-  function isScreenObjVisible(px, py, padX = 90, heightAbove = 220, padBelow = 40) {
+
+function isScreenObjVisible(px, py, padX = 90, heightAbove = 220, padBelow = 40) {
   const z = camZoom > 0.01 ? camZoom : 1.0;
   const halfW = (viewW * 0.5) / z;
   const halfH = (viewH * 0.5) / z;
@@ -12400,35 +12490,6 @@ function getGlowSpriteCanvas(innerCol, midCol, radius = 24) {
   }
   GLOW_SPRITE_CACHE.set(key, cv);
   return cv;
-}
-
-function drawCityWallSegment(wx1, wy1, wx2, wy2) {
-  const p1 = worldToScreen(wx1, wy1), p2 = worldToScreen(wx2, wy2);
-  if (!isScreenObjVisible((p1.x + p2.x) * 0.5, (p1.y + p2.y) * 0.5, 45, 30, 20)) return;
-  ctx.fillStyle = '#c8b07d';
-  ctx.strokeStyle = '#5c4628';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(Math.round(p1.x), Math.round(p1.y)); ctx.lineTo(Math.round(p2.x), Math.round(p2.y));
-  ctx.lineTo(Math.round(p2.x), Math.round(p2.y - 14)); ctx.lineTo(Math.round(p1.x), Math.round(p1.y - 14));
-  ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e6d3a7';
-  ctx.fillRect(Math.round(p1.x - 3), Math.round(p1.y - 17), 6, 4);
-  ctx.strokeRect(Math.round(p1.x - 3), Math.round(p1.y - 17), 6, 4);
-}
-
-function drawCityWalls() {
-  const ms = getMapSize();
-  for (let wx = 4; wx < ms.w - 4; wx++) {
-    if (!(wx >= 19 && wx <= 24)) {
-      drawCityWallSegment(wx, 4, wx + 1, 4);
-    }
-    drawCityWallSegment(wx, ms.h - 4, wx + 1, ms.h - 4);
-  }
-  for (let wy = 4; wy < ms.h - 4; wy++) {
-    drawCityWallSegment(4, wy, 4, wy + 1);
-    drawCityWallSegment(ms.w - 4, wy, ms.w - 4, wy + 1);
-  }
 }
 
 function drawFacilityIconBadge(x, y, kind) {
@@ -12745,6 +12806,7 @@ function drawBoardObject() {
   drawFacilityIconBadge(p.x, p.y - 54, 'board');
   drawLabelPill(p.x, p.y - 74, '🏆 ランキング掲示板', 'rgba(180, 83, 9, 0.92)');
 }
+
 function drawSettingsBuilding() {
   const p = worldToScreen(townSettings.x, townSettings.y);
   if (!isScreenObjVisible(p.x, p.y, 90, 140, 40)) return;
@@ -12762,8 +12824,9 @@ function drawSettingsBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 96, 'settings');
   drawLabelPill(p.x, p.y - 116, '⚙️ 設定工房', 'rgba(51, 65, 85, 0.94)');
-  }
-  function drawPortAndShip(portObj, isReturnPort) {
+}
+
+function drawPortAndShip(portObj, isReturnPort) {
   const p = worldToScreen(portObj.x, portObj.y);
   if (!isScreenObjVisible(p.x, p.y, 120, 180, 60)) return;
   const matP = worldToScreen(portObj.tx, portObj.ty);
@@ -12928,6 +12991,41 @@ function getNpcPixelSprite(npc, frame) {
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
 }
+
+const NPC_CHAT_CACHE = new Map();
+function getNpcChatSprite(text, isSailor) {
+  const key = `${isSailor ? 1 : 0}|${text}`;
+  if (NPC_CHAT_CACHE.has(key)) return NPC_CHAT_CACHE.get(key);
+  const dpr = getCanvasDpr();
+  ctx.save();
+  ctx.font = `800 9px ${GAME_FONT_FAMILY}`;
+  const cw = Math.ceil(ctx.measureText(text).width) + 12;
+  ctx.restore();
+  const ch = 16;
+  const cv = document.createElement('canvas');
+  cv.width = Math.ceil((cw + 4) * dpr);
+  cv.height = Math.ceil((ch + 4) * dpr);
+  const pc = cv.getContext('2d');
+  pc.setTransform(dpr, 0, 0, dpr, 0, 0);
+  pc.fillStyle = 'rgba(255, 255, 255, 0.94)';
+  pc.strokeStyle = isSailor ? '#0284c7' : '#334155';
+  pc.lineWidth = 1.2;
+  roundRectPath(pc, 2, 2, cw, ch, 6);
+  pc.fill();
+  pc.stroke();
+  pc.font = `800 9px ${GAME_FONT_FAMILY}`;
+  pc.textAlign = 'center';
+  pc.fillStyle = '#0f172a';
+  pc.fillText(text, 2 + cw * 0.5, 13);
+  const res = { cv, w: cw + 4, h: ch + 4 };
+  if (NPC_CHAT_CACHE.size >= 32) {
+    const oldest = NPC_CHAT_CACHE.keys().next().value;
+    if (oldest !== undefined) NPC_CHAT_CACHE.delete(oldest);
+  }
+  NPC_CHAT_CACHE.set(key, res);
+  return res;
+}
+
 function drawTownNpc(npc) {
   const p = worldToScreen(npc.x, npc.y);
   if (!isScreenObjVisible(p.x, p.y, 120, 75, 25)) return;
@@ -12941,18 +13039,8 @@ function drawTownNpc(npc) {
 
   const chatPhase = Math.floor((Date.now() * 0.0004 + npc.sx) % (npc.isSailor ? 3 : 4));
   if (chatPhase === 0) {
-    ctx.save();
-    ctx.font = `800 9px ${GAME_FONT_FAMILY}`;
-    ctx.textAlign = 'center';
-    const cw = Math.ceil(ctx.measureText(npc.chat).width) + 12;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.strokeStyle = npc.isSailor ? '#0284c7' : '#334155';
-    ctx.lineWidth = 1.2;
-    roundRectPath(ctx, rx - cw / 2, ry - 54, cw, 16, 6);
-    ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#0f172a';
-    ctx.fillText(npc.chat, rx, ry - 43);
-    ctx.restore();
+    const sp = getNpcChatSprite(npc.chat, npc.isSailor);
+    ctx.drawImage(sp.cv, Math.round(rx - sp.w * 0.5), ry - 56, sp.w, sp.h);
   }
 }
 
@@ -13020,6 +13108,7 @@ function drawTownFountain() {
   drawFacilityIconBadge(p.x, p.y - 74, 'fountain');
   drawLabelPill(p.x, p.y - 94, '💧 回復の泉（HP回復）', 'rgba(2, 132, 199, 0.90)');
 }
+
 function getTreePixelSprite(kind) {
   const key = `tree_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
@@ -13159,8 +13248,7 @@ function drawFieldPillar(pl) {
     ctx.fillRect(Math.round(p.x - 4), cy - 2, 8, 4);
   }
 }
-
-function getStagePropPixelSprite(kind) {
+  function getStagePropPixelSprite(kind) {
   const key = `sprop_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
 
@@ -13476,8 +13564,9 @@ function drawFieldProp(pr) {
       ctx.fillRect(Math.round(p.x + 6), Math.round(p.y - 24), 3, 3);
     }
   }
-      }
-  function drawLamp(l) {
+}
+
+function drawLamp(l) {
   const p = worldToScreen(l.x, l.y);
   if (!isScreenObjVisible(p.x, p.y, 35, 65, 15)) return;
   const rx = Math.round(p.x), ry = Math.round(p.y);
@@ -13556,7 +13645,7 @@ function drawDropItem(c) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(rx - 2, fy - 6, 4, 12);
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
-        }
+}
   function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
   if (isShiny) {
     const hue = Math.floor(Date.now() * 0.36) % 360;
@@ -13920,7 +14009,60 @@ function drawPlayer() {
 
   drawPlayerTitleBadge(p.x, p.y);
 }
-  function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
+  const MONSTER_LABEL_CACHE = new Map();
+function getMonsterLabelSprite(type, isShiny) {
+  const key = `${type}_${isShiny ? 1 : 0}_${canvasDpr}`;
+  if (MONSTER_LABEL_CACHE.has(key)) return MONSTER_LABEL_CACHE.get(key);
+  const spec = MONSTER_SPECS[type];
+  const nameLabel = `${isShiny ? '🌈' : ''}No.${spec.no} ${spec.name}`;
+  const fontStr = `900 8.5px ${GAME_FONT_FAMILY}`;
+  const emojiSize = 9;
+  const layout = measureRichTextLayout(ctx, nameLabel, fontStr, emojiSize);
+  let allReady = true;
+  if (isShiny) {
+    const emImg = getTwemojiImage('🌈');
+    if (!emImg || (!emImg.loaded && !emImg.failed)) allReady = false;
+  }
+  const w = Math.ceil(layout.totalW) + 8;
+  const h = 16;
+  const dpr = getCanvasDpr();
+  const cv = document.createElement('canvas');
+  cv.width = Math.ceil(w * dpr);
+  cv.height = Math.ceil(h * dpr);
+  const lc = cv.getContext('2d');
+  lc.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (isShiny) {
+    drawRichText(lc, nameLabel, w * 0.5, h * 0.5, {
+      font: fontStr,
+      emojiSize: emojiSize,
+      fillStyle: '#f9a8d4',
+      strokeStyle: '#0f172a',
+      lineWidth: 2.6,
+      align: 'center'
+    });
+  } else {
+    lc.font = fontStr;
+    lc.textAlign = 'center';
+    lc.textBaseline = 'middle';
+    lc.lineWidth = 2.6;
+    lc.lineJoin = 'round';
+    lc.strokeStyle = '#0f172a';
+    lc.strokeText(nameLabel, w * 0.5, h * 0.5);
+    lc.fillStyle = '#ffffff';
+    lc.fillText(nameLabel, w * 0.5, h * 0.5);
+  }
+  const res = { cv, w, h };
+  if (allReady) {
+    if (MONSTER_LABEL_CACHE.size >= 64) {
+      const oldest = MONSTER_LABEL_CACHE.keys().next().value;
+      if (oldest !== undefined) MONSTER_LABEL_CACHE.delete(oldest);
+    }
+    MONSTER_LABEL_CACHE.set(key, res);
+  }
+  return res;
+}
+
+function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   const p = worldToScreen(wx, wy);
   if (!isScreenObjVisible(p.x, p.y, 95, 165, 45)) return;
 
@@ -13970,34 +14112,13 @@ function drawPlayer() {
 
   drawMonsterArt(ctx, type, p.x, p.y, shadowScale, timer, flash, isShiny, isDead, atkTilt, 0, atkOffX, atkOffY, atkScaleX, atkScaleY);
   if (isWild && mObj) {
-    const spec = MONSTER_SPECS[type];
     const barW = Math.max(26, Math.round(drawSz * 0.62));
     const barY = Math.round(p.y - drawSz * 0.90 - 4);
     const barX = Math.round(p.x - barW / 2);
     const labelY = barY - 7;
-    const nameLabel = `${mObj.isShiny ? '🌈' : ''}No.${spec.no} ${spec.name}`;
-    if (mObj.isShiny) {
-      drawRichText(ctx, nameLabel, Math.round(p.x), labelY, {
-        font: `900 8.5px ${GAME_FONT_FAMILY}`,
-        emojiSize: 9,
-        fillStyle: '#f9a8d4',
-        strokeStyle: '#0f172a',
-        lineWidth: 2.6,
-        align: 'center'
-      });
-    } else {
-      ctx.save();
-      ctx.font = `900 8.5px ${GAME_FONT_FAMILY}`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.lineWidth = 2.6;
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#0f172a';
-      ctx.strokeText(nameLabel, Math.round(p.x), labelY);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(nameLabel, Math.round(p.x), labelY);
-      ctx.restore();
-    }
+    const lblSp = getMonsterLabelSprite(type, mObj.isShiny);
+    ctx.drawImage(lblSp.cv, Math.round(p.x - lblSp.w * 0.5), Math.round(labelY - lblSp.h * 0.5), lblSp.w, lblSp.h);
+
     ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(barX, barY, barW, 4.5);
     ctx.fillStyle = isShiny ? '#e879f9' : '#4ade80';
     ctx.fillRect(barX, barY, Math.round(barW * Math.max(0, mObj.hp / mObj.maxHp)), 4.5);
@@ -14052,7 +14173,6 @@ function drawMonsterAttackEffect(ef) {
     const oy = Math.round((ef.kind === 'hit' ? pTo.y : pFrom.y) - 16);
     ctx.translate(ox, oy);
 
-    // 大きく見やすい衝撃波リング＆フラッシュ
     const ringR = Math.round((8 + prog * (ef.kind === 'hit' ? 24 : 18)) * sc);
     ctx.strokeStyle = pal.dark;
     ctx.lineWidth = Math.max(3, Math.round(4.5 * (1 - prog * 0.45)));
@@ -14094,11 +14214,9 @@ function drawMonsterAttackEffect(ef) {
     return;
   }
 
-  // 近接攻撃エフェクト：相手位置(pTo)寄り・約2倍の大きさと高コントラストで視認性大幅アップ
   const impactX = Math.round(pFrom.x + (pTo.x - pFrom.x) * 0.72);
   const impactY = Math.round(pFrom.y + (pTo.y - pFrom.y) * 0.72 - 16);
 
-  // ヒット時の衝撃波リング
   const ringR = Math.round((10 + prog * 22) * sc);
   ctx.save();
   ctx.translate(impactX, impactY);
@@ -14293,20 +14411,42 @@ function drawMonsterAttackEffect(ef) {
 }
 
 function drawGodRays() {
-  const rg = ctx.createLinearGradient(0, 0, viewW * 0.75, viewH * 0.75);
-  const col = currentZone === 'town' ? 'rgba(254, 249, 195, 0.09)' :
-    (currentZone === 'dungeon' ? 'rgba(148, 163, 184, 0.06)' :
-    (currentAreaIdx === 3 || currentAreaIdx === 8 ? 'rgba(251, 146, 60, 0.09)' :
-    (currentAreaIdx === 4 || currentAreaIdx === 9 ? 'rgba(254, 240, 138, 0.11)' : 'rgba(255, 255, 255, 0.08)')));
-  rg.addColorStop(0, col);
-  rg.addColorStop(1, 'rgba(255, 255, 255, 0)');
-  ctx.fillStyle = rg;
-  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(viewW * 0.45, 0); ctx.lineTo(viewW * 0.95, viewH); ctx.lineTo(viewW * 0.18, viewH); ctx.closePath(); ctx.fill();
+  const curKey = `${currentZone}_${currentAreaIdx}_${viewW}_${viewH}_${canvasDpr}`;
+  if (!godRaysCacheCv || godRaysCacheKey !== curKey) {
+    const dpr = canvasDpr || 1;
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(viewW * dpr));
+    cv.height = Math.max(1, Math.round(viewH * dpr));
+    const c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const rg = c.createLinearGradient(0, 0, viewW * 0.75, viewH * 0.75);
+    const col = currentZone === 'town' ? 'rgba(254, 249, 195, 0.08)' :
+      (currentZone === 'dungeon' ? 'rgba(148, 163, 184, 0.05)' :
+      (currentAreaIdx === 3 || currentAreaIdx === 8 ? 'rgba(251, 146, 60, 0.08)' :
+      (currentAreaIdx === 4 || currentAreaIdx === 9 ? 'rgba(254, 240, 138, 0.10)' : 'rgba(255, 255, 255, 0.07)')));
+    rg.addColorStop(0, col);
+    rg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    c.fillStyle = rg;
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(viewW * 0.45, 0);
+    c.lineTo(viewW * 0.95, viewH);
+    c.lineTo(viewW * 0.18, viewH);
+    c.closePath();
+    c.fill();
+
+    godRaysCacheCv = cv;
+    godRaysCacheKey = curKey;
   }
-  const MINIMAP_SHAPE_CACHE = new Map();
+  ctx.drawImage(godRaysCacheCv, 0, 0, viewW, viewH);
+}
+
+const MINIMAP_SHAPE_CACHE = new Map();
 const FRAME_RENDER_LIST = [];
 let minimapFrameCounter = 0;
 let lastMinimapKey = '';
+let TOWN_MINIMAP_BG_CACHE = null;
 
 function getFieldMinimapCanvas(areaIdx, w, h) {
   const key = `mm2_${areaIdx}_${w}_${h}`;
@@ -14398,7 +14538,14 @@ function getDungeonMinimapCanvas(floor, w, h) {
   return cv;
 }
 
-function drawTownMinimapDirect(c, w, h) {
+function getTownMinimapBgCanvas(w, h) {
+  if (TOWN_MINIMAP_BG_CACHE && TOWN_MINIMAP_BG_CACHE.width === w && TOWN_MINIMAP_BG_CACHE.height === h) {
+    return TOWN_MINIMAP_BG_CACHE;
+  }
+  const cv = document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const c = cv.getContext('2d');
   const ms = TOWN_MAP;
   const scale = Math.min((w - 8) / ms.w, (h - 8) / ms.h);
   const ox = (w - ms.w * scale) / 2;
@@ -14435,11 +14582,14 @@ function drawTownMinimapDirect(c, w, h) {
   drawStaticDot(townFountain.x, townFountain.y, '#38bdf8', 2.6);
   drawStaticDot(townSettings.x, townSettings.y, '#cbd5e1', 2.6);
   drawStaticDot(townDungeon.x, townDungeon.y, '#94a3b8', 2.8);
+
+  TOWN_MINIMAP_BG_CACHE = cv;
+  return cv;
 }
 
 function drawMinimap(force = false) {
   const curKey = `${currentZone}_${currentAreaIdx}_${currentDungeonFloor}`;
-  if (!force && curKey === lastMinimapKey && (++minimapFrameCounter % 5) !== 0) {
+  if (!force && curKey === lastMinimapKey && (++minimapFrameCounter % 3) !== 0) {
     return;
   }
   lastMinimapKey = curKey;
@@ -14461,11 +14611,9 @@ function drawMinimap(force = false) {
   const ox = (w - ms.w * scale) / 2;
   const oy = (h - ms.h * scale) / 2;
 
-  mCtx.fillStyle = isTown ? '#0284c7' : (isDungeon ? '#090d16' : '#0f172a');
-  mCtx.fillRect(0, 0, w, h);
-
   if (isTown) {
-    drawTownMinimapDirect(mCtx, w, h);
+    const bgCv = getTownMinimapBgCanvas(w, h);
+    mCtx.drawImage(bgCv, 0, 0, w, h);
   } else {
     const bgShape = isDungeon
       ? getDungeonMinimapCanvas(currentDungeonFloor, w, h)
@@ -14537,7 +14685,6 @@ function draw() {
 
     if (isTown) drawWaterRipples();
     drawMapBase();
-    if (isTown) drawCityWalls();
 
     if (clickMarker) {
       const mp = worldToScreen(clickMarker.x, clickMarker.y);
