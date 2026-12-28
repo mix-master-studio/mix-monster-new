@@ -163,8 +163,6 @@
     height: 100%;
     cursor: pointer;
     touch-action: none;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
   }
 
   /* ===== ステージ出航時ロードオーバーレイ ===== */
@@ -1652,7 +1650,7 @@
     color: #ffffff;
     text-shadow: 0 1px 2px rgba(8, 51, 68, 0.75);
     box-shadow: 0 2px 8px rgba(6, 182, 212, 0.42);
-  }
+    }
   .title-badge-pill.rainbow,
   .title-badge-pill.style-rainbow {
     background: linear-gradient(90deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444);
@@ -2306,7 +2304,6 @@
     </a>
   </div>
 </div>
-
 <!-- ⚓ エルディア港（船でエリア移動）モーダル -->
 <div id="gateModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
@@ -2484,8 +2481,8 @@ let viewW = 540, viewH = 580, canvasDpr = 1;
 let lastCanvasBoxW = 0, lastCanvasBoxH = 0, lastCanvasBoxDpr = 0;
 
 function getCanvasDpr() {
-  // ドット絵(image-rendering: pixelated)の鮮明さを保ちつつ高DPR端末の描画負荷・画面乱れを抑える
-  return Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+  // 高DPR端末（2.625x / 3x等）でもネイティブ解像度に一致させて移動時の縦線・モアレを抑える
+  return Math.min(3, Math.max(1, window.devicePixelRatio || 1));
 }
 
 function resizeGameCanvas() {
@@ -3205,8 +3202,7 @@ function startGameFromTitle() {
     setTimeout(() => scr.classList.add('hidden'), 360);
   }
 }
-
-function startBgmTrack(trackKey) {
+  function startBgmTrack(trackKey) {
   if (isTitleActive || !trackKey) return;
   const mp3File = BGM_MP3_FILES[trackKey];
   if (!mp3File) return;
@@ -3692,8 +3688,8 @@ function updateDailyEventBadge(announceIfNew = false) {
     setLog(`🔥 ${info.label}イベント開催中！モンスター討伐の経験値とゴールドが2倍！（残り約${info.remMin}分）`);
   }
   lastDailyEventActive = info.active;
-                 }
-  const AREAS = [
+}
+const AREAS = [
   { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,   skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee', 'spider', 'crab', 'fox', 'golem'] },
   { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 6,   skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['kingslime', 'orc', 'scorpion', 'penguin', 'wolf', 'kraken', 'polarbear', 'ghost', 'tiger', 'trex'] },
   { id: 2, name: '❄️ 蒼氷の雪原',           reqLv: 14,  skyTop: '#0c2340', skyBot: '#1e3a8a', tileA: '#7dd3fc', tileB: '#38bdf8', roadA: '#f0f9ff', roadB: '#e0f2fe', pool: ['knight', 'dragon', 'cerberus', 'phoenix', 'medusa', 'unicorn', 'vampire', 'devil', 'chaosdragon', 'seraph'] },
@@ -3921,7 +3917,7 @@ const MIX_TABLE = {
   'amaterasu+ouroboros': 'genesis',
   'odin+tsukuyomi': 'genesis'
 };
-function isWeekendMixEvent() {
+  function isWeekendMixEvent() {
   const day = new Date().getDay();
   return day === 0 || day === 6;
 }
@@ -4254,7 +4250,7 @@ Object.keys(BASE_FIELD_FEATURES).forEach(k => {
     props: (src.props || []).map(pr => ({ x: pr.x * 2, y: pr.y * 2, kind: pr.kind }))
   };
 });
-  // ==========================================
+// ==========================================
 // 称号＆ミッション定義データ
 // ==========================================
 const PLAYER_TITLES = {
@@ -4719,7 +4715,7 @@ function syncPlayerStatsFromParty(healToFull = false) {
 }
 
 syncPlayerStatsFromParty(true);
-function initAmbientParticles() {
+  function initAmbientParticles() {
   ambientParticles = [];
   const w = Math.max(240, viewW || 540);
   const h = Math.max(200, viewH || 580);
@@ -4957,7 +4953,7 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     for (let i = 0; i < 8; i++) {
       const dx = BFS_DIRS[i][0], dy = BFS_DIRS[i][1];
       const nx = cx + dx, ny = cy + dy;
-      if (nx < 0 || nx >= w || ny >= h) continue;
+      if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
       const nIdx = ny * w + nx;
       if (visited[nIdx]) continue;
       if (isBlockedForPath(nx + 0.5, ny + 0.5, avoidFacilityId)) continue;
@@ -5354,7 +5350,7 @@ function returnToTownWalk() {
       showOverlayToast('🚪 出口へ向かいます（オートOFF）');
     } else {
       setLog(`⬇️ ${currentDungeonFloor - 1}Fへ降りる階段へ向かっています…`);
-      showOverlayToast(`⬇️ ${currentDungeonFloor - 1}Fへの階段へ向かいます`);
+      showOverlayToast(`⬇️ ${currentDungeonFloor - 1}Fへの階段へ向かっています`);
     }
     return;
   }
@@ -5521,8 +5517,7 @@ window.addEventListener('pagehide', () => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && saveDirtyPending) flushSaveGameNow();
 });
-
-function applySaveDataObject(d) {
+  function applySaveDataObject(d) {
   if (!d || typeof d !== 'object') return false;
   if (typeof d.nextUid === 'number') nextUid = d.nextUid;
   if (typeof d.gold === 'number') gold = Math.max(0, Math.floor(d.gold));
@@ -6260,9 +6255,8 @@ function decodeGifBufferAsync(buf, highPriority = false) {
       setTimeout(pumpGifDecodeQueue, 0);
     }
   });
-}
-
-function lzwDecodeGif(minCodeSize, data, pixelCount) {
+      }
+  function lzwDecodeGif(minCodeSize, data, pixelCount) {
   const clearCode = 1 << minCodeSize;
   const eoiCode = clearCode + 1;
   let codeSize = minCodeSize + 1;
@@ -6915,7 +6909,7 @@ function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
     return frameObj.shinyCanvases[sp];
   }
   return frameObj.canvas;
-                                      }
+}
   function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
   const r = 17 * Math.max(0.85, sc || 1.0) * radiusScale;
   const ry = r * 0.54;
@@ -7032,9 +7026,8 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
     c.fillRect(px, py, 2, 2);
   }
   c.restore();
-}
-
-function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0, atkOffsetX = 0, atkOffsetY = 0, atkScaleX = 1, atkScaleY = 1) {
+      }
+  function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0, atkOffsetX = 0, atkOffsetY = 0, atkScaleX = 1, atkScaleY = 1) {
   if (isDead) {
     const coffinFrame = Math.floor(Date.now() * 0.003) % 2;
     const coffinSprite = getCoffinPixelSprite(isShiny, coffinFrame);
@@ -7879,8 +7872,7 @@ function executeImportSaveData() {
     showOverlayToast('❌ JSONの形式が正しくありません！');
   }
 }
-
-function confirmResetSaveData() {
+  function confirmResetSaveData() {
   playSe('ui');
   openConfirmModal(
     '🗑️ セーブデータ初期化の確認',
@@ -8611,8 +8603,8 @@ function confirmMixInModal() {
     'btn-mix',
     executeMixInModal
   );
-}
-function executeMixInModal() {
+    }
+  function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
   if ((party.length + box.length) < 3) {
@@ -9367,7 +9359,7 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
     requestAnimationFrame(appendChunk);
   }
 }
-// ==========================================
+  // ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
 let rkLastErrorType = null;
@@ -10140,7 +10132,7 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-}
+      }
   let targetMonster = null;
 let clickMarker = null;
 const keys = {};
@@ -10578,18 +10570,20 @@ function triggerMonsterAttackMotion(entity, fromX, fromY, toX, toY, duration = 1
 }
 
 function spawnMonsterAttackEffect(type, startX, startY, targetX, targetY, kind = 'melee', isShiny = false) {
-  if (monsterAttackEffects.length > 36) {
+  if (monsterAttackEffects.length > 44) {
     monsterAttackEffects.shift();
   }
   const spec = MONSTER_SPECS[type];
   const race = spec ? spec.race : '水系';
-  const life = kind === 'hit' ? 14 : (kind === 'melee' ? 18 : 13);
+  const life = kind === 'hit' ? 16 : (kind === 'melee' ? 20 : 15);
+  const drawSize = getMonsterDrawSize(type);
   monsterAttackEffects.push({
     race,
     color: spec ? spec.color : '#38bdf8',
     dark: spec ? spec.dark : '#0369a1',
     isShiny: Boolean(isShiny),
     kind,
+    drawSize,
     sx: startX,
     sy: startY,
     tx: targetX,
@@ -11011,7 +11005,7 @@ function findNearestUnexpired(arr, nowMs) {
 
     updateMonsterMoveTilt(mate, mate.wx - prevMateX, mate.wy - prevMateY);
   });
-  if (player.attackTimer > 0) player.attackTimer--;
+    if (player.attackTimer > 0) player.attackTimer--;
 
   const goalDx = player.targetX - player.x, goalDy = player.targetY - player.y;
   const goalDist = Math.hypot(goalDx, goalDy);
@@ -11219,7 +11213,7 @@ function findNearestUnexpired(arr, nowMs) {
       pr.age = (pr.age || 0) + 1;
       if (!pr.trail) pr.trail = [];
       pr.trail.push({ x: pr.x, y: pr.y });
-      if (pr.trail.length > 7) pr.trail.shift();
+      if (pr.trail.length > 10) pr.trail.shift();
       const pdx = pr.target.x - pr.x, pdy = pr.target.y - pr.y;
       const pdist = Math.hypot(pdx, pdy);
       if (pdist < 0.28) {
@@ -11253,7 +11247,7 @@ function findNearestUnexpired(arr, nowMs) {
       pr.age = (pr.age || 0) + 1;
       if (!pr.trail) pr.trail = [];
       pr.trail.push({ x: pr.x, y: pr.y });
-      if (pr.trail.length > 7) pr.trail.shift();
+      if (pr.trail.length > 10) pr.trail.shift();
       const pdx = tx - pr.x, pdy = ty - pr.y;
       const pdist = Math.hypot(pdx, pdy);
       if (pdist < 0.34) {
@@ -11534,6 +11528,7 @@ const PX_TILE_CACHE = new Map();
 let godRaysCacheCv = null;
 
 const TERRAIN_CHUNK_SIZE = 512;
+const TERRAIN_CHUNK_OVERLAP = 2;
 const TERRAIN_CHUNK_CACHE = new Map();
 let terrainCacheMapKey = '';
 
@@ -11545,113 +11540,147 @@ function tileHash(x, y) {
 
 function getIsoPixelTile(kind, variant) {
   const v = variant & 3;
-  const key = `tile_hd_${kind}_${v}`;
+  const key = `tile_hd2_${kind}_${v}`;
   if (PX_TILE_CACHE.has(key)) return PX_TILE_CACHE.get(key);
 
   const w = 54, h = 32;
   const p = new PixelCanvas(w, h);
   const palettes = {
-    plaza:  { base: '#f7e5b6', hi: '#fff7dd', shd: '#e2c98d', edge: '#c8a35e' },
-    road:   { base: '#ebd8ab', hi: '#f6e9c8', shd: '#d4bd89', edge: '#b59960' },
-    turf:   { base: '#dfcb9b', hi: '#ece0bc', shd: '#cbb380', edge: '#b89f6d', grass: '#86efac', grassD: '#22c55e' },
+    plaza:  { base: '#f7e5b6', hi: '#fff5d6', shd: '#e5cd92', edge: '#c8a35e' },
+    road:   { base: '#ebd8ab', hi: '#f6e9c8', shd: '#d9c28f', edge: '#b59960' },
+    turf:   { base: '#dfcb9b', hi: '#ece0bc', shd: '#cfb887', edge: '#b89f6d', grass: '#86efac', grassD: '#22c55e' },
     pier:   { base: '#b45309', hi: '#d97706', shd: '#92400e', edge: '#451a03' },
     canal:  { base: '#06b6d4', hi: '#e0f2fe', shd: '#0284c7', edge: '#67e8f9' },
     canalBridge: { base: '#d97706', hi: '#fde68a', shd: '#92400e', edge: '#fef3c7' },
-    dungeonFloor: { base: '#5a687c', hi: '#68778d', shd: '#4d5a6d', edge: '#3f4a5b' },
-    dungeonPath:  { base: '#434f62', hi: '#4f5d73', shd: '#394455', edge: '#2f3847' },
-    area0:  { base: '#4ea86d', hi: '#74dc96', shd: '#358551', edge: '#27673d' },
-    road0:  { base: '#e2cc97', hi: '#f5e6bf', shd: '#c9af76', edge: '#ad925a' },
-    area1:  { base: '#42766f', hi: '#62a39b', shd: '#2f5852', edge: '#1e3f3b' },
-    road1:  { base: '#94a3b8', hi: '#cbd5e1', shd: '#64748b', edge: '#475569' },
-    area2:  { base: '#6bc6f2', hi: '#e0f7ff', shd: '#38bdf8', edge: '#0284c7' },
-    road2:  { base: '#e0f2fe', hi: '#ffffff', shd: '#bae6fd', edge: '#7dd3fc' },
-    area3:  { base: '#4e2d32', hi: '#78444b', shd: '#391f23', edge: '#291316' },
-    road3:  { base: '#8a3418', hi: '#c2542b', shd: '#64210c', edge: '#431407' },
-    area4:  { base: '#3d349e', hi: '#6559de', shd: '#2d267c', edge: '#1e1b4b' },
-    road4:  { base: '#ddd6fe', hi: '#f5f3ff', shd: '#c4b5fd', edge: '#a78bfa' },
-    area5:  { base: '#3b1c63', hi: '#673aa3', shd: '#281047', edge: '#1a0930' },
-    road5:  { base: '#4ade80', hi: '#86efac', shd: '#22c55e', edge: '#15803d' },
-    area6:  { base: '#1d4ed8', hi: '#60a5fa', shd: '#1e3a8a', edge: '#0f172a' },
-    road6:  { base: '#fef08a', hi: '#fef9c3', shd: '#eab308', edge: '#a16207' },
-    area7:  { base: '#0e7490', hi: '#22d3ee', shd: '#155e75', edge: '#083344' },
-    road7:  { base: '#a5f3fc', hi: '#ecfeff', shd: '#67e8f9', edge: '#0891b2' },
-    area8:  { base: '#6b112c', hi: '#be123c', shd: '#4c0519', edge: '#2e020d' },
-    road8:  { base: '#fda4af', hi: '#ffe4e6', shd: '#f43f5e', edge: '#9f1239' },
-    area9:  { base: '#ca8a04', hi: '#fde047', shd: '#a16207', edge: '#713f12' },
+    dungeonFloor: { base: '#627084', hi: '#8e9db2', shd: '#465366', edge: '#252f3d' },
+    dungeonPath:  { base: '#49566a', hi: '#708096', shd: '#343f50', edge: '#1b232e' },
+    area0:  { base: '#4ea86d', hi: '#68cf8b', shd: '#3c8e58', edge: '#27673d' },
+    road0:  { base: '#e2cc97', hi: '#f2e1b6', shd: '#ceb47c', edge: '#ad925a' },
+    area1:  { base: '#42766f', hi: '#5a948c', shd: '#335d57', edge: '#1e3f3b' },
+    road1:  { base: '#94a3b8', hi: '#cbd5e1', shd: '#728297', edge: '#475569' },
+    area2:  { base: '#6bc6f2', hi: '#b8e8fd', shd: '#48b6ec', edge: '#0284c7' },
+    road2:  { base: '#e0f2fe', hi: '#f8fcff', shd: '#c4e6fc', edge: '#7dd3fc' },
+    area3:  { base: '#4e2d32', hi: '#6b3e45', shd: '#3b2024', edge: '#291316' },
+    road3:  { base: '#8a3418', hi: '#b34b27', shd: '#69240f', edge: '#431407' },
+    area4:  { base: '#3d349e', hi: '#584dc6', shd: '#2f2780', edge: '#1e1b4b' },
+    road4:  { base: '#ddd6fe', hi: '#efeafd', shd: '#c6b8fb', edge: '#a78bfa' },
+    area5:  { base: '#3b1c63', hi: '#58308b', shd: '#2a124b', edge: '#1a0930' },
+    road5:  { base: '#4ade80', hi: '#7be8a3', shd: '#2bc464', edge: '#15803d' },
+    area6:  { base: '#1d4ed8', hi: '#4b82f2', shd: '#1b3f9d', edge: '#0f172a' },
+    road6:  { base: '#fef08a', hi: '#fef8be', shd: '#ebd151', edge: '#a16207' },
+    area7:  { base: '#0e7490', hi: '#1cb4cf', shd: '#135d73', edge: '#083344' },
+    road7:  { base: '#a5f3fc', hi: '#dcfbfe', shd: '#76e3f4', edge: '#0891b2' },
+    area8:  { base: '#6b112c', hi: '#a31740', shd: '#4f071c', edge: '#2e020d' },
+    road8:  { base: '#fda4af', hi: '#ffd4da', shd: '#f16c82', edge: '#9f1239' },
+    area9:  { base: '#ca8a04', hi: '#f2cb3a', shd: '#a87006', edge: '#713f12' },
     road9:  { base: '#fefce8', hi: '#ffffff', shd: '#fef08a', edge: '#eab308' }
   };
   const pal = palettes[kind] || palettes.area0;
+  const isDungeonTile = (kind === 'dungeonFloor' || kind === 'dungeonPath');
 
   for (let py = 0; py < h; py++) {
     for (let px = 0; px < w; px++) {
-      const normDist = Math.abs(px - 26.5) / 27.0 + Math.abs(py - 15.5) / 16.0;
-      if (normDist > 1.02) continue;
+      const dxIso = (px - 26.5) / 27.0;
+      const dyIso = (py - 15.5) / 16.0;
+      const normDist = Math.abs(dxIso) + Math.abs(dyIso);
+      if (normDist > 1.045) continue;
 
-      let col = pal.base;
-      const r = tileHash(px * 3 + v * 17, py * 5 + v * 11);
-      if (r > 0.84) col = pal.hi;
-      else if (r < 0.16) col = pal.shd;
+      if (isDungeonTile) {
+        // 階段と調和するシームレスなアイソメトリック石レンガ模様
+        const u = Math.max(0, Math.min(0.9999, (dxIso + dyIso) * 0.5 + 0.5));
+        const vIso = Math.max(0, Math.min(0.9999, (dyIso - dxIso) * 0.5 + 0.5));
+        const row = Math.floor(vIso * 2);
+        const bv = (vIso * 2) - row;
+        const uShifted = (u * 2 + (row % 2 === 1 ? 0.5 : 0)) % 2;
+        const colIdx = Math.floor(uShifted);
+        const bu = uShifted - colIdx;
 
-      if (kind === 'dungeonFloor' || kind === 'dungeonPath') {
-        if (normDist > 0.94) {
+        const brickHash = tileHash(colIdx * 13 + v * 7, row * 19 + v * 11);
+        let col = pal.base;
+
+        if (bu < 0.095 || bv < 0.135) {
           col = pal.edge;
-        } else if (normDist > 0.88) {
-          col = (px + py < 42) ? pal.hi : pal.shd;
-        } else if (r > 0.88) {
+        } else if (bv < 0.25 || bu < 0.18) {
           col = pal.hi;
-        } else if (r < 0.14) {
+        } else if (bv > 0.85 || bu > 0.88) {
           col = pal.shd;
         } else {
-          col = pal.base;
+          if (brickHash > 0.72) col = kind === 'dungeonFloor' ? '#6d7c92' : '#536176';
+          else if (brickHash < 0.26) col = kind === 'dungeonFloor' ? '#58667a' : '#404c5f';
+          // 石レンガ表面の自然な風合い・小さな欠け（2pxクラスタ）
+          const gx = px >> 1, gy = py >> 1;
+          const tex = tileHash(gx * 5 + colIdx * 3 + v * 17, gy * 7 + row * 11);
+          if (tex > 0.89 && bv > 0.30 && bv < 0.76) {
+            col = pal.hi;
+          } else if (tex < 0.09 && bv > 0.35 && bv < 0.80) {
+            col = pal.shd;
+          }
+          if (v >= 2 && bv > 0.45 && bv < 0.54 && bu > 0.30 && bu < 0.65 && brickHash > 0.55) {
+            col = pal.edge;
+          }
         }
-      } else if (kind === 'pier' || kind === 'canalBridge') {
+        p.dot(px, py, col);
+        continue;
+      }
+
+      // 移動時にごわごわ・縦線が出ないよう2x2クラスターベースの穏やかなテクスチャを使用
+      const gx = px >> 1, gy = py >> 1;
+      const r = tileHash(gx * 3 + v * 17, gy * 5 + v * 11);
+      let col = pal.base;
+      if (r > 0.78) col = pal.hi;
+      else if (r < 0.20) col = pal.shd;
+
+      if (kind === 'pier' || kind === 'canalBridge') {
         if ((px + py * 2) % 8 === 0) col = pal.edge;
         else if ((px + py * 2) % 8 === 1) col = pal.hi;
         if ((px % 13 === 0) && (py % 6 === 2)) col = '#fef08a';
       } else if (kind === 'plaza') {
         const dx = Math.abs(px - 26.5), dy = Math.abs(py - 15.5);
-        if ((Math.abs(dx - 13) < 0.8 || Math.abs(dy - 7.5) < 0.8) && ((px + py) % 2 === 0)) col = pal.edge;
+        if (Math.abs(dx - 13) < 0.8 || Math.abs(dy - 7.5) < 0.8) col = pal.shd;
         if (Math.abs(dx + dy - 12) < 1.0) col = pal.hi;
         if (dx < 2 && dy < 1.5) col = '#fde047';
       } else if (kind === 'road' || kind === 'road1' || kind === 'road0') {
-        if (((px % 9 === 0 && r > 0.3) || ((px + py * 2) % 11 === 0 && r > 0.4))) col = pal.edge;
-        if (r > 0.93) col = pal.hi;
+        if ((gx + gy) % 5 === 0 && r > 0.55) col = pal.shd;
+        if (r > 0.88) col = pal.hi;
       } else if (kind === 'turf') {
-        if (r > 0.89) col = pal.grass;
-        else if (r > 0.83 && ((px + py) & 1) === 0) col = pal.grassD;
-        if (v === 2 && Math.abs(px - 26) <= 1 && py === 14) col = '#ffffff';
+        if (r > 0.87) col = pal.grass;
+        else if (r > 0.82) col = pal.grassD;
+        if (v === 2 && Math.abs(px - 26) <= 1 && Math.abs(py - 14) <= 1) col = '#ffffff';
       } else if (kind === 'canal') {
         if ((py % 5 === 0) && Math.abs(px - 26 + ((py + v * 5) % 8) - 4) < 6) col = pal.hi;
-        else if ((py % 5 === 1) && r > 0.55) col = '#ffffff';
-        else if (r > 0.80) col = pal.edge;
+        else if ((py % 5 === 1) && r > 0.58) col = '#ffffff';
+        else if (r > 0.78) col = pal.edge;
       } else if (kind === 'area0' || kind === 'area5') {
-        if (r > 0.88 && py > 4 && py < 26) {
-          p.dot(px, py - 1, kind === 'area5' ? '#e879f9' : '#bbf7d0');
-          col = pal.shd;
+        if (r > 0.87 && py > 5 && py < 26) {
+          col = kind === 'area5' ? '#c084fc' : '#86efac';
         }
-        if (kind === 'area0' && v === 3 && Math.abs(px - 26) <= 2 && Math.abs(py - 15) <= 1) {
+        if (kind === 'area0' && v === 3 && Math.abs(px - 26) <= 1 && Math.abs(py - 15) <= 1) {
           col = (px === 26 && py === 15) ? '#f97316' : '#fef08a';
         }
-        if (kind === 'area5' && v === 1 && px === 27 && py >= 13 && py <= 16) col = '#f0abfc';
+        if (kind === 'area5' && v === 1 && (px === 26 || px === 27) && py >= 14 && py <= 16) col = '#f0abfc';
       } else if (kind === 'area1' || kind === 'area7') {
-        if ((px + py) % 10 === 0 || (px - py + 32) % 12 === 0) col = pal.edge;
-        if (v === 2 && px > 18 && px < 35 && py > 10 && py < 21 && ((px + py) % 4 === 0)) {
+        if ((gx + gy) % 6 === 0 || (gx - gy + 32) % 7 === 0) col = pal.shd;
+        if (v === 2 && px >= 22 && px <= 30 && py >= 13 && py <= 17 && (gx + gy) % 2 === 0) {
           col = kind === 'area7' ? '#67e8f9' : '#2dd4bf';
         }
       } else if (kind === 'area2') {
-        if (r > 0.86) col = '#ffffff';
-        if (v === 1 && ((Math.abs(px - 26) === Math.abs(py - 15) && Math.abs(px - 26) <= 3) || px === 26 && Math.abs(py - 15) <= 3)) {
+        // 雪原のノイズを抑えて滑らかな雪面＋結晶アクセントにする
+        if (r > 0.88) col = '#e0f2fe';
+        else if (r > 0.72) col = pal.hi;
+        else if (r < 0.16) col = pal.shd;
+        else col = pal.base;
+        if (v === 1 && ((Math.abs(px - 26) === Math.abs(py - 15) && Math.abs(px - 26) <= 2) || (px === 26 && Math.abs(py - 15) <= 2))) {
           col = '#ffffff';
         }
-        if (v === 3 && (px + py * 2) % 14 === 0) col = '#0284c7';
+        if (v === 3 && gx % 5 === 0 && gy % 3 === 0) col = '#38bdf8';
       } else if (kind === 'area3' || kind === 'area8') {
         if (v >= 2 && Math.abs(px - (18 + v * 4) + Math.sin(py * 0.4) * 2) <= 1.2 && py >= 8 && py <= 22) {
           col = (kind === 'area8') ? (py % 2 === 0 ? '#f43f5e' : '#fda4af') : (py % 2 === 0 ? '#fb923c' : '#fde047');
         }
       } else if (kind === 'area4' || kind === 'area6' || kind === 'area9') {
         const dx = Math.abs(px - 26.5), dy = Math.abs(py - 15.5);
-        if (Math.abs(dx / 20 + dy / 11 - 0.72) < 0.08 || px === 26 || py === 15) col = pal.hi;
-        if (r > 0.93) col = '#ffffff';
+        if (Math.abs(dx / 20 + dy / 11 - 0.72) < 0.08) col = pal.hi;
+        if (r > 0.90) col = '#ffffff';
       } else if (kind === 'road4' || kind === 'road6' || kind === 'road9') {
         if ((px === 26 || px === 27) && py % 4 === 0) col = '#fde047';
       }
@@ -11759,7 +11788,7 @@ function drawDungeonBackdrop() {
   bgGrad.addColorStop(1, '#090d16');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, viewW, viewH);
-          }
+}
   function drawFieldBackdrop() {
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const bgGrad = ctx.createLinearGradient(0, 0, 0, viewH);
@@ -11899,37 +11928,66 @@ function drawDungeonBackWallTo(c, ox, oy, wx, wy, side) {
   const py = raw.y - oy;
   const hx = TILE_W / 2;
   const hy = TILE_H / 2;
-  const wallH = 22;
+  const wallH = 24;
   if (side === 'nw') {
     const x1 = Math.round(px - hx), y1 = Math.round(py + hy);
     const x2 = Math.round(px),      y2 = Math.round(py);
-    c.fillStyle = '#475569';
+    c.fillStyle = '#5b687c';
     c.beginPath();
     c.moveTo(x1, y1); c.lineTo(x2, y2);
     c.lineTo(x2, y2 - wallH); c.lineTo(x1, y1 - wallH);
     c.closePath(); c.fill();
-    c.strokeStyle = '#1e293b';
-    c.lineWidth = 1.2;
+    c.strokeStyle = '#252f3d';
+    c.lineWidth = 1.4;
     c.stroke();
-    c.fillStyle = '#64748b';
-    c.fillRect(Math.round((x1 + x2) / 2) - 3, Math.round((y1 + y2) / 2) - wallH + 4, 7, 4);
+    // 上端の明るい石ベベル
+    c.strokeStyle = '#94a3b8';
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.moveTo(x1 + 1, y1 - wallH + 1); c.lineTo(x2 - 1, y2 - wallH + 1);
+    c.stroke();
+    // 石レンガの横目地（2段）と縦目地
+    c.strokeStyle = '#252f3d';
+    c.lineWidth = 1.1;
+    c.beginPath();
+    c.moveTo(x1, y1 - wallH * 0.5); c.lineTo(x2, y2 - wallH * 0.5);
+    const mx1 = Math.round(x1 + (x2 - x1) * 0.5), my1 = Math.round(y1 + (y2 - y1) * 0.5);
+    c.moveTo(mx1, my1 - wallH); c.lineTo(mx1, my1 - wallH * 0.5);
+    const mx2 = Math.round(x1 + (x2 - x1) * 0.25), my2 = Math.round(y1 + (y2 - y1) * 0.25);
+    c.moveTo(mx2, my2 - wallH * 0.5); c.lineTo(mx2, my2);
+    c.stroke();
+    c.fillStyle = '#7c8ba1';
+    c.fillRect(Math.round((x1 + x2) / 2) - 4, Math.round((y1 + y2) / 2) - wallH + 4, 8, 3);
   } else {
     const x1 = Math.round(px),      y1 = Math.round(py);
     const x2 = Math.round(px + hx), y2 = Math.round(py + hy);
-    c.fillStyle = '#334155';
+    c.fillStyle = '#3f4b5e';
     c.beginPath();
     c.moveTo(x1, y1); c.lineTo(x2, y2);
     c.lineTo(x2, y2 - wallH); c.lineTo(x1, y1 - wallH);
     c.closePath(); c.fill();
-    c.strokeStyle = '#0f172a';
-    c.lineWidth = 1.2;
+    c.strokeStyle = '#1b232e';
+    c.lineWidth = 1.4;
     c.stroke();
-    c.fillStyle = '#475569';
-    c.fillRect(Math.round((x1 + x2) / 2) - 3, Math.round((y1 + y2) / 2) - wallH + 5, 7, 4);
+    c.strokeStyle = '#64748b';
+    c.lineWidth = 1.3;
+    c.beginPath();
+    c.moveTo(x1 + 1, y1 - wallH + 1); c.lineTo(x2 - 1, y2 - wallH + 1);
+    c.stroke();
+    c.strokeStyle = '#1b232e';
+    c.lineWidth = 1.1;
+    c.beginPath();
+    c.moveTo(x1, y1 - wallH * 0.5); c.lineTo(x2, y2 - wallH * 0.5);
+    const mx1 = Math.round(x1 + (x2 - x1) * 0.5), my1 = Math.round(y1 + (y2 - y1) * 0.5);
+    c.moveTo(mx1, my1 - wallH); c.lineTo(mx1, my1 - wallH * 0.5);
+    const mx2 = Math.round(x1 + (x2 - x1) * 0.75), my2 = Math.round(y1 + (y2 - y1) * 0.75);
+    c.moveTo(mx2, my2 - wallH * 0.5); c.lineTo(mx2, my2);
+    c.stroke();
+    c.fillStyle = '#526075';
+    c.fillRect(Math.round((x1 + x2) / 2) - 4, Math.round((y1 + y2) / 2) - wallH + 5, 8, 3);
   }
-}
-
-function drawTownCliffEdgesTo(c, ox, oy, ms) {
+                           }
+  function drawTownCliffEdgesTo(c, ox, oy, ms) {
   const start = 4;
   const endW = ms.w - 4;
   const endH = ms.h - 4;
@@ -11942,7 +12000,7 @@ function drawTownCliffEdgesTo(c, ox, oy, ms) {
   const depth = 26;
 
   c.save();
-  c.strokeStyle = 'rgba(224, 242, 254, 0.72)';
+  c.strokeStyle = '#bae6fd';
   c.lineWidth = 4;
   c.beginPath();
   c.moveTo(pL.x, pL.y + depth); c.lineTo(pB.x, pB.y + depth); c.lineTo(pR.x, pR.y + depth);
@@ -12012,16 +12070,17 @@ function getOrBuildTerrainChunk(cx, cy) {
   }
 
   const sz = TERRAIN_CHUNK_SIZE;
+  const fullSz = sz + TERRAIN_CHUNK_OVERLAP;
   const cv = document.createElement('canvas');
-  cv.width = sz;
-  cv.height = sz;
+  cv.width = fullSz;
+  cv.height = fullSz;
   const c = cv.getContext('2d');
   c.imageSmoothingEnabled = false;
 
   const ox = cx * sz;
   const oy = cy * sz;
   const ms = getMapSize();
-  const vb = getChunkTileBounds(ox, oy, sz, ms);
+  const vb = getChunkTileBounds(ox, oy, fullSz, ms);
 
   if (currentZone === 'town') {
     drawTownCliffEdgesTo(c, ox, oy, ms);
@@ -12101,19 +12160,6 @@ function getOrBuildTerrainChunk(cx, cy) {
         if (!isDungeonFloorTile(wx + 1.5, wy + 0.5)) drawFieldTileCliffSideTo(c, ox, oy, wx, wy, 'right', '#475569', '#1e293b', '#94a3b8', -1);
       }
     }
-    const rawDc = worldToScreenRaw(DUNGEON_CENTER.x, DUNGEON_CENTER.y);
-    c.save();
-    c.strokeStyle = 'rgba(148, 163, 184, 0.45)';
-    c.lineWidth = 2;
-    c.beginPath();
-    c.ellipse(Math.round(rawDc.x - ox), Math.round(rawDc.y - oy + 8), 86, 48, 0, 0, Math.PI * 2);
-    c.stroke();
-    c.strokeStyle = 'rgba(250, 204, 21, 0.25)';
-    c.lineWidth = 1.2;
-    c.beginPath();
-    c.ellipse(Math.round(rawDc.x - ox), Math.round(rawDc.y - oy + 8), 64, 36, 0, 0, Math.PI * 2);
-    c.stroke();
-    c.restore();
   } else {
     const gKind = 'area' + currentAreaIdx;
     const rKind = 'road' + currentAreaIdx;
@@ -12240,6 +12286,20 @@ function drawDynamicTerrainEffects() {
         ctx.fillRect(Math.round(sp.x - 4), Math.round(sp.y + 6), 8, 2);
       }
     });
+  } else if (currentZone === 'dungeon') {
+    const dp = worldToScreen(DUNGEON_CENTER.x, DUNGEON_CENTER.y);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.42)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(Math.round(dp.x), Math.round(dp.y + 8), 86, 48, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(250, 204, 21, 0.25)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(Math.round(dp.x), Math.round(dp.y + 8), 64, 36, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
   } else if (currentZone === 'field') {
     if (currentAreaIdx === 3) {
       const mp = worldToScreen(43.0, 39.0);
@@ -12273,6 +12333,7 @@ function drawMapBase() {
   }
 
   const z = camZoom > 0.01 ? camZoom : 1.0;
+  const isUnitZoom = Math.abs(z - 1.0) < 0.001;
   const halfW = (viewW * 0.5) / z + 8;
   const halfH = (viewH * 0.5) / z + 8;
   const rawMinX = camX - halfW;
@@ -12286,15 +12347,24 @@ function drawMapBase() {
   const cy0 = Math.floor(rawMinY / sz);
   const cy1 = Math.floor(rawMaxY / sz);
 
-  const offX = Math.round(-camX + viewW * 0.5);
-  const offY = Math.round(-camY + viewH * 0.5);
+  const offX = isUnitZoom
+    ? (Math.round((-camX + viewW * 0.5) * canvasDpr) / canvasDpr)
+    : (-camX + viewW * 0.5);
+  const offY = isUnitZoom
+    ? (Math.round((-camY + viewH * 0.5) * canvasDpr) / canvasDpr)
+    : (-camY + viewH * 0.5);
 
+  if (!isUnitZoom) {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'low';
+  }
   for (let cy = cy0; cy <= cy1; cy++) {
     for (let cx = cx0; cx <= cx1; cx++) {
       const chunkCv = getOrBuildTerrainChunk(cx, cy);
       ctx.drawImage(chunkCv, cx * sz + offX, cy * sz + offY);
     }
   }
+  ctx.imageSmoothingEnabled = false;
 
   drawDynamicTerrainEffects();
 }
@@ -12580,7 +12650,7 @@ function drawMixBuilding() {
   if (isWeekendMixEvent()) {
     drawLabelPill(p.x, p.y - 141, '土日イベント開催中！ 配合成功率 +5% !', 'rgba(225, 29, 72, 0.95)');
   }
-                             }
+}
   function drawStorageBuilding() {
   const p = worldToScreen(townStorage.x, townStorage.y);
   if (!isScreenObjVisible(p.x, p.y, 90, 140, 40)) return;
@@ -12692,9 +12762,8 @@ function drawSettingsBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 96, 'settings');
   drawLabelPill(p.x, p.y - 116, '⚙️ 設定工房', 'rgba(51, 65, 85, 0.94)');
-}
-
-function drawPortAndShip(portObj, isReturnPort) {
+  }
+  function drawPortAndShip(portObj, isReturnPort) {
   const p = worldToScreen(portObj.x, portObj.y);
   if (!isScreenObjVisible(p.x, p.y, 120, 180, 60)) return;
   const matP = worldToScreen(portObj.tx, portObj.ty);
@@ -13487,8 +13556,8 @@ function drawDropItem(c) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(rx - 2, fy - 6, 4, 12);
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
-}
-function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
+        }
+  function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
   if (isShiny) {
     const hue = Math.floor(Date.now() * 0.36) % 360;
     return {
@@ -13516,9 +13585,9 @@ function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
 
 function drawFancyProjectile(pr, isEnemy) {
   const sp = worldToScreen(pr.x, pr.y);
-  if (!isScreenObjVisible(sp.x, sp.y, 40, 40, 40)) return;
+  if (!isScreenObjVisible(sp.x, sp.y, 60, 60, 60)) return;
   const cx = Math.round(sp.x);
-  const cy = Math.round(sp.y - 14);
+  const cy = Math.round(sp.y - 16);
   const pal = getRaceAttackPalette(pr.race, pr.color, pr.dark, pr.isShiny);
   const isRanged = pr.rangeType === 'ranged';
   const age = pr.age || 0;
@@ -13537,16 +13606,18 @@ function drawFancyProjectile(pr, isEnemy) {
       const tr = pr.trail[i];
       const tp = worldToScreen(tr.x, tr.y);
       const frac = (i + 1) / (pr.trail.length + 1);
-      const sz = Math.max(2, Math.round((isRanged ? 5 : 4) * frac));
-      const jitX = Math.round(Math.sin(age * 0.7 + i * 2.1) * (1 - frac) * 4);
-      const jitY = Math.round(Math.cos(age * 0.8 + i * 1.9) * (1 - frac) * 3);
+      const sz = Math.max(3, Math.round((isRanged ? 9 : 7) * frac));
+      const jitX = Math.round(Math.sin(age * 0.7 + i * 2.1) * (1 - frac) * 5);
+      const jitY = Math.round(Math.cos(age * 0.8 + i * 1.9) * (1 - frac) * 4);
+      const tx = Math.round(tp.x - sz / 2) + jitX;
+      const ty = Math.round(tp.y - 16 - sz / 2) + jitY;
       ctx.save();
-      ctx.globalAlpha = 0.25 + frac * 0.55;
+      ctx.globalAlpha = 0.32 + frac * 0.58;
       ctx.fillStyle = i % 2 === 0 ? pal.mid : pal.accent;
-      ctx.fillRect(Math.round(tp.x - sz / 2) + jitX, Math.round(tp.y - 14 - sz / 2) + jitY, sz, sz);
-      if (isRanged && i >= pr.trail.length - 2) {
+      ctx.fillRect(tx, ty, sz, sz);
+      if (i >= pr.trail.length - 4) {
         ctx.fillStyle = pal.light;
-        ctx.fillRect(Math.round(tp.x - 1), Math.round(tp.y - 15), 2, 2);
+        ctx.fillRect(tx + 1, ty + 1, Math.max(2, sz - 2), Math.max(2, sz - 2));
       }
       ctx.restore();
     }
@@ -13555,19 +13626,33 @@ function drawFancyProjectile(pr, isEnemy) {
   ctx.save();
   ctx.translate(cx, cy);
 
-  const glowR = isRanged ? 15 : 11;
-  ctx.globalAlpha = 0.38;
+  const glowR = isRanged ? 24 : 18;
+  ctx.globalAlpha = 0.44;
   ctx.fillStyle = pal.mid;
   ctx.beginPath(); ctx.arc(0, 0, glowR, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 0.38;
+  ctx.fillStyle = pal.light;
+  ctx.beginPath(); ctx.arc(0, 0, Math.round(glowR * 0.58), 0, Math.PI * 2); ctx.fill();
   ctx.globalAlpha = 1;
 
   if (isRanged) {
     const rot = age * 0.34;
     for (let k = 0; k < 4; k++) {
       const a = rot + (k * Math.PI) / 2;
-      const ox = Math.round(Math.cos(a) * 8);
-      const oy = Math.round(Math.sin(a) * 6);
+      const ox = Math.round(Math.cos(a) * 13);
+      const oy = Math.round(Math.sin(a) * 9);
       ctx.fillStyle = k % 2 === 0 ? pal.accent : pal.light;
+      ctx.fillRect(ox - 2, oy - 2, 4, 4);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(ox - 1, oy - 1, 2, 2);
+    }
+  } else {
+    const rot = age * 0.30;
+    for (let k = 0; k < 2; k++) {
+      const a = rot + k * Math.PI;
+      const ox = Math.round(Math.cos(a) * 9);
+      const oy = Math.round(Math.sin(a) * 6);
+      ctx.fillStyle = pal.accent;
       ctx.fillRect(ox - 1, oy - 1, 3, 3);
     }
   }
@@ -13577,40 +13662,40 @@ function drawFancyProjectile(pr, isEnemy) {
 
   if (isRanged) {
     ctx.fillStyle = edgeCol;
-    ctx.fillRect(-7, -5, 13, 10);
-    ctx.fillRect(6, -3, 4, 6);
-    ctx.fillRect(-10, -2, 3, 4);
+    ctx.fillRect(-11, -7, 20, 14);
+    ctx.fillRect(9, -5, 7, 10);
+    ctx.fillRect(-16, -3, 5, 6);
 
     ctx.fillStyle = pal.mid;
-    ctx.fillRect(-6, -4, 12, 8);
-    ctx.fillRect(6, -2, 3, 4);
-    ctx.fillRect(-9, -1, 3, 2);
+    ctx.fillRect(-10, -6, 18, 12);
+    ctx.fillRect(8, -4, 6, 8);
+    ctx.fillRect(-14, -2, 5, 4);
 
     ctx.fillStyle = pal.accent;
-    ctx.fillRect(-4, -7, 4, 2);
-    ctx.fillRect(-4, 5, 4, 2);
+    ctx.fillRect(-6, -10, 7, 3);
+    ctx.fillRect(-6, 7, 7, 3);
 
     ctx.fillStyle = pal.light;
-    ctx.fillRect(-3, -2, 8, 4);
+    ctx.fillRect(-5, -3, 12, 6);
     ctx.fillStyle = pal.core;
-    ctx.fillRect(-1, -1, 6, 2);
+    ctx.fillRect(-2, -2, 8, 4);
   } else {
     ctx.fillStyle = edgeCol;
-    ctx.fillRect(-5, -4, 9, 8);
-    ctx.fillRect(4, -2, 3, 4);
+    ctx.fillRect(-8, -6, 15, 12);
+    ctx.fillRect(7, -4, 5, 8);
 
     ctx.fillStyle = pal.mid;
-    ctx.fillRect(-4, -3, 8, 6);
-    ctx.fillRect(4, -1, 2, 2);
+    ctx.fillRect(-7, -5, 13, 10);
+    ctx.fillRect(6, -3, 4, 6);
 
     ctx.fillStyle = pal.accent;
-    ctx.fillRect(-6, -2, 2, 1);
-    ctx.fillRect(-6, 1, 2, 1);
+    ctx.fillRect(-11, -3, 4, 2);
+    ctx.fillRect(-11, 1, 4, 2);
 
     ctx.fillStyle = pal.light;
-    ctx.fillRect(-2, -2, 5, 4);
+    ctx.fillRect(-4, -3, 8, 6);
     ctx.fillStyle = pal.core;
-    ctx.fillRect(0, -1, 4, 2);
+    ctx.fillRect(-1, -2, 6, 4);
   }
   ctx.restore();
 }
@@ -13950,154 +14035,221 @@ function drawPlayer() {
 function drawMonsterAttackEffect(ef) {
   const pFrom = worldToScreen(ef.sx, ef.sy);
   const pTo = worldToScreen(ef.tx, ef.ty);
-  if (!isScreenObjVisible(pFrom.x, pFrom.y, 70, 70, 70) && !isScreenObjVisible(pTo.x, pTo.y, 70, 70, 70)) return;
+  if (!isScreenObjVisible(pFrom.x, pFrom.y, 110, 110, 110) && !isScreenObjVisible(pTo.x, pTo.y, 110, 110, 110)) return;
   const dx = pTo.x - pFrom.x;
   const dy = pTo.y - pFrom.y;
   const dist = Math.hypot(dx, dy) || 1;
   const ang = Math.atan2(dy, dx);
   const prog = 1 - ef.life / ef.maxLife;
   const pal = getRaceAttackPalette(ef.race, ef.color, ef.dark, ef.isShiny);
+  const sc = Math.max(1.25, Math.min(2.25, (ef.drawSize || 48) / 38));
 
   ctx.save();
-  ctx.globalAlpha = Math.max(0, Math.min(1, (ef.life / ef.maxLife) * 1.25));
+  ctx.globalAlpha = Math.max(0, Math.min(1, (ef.life / ef.maxLife) * 1.35));
 
   if (ef.kind === 'hit' || ef.kind === 'midCast' || ef.kind === 'rangedCast') {
-    const ox = ef.kind === 'hit' ? pTo.x : pFrom.x;
-    const oy = (ef.kind === 'hit' ? pTo.y : pFrom.y) - 12;
-    ctx.translate(Math.round(ox), Math.round(oy));
-    ctx.rotate(ang);
+    const ox = Math.round(ef.kind === 'hit' ? pTo.x : pFrom.x);
+    const oy = Math.round((ef.kind === 'hit' ? pTo.y : pFrom.y) - 16);
+    ctx.translate(ox, oy);
 
-    const spreadCount = ef.kind === 'hit' ? 9 : (ef.kind === 'rangedCast' ? 7 : 5);
-    const maxPush = ef.kind === 'hit' ? 22 : 18;
-    const baseForward = ef.kind === 'hit' ? 4 : 8;
+    // 大きく見やすい衝撃波リング＆フラッシュ
+    const ringR = Math.round((8 + prog * (ef.kind === 'hit' ? 24 : 18)) * sc);
+    ctx.strokeStyle = pal.dark;
+    ctx.lineWidth = Math.max(3, Math.round(4.5 * (1 - prog * 0.45)));
+    ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = prog < 0.35 ? pal.core : pal.mid;
+    ctx.lineWidth = Math.max(2, Math.round(2.6 * (1 - prog * 0.4)));
+    ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
+
+    const flashR = Math.round((10 + (1 - prog) * 8) * sc);
+    ctx.save();
+    ctx.globalAlpha *= 0.45;
+    ctx.fillStyle = pal.light;
+    ctx.beginPath(); ctx.arc(0, 0, flashR, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    const crossArm = Math.round((14 - prog * 5) * sc);
+    ctx.fillStyle = pal.core;
+    ctx.fillRect(-crossArm, -2, crossArm * 2, 4);
+    ctx.fillRect(-2, -crossArm, 4, crossArm * 2);
+
+    ctx.rotate(ang);
+    const spreadCount = ef.kind === 'hit' ? 12 : (ef.kind === 'rangedCast' ? 9 : 7);
+    const maxPush = (ef.kind === 'hit' ? 32 : 24) * sc;
+    const baseForward = (ef.kind === 'hit' ? 4 : 8) * sc;
     for (let i = 0; i < spreadCount; i++) {
-      const fan = (i - (spreadCount - 1) / 2) * 0.28 + Math.sin(ef.seed + i * 1.7) * 0.12;
-      const d = baseForward + prog * maxPush * (0.72 + (i % 3) * 0.16);
+      const fan = ef.kind === 'hit'
+        ? (i * (Math.PI * 2) / spreadCount) + Math.sin(ef.seed + i) * 0.25
+        : (i - (spreadCount - 1) / 2) * 0.30 + Math.sin(ef.seed + i * 1.7) * 0.12;
+      const d = baseForward + prog * maxPush * (0.68 + (i % 3) * 0.18);
       const px = Math.round(Math.cos(fan) * d);
       const py = Math.round(Math.sin(fan) * d);
-      const sz = (i % 3 === 0) ? 4 : ((i % 2 === 0) ? 3 : 2);
-      ctx.fillStyle = (i === Math.floor(spreadCount / 2)) ? pal.core : ((i % 2 === 0) ? pal.mid : pal.accent);
-      ctx.fillRect(px - 1, py - 1, sz, sz);
+      const sz = Math.round(((i % 3 === 0) ? 6 : ((i % 2 === 0) ? 5 : 4)) * Math.min(1.5, sc * 0.9));
+      ctx.fillStyle = pal.dark;
+      ctx.fillRect(px - Math.floor(sz / 2) - 1, py - Math.floor(sz / 2) - 1, sz + 2, sz + 2);
+      ctx.fillStyle = (i % 3 === 0) ? pal.core : ((i % 2 === 0) ? pal.mid : pal.accent);
+      ctx.fillRect(px - Math.floor(sz / 2), py - Math.floor(sz / 2), sz, sz);
     }
-    const ringX = Math.round(baseForward + prog * 7);
-    ctx.fillStyle = pal.light;
-    ctx.fillRect(ringX - 1, -5 - Math.round(prog * 3), 2, 3);
-    ctx.fillRect(ringX - 1, 3 + Math.round(prog * 3), 2, 3);
     ctx.restore();
     return;
   }
 
-  const reachPx = Math.min(26, Math.max(14, dist * 0.65));
-  const originX = Math.round(pFrom.x + (dx / dist) * Math.min(14, dist * 0.32));
-  const originY = Math.round(pFrom.y - 12 + (dy / dist) * Math.min(14, dist * 0.32));
+  // 近接攻撃エフェクト：相手位置(pTo)寄り・約2倍の大きさと高コントラストで視認性大幅アップ
+  const impactX = Math.round(pFrom.x + (pTo.x - pFrom.x) * 0.72);
+  const impactY = Math.round(pFrom.y + (pTo.y - pFrom.y) * 0.72 - 16);
+
+  // ヒット時の衝撃波リング
+  const ringR = Math.round((10 + prog * 22) * sc);
+  ctx.save();
+  ctx.translate(impactX, impactY);
+  ctx.strokeStyle = pal.mid;
+  ctx.lineWidth = Math.max(2, Math.round(3.2 * (1 - prog * 0.5)));
+  ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
+  if (prog < 0.45) {
+    ctx.globalAlpha *= 0.42;
+    ctx.fillStyle = pal.light;
+    ctx.beginPath(); ctx.arc(0, 0, Math.round(13 * sc), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+
+  const reachPx = Math.min(44 * sc, Math.max(24 * sc, dist * 0.75));
+  const originX = Math.round(pFrom.x + (dx / dist) * Math.min(18, dist * 0.30));
+  const originY = Math.round(pFrom.y - 16 + (dy / dist) * Math.min(18, dist * 0.30));
   ctx.translate(originX, originY);
   ctx.rotate(ang);
 
   const push = Math.round(prog * reachPx);
   switch (ef.race) {
     case '水系': {
-      for (let i = -2; i <= 2; i++) {
-        const arcX = Math.round(push * (1 - Math.abs(i) * 0.14)) + 4;
-        const arcY = Math.round(i * (3.5 + prog * 2.2));
+      for (let i = -3; i <= 3; i++) {
+        const arcX = Math.round(push * (1 - Math.abs(i) * 0.10)) + Math.round(8 * sc);
+        const arcY = Math.round(i * (4.8 + prog * 3.0) * sc);
         ctx.fillStyle = pal.dark;
-        ctx.fillRect(arcX - 1, arcY - 2, 5, 5);
-        ctx.fillStyle = i === 0 ? pal.core : pal.mid;
-        ctx.fillRect(arcX, arcY - 1, 4, 3);
+        ctx.fillRect(arcX - 2, arcY - 4, 8, 8);
+        ctx.fillStyle = Math.abs(i) <= 1 ? pal.core : pal.mid;
+        ctx.fillRect(arcX - 1, arcY - 3, 6, 6);
       }
-      for (let k = 0; k < 6; k++) {
-        const sprA = (k - 2.5) * 0.24;
-        const sprD = 6 + prog * (reachPx + 10) * (0.7 + (k % 2) * 0.25);
+      for (let k = 0; k < 10; k++) {
+        const sprA = (k - 4.5) * 0.23;
+        const sprD = (8 + prog * (reachPx + 14)) * (0.72 + (k % 3) * 0.16);
+        const sx = Math.round(Math.cos(sprA) * sprD);
+        const sy = Math.round(Math.sin(sprA) * sprD);
+        ctx.fillStyle = pal.dark;
+        ctx.fillRect(sx - 1, sy - 1, 6, 6);
         ctx.fillStyle = k % 2 === 0 ? pal.light : pal.accent;
-        ctx.fillRect(Math.round(Math.cos(sprA) * sprD), Math.round(Math.sin(sprA) * sprD), 3, 3);
+        ctx.fillRect(sx, sy, 4, 4);
       }
       break;
     }
     case '獣系': {
-      [-5, 0, 5].forEach((rowY, idx) => {
-        const len = 10 + Math.round(prog * 14);
-        const startX = 2 + idx * 2;
-        for (let s = 0; s < len; s += 2) {
+      [-9, 0, 9].forEach((baseY, idx) => {
+        const rowY = Math.round(baseY * sc);
+        const len = Math.round((18 + prog * 24) * sc);
+        const startX = Math.round((2 + idx * 3) * sc);
+        for (let s = 0; s < len; s += 3) {
           const tFrac = s / len;
           const cx = startX + s;
-          const cy = rowY + Math.round((tFrac - 0.5) * 2);
+          const cy = rowY + Math.round((tFrac - 0.5) * 4 * sc);
+          ctx.fillStyle = pal.dark;
+          ctx.fillRect(cx - 1, cy - 1, 6, 5);
           ctx.fillStyle = tFrac > 0.65 ? pal.core : (idx === 1 ? pal.light : pal.mid);
-          ctx.fillRect(cx, cy, 3, 2);
+          ctx.fillRect(cx, cy, 5, 3);
         }
       });
       break;
     }
     case '自然系': {
-      for (let i = 0; i < 7; i++) {
-        const fan = (i - 3) * 0.22;
-        const d = 4 + prog * (reachPx + 6) * (0.65 + (i % 3) * 0.16);
+      ctx.strokeStyle = pal.dark;
+      ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(Math.round(push * 0.6), 0, Math.round(18 * sc), -1.1, 1.1); ctx.stroke();
+      ctx.strokeStyle = pal.mid;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.arc(Math.round(push * 0.6), 0, Math.round(18 * sc), -1.0, 1.0); ctx.stroke();
+      for (let i = 0; i < 10; i++) {
+        const fan = (i - 4.5) * 0.22;
+        const d = (6 + prog * (reachPx + 12)) * (0.65 + (i % 3) * 0.16);
         const lx = Math.round(Math.cos(fan) * d);
         const ly = Math.round(Math.sin(fan) * d);
         ctx.fillStyle = pal.dark;
-        ctx.fillRect(lx - 1, ly - 1, 5, 3);
+        ctx.fillRect(lx - 2, ly - 2, 8, 5);
         ctx.fillStyle = i % 2 === 0 ? pal.mid : pal.accent;
-        ctx.fillRect(lx, ly - 1, 3, 2);
+        ctx.fillRect(lx - 1, ly - 1, 6, 3);
       }
       ctx.fillStyle = pal.core;
-      ctx.fillRect(push + 4, -1, 5, 2);
+      ctx.fillRect(push + 6, -2, Math.round(10 * sc), 4);
       break;
     }
     case '悪魔系': {
-      for (let s = 0; s < 14; s += 2) {
-        const fx = 4 + Math.round(prog * 10) + s;
-        const fy = Math.round(s * 0.5 - 3.5);
+      const span = Math.round(18 * sc);
+      for (let s = 0; s < span; s += 2) {
+        const fx = Math.round(4 * sc + prog * 14 * sc) + s;
+        const fy = Math.round((s - span * 0.5) * 0.72);
         ctx.fillStyle = pal.dark;
-        ctx.fillRect(fx - 1, fy - 1, 4, 4);
+        ctx.fillRect(fx - 2, fy - 2, 6, 6);
+        ctx.fillRect(fx - 2, -fy - 2, 6, 6);
         ctx.fillStyle = pal.mid;
-        ctx.fillRect(fx, fy, 3, 3);
+        ctx.fillRect(fx - 1, fy - 1, 4, 4);
         ctx.fillStyle = pal.accent;
-        ctx.fillRect(fx, -fy, 3, 3);
+        ctx.fillRect(fx - 1, -fy - 1, 4, 4);
       }
       ctx.fillStyle = pal.core;
-      ctx.fillRect(push + 6, -1, 3, 3);
+      ctx.fillRect(push + Math.round(8 * sc), -3, 6, 6);
       break;
     }
     case '虫系': {
-      [[-4, 4], [0, 0], [4, 2]].forEach(([ny, off], idx) => {
-        const nx = 4 + off + Math.round(prog * (reachPx + 4));
+      [[-8, 6], [0, 0], [8, 3], [-4, 10]].forEach(([by, off], idx) => {
+        const ny = Math.round(by * sc);
+        const nx = Math.round((6 + off) * sc + prog * (reachPx + 6));
+        const nl = Math.round(14 * sc);
         ctx.fillStyle = pal.dark;
-        ctx.fillRect(nx - 6, ny - 1, 10, 3);
+        ctx.fillRect(nx - nl - 1, ny - 2, nl + 4, 5);
         ctx.fillStyle = idx === 1 ? pal.core : pal.mid;
-        ctx.fillRect(nx - 4, ny, 8, 2);
+        ctx.fillRect(nx - nl, ny - 1, nl, 3);
         ctx.fillStyle = pal.accent;
-        ctx.fillRect(nx + 4, ny, 2, 2);
+        ctx.fillRect(nx + 1, ny - 1, 4, 3);
       });
       break;
     }
     case '鳥系': {
-      for (let i = -3; i <= 3; i++) {
-        const wx = push + 8 - Math.abs(i) * 2;
-        const wy = i * 3;
+      for (let i = -4; i <= 4; i++) {
+        const wx = push + Math.round((12 - Math.abs(i) * 2.4) * sc);
+        const wy = Math.round(i * 4.2 * sc);
+        ctx.fillStyle = pal.dark;
+        ctx.fillRect(wx - 2, wy - 2, 7, 5);
         ctx.fillStyle = Math.abs(i) <= 1 ? pal.core : pal.mid;
-        ctx.fillRect(wx, wy - 1, 4, 3);
+        ctx.fillRect(wx - 1, wy - 1, 5, 3);
       }
       ctx.fillStyle = pal.accent;
-      ctx.fillRect(push - 2, -9, 3, 2);
-      ctx.fillRect(push - 2, 8, 3, 2);
+      ctx.fillRect(push, -Math.round(14 * sc), 5, 4);
+      ctx.fillRect(push, Math.round(11 * sc), 5, 4);
       break;
     }
     case '鉄系': {
+      const slabH = Math.round(22 * sc);
+      const slabW = Math.round(10 * sc);
       ctx.fillStyle = pal.dark;
-      ctx.fillRect(push + 1, -7, 7, 14);
+      ctx.fillRect(push, -Math.floor(slabH / 2) - 1, slabW + 2, slabH + 2);
       ctx.fillStyle = pal.mid;
-      ctx.fillRect(push + 2, -6, 5, 12);
+      ctx.fillRect(push + 1, -Math.floor(slabH / 2), slabW, slabH);
       ctx.fillStyle = pal.core;
-      ctx.fillRect(push + 4, -4, 3, 8);
-      for (let k = 0; k < 4; k++) {
-        const sy = (k - 1.5) * 6;
+      ctx.fillRect(push + 3, -Math.floor(slabH * 0.35), Math.max(3, slabW - 4), Math.floor(slabH * 0.7));
+      for (let k = 0; k < 8; k++) {
+        const a = (k - 3.5) * 0.34;
+        const sd = Math.round((10 + prog * 18) * sc);
+        const sx = push + slabW + Math.round(Math.cos(a) * sd);
+        const sy = Math.round(Math.sin(a) * sd);
         ctx.fillStyle = pal.accent;
-        ctx.fillRect(push + 9 + (k % 2) * 3, Math.round(sy), 3, 2);
+        ctx.fillRect(sx - 2, sy - 2, 5, 4);
       }
       break;
     }
     case '謎系': {
       for (let r = 0; r < 3; r++) {
-        const rx = 5 + r * 6 + Math.round(prog * 10);
-        const h = 5 - r;
+        const rx = Math.round((6 + r * 9) * sc + prog * 14 * sc);
+        const h = Math.round((9 - r * 1.5) * sc);
+        ctx.fillStyle = pal.dark;
+        ctx.fillRect(rx - 2, -h - 1, 5, h * 2 + 2);
+        ctx.fillRect(rx - h - 1, -2, h * 2 + 2, 5);
         ctx.fillStyle = r === 2 ? pal.core : (r === 1 ? pal.accent : pal.mid);
         ctx.fillRect(rx - 1, -h, 3, h * 2);
         ctx.fillRect(rx - h, -1, h * 2, 3);
@@ -14105,31 +14257,35 @@ function drawMonsterAttackEffect(ef) {
       break;
     }
     case '竜系': {
-      for (let i = 0; i < 8; i++) {
-        const fan = (i - 3.5) * 0.19;
-        const d = 4 + prog * (reachPx + 8) * (0.65 + (i % 3) * 0.16);
+      for (let i = 0; i < 11; i++) {
+        const fan = (i - 5) * 0.17;
+        const d = (6 + prog * (reachPx + 14)) * (0.62 + (i % 3) * 0.18);
         const fx = Math.round(Math.cos(fan) * d);
         const fy = Math.round(Math.sin(fan) * d);
         ctx.fillStyle = pal.dark;
-        ctx.fillRect(fx - 2, fy - 2, 6, 6);
+        ctx.fillRect(fx - 4, fy - 4, 9, 9);
         ctx.fillStyle = i % 2 === 0 ? pal.mid : pal.accent;
-        ctx.fillRect(fx - 1, fy - 1, 4, 4);
+        ctx.fillRect(fx - 3, fy - 3, 7, 7);
         ctx.fillStyle = pal.core;
-        ctx.fillRect(fx, fy, 2, 2);
+        ctx.fillRect(fx - 1, fy - 1, 3, 3);
       }
       break;
     }
     default: {
-      const hx = push + 7;
+      const hx = push + Math.round(10 * sc);
+      const arm = Math.round(14 * sc);
+      ctx.fillStyle = pal.dark;
+      ctx.fillRect(hx - arm - 1, -4, arm * 2 + 2, 8);
+      ctx.fillRect(hx - 4, -arm - 1, 8, arm * 2 + 2);
       ctx.fillStyle = pal.mid;
-      ctx.fillRect(hx - 6, -2, 13, 4);
-      ctx.fillRect(hx - 2, -7, 4, 14);
+      ctx.fillRect(hx - arm, -3, arm * 2, 6);
+      ctx.fillRect(hx - 3, -arm, 6, arm * 2);
       ctx.fillStyle = pal.core;
-      ctx.fillRect(hx - 4, -1, 9, 2);
-      ctx.fillRect(hx - 1, -5, 2, 10);
+      ctx.fillRect(hx - Math.round(arm * 0.7), -1, Math.round(arm * 1.4), 3);
+      ctx.fillRect(hx - 1, -Math.round(arm * 0.7), 3, Math.round(arm * 1.4));
       ctx.fillStyle = pal.accent;
-      ctx.fillRect(hx + 5, -6, 3, 3);
-      ctx.fillRect(hx + 5, 4, 3, 3);
+      ctx.fillRect(hx + arm - 3, -arm + 2, 5, 5);
+      ctx.fillRect(hx + arm - 3, arm - 7, 5, 5);
       break;
     }
   }
@@ -14146,7 +14302,7 @@ function drawGodRays() {
   rg.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = rg;
   ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(viewW * 0.45, 0); ctx.lineTo(viewW * 0.95, viewH); ctx.lineTo(viewW * 0.18, viewH); ctx.closePath(); ctx.fill();
-        }
+  }
   const MINIMAP_SHAPE_CACHE = new Map();
 const FRAME_RENDER_LIST = [];
 let minimapFrameCounter = 0;
@@ -14373,9 +14529,11 @@ function draw() {
     }
 
     ctx.save();
-    ctx.translate(viewW / 2, viewH / 2);
-    ctx.scale(camZoom, camZoom);
-    ctx.translate(-viewW / 2, -viewH / 2);
+    if (Math.abs(camZoom - 1.0) >= 0.001) {
+      ctx.translate(viewW / 2, viewH / 2);
+      ctx.scale(camZoom, camZoom);
+      ctx.translate(-viewW / 2, -viewH / 2);
+    }
 
     if (isTown) drawWaterRipples();
     drawMapBase();
@@ -14471,18 +14629,18 @@ function draw() {
       const sp = worldToScreen(sl.x, sl.y);
       const prog = 1 - sl.life / sl.maxLife;
       ctx.save();
-      ctx.translate(sp.x, sp.y - 10);
+      ctx.translate(sp.x, sp.y - 12);
       ctx.rotate(sl.angle);
       ctx.globalAlpha = Math.max(0, sl.life / sl.maxLife);
       ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 5 * (1 - prog * 0.4);
+      ctx.lineWidth = 6 * (1 - prog * 0.4);
       ctx.beginPath();
-      ctx.arc(0, 0, 18, -0.95 + prog * 0.4, 0.95 + prog * 0.4);
+      ctx.arc(0, 0, 22, -0.95 + prog * 0.4, 0.95 + prog * 0.4);
       ctx.stroke();
       ctx.strokeStyle = sl.color;
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 3.2;
       ctx.beginPath();
-      ctx.arc(0, 0, 18, -0.85 + prog * 0.4, 0.85 + prog * 0.4);
+      ctx.arc(0, 0, 22, -0.85 + prog * 0.4, 0.85 + prog * 0.4);
       ctx.stroke();
       ctx.restore();
     }
