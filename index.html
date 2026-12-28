@@ -10253,7 +10253,8 @@ function findNonOverlappingDropPos(baseX, baseY) {
     }
     const dailyInfo = getDailyBonusInfo();
     const dailyMult = dailyInfo.active ? 2 : 1;
-    const gainExp = Math.max(1, Math.round(mon.exp / 100)) * 4 * dailyMult;
+    const expMult = dailyMult * (giftExp100x ? 100 : 1);
+    const gainExp = Math.max(1, Math.round(mon.exp / 100)) * 4 * expMult;
     awardExp(gainExp);
 
     const coinAmt = getMonsterGoldDrop(mon.type) * dailyMult;
@@ -10268,6 +10269,9 @@ function findNonOverlappingDropPos(baseX, baseY) {
     let dropChance = getMonsterDropRate(mon.type);
     if (isWeekendMixEvent() && dropChance > 0) {
       dropChance = Math.min(1, dropChance * 2);
+    }
+    if (giftDrop100x && dropChance > 0) {
+      dropChance = Math.min(1, dropChance * 100);
     }
     const gotMonDrop = dropChance > 0 && Math.random() < dropChance;
     if (gotMonDrop) {
