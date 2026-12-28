@@ -5483,7 +5483,8 @@ function applySaveDataObject(d) {
     dungeon6Kills: Math.max(0, typeof mf.dungeon6Kills === 'number' ? Math.floor(mf.dungeon6Kills) : 0)
   };
   notifiedClaimableIds = new Set();
-
+  giftExp100x = Boolean(d.giftExp100x);
+  giftDrop100x = Boolean(d.giftDrop100x);
   if (party.length === 0 && box.length > 0) {
     party.push(box.shift());
   } else if (party.length === 0 && box.length === 0) {
