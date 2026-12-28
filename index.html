@@ -7555,6 +7555,16 @@ function redeemGiftCode() {
     effects.push({ x: player.x, y: player.y, text: '🎁 GM特典: 図鑑コンプ&Lv.999!', color: '#fde047', life: 60 });
     showOverlayToast('🎁 プレゼントコード認証！全図鑑コンプリート＆プレイヤーLv.999！');
     setLog('🎁 ゲームマスター用プレゼントコードが認証され、全図鑑コンプリート＆プレイヤーLv.999になりました！');
+  } else if (code === '11234567891') {
+    giftExp100x = true;
+    giftDrop100x = true;
+    saveGame();
+    renderAllUI();
+    inp.value = '';
+    playSe('mixSuccess');
+    effects.push({ x: player.x, y: player.y, text: '🎁 GM特典: EXP100倍&泥率100倍!', color: '#fde047', life: 60 });
+    showOverlayToast('🎁 GM用コード認証！経験値100倍＆ドロップ率100倍！');
+    setLog('🎁 ゲームマスター用プレゼントコードが認証され、経験値100倍＆ドロップ率100倍になりました！');
   } else {
     playSe('mixFail');
     showOverlayToast('❌ 無効なプレゼントコードです');
