@@ -2967,8 +2967,7 @@ function pauseAllMp3Bgm(resetTime = false) {
     } catch (e) {}
   });
 }
-
-function loadAudioSettings() {
+  function loadAudioSettings() {
   try {
     const raw = localStorage.getItem(AUDIO_SAVE_KEY);
     if (!raw) return;
@@ -3406,7 +3405,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true 
 window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
-  // ==========================================
+// ==========================================
 // 全100種＋ダンジョンモンスター(No.101〜150)図鑑データ
 // ==========================================
 const MONSTER_SPECS = {
@@ -3693,9 +3692,8 @@ function updateDailyEventBadge(announceIfNew = false) {
     setLog(`🔥 ${info.label}イベント開催中！モンスター討伐の経験値とゴールドが2倍！（残り約${info.remMin}分）`);
   }
   lastDailyEventActive = info.active;
-}
-
-const AREAS = [
+                 }
+  const AREAS = [
   { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,   skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee', 'spider', 'crab', 'fox', 'golem'] },
   { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 6,   skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['kingslime', 'orc', 'scorpion', 'penguin', 'wolf', 'kraken', 'polarbear', 'ghost', 'tiger', 'trex'] },
   { id: 2, name: '❄️ 蒼氷の雪原',           reqLv: 14,  skyTop: '#0c2340', skyBot: '#1e3a8a', tileA: '#7dd3fc', tileB: '#38bdf8', roadA: '#f0f9ff', roadB: '#e0f2fe', pool: ['knight', 'dragon', 'cerberus', 'phoenix', 'medusa', 'unicorn', 'vampire', 'devil', 'chaosdragon', 'seraph'] },
@@ -5094,6 +5092,7 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
   pendingFacility = null;
   stuckFrames = 0;
   clearPlayerPath();
+  if (typeof releaseUnusedZoneCaches === 'function') releaseUnusedZoneCaches('town');
   if (spawnPlace === 'dungeon') {
     player.x = townDungeon.tx;
     player.y = townDungeon.ty;
@@ -5149,7 +5148,7 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
   }
   if (!isTitleActive) draw();
 }
-async function enterField(areaIdx) {
+  async function enterField(areaIdx) {
   if (isEnteringField) return;
   isEnteringField = true;
   closeFacilityModal();
@@ -5171,6 +5170,7 @@ async function enterField(areaIdx) {
   currentAreaIdx = areaIdx;
   currentZone = 'field';
   fieldSessionId++;
+  if (typeof releaseUnusedZoneCaches === 'function') releaseUnusedZoneCaches('field');
   missionFlags.visitedPort = true;
   missionFlags.visitedField = true;
   if (areaIdx > missionFlags.maxAreaReached) missionFlags.maxAreaReached = areaIdx;
@@ -5253,6 +5253,7 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
   currentDungeonFloor = targetFloor;
   currentZone = 'dungeon';
   fieldSessionId++;
+  if (typeof releaseUnusedZoneCaches === 'function') releaseUnusedZoneCaches('dungeon');
   missionFlags.visitedDungeon = true;
   if (targetFloor > missionFlags.maxDungeonFloor) missionFlags.maxDungeonFloor = targetFloor;
   if (!floorPool || floorPool.length === 0) autoHunt = false;
@@ -5631,7 +5632,7 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
-                         }
+}
   // ==========================================
 // HD-2D 高精細ピクセルアートエンジン＆64x64 GIFモンスター／建物・船描画システム
 // ==========================================
@@ -5899,9 +5900,8 @@ function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 
   const dx = Math.round(cx - dw * anchorX);
   const dy = Math.round(cy - dh * anchorY);
   targetCtx.drawImage(spriteCanvas, dx, dy, dw, dh);
-}
-
-function getHeroPixelSprite(dir, frame, swinging) {
+    }
+  function getHeroPixelSprite(dir, frame, swinging) {
   const f = frame ? 1 : 0;
   const sw = swinging ? 1 : 0;
   const key = `hero_hd_${dir}_${f}_${sw}`;
@@ -6045,6 +6045,8 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
 // ==========================================
 const MONSTER_GIF_CACHE = new Map();
 const MONSTER_GIF_IMG_FALLBACK = new Map();
+const MONSTER_GIF_LRU = new Set();
+const MAX_ACTIVE_MONSTER_GIFS = 24;
 const ASSET_GIF_CACHE = new Map();
 const ASSET_GIF_IMG_FALLBACK = new Map();
 
@@ -6528,7 +6530,7 @@ function createRainbowFrameCanvas(frameObj, phase) {
     ? frameObj._rawRgba
     : srcCanvas.getContext('2d').getImageData(0, 0, w, h).data;
   const d = new Uint8ClampedArray(raw);
-  const phaseHue = phase * 60;
+  const phaseHue = phase * 90;
   for (let y = 0; y < h; y++) {
     const rowOff = y * w;
     const baseHueY = y * 8 + phaseHue;
@@ -6549,6 +6551,93 @@ function createRainbowFrameCanvas(frameObj, phase) {
   oc.putImageData(new ImageData(d, w, h), 0, 0);
   return outCv;
 }
+
+function getProtectedMonsterTypesSet() {
+  const prot = new Set();
+  if (Array.isArray(party)) {
+    for (let i = 0; i < party.length; i++) {
+      if (party[i] && party[i].type) prot.add(party[i].type);
+    }
+  }
+  if (Array.isArray(wildMonsters)) {
+    for (let i = 0; i < wildMonsters.length; i++) {
+      if (wildMonsters[i] && wildMonsters[i].type) prot.add(wildMonsters[i].type);
+    }
+  }
+  if (currentZone === 'field' && AREAS[currentAreaIdx] && Array.isArray(AREAS[currentAreaIdx].pool)) {
+    AREAS[currentAreaIdx].pool.forEach(t => prot.add(t));
+  } else if (currentZone === 'dungeon' && DUNGEON_FLOOR_POOLS[currentDungeonFloor]) {
+    DUNGEON_FLOOR_POOLS[currentDungeonFloor].forEach(t => prot.add(t));
+  }
+  return prot;
+}
+
+function releaseMonsterGifEntry(type) {
+  const entry = MONSTER_GIF_CACHE.get(type);
+  if (entry) {
+    if (entry.data && Array.isArray(entry.data.frames)) {
+      for (let i = 0; i < entry.data.frames.length; i++) {
+        const fr = entry.data.frames[i];
+        if (fr) {
+          fr.canvas = null;
+          fr.flashCanvas = null;
+          fr.shinyCanvases = null;
+          fr._rawRgba = null;
+        }
+      }
+    }
+    entry.data = null;
+    entry.status = 'evicted';
+    entry.promise = null;
+  }
+  MONSTER_GIF_LRU.delete(type);
+  MONSTER_GIF_IMG_FALLBACK.delete(type);
+}
+
+function touchMonsterGifLru(type) {
+  MONSTER_GIF_LRU.delete(type);
+  MONSTER_GIF_LRU.add(type);
+}
+
+function evictOldMonsterGifs(aggressive = false) {
+  const limit = aggressive ? 14 : MAX_ACTIVE_MONSTER_GIFS;
+  if (MONSTER_GIF_LRU.size <= limit) return;
+  const prot = getProtectedMonsterTypesSet();
+  for (const oldType of Array.from(MONSTER_GIF_LRU)) {
+    if (MONSTER_GIF_LRU.size <= limit) break;
+    if (prot.has(oldType)) continue;
+    releaseMonsterGifEntry(oldType);
+  }
+}
+
+function releaseUnusedZoneCaches(targetZone) {
+  if (typeof TERRAIN_CHUNK_CACHE !== 'undefined') TERRAIN_CHUNK_CACHE.clear();
+  if (typeof PILL_SPRITE_CACHE !== 'undefined') PILL_SPRITE_CACHE.clear();
+  if (typeof GLOW_SPRITE_CACHE !== 'undefined') GLOW_SPRITE_CACHE.clear();
+  if (typeof PX_TILE_CACHE !== 'undefined') PX_TILE_CACHE.clear();
+  if (typeof MINIMAP_SHAPE_CACHE !== 'undefined') MINIMAP_SHAPE_CACHE.clear();
+  if (targetZone !== 'town') {
+    for (const [k, entry] of ASSET_GIF_CACHE.entries()) {
+      if (targetZone === 'field' && k === 'shipB') continue;
+      if (entry) {
+        if (entry.data && Array.isArray(entry.data.frames)) {
+          for (let i = 0; i < entry.data.frames.length; i++) {
+            if (entry.data.frames[i]) {
+              entry.data.frames[i].canvas = null;
+              entry.data.frames[i]._rawRgba = null;
+            }
+          }
+        }
+        entry.data = null;
+        entry.status = 'idle';
+        entry.promise = null;
+      }
+      ASSET_GIF_IMG_FALLBACK.delete(k);
+    }
+  }
+  evictOldMonsterGifs(true);
+}
+
 function ensureAssetGifLoaded(assetKey) {
   const cands = TOWN_ASSET_GIFS[assetKey];
   if (!cands || cands.length === 0) return;
@@ -6629,7 +6718,7 @@ function getAssetGifFrame(assetKey, timerSec) {
       }
     }
     const frameObj = gif.frames[fIdx] || gif.frames[0];
-    return frameObj ? frameObj.canvas : null;
+    if (frameObj && frameObj.canvas && frameObj.canvas.width > 0) return frameObj.canvas;
   }
   const fb = ASSET_GIF_IMG_FALLBACK.get(assetKey);
   if (fb && fb.loaded) return fb;
@@ -6710,7 +6799,8 @@ function loadMonsterFallbackImage(type, cands, onDone) {
 function ensureMonsterGifLoaded(type, highPriority = false) {
   if (!MONSTER_SPECS[type]) return Promise.resolve();
   const existing = MONSTER_GIF_CACHE.get(type);
-  if (existing && existing.promise) {
+  if (existing && existing.promise && existing.status !== 'evicted') {
+    if (existing.status === 'ready') touchMonsterGifLru(type);
     return existing.promise;
   }
 
@@ -6738,7 +6828,9 @@ function ensureMonsterGifLoaded(type, highPriority = false) {
             entry.status = 'ready';
             entry.url = url;
             entry.data = decoded;
+            touchMonsterGifLru(type);
             onMonsterGifReady(type);
+            evictOldMonsterGifs(false);
             resolve();
           })
           .catch(() => {
@@ -6795,6 +6887,7 @@ function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
   ensureMonsterGifLoaded(type);
   const entry = MONSTER_GIF_CACHE.get(type);
   if (!entry || entry.status !== 'ready' || !entry.data) return null;
+  touchMonsterGifLru(type);
 
   const gif = entry.data;
   const tMs = Math.max(0, timerSec * 1000) % gif.totalDuration;
@@ -6806,23 +6899,23 @@ function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
     }
   }
   const frameObj = gif.frames[fIdx] || gif.frames[0];
-  if (!frameObj) return null;
+  if (!frameObj || !frameObj.canvas || frameObj.canvas.width <= 0) return null;
 
   if (flashWhite) {
-    if (!frameObj.flashCanvas) {
+    if (!frameObj.flashCanvas || frameObj.flashCanvas.width <= 0) {
       frameObj.flashCanvas = createFlashFrameCanvas(frameObj);
     }
     return frameObj.flashCanvas;
   }
   if (isShiny) {
-    const sp = Math.floor(timerSec * 4.5) % 6;
-    if (!frameObj.shinyCanvases[sp]) {
+    const sp = Math.floor(timerSec * 4.0) % 4;
+    if (!frameObj.shinyCanvases[sp] || frameObj.shinyCanvases[sp].width <= 0) {
       frameObj.shinyCanvases[sp] = createRainbowFrameCanvas(frameObj, sp);
     }
     return frameObj.shinyCanvases[sp];
   }
   return frameObj.canvas;
-      }
+                                      }
   function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
   const r = 17 * Math.max(0.85, sc || 1.0) * radiusScale;
   const ry = r * 0.54;
@@ -6886,6 +6979,10 @@ function getAuraSpriteCanvas(color) {
   g.addColorStop(1, 'rgba(255,255,255,0)');
   ac.fillStyle = g;
   ac.beginPath(); ac.arc(32, 32, 30, 0, Math.PI * 2); ac.fill();
+  if (AURA_SPRITE_CACHE.size >= 24) {
+    const oldest = AURA_SPRITE_CACHE.keys().next().value;
+    if (oldest !== undefined) AURA_SPRITE_CACHE.delete(oldest);
+  }
   AURA_SPRITE_CACHE.set(key, cv);
   return cv;
 }
@@ -7668,9 +7765,8 @@ function openDataModal() {
   renderDataModal();
   const modal = document.getElementById('dataModal');
   if (modal) modal.classList.remove('hidden');
-}
-
-function redeemGiftCode() {
+  }
+  function redeemGiftCode() {
   const inp = document.getElementById('giftCodeInput');
   if (!inp) return;
   const code = inp.value.trim();
@@ -8153,7 +8249,7 @@ function closeFacilityModal() {
     if (el) el.classList.add('hidden');
   });
   if (!isTitleActive) draw();
-      }
+}
   function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
   if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
@@ -8388,8 +8484,7 @@ function refreshMixGridSelectionClasses() {
     sl.classList.toggle('selected', mixSelectedUids.includes(uid));
   });
 }
-
-function renderMixModal() {
+  function renderMixModal() {
   const mixGoldEl = document.getElementById('mixGoldText');
   if (mixGoldEl) mixGoldEl.textContent = `${gold.toLocaleString()} G`;
 
@@ -9171,8 +9266,7 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
   }
   return card;
 }
-
-function renderZukanModal() {
+  function renderZukanModal() {
   const zGrid = document.getElementById('zukanGrid');
   if (!zGrid) return;
   const token = ++zukanRenderToken;
@@ -9987,9 +10081,8 @@ function renderMateHudStrip() {
     if (hpFill && hpFill.style.width !== hpW) hpFill.style.width = hpW;
     if (expFill && expFill.style.width !== expW) expFill.style.width = expW;
   }
-}
-
-function setHudTextIfChanged(id, val) {
+      }
+  function setHudTextIfChanged(id, val) {
   const el = document.getElementById(id);
   const str = String(val);
   if (el && el.dataset.lastVal !== str) {
@@ -10047,7 +10140,7 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-        }
+}
   let targetMonster = null;
 let clickMarker = null;
 const keys = {};
@@ -10722,8 +10815,7 @@ function findNearestUnexpired(arr, nowMs) {
   }
   return best;
 }
-
-function update() {
+  function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
   if (!Number.isFinite(player.x) || !Number.isFinite(player.y)) {
@@ -11439,14 +11531,7 @@ function update() {
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・チャンク地形キャッシュシステム
 // ==========================================
 const PX_TILE_CACHE = new Map();
-let waterBgCacheCv = null;
-let waterBgCacheKey = '';
-let fieldBgCacheCv = null;
-let fieldBgCacheKey = '';
-let dungeonBgCacheCv = null;
-let dungeonBgCacheKey = '';
 let godRaysCacheCv = null;
-let godRaysCacheKey = '';
 
 const TERRAIN_CHUNK_SIZE = 512;
 const TERRAIN_CHUNK_CACHE = new Map();
@@ -11472,8 +11557,8 @@ function getIsoPixelTile(kind, variant) {
     pier:   { base: '#b45309', hi: '#d97706', shd: '#92400e', edge: '#451a03' },
     canal:  { base: '#06b6d4', hi: '#e0f2fe', shd: '#0284c7', edge: '#67e8f9' },
     canalBridge: { base: '#d97706', hi: '#fde68a', shd: '#92400e', edge: '#fef3c7' },
-    dungeonFloor: { base: '#64748b', hi: '#94a3b8', shd: '#475569', edge: '#334155' },
-    dungeonPath:  { base: '#475569', hi: '#64748b', shd: '#334155', edge: '#1e293b' },
+    dungeonFloor: { base: '#5a687c', hi: '#68778d', shd: '#4d5a6d', edge: '#3f4a5b' },
+    dungeonPath:  { base: '#434f62', hi: '#4f5d73', shd: '#394455', edge: '#2f3847' },
     area0:  { base: '#4ea86d', hi: '#74dc96', shd: '#358551', edge: '#27673d' },
     road0:  { base: '#e2cc97', hi: '#f5e6bf', shd: '#c9af76', edge: '#ad925a' },
     area1:  { base: '#42766f', hi: '#62a39b', shd: '#2f5852', edge: '#1e3f3b' },
@@ -11508,20 +11593,16 @@ function getIsoPixelTile(kind, variant) {
       else if (r < 0.16) col = pal.shd;
 
       if (kind === 'dungeonFloor' || kind === 'dungeonPath') {
-        const brickRow = Math.floor(py / 6);
-        const mortarY = (py % 6 === 0);
-        const mortarX = ((px + (brickRow % 2) * 6) % 12 === 0);
-        if (mortarY || mortarX) {
+        if (normDist > 0.94) {
           col = pal.edge;
-        } else if (py % 6 === 1) {
+        } else if (normDist > 0.88) {
+          col = (px + py < 42) ? pal.hi : pal.shd;
+        } else if (r > 0.88) {
           col = pal.hi;
-        } else if (py % 6 === 5) {
+        } else if (r < 0.14) {
           col = pal.shd;
-        } else if (r > 0.90) {
-          col = pal.hi;
-        }
-        if (kind === 'dungeonPath' && Math.abs(normDist - 0.88) < 0.08 && ((px + py) % 2 === 0)) {
-          col = '#94a3b8';
+        } else {
+          col = pal.base;
         }
       } else if (kind === 'pier' || kind === 'canalBridge') {
         if ((px + py * 2) % 8 === 0) col = pal.edge;
@@ -11578,49 +11659,42 @@ function getIsoPixelTile(kind, variant) {
     }
   }
 
+  if (PX_TILE_CACHE.size >= 48) {
+    const oldest = PX_TILE_CACHE.keys().next().value;
+    if (oldest !== undefined) PX_TILE_CACHE.delete(oldest);
+  }
   const cv = p.toCanvas();
   PX_TILE_CACHE.set(key, cv);
   return cv;
 }
 
 function drawWaterBackground() {
-  const key = `${viewW}x${viewH}`;
-  if (!waterBgCacheCv || waterBgCacheKey !== key) {
-    waterBgCacheKey = key;
-    const cv = document.createElement('canvas');
-    cv.width = viewW;
-    cv.height = viewH;
-    const wc = cv.getContext('2d');
-    const g = wc.createLinearGradient(0, 0, 0, viewH);
-    g.addColorStop(0, '#38bdf8');
-    g.addColorStop(0.16, '#0ea5e9');
-    g.addColorStop(0.42, '#06b6d4');
-    g.addColorStop(0.76, '#0284c7');
-    g.addColorStop(1, '#0369a1');
-    wc.fillStyle = g;
-    wc.fillRect(0, 0, viewW, viewH);
+  const g = ctx.createLinearGradient(0, 0, 0, viewH);
+  g.addColorStop(0, '#38bdf8');
+  g.addColorStop(0.16, '#0ea5e9');
+  g.addColorStop(0.42, '#06b6d4');
+  g.addColorStop(0.76, '#0284c7');
+  g.addColorStop(1, '#0369a1');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, viewW, viewH);
 
-    const sunGlow = wc.createRadialGradient(viewW * 0.5, viewH * 0.14, 14, viewW * 0.5, viewH * 0.34, viewW * 0.75);
-    sunGlow.addColorStop(0, 'rgba(224, 242, 254, 0.55)');
-    sunGlow.addColorStop(0.45, 'rgba(103, 232, 249, 0.28)');
-    sunGlow.addColorStop(1, 'rgba(6, 182, 212, 0)');
-    wc.fillStyle = sunGlow;
-    wc.fillRect(0, 0, viewW, viewH);
+  const sunGlow = ctx.createRadialGradient(viewW * 0.5, viewH * 0.14, 14, viewW * 0.5, viewH * 0.34, viewW * 0.75);
+  sunGlow.addColorStop(0, 'rgba(224, 242, 254, 0.55)');
+  sunGlow.addColorStop(0.45, 'rgba(103, 232, 249, 0.28)');
+  sunGlow.addColorStop(1, 'rgba(6, 182, 212, 0)');
+  ctx.fillStyle = sunGlow;
+  ctx.fillRect(0, 0, viewW, viewH);
 
-    wc.fillStyle = '#0284c7';
-    const ridge = [0, 26, 56, 34, 92, 18, 134, 29, 180, 14, 240, 28, 310, 16, 380, 26, 460, 18, 540, 28];
-    wc.beginPath();
-    wc.moveTo(0, 74);
-    for (let i = 0; i < ridge.length; i += 2) {
-      wc.lineTo(Math.round((ridge[i] / 540) * viewW), Math.round(ridge[i + 1] + 24));
-    }
-    wc.lineTo(viewW, 74);
-    wc.closePath();
-    wc.fill();
-    waterBgCacheCv = cv;
+  ctx.fillStyle = '#0284c7';
+  const ridge = [0, 26, 56, 34, 92, 18, 134, 29, 180, 14, 240, 28, 310, 16, 380, 26, 460, 18, 540, 28];
+  ctx.beginPath();
+  ctx.moveTo(0, 74);
+  for (let i = 0; i < ridge.length; i += 2) {
+    ctx.lineTo(Math.round((ridge[i] / 540) * viewW), Math.round(ridge[i + 1] + 24));
   }
-
-  ctx.drawImage(waterBgCacheCv, 0, 0);
+  ctx.lineTo(viewW, 74);
+  ctx.closePath();
+  ctx.fill();
 
   const t = Date.now() * 0.0005;
   for (let i = 0; i < 16; i++) {
@@ -11679,56 +11753,26 @@ function drawWaterRipples() {
 }
 
 function drawDungeonBackdrop() {
-  const key = `dung_${viewW}x${viewH}`;
-  if (!dungeonBgCacheCv || dungeonBgCacheKey !== key) {
-    dungeonBgCacheKey = key;
-    const cv = document.createElement('canvas');
-    cv.width = viewW;
-    cv.height = viewH;
-    const dc = cv.getContext('2d');
-    const bgGrad = dc.createLinearGradient(0, 0, 0, viewH);
-    bgGrad.addColorStop(0, '#0f172a');
-    bgGrad.addColorStop(0.5, '#1e293b');
-    bgGrad.addColorStop(1, '#090d16');
-    dc.fillStyle = bgGrad;
-    dc.fillRect(0, 0, viewW, viewH);
-
-    dc.fillStyle = 'rgba(51, 65, 85, 0.25)';
-    for (let y = 0; y < viewH; y += 18) {
-      const shift = (Math.floor(y / 18) % 2) * 18;
-      dc.fillRect(0, y, viewW, 1);
-      for (let x = shift; x < viewW; x += 36) {
-        dc.fillRect(x, y, 1, 18);
-      }
-    }
-    dungeonBgCacheCv = cv;
-  }
-  ctx.drawImage(dungeonBgCacheCv, 0, 0);
-}
-
-function drawFieldBackdrop() {
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, viewH);
+  bgGrad.addColorStop(0, '#0f172a');
+  bgGrad.addColorStop(0.5, '#1e293b');
+  bgGrad.addColorStop(1, '#090d16');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, viewW, viewH);
+          }
+  function drawFieldBackdrop() {
   const area = AREAS[currentAreaIdx] || AREAS[0];
-  const key = `${currentAreaIdx}_${viewW}x${viewH}`;
-  if (!fieldBgCacheCv || fieldBgCacheKey !== key) {
-    fieldBgCacheKey = key;
-    const cv = document.createElement('canvas');
-    cv.width = viewW;
-    cv.height = viewH;
-    const fc = cv.getContext('2d');
-    const bgGrad = fc.createLinearGradient(0, 0, 0, viewH);
-    bgGrad.addColorStop(0, area.skyTop);
-    bgGrad.addColorStop(1, area.skyBot);
-    fc.fillStyle = bgGrad;
-    fc.fillRect(0, 0, viewW, viewH);
-    if (currentAreaIdx === 8) {
-      fc.fillStyle = '#be123c';
-      fc.beginPath(); fc.arc(Math.round(viewW * 0.82), 54, 24, 0, Math.PI * 2); fc.fill();
-      fc.fillStyle = '#fb7185';
-      fc.beginPath(); fc.arc(Math.round(viewW * 0.82) - 4, 50, 14, 0, Math.PI * 2); fc.fill();
-    }
-    fieldBgCacheCv = cv;
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, viewH);
+  bgGrad.addColorStop(0, area.skyTop);
+  bgGrad.addColorStop(1, area.skyBot);
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, viewW, viewH);
+  if (currentAreaIdx === 8) {
+    ctx.fillStyle = '#be123c';
+    ctx.beginPath(); ctx.arc(Math.round(viewW * 0.82), 54, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fb7185';
+    ctx.beginPath(); ctx.arc(Math.round(viewW * 0.82) - 4, 50, 14, 0, Math.PI * 2); ctx.fill();
   }
-  ctx.drawImage(fieldBgCacheCv, 0, 0);
 
   const t = Date.now() * 0.001;
   if (currentAreaIdx === 4 || currentAreaIdx === 6 || currentAreaIdx === 9) {
@@ -11959,9 +12003,12 @@ function getOrBuildTerrainChunk(cx, cy) {
   const key = `${terrainCacheMapKey}_${cx}_${cy}`;
   if (TERRAIN_CHUNK_CACHE.has(key)) {
     const existing = TERRAIN_CHUNK_CACHE.get(key);
+    if (existing && existing.width > 0 && existing.height > 0) {
+      TERRAIN_CHUNK_CACHE.delete(key);
+      TERRAIN_CHUNK_CACHE.set(key, existing);
+      return existing;
+    }
     TERRAIN_CHUNK_CACHE.delete(key);
-    TERRAIN_CHUNK_CACHE.set(key, existing);
-    return existing;
   }
 
   const sz = TERRAIN_CHUNK_SIZE;
@@ -12154,7 +12201,7 @@ function getOrBuildTerrainChunk(cx, cy) {
     }
   }
 
-  if (TERRAIN_CHUNK_CACHE.size >= 40) {
+  if (TERRAIN_CHUNK_CACHE.size >= 10) {
     const oldestKey = TERRAIN_CHUNK_CACHE.keys().next().value;
     if (oldestKey !== undefined) TERRAIN_CHUNK_CACHE.delete(oldestKey);
   }
@@ -12239,13 +12286,13 @@ function drawMapBase() {
   const cy0 = Math.floor(rawMinY / sz);
   const cy1 = Math.floor(rawMaxY / sz);
 
-  const offX = -camX + viewW * 0.5;
-  const offY = -camY + viewH * 0.5;
+  const offX = Math.round(-camX + viewW * 0.5);
+  const offY = Math.round(-camY + viewH * 0.5);
 
   for (let cy = cy0; cy <= cy1; cy++) {
     for (let cx = cx0; cx <= cx1; cx++) {
       const chunkCv = getOrBuildTerrainChunk(cx, cy);
-      ctx.drawImage(chunkCv, Math.round(cx * sz + offX), Math.round(cy * sz + offY));
+      ctx.drawImage(chunkCv, cx * sz + offX, cy * sz + offY);
     }
   }
 
@@ -12277,7 +12324,10 @@ function getGlowSpriteCanvas(innerCol, midCol, radius = 24) {
   g.addColorStop(1, 'rgba(255, 255, 255, 0)');
   gc.fillStyle = g;
   gc.beginPath(); gc.arc(r, r, r, 0, Math.PI * 2); gc.fill();
-  if (GLOW_SPRITE_CACHE.size > 64) GLOW_SPRITE_CACHE.clear();
+  if (GLOW_SPRITE_CACHE.size >= 24) {
+    const oldest = GLOW_SPRITE_CACHE.keys().next().value;
+    if (oldest !== undefined) GLOW_SPRITE_CACHE.delete(oldest);
+  }
   GLOW_SPRITE_CACHE.set(key, cv);
   return cv;
 }
@@ -12359,7 +12409,7 @@ function drawLabelPill(x, y, text, bgColor) {
   const key = `${text}|${bg}`;
   let cached = PILL_SPRITE_CACHE.get(key);
 
-  if (!cached) {
+  if (!cached || !cached.cv || cached.cv.width <= 0) {
     const fontStr = `900 10.5px ${GAME_FONT_FAMILY}`;
     const emojiSize = 11.5;
     const layout = measureRichTextLayout(ctx, text, fontStr, emojiSize);
@@ -12396,7 +12446,10 @@ function drawLabelPill(x, y, text, bgColor) {
     });
     cached = { cv, w: w + 4, h: h + 4 };
     if (allEmojisReady) {
-      if (PILL_SPRITE_CACHE.size > 60) PILL_SPRITE_CACHE.clear();
+      if (PILL_SPRITE_CACHE.size >= 24) {
+        const oldest = PILL_SPRITE_CACHE.keys().next().value;
+        if (oldest !== undefined) PILL_SPRITE_CACHE.delete(oldest);
+      }
       PILL_SPRITE_CACHE.set(key, cached);
     }
   }
@@ -12527,9 +12580,8 @@ function drawMixBuilding() {
   if (isWeekendMixEvent()) {
     drawLabelPill(p.x, p.y - 141, '土日イベント開催中！ 配合成功率 +5% !', 'rgba(225, 29, 72, 0.95)');
   }
-}
-
-function drawStorageBuilding() {
+                             }
+  function drawStorageBuilding() {
   const p = worldToScreen(townStorage.x, townStorage.y);
   if (!isScreenObjVisible(p.x, p.y, 90, 140, 40)) return;
   const matP = worldToScreen(townStorage.tx, townStorage.ty);
@@ -13355,9 +13407,8 @@ function drawFieldProp(pr) {
       ctx.fillRect(Math.round(p.x + 6), Math.round(p.y - 24), 3, 3);
     }
   }
-}
-
-function drawLamp(l) {
+      }
+  function drawLamp(l) {
   const p = worldToScreen(l.x, l.y);
   if (!isScreenObjVisible(p.x, p.y, 35, 65, 15)) return;
   const rx = Math.round(p.x), ry = Math.round(p.y);
@@ -13783,7 +13834,7 @@ function drawPlayer() {
   ctx.fillRect(barX, barY + 4.5, Math.round(barW * expRatio), 2.5);
 
   drawPlayerTitleBadge(p.x, p.y);
-      }
+}
   function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   const p = worldToScreen(wx, wy);
   if (!isScreenObjVisible(p.x, p.y, 95, 165, 45)) return;
@@ -14086,34 +14137,28 @@ function drawMonsterAttackEffect(ef) {
 }
 
 function drawGodRays() {
-  const key = `${currentZone}_${currentAreaIdx}_${viewW}x${viewH}`;
-  if (!godRaysCacheCv || godRaysCacheKey !== key) {
-    godRaysCacheKey = key;
-    const cv = document.createElement('canvas');
-    cv.width = Math.max(1, viewW);
-    cv.height = Math.max(1, viewH);
-    const gc = cv.getContext('2d');
-    const rg = gc.createLinearGradient(0, 0, viewW * 0.75, viewH * 0.75);
-    const col = currentZone === 'town' ? 'rgba(254, 249, 195, 0.09)' :
-      (currentZone === 'dungeon' ? 'rgba(148, 163, 184, 0.06)' :
-      (currentAreaIdx === 3 || currentAreaIdx === 8 ? 'rgba(251, 146, 60, 0.09)' :
-      (currentAreaIdx === 4 || currentAreaIdx === 9 ? 'rgba(254, 240, 138, 0.11)' : 'rgba(255, 255, 255, 0.08)')));
-    rg.addColorStop(0, col);
-    rg.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    gc.fillStyle = rg;
-    gc.beginPath(); gc.moveTo(0, 0); gc.lineTo(viewW * 0.45, 0); gc.lineTo(viewW * 0.95, viewH); gc.lineTo(viewW * 0.18, viewH); gc.closePath(); gc.fill();
-    godRaysCacheCv = cv;
-  }
-  ctx.drawImage(godRaysCacheCv, 0, 0);
-}
-const MINIMAP_SHAPE_CACHE = new Map();
+  const rg = ctx.createLinearGradient(0, 0, viewW * 0.75, viewH * 0.75);
+  const col = currentZone === 'town' ? 'rgba(254, 249, 195, 0.09)' :
+    (currentZone === 'dungeon' ? 'rgba(148, 163, 184, 0.06)' :
+    (currentAreaIdx === 3 || currentAreaIdx === 8 ? 'rgba(251, 146, 60, 0.09)' :
+    (currentAreaIdx === 4 || currentAreaIdx === 9 ? 'rgba(254, 240, 138, 0.11)' : 'rgba(255, 255, 255, 0.08)')));
+  rg.addColorStop(0, col);
+  rg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = rg;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(viewW * 0.45, 0); ctx.lineTo(viewW * 0.95, viewH); ctx.lineTo(viewW * 0.18, viewH); ctx.closePath(); ctx.fill();
+        }
+  const MINIMAP_SHAPE_CACHE = new Map();
 const FRAME_RENDER_LIST = [];
 let minimapFrameCounter = 0;
 let lastMinimapKey = '';
 
 function getFieldMinimapCanvas(areaIdx, w, h) {
   const key = `mm2_${areaIdx}_${w}_${h}`;
-  if (MINIMAP_SHAPE_CACHE.has(key)) return MINIMAP_SHAPE_CACHE.get(key);
+  if (MINIMAP_SHAPE_CACHE.has(key)) {
+    const cached = MINIMAP_SHAPE_CACHE.get(key);
+    if (cached && cached.width > 0 && cached.height > 0) return cached;
+    MINIMAP_SHAPE_CACHE.delete(key);
+  }
   const cv = document.createElement('canvas');
   cv.width = w;
   cv.height = h;
@@ -14140,6 +14185,10 @@ function getFieldMinimapCanvas(areaIdx, w, h) {
   c.arc(ox + fieldReturnPort.tx * scale, oy + fieldReturnPort.ty * scale, 2.8, 0, Math.PI * 2);
   c.fill();
 
+  if (MINIMAP_SHAPE_CACHE.size >= 2) {
+    const oldest = MINIMAP_SHAPE_CACHE.keys().next().value;
+    if (oldest !== undefined) MINIMAP_SHAPE_CACHE.delete(oldest);
+  }
   MINIMAP_SHAPE_CACHE.set(key, cv);
   return cv;
 }
@@ -14147,7 +14196,11 @@ function getFieldMinimapCanvas(areaIdx, w, h) {
 function getDungeonMinimapCanvas(floor, w, h) {
   const hasUp = floor < DUNGEON_MAX_FLOOR ? 1 : 0;
   const key = `mm_dung_${hasUp}_${w}_${h}`;
-  if (MINIMAP_SHAPE_CACHE.has(key)) return MINIMAP_SHAPE_CACHE.get(key);
+  if (MINIMAP_SHAPE_CACHE.has(key)) {
+    const cached = MINIMAP_SHAPE_CACHE.get(key);
+    if (cached && cached.width > 0 && cached.height > 0) return cached;
+    MINIMAP_SHAPE_CACHE.delete(key);
+  }
   const cv = document.createElement('canvas');
   cv.width = w;
   cv.height = h;
@@ -14181,17 +14234,15 @@ function getDungeonMinimapCanvas(floor, w, h) {
     c.fill();
   }
 
+  if (MINIMAP_SHAPE_CACHE.size >= 2) {
+    const oldest = MINIMAP_SHAPE_CACHE.keys().next().value;
+    if (oldest !== undefined) MINIMAP_SHAPE_CACHE.delete(oldest);
+  }
   MINIMAP_SHAPE_CACHE.set(key, cv);
   return cv;
 }
 
-function getTownMinimapCanvas(w, h) {
-  const key = `mm_town_v5_${w}_${h}`;
-  if (MINIMAP_SHAPE_CACHE.has(key)) return MINIMAP_SHAPE_CACHE.get(key);
-  const cv = document.createElement('canvas');
-  cv.width = w;
-  cv.height = h;
-  const c = cv.getContext('2d');
+function drawTownMinimapDirect(c, w, h) {
   const ms = TOWN_MAP;
   const scale = Math.min((w - 8) / ms.w, (h - 8) / ms.h);
   const ox = (w - ms.w * scale) / 2;
@@ -14228,9 +14279,6 @@ function getTownMinimapCanvas(w, h) {
   drawStaticDot(townFountain.x, townFountain.y, '#38bdf8', 2.6);
   drawStaticDot(townSettings.x, townSettings.y, '#cbd5e1', 2.6);
   drawStaticDot(townDungeon.x, townDungeon.y, '#94a3b8', 2.8);
-
-  MINIMAP_SHAPE_CACHE.set(key, cv);
-  return cv;
 }
 
 function drawMinimap(force = false) {
@@ -14257,14 +14305,18 @@ function drawMinimap(force = false) {
   const ox = (w - ms.w * scale) / 2;
   const oy = (h - ms.h * scale) / 2;
 
+  mCtx.fillStyle = isTown ? '#0284c7' : (isDungeon ? '#090d16' : '#0f172a');
+  mCtx.fillRect(0, 0, w, h);
+
   if (isTown) {
-    const townBg = getTownMinimapCanvas(w, h);
-    mCtx.drawImage(townBg, 0, 0, w, h);
+    drawTownMinimapDirect(mCtx, w, h);
   } else {
     const bgShape = isDungeon
       ? getDungeonMinimapCanvas(currentDungeonFloor, w, h)
       : getFieldMinimapCanvas(currentAreaIdx, w, h);
-    mCtx.drawImage(bgShape, 0, 0, w, h);
+    if (bgShape && bgShape.width > 0) {
+      mCtx.drawImage(bgShape, 0, 0, w, h);
+    }
 
     for (let i = 0; i < wildMonsters.length; i++) {
       const m = wildMonsters[i];
@@ -14298,6 +14350,7 @@ function drawMinimap(force = false) {
 function draw() {
   resizeGameCanvas();
   if (viewW <= 0 || viewH <= 0 || canvas.width <= 0 || canvas.height <= 0) return;
+  if (ctx.isContextLost && ctx.isContextLost()) return;
   if (!Number.isFinite(camX) || !Number.isFinite(camY)) snapCameraToPlayer();
   if (!Number.isFinite(camZoom) || camZoom <= 0.1) camZoom = 1.0;
 
@@ -14306,6 +14359,7 @@ function draw() {
     ctx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
     ctx.imageSmoothingEnabled = false;
     ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, viewW, viewH);
 
     const isTown = currentZone === 'town';
     const isDungeon = currentZone === 'dungeon';
