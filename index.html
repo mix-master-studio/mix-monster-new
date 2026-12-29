@@ -1918,7 +1918,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
+      }
   .audio-ctrl-box {
     background: #f0f9ff;
     border: 1.5px solid #7dd3fc;
@@ -2859,8 +2859,8 @@ function screenToWorld(sx, sy) {
     x: (dx / (TILE_W / 2) + dy / (TILE_H / 2)) / 2,
     y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2
   };
-}
-// ==========================================
+  }
+  // ==========================================
 // MP3 BGM（水都＆全10ステージ＆ダンジョン専用）＋ Web Audio API SE エンジン
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v3';
@@ -3695,8 +3695,8 @@ function updateDailyEventBadge(announceIfNew = false) {
     setLog(`🔥 ${info.label}イベント開催中！モンスター討伐の経験値とゴールドが2倍！（残り約${info.remMin}分）`);
   }
   lastDailyEventActive = info.active;
-}
-const AREAS = [
+  }
+  const AREAS = [
   { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,   skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee', 'spider', 'crab', 'fox', 'golem'] },
   { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 6,   skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['kingslime', 'orc', 'scorpion', 'penguin', 'wolf', 'kraken', 'polarbear', 'ghost', 'tiger', 'trex'] },
   { id: 2, name: '❄️ 蒼氷の雪原',           reqLv: 14,  skyTop: '#0c2340', skyBot: '#1e3a8a', tileA: '#7dd3fc', tileB: '#38bdf8', roadA: '#f0f9ff', roadB: '#e0f2fe', pool: ['knight', 'dragon', 'cerberus', 'phoenix', 'medusa', 'unicorn', 'vampire', 'devil', 'chaosdragon', 'seraph'] },
@@ -4108,20 +4108,20 @@ const townFlags = [
 ];
 
 const townNpcs = [
-  { col: '#38bdf8', hair: '#92400e', sx: 19.6, sy: 27.8, x: 19.6, y: 27.8, chat: '回復の泉の○に立つと仲間もみんな全回復するわ！', t: 0.5 },
-  { col: '#c084fc', hair: '#facc15', sx: 16.8, sy: 17.6, x: 16.8, y: 17.6, chat: 'ミックスラボの配合には手数料がかかるわね。', t: 1.8 },
-  { col: '#4ade80', hair: '#047857', sx: 14.8, sy: 18.2, x: 14.8, y: 18.2, chat: '図書館の書物には魔物の生態がぎっしり！', t: 3.1 },
-  { col: '#facc15', hair: '#fef08a', sx: 25.4, sy: 22.8, x: 25.4, y: 22.8, chat: 'エルディア城では冒険レコードを確認できるよ！', t: 4.4 },
-  { col: '#f43f5e', hair: '#1e293b', sx: 21.6, sy: 8.6,  x: 21.6, y: 8.6,  chat: '北の港には新しい大陸へ向かう船が停まっているぞ。', t: 2.3 },
-  { col: '#fb923c', hair: '#78350f', sx: 18.2, sy: 12.0, x: 18.2, y: 12.0, chat: '東の紅白屋台ではミッション報酬の称号を設定できるよ！', t: 5.2 },
+  { col: '#38bdf8', hair: '#92400e', sx: 19.6, sy: 27.6, x: 19.6, y: 27.6, angle: 0.4,  walkTimer: 80,  waitTimer: 0,  chat: '回復の泉の○に立つと仲間もみんな全回復するわ！', t: 0.5 },
+  { col: '#c084fc', hair: '#facc15', sx: 16.6, sy: 17.4, x: 16.6, y: 17.4, angle: 2.1,  walkTimer: 95,  waitTimer: 0,  chat: 'ミックスラボの配合には手数料がかかるわね。', t: 1.8 },
+  { col: '#4ade80', hair: '#047857', sx: 14.8, sy: 19.2, x: 14.8, y: 19.2, angle: 5.2,  walkTimer: 70,  waitTimer: 20, chat: '図書館の書物には魔物の生態がぎっしり！', t: 3.1 },
+  { col: '#facc15', hair: '#fef08a', sx: 25.4, sy: 22.8, x: 25.4, y: 22.8, angle: 1.2,  walkTimer: 85,  waitTimer: 10, chat: 'エルディア城では冒険レコードを確認できるよ！', t: 4.4 },
+  { col: '#f43f5e', hair: '#1e293b', sx: 21.6, sy: 8.6,  x: 21.6, y: 8.6,  angle: 3.6,  walkTimer: 100, waitTimer: 0,  chat: '北の港には新しい大陸へ向かう船が停まっているぞ。', t: 2.3 },
+  { col: '#fb923c', hair: '#78350f', sx: 19.2, sy: 11.8, x: 19.2, y: 11.8, angle: 0.8,  walkTimer: 75,  waitTimer: 15, chat: '東の紅白屋台ではミッション報酬の称号を設定できるよ！', t: 5.2 },
   { col: '#0284c7', hair: '#fef08a', sx: 23.2, sy: 2.4,  x: 23.2, y: 2.4,  isStatic: true, isSailor: true, chat: '出航の準備は万端だ！船に乗るなら港へどうぞ！', t: 0 },
   { col: '#34d399', hair: '#451a03', sx: 8.1,  sy: 18.0, x: 8.1,  y: 18.0, isStatic: true, chat: '西のダンジョンは1F〜10Fまであるらしいぞ！', t: 1.2 },
-  { col: '#60a5fa', hair: '#1e293b', sx: 7.2,  sy: 31.2, x: 7.2,  y: 31.2, chat: '水都の端までお散歩中だよ。', t: 3.7 },
-  { col: '#f472b6', hair: '#78350f', sx: 36.5, sy: 19.2, x: 36.5, y: 19.2, chat: '難しいミッションの称号は特別な輝きを放つんですって！', t: 2.5 },
-  { col: '#a78bfa', hair: '#fef08a', sx: 36.5, sy: 31.2, x: 36.5, y: 31.2, chat: '南の水路の先には設定工房があるんだって。', t: 4.9 },
-  { col: '#fbbf24', hair: '#92400e', sx: 20.5, sy: 37.8, x: 20.5, y: 37.8, chat: '南端の工房で音量調整や引継ぎ・コード入力ができるぞ！', t: 0.9 }
+  { col: '#60a5fa', hair: '#1e293b', sx: 7.4,  sy: 31.0, x: 7.4,  y: 31.0, angle: 4.4,  walkTimer: 90,  waitTimer: 0,  chat: '水都の端までお散歩中だよ。', t: 3.7 },
+  { col: '#f472b6', hair: '#78350f', sx: 36.5, sy: 19.2, x: 36.5, y: 19.2, angle: 1.7,  walkTimer: 85,  waitTimer: 25, chat: '難しいミッションの称号は特別な輝きを放つんですって！', t: 2.5 },
+  { col: '#a78bfa', hair: '#fef08a', sx: 36.5, sy: 31.2, x: 36.5, y: 31.2, angle: 2.9,  walkTimer: 80,  waitTimer: 15, chat: '南の水路の先には設定工房があるんだって。', t: 4.9 },
+  { col: '#fbbf24', hair: '#92400e', sx: 20.5, sy: 37.8, x: 20.5, y: 37.8, angle: 0.2,  walkTimer: 90,  waitTimer: 0,  chat: '南端の工房で音量調整や引継ぎ・コード入力ができるぞ！', t: 0.9 }
 ];
-  const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 80.4, label: '⚓ 帰還の港' };
+const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 80.4, label: '⚓ 帰還の港' };
 const BASE_FIELD_FEATURES = {
   0: {
     ponds: [{ x: 12.5, y: 16.0, rx: 2.1, ry: 1.5 }, { x: 30.5, y: 25.5, rx: 2.0, ry: 1.5 }, { x: 14.5, y: 30.0, rx: 1.8, ry: 1.3 }],
@@ -4256,7 +4256,7 @@ Object.keys(BASE_FIELD_FEATURES).forEach(k => {
     props: (src.props || []).map(pr => ({ x: pr.x * 2, y: pr.y * 2, kind: pr.kind }))
   };
 });
-// ==========================================
+  // ==========================================
 // 称号＆ミッション定義データ
 // ==========================================
 const PLAYER_TITLES = {
@@ -4865,6 +4865,71 @@ function isBlocked(nx, ny) {
   }
 }
 
+function isNpcBlocked(nx, ny, selfNpc = null) {
+  if (nx < 4.7 || nx > TOWN_MAP.w - 4.7 || ny < 4.7 || ny > TOWN_MAP.h - 4.7) return true;
+  // 住民の体幅分の周囲チェック（水路の縁・壁際にめり込まないよう4方向も確認）
+  const r = 0.28;
+  const tx0 = Math.floor(nx - r), tx1 = Math.floor(nx + r);
+  const ty0 = Math.floor(ny - r), ty1 = Math.floor(ny + r);
+  if (isTownCanalTile(tx0, ty0) || isTownCanalTile(tx1, ty0) || isTownCanalTile(tx0, ty1) || isTownCanalTile(tx1, ty1)) {
+    return true;
+  }
+  const cu = (nx - townCastle.x) - (ny - townCastle.y);
+  const cv = (nx - townCastle.x) + (ny - townCastle.y);
+  if (((cu * cu) / (3.15 * 3.15) + ((cv + 0.35) * (cv + 0.35)) / (1.85 * 1.85)) < 1.0) return true;
+  // 背の高い建物の北西側（画面上の陰になって一瞬消える領域）も進入禁止にする
+  if (nx < townCastle.x + 0.3 && ny < townCastle.y + 0.3 && Math.hypot(nx - townCastle.x, ny - townCastle.y) < 3.1) return true;
+  if (Math.hypot(nx - townFountain.x, ny - townFountain.y) < townFountain.r + 0.38) return true;
+  const facilities = [
+    { obj: townMixLab, rad: 1.32, backRad: 1.95 },
+    { obj: townStorage, rad: 1.32, backRad: 1.95 },
+    { obj: townLibrary, rad: 1.32, backRad: 1.95 },
+    { obj: townRevive, rad: 1.32, backRad: 1.95 },
+    { obj: townGuide, rad: 1.15, backRad: 1.65 },
+    { obj: townBoard, rad: 1.05, backRad: 1.45 },
+    { obj: townSettings, rad: 1.32, backRad: 1.90 },
+    { obj: townPotionShop, rad: 1.25, backRad: 1.75 },
+    { obj: townTitleShop, rad: 1.25, backRad: 1.75 },
+    { obj: townDungeon, rad: 1.42, backRad: 2.30 }
+  ];
+  for (let i = 0; i < facilities.length; i++) {
+    const f = facilities[i];
+    const d = Math.hypot(nx - f.obj.x, ny - f.obj.y);
+    if (d < f.rad) return true;
+    if (nx < f.obj.x + 0.35 && ny < f.obj.y + 0.35 && d < f.backRad) return true;
+  }
+  for (let i = 0; i < townHouses.length; i++) {
+    const h = townHouses[i];
+    const d = Math.hypot(nx - h.x, ny - h.y);
+    if (d < 1.38) return true;
+    if (nx < h.x + 0.35 && ny < h.y + 0.35 && d < 1.95) return true;
+  }
+  for (let i = 0; i < townTrees.length; i++) {
+    const t = townTrees[i];
+    const d = Math.hypot(nx - t.x, ny - t.y);
+    if (d < 0.98) return true;
+    if (nx < t.x + 0.25 && ny < t.y + 0.25 && d < 1.35) return true;
+  }
+  for (let i = 0; i < townBenches.length; i++) {
+    if (Math.hypot(nx - townBenches[i].x, ny - townBenches[i].y) < 0.82) return true;
+  }
+  for (let i = 0; i < townPlanters.length; i++) {
+    if (Math.hypot(nx - townPlanters[i].x, ny - townPlanters[i].y) < 0.82) return true;
+  }
+  for (let i = 0; i < townLamps.length; i++) {
+    if (Math.hypot(nx - townLamps[i].x, ny - townLamps[i].y) < 0.55) return true;
+  }
+  for (let i = 0; i < townFlags.length; i++) {
+    if (Math.hypot(nx - townFlags[i].x, ny - townFlags[i].y) < 0.50) return true;
+  }
+  for (let i = 0; i < townNpcs.length; i++) {
+    const other = townNpcs[i];
+    if (other === selfNpc) continue;
+    if (Math.hypot(nx - other.x, ny - other.y) < 0.82) return true;
+  }
+  return false;
+}
+
 function isOtherFacilityTriggerZone(nx, ny, targetId, pad = 0.42) {
   if (currentZone !== 'town' || !targetId) return false;
   for (let i = 0; i < TOWN_TRIGGERS.length; i++) {
@@ -4994,7 +5059,7 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     rawPts[rawPts.length - 1] = { x: goalX, y: goalY };
   }
   return rawPts;
-    }
+}
   function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field' && currentZone !== 'dungeon') return;
   let pool = null;
@@ -5133,6 +5198,16 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
     m.dead = Boolean(m.dead) || m.hp <= 0;
     if (m.dead) m.hp = 0;
     if (typeof ensureMonsterGifLoaded === 'function') ensureMonsterGifLoaded(m.type);
+  });
+  townNpcs.forEach(npc => {
+    if (npc.isStatic) return;
+    if (!Number.isFinite(npc.x) || !Number.isFinite(npc.y) || isNpcBlocked(npc.x, npc.y, npc)) {
+      npc.x = npc.sx;
+      npc.y = npc.sy;
+    }
+    if (typeof npc.angle !== 'number') npc.angle = Math.random() * Math.PI * 2;
+    if (typeof npc.walkTimer !== 'number') npc.walkTimer = 60 + Math.floor(Math.random() * 60);
+    if (typeof npc.waitTimer !== 'number') npc.waitTimer = 0;
   });
   if (typeof preloadTownAssetGifs === 'function') preloadTownAssetGifs();
   resetPathHistory();
@@ -5894,7 +5969,7 @@ class PixelCanvas {
     return cv;
   }
 }
-  function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 0.5, anchorY = 0.88) {
+function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 0.5, anchorY = 0.88) {
   if (!spriteCanvas || !spriteCanvas.width || !spriteCanvas.height) return;
   const dw = Math.round(spriteCanvas.width * pixelScale);
   const dh = Math.round(spriteCanvas.height * pixelScale);
@@ -5993,9 +6068,8 @@ function getHeroPixelSprite(dir, frame, swinging) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-}
-
-function getCoffinPixelSprite(isShiny, floatFrame) {
+        }
+  function getCoffinPixelSprite(isShiny, floatFrame) {
   const f = floatFrame ? 1 : 0;
   const sh = isShiny ? 1 : 0;
   const key = `coffin_hd_${sh}_${f}`;
@@ -6242,25 +6316,26 @@ function pumpGifDecodeQueue() {
   if (GIF_DECODE_QUEUE.length === 0) return;
   const job = GIF_DECODE_QUEUE.shift();
   try {
-    const decoded = decodeGifBuffer(job.buf);
+    const decoded = decodeGifBuffer(job.buf, job.opts);
     job.resolve(decoded);
   } catch (err) {
     job.reject(err);
   }
   if (GIF_DECODE_QUEUE.length > 0 && !gifDecodeScheduled) {
     gifDecodeScheduled = true;
-    setTimeout(pumpGifDecodeQueue, 0);
+    const delayMs = isTitleActive ? 2 : 18;
+    setTimeout(pumpGifDecodeQueue, delayMs);
   }
 }
 
-function decodeGifBufferAsync(buf, highPriority = false) {
+function decodeGifBufferAsync(buf, highPriority = false, opts = null) {
   return new Promise((resolve, reject) => {
-    const job = { buf, resolve, reject };
+    const job = { buf, opts, resolve, reject };
     if (highPriority) GIF_DECODE_QUEUE.unshift(job);
     else GIF_DECODE_QUEUE.push(job);
     if (!gifDecodeScheduled) {
       gifDecodeScheduled = true;
-      setTimeout(pumpGifDecodeQueue, 0);
+      setTimeout(pumpGifDecodeQueue, isTitleActive ? 0 : 12);
     }
   });
 }
@@ -6338,11 +6413,14 @@ function lzwDecodeGif(minCodeSize, data, pixelCount) {
   return output;
 }
 
-function decodeGifBuffer(arrayBuffer) {
+function decodeGifBuffer(arrayBuffer, opts = null) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length < 13) throw new Error('GIF_TOO_SHORT');
   const sig = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5]);
   if (sig !== 'GIF87a' && sig !== 'GIF89a') throw new Error('NOT_GIF');
+
+  const keepRawRgba = !opts || opts.keepRawRgba !== false;
+  const maxDim = (opts && opts.maxDim) ? opts.maxDim : 0;
 
   let pos = 6;
   const readU16 = () => {
@@ -6387,6 +6465,19 @@ function decodeGifBuffer(arrayBuffer) {
   }
 
   const canvasPixels = new Uint8ClampedArray(width * height * 4);
+  const sharedImgData = keepRawRgba ? null : new ImageData(canvasPixels, width, height);
+  const needDownsample = maxDim > 0 && Math.max(width, height) > maxDim;
+  const outScale = needDownsample ? (maxDim / Math.max(width, height)) : 1;
+  const outW = needDownsample ? Math.max(1, Math.round(width * outScale)) : width;
+  const outH = needDownsample ? Math.max(1, Math.round(height * outScale)) : height;
+  let scratchCv = null, scratchCtx = null;
+  if (needDownsample) {
+    scratchCv = document.createElement('canvas');
+    scratchCv.width = width;
+    scratchCv.height = height;
+    scratchCtx = scratchCv.getContext('2d');
+  }
+
   let disposal = 0;
   let transparentFlag = false;
   let transparentIndex = 0;
@@ -6454,11 +6545,21 @@ function decodeGifBuffer(arrayBuffer) {
       }
 
       const fCv = document.createElement('canvas');
-      fCv.width = width;
-      fCv.height = height;
+      fCv.width = outW;
+      fCv.height = outH;
       const fCtx = fCv.getContext('2d');
-      const rawSnapshot = new Uint8ClampedArray(canvasPixels);
-      fCtx.putImageData(new ImageData(rawSnapshot, width, height), 0, 0);
+      let rawSnapshot = null;
+      if (keepRawRgba && !needDownsample) {
+        rawSnapshot = new Uint8ClampedArray(canvasPixels);
+        fCtx.putImageData(new ImageData(rawSnapshot, width, height), 0, 0);
+      } else if (needDownsample) {
+        scratchCtx.putImageData(sharedImgData || new ImageData(canvasPixels, width, height), 0, 0);
+        fCtx.imageSmoothingEnabled = true;
+        fCtx.imageSmoothingQuality = 'high';
+        fCtx.drawImage(scratchCv, 0, 0, outW, outH);
+      } else {
+        fCtx.putImageData(sharedImgData, 0, 0);
+      }
 
       frames.push({
         canvas: fCv,
@@ -6501,7 +6602,7 @@ function decodeGifBuffer(arrayBuffer) {
     totalDuration += frames[i].delay;
     cumTimes.push(totalDuration);
   }
-  return { width, height, frames, cumTimes, totalDuration: Math.max(100, totalDuration) };
+  return { width: outW, height: outH, frames, cumTimes, totalDuration: Math.max(100, totalDuration) };
 }
 
 function createFlashFrameCanvas(frameObj) {
@@ -6614,35 +6715,20 @@ function evictOldMonsterGifs(aggressive = false) {
 }
 
 function releaseUnusedZoneCaches(targetZone) {
-  if (typeof TERRAIN_CHUNK_CACHE !== 'undefined') TERRAIN_CHUNK_CACHE.clear();
-  if (typeof PILL_SPRITE_CACHE !== 'undefined') PILL_SPRITE_CACHE.clear();
-  if (typeof GLOW_SPRITE_CACHE !== 'undefined') GLOW_SPRITE_CACHE.clear();
-  if (typeof PX_TILE_CACHE !== 'undefined') PX_TILE_CACHE.clear();
-  if (typeof MINIMAP_SHAPE_CACHE !== 'undefined') MINIMAP_SHAPE_CACHE.clear();
-  if (typeof MONSTER_LABEL_CACHE !== 'undefined') MONSTER_LABEL_CACHE.clear();
-  if (typeof NPC_CHAT_CACHE !== 'undefined') NPC_CHAT_CACHE.clear();
-  if (typeof TOWN_MINIMAP_BG_CACHE !== 'undefined') TOWN_MINIMAP_BG_CACHE = null;
-  if (typeof bgCacheCv !== 'undefined') bgCacheCv = null;
-  if (typeof godRaysCacheCv !== 'undefined') godRaysCacheCv = null;
-  if (targetZone !== 'town') {
-    for (const [k, entry] of ASSET_GIF_CACHE.entries()) {
-      if (targetZone === 'field' && k === 'shipB') continue;
-      if (entry) {
-        if (entry.data && Array.isArray(entry.data.frames)) {
-          for (let i = 0; i < entry.data.frames.length; i++) {
-            if (entry.data.frames[i]) {
-              entry.data.frames[i].canvas = null;
-              entry.data.frames[i]._rawRgba = null;
-            }
-          }
-        }
-        entry.data = null;
-        entry.status = 'idle';
-        entry.promise = null;
+  if (typeof TERRAIN_CHUNK_CACHE !== 'undefined') {
+    for (const key of Array.from(TERRAIN_CHUNK_CACHE.keys())) {
+      if (targetZone === 'town' && !key.startsWith('town_')) {
+        TERRAIN_CHUNK_CACHE.delete(key);
+      } else if (targetZone === 'dungeon' && !key.startsWith('town_') && !key.startsWith('dungeon_')) {
+        TERRAIN_CHUNK_CACHE.delete(key);
+      } else if (targetZone === 'field' && !key.startsWith('town_') && !key.startsWith('field_' + currentAreaIdx + '_')) {
+        TERRAIN_CHUNK_CACHE.delete(key);
       }
-      ASSET_GIF_IMG_FALLBACK.delete(k);
     }
   }
+  if (typeof MINIMAP_SHAPE_CACHE !== 'undefined') MINIMAP_SHAPE_CACHE.clear();
+  if (typeof bgCacheCv !== 'undefined') bgCacheCv = null;
+  if (typeof godRaysCacheCv !== 'undefined') godRaysCacheCv = null;
   evictOldMonsterGifs(true);
 }
 
@@ -6687,7 +6773,7 @@ function ensureAssetGifLoaded(assetKey) {
             if (!res.ok) throw new Error(`HTTP_${res.status}`);
             return res.arrayBuffer();
           })
-          .then(buf => decodeGifBufferAsync(buf, true))
+          .then(buf => decodeGifBufferAsync(buf, true, { keepRawRgba: false, maxDim: 220 }))
           .then(decoded => {
             if (!decoded || decoded.frames.length === 0) throw new Error('EMPTY_FRAMES');
             entry.status = 'ready';
@@ -6761,7 +6847,7 @@ function drawAssetGifOrFallback(assetKey, cx, cy, targetMaxSize, timerSec, fallb
   if (fallbackFn) fallbackFn();
   return false;
 }
-  function onMonsterGifReady(type) {
+function onMonsterGifReady(type) {
   for (const key of PORTRAIT_URL_CACHE.keys()) {
     if (key.startsWith(`${type}_`)) PORTRAIT_URL_CACHE.delete(key);
   }
@@ -6839,7 +6925,7 @@ function ensureMonsterGifLoaded(type, highPriority = false) {
             if (!res.ok) throw new Error(`HTTP_${res.status}`);
             return res.arrayBuffer();
           })
-          .then(buf => decodeGifBufferAsync(buf, highPriority))
+          .then(buf => decodeGifBufferAsync(buf, highPriority, { keepRawRgba: true }))
           .then(decoded => {
             if (!decoded || decoded.frames.length === 0) throw new Error('EMPTY_FRAMES');
             entry.status = 'ready';
@@ -6895,9 +6981,6 @@ function preloadInitialMonsterGifs() {
     }
   };
   party.forEach(m => addType(m.type, true));
-  if (AREAS[0] && AREAS[0].pool) {
-    AREAS[0].pool.forEach(t => addType(t, false));
-  }
 }
 
 function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
@@ -6932,8 +7015,8 @@ function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
     return frameObj.shinyCanvases[sp];
   }
   return frameObj.canvas;
-}
-function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
+        }
+  function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
   const r = 17 * Math.max(0.85, sc || 1.0) * radiusScale;
   const ry = r * 0.54;
   const rot = timer * 1.4;
@@ -7521,8 +7604,8 @@ function renderMissionModal() {
     frag.appendChild(card);
   });
   listEl.appendChild(frag);
-    }
-  function openTitleShopModal() {
+}
+function openTitleShopModal() {
   playSe('ui');
   activeModal = 'titleshop';
   pendingFacility = null;
@@ -7694,8 +7777,7 @@ function renderGuideModal() {
       `</div>`;
   }
 }
-
-function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
+  function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
   const modal = document.getElementById('confirmModal');
   const tEl = document.getElementById('confirmTitle');
   const bEl = document.getElementById('confirmBody');
@@ -8268,7 +8350,7 @@ function closeFacilityModal() {
   });
   if (!isTitleActive) draw();
 }
-  function findHenchLoc(uid) {
+function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
   if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
   const bIdx = box.findIndex(m => m.uid === uid);
@@ -8450,8 +8532,7 @@ function renderCastleModal() {
   if (cDungNorm) cDungNorm.textContent = `${dungNormCount}/${dungTotal}`;
   if (cDungSh) cDungSh.textContent = `${dungShinyCount}/${dungTotal}`;
 }
-
-function updateMixPreviewAndButton() {
+  function updateMixPreviewAndButton() {
   const preview = document.getElementById('mixPreview');
   const execBtn = document.getElementById('modalMixExecBtn');
   const hintEl = document.getElementById('mixSelectHint');
@@ -9146,8 +9227,8 @@ function reviveAllMonsters() {
   saveGame(true);
   renderReviveModal();
   renderAllUI();
-          }
-  function renderGateModal() {
+}
+function renderGateModal() {
   const list = document.getElementById('gateAreaList');
   if (!list) return;
   list.innerHTML = '';
@@ -9218,9 +9299,8 @@ function ensureZukanLazyObserver(rootEl) {
     }
   }, { root: rootEl, rootMargin: '180px 0px' });
   return zukanLazyObserver;
-}
-
-function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = false) {
+    }
+  function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = false) {
   const spec = MONSTER_SPECS[key];
   const hasNormal = discovered.includes(key);
   const hasShiny = shinyDiscovered.includes(key);
@@ -9907,8 +9987,7 @@ async function publishToRankingBoard() {
     if (activeModal === 'board') renderBoardModal();
   }
 }
-
-function renderBoardModal() {
+  function renderBoardModal() {
   syncBestPlayerLv();
   const myCard = document.getElementById('boardMyScoreCard');
   const nameInp = document.getElementById('rankingNameInput');
@@ -10036,8 +10115,8 @@ function renderBoardModal() {
     frag.appendChild(row);
   });
   list.appendChild(frag);
-              }
-  function renderDataModal() {
+}
+function renderDataModal() {
   syncAudioUI();
 }
 
@@ -10638,8 +10717,7 @@ function spawnMonsterAttackEffect(type, startX, startY, targetX, targetY, kind =
     seed: Math.random() * 100
   });
 }
-
-function tryMovePlayerWithCheck(dx, dy, step, checkFn) {
+  function tryMovePlayerWithCheck(dx, dy, step, checkFn) {
   const len = Math.hypot(dx, dy) || 1;
   const nx = player.x + (dx / len) * step;
   const ny = player.y + (dy / len) * step;
@@ -10853,8 +10931,95 @@ function findNearestUnexpired(arr, nowMs) {
     }
   }
   return best;
-                       }
-  function update() {
+}
+
+function updateTownNpcWalk(npc) {
+  if (npc.isStatic) {
+    npc.t += 0.014;
+    return;
+  }
+  if (typeof npc.angle !== 'number') npc.angle = Math.random() * Math.PI * 2;
+  if (typeof npc.walkTimer !== 'number') npc.walkTimer = 60 + Math.floor(Math.random() * 60);
+  if (typeof npc.waitTimer !== 'number') npc.waitTimer = 0;
+
+  if (npc.waitTimer > 0) {
+    npc.waitTimer--;
+    if (npc.waitTimer === 0) {
+      npc.walkTimer = 65 + Math.floor(Math.random() * 85);
+      const homeDist = Math.hypot(npc.x - npc.sx, npc.y - npc.sy);
+      if (homeDist > 1.45) {
+        npc.angle = Math.atan2(npc.sy - npc.y, npc.sx - npc.x) + (Math.random() - 0.5) * 0.85;
+      } else {
+        npc.angle += (Math.random() - 0.5) * 1.9;
+      }
+    }
+    return;
+  }
+
+  npc.walkTimer--;
+  if (npc.walkTimer <= 0) {
+    npc.waitTimer = 35 + Math.floor(Math.random() * 65);
+    return;
+  }
+
+  const speed = 0.019;
+  const maxHomeR = 2.05;
+  const curHomeDist = Math.hypot(npc.x - npc.sx, npc.y - npc.sy);
+  const canStepTo = (tx, ty) => {
+    if (isNpcBlocked(tx, ty, npc)) return false;
+    const nextDist = Math.hypot(tx - npc.sx, ty - npc.sy);
+    if (nextDist > maxHomeR && nextDist >= curHomeDist) return false;
+    return true;
+  };
+
+  const dx = Math.cos(npc.angle) * speed;
+  const dy = Math.sin(npc.angle) * speed;
+  const nx = npc.x + dx;
+  const ny = npc.y + dy;
+
+  if (canStepTo(nx, ny)) {
+    npc.x = nx;
+    npc.y = ny;
+    npc.t += 0.032;
+    return;
+  }
+
+  // 障害物に当たったらワープせず滑らかに別方向へ旋回・壁スライド
+  if (Math.abs(dx) > 0.004 && canStepTo(npc.x + Math.sign(dx) * speed * 0.85, npc.y)) {
+    npc.x += Math.sign(dx) * speed * 0.85;
+    npc.angle = dx >= 0 ? 0 : Math.PI;
+    npc.t += 0.028;
+    return;
+  }
+  if (Math.abs(dy) > 0.004 && canStepTo(npc.x, npc.y + Math.sign(dy) * speed * 0.85)) {
+    npc.y += Math.sign(dy) * speed * 0.85;
+    npc.angle = dy >= 0 ? Math.PI * 0.5 : -Math.PI * 0.5;
+    npc.t += 0.028;
+    return;
+  }
+
+  const turnOffsets = [0.75, -0.75, 1.45, -1.45, 2.25, -2.25, Math.PI];
+  let turned = false;
+  for (let i = 0; i < turnOffsets.length; i++) {
+    const testAng = npc.angle + turnOffsets[i];
+    const tx = npc.x + Math.cos(testAng) * speed;
+    const ty = npc.y + Math.sin(testAng) * speed;
+    if (canStepTo(tx, ty)) {
+      npc.angle = testAng;
+      npc.x = tx;
+      npc.y = ty;
+      npc.t += 0.028;
+      turned = true;
+      break;
+    }
+  }
+  if (!turned) {
+    npc.angle += Math.PI + (Math.random() - 0.5) * 0.6;
+    npc.waitTimer = 25 + Math.floor(Math.random() * 35);
+  }
+}
+
+function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
   if (!Number.isFinite(player.x) || !Number.isFinite(player.y)) {
@@ -11179,19 +11344,9 @@ function findNearestUnexpired(arr, nowMs) {
   }
 
   if (currentZone === 'town') {
-    townNpcs.forEach(npc => {
-      if (npc.isStatic) {
-        npc.t += 0.014;
-        return;
-      }
-      npc.t += 0.018;
-      const nx = npc.sx + Math.cos(npc.t) * 1.1;
-      const ny = npc.sy + Math.sin(npc.t * 0.8) * 0.9;
-      if (!isBlocked(nx, ny)) {
-        npc.x = nx;
-        npc.y = ny;
-      }
-    });
+    for (let i = 0; i < townNpcs.length; i++) {
+      updateTownNpcWalk(townNpcs[i]);
+    }
 
     if ((!pendingFacility || pendingFacility === 'fountain') &&
         (Math.hypot(player.x - townFountain.tx, player.y - townFountain.ty) <= 1.75 ||
@@ -11569,8 +11724,8 @@ function findNearestUnexpired(arr, nowMs) {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-}
-// ==========================================
+                }
+  // ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・チャンク地形キャッシュシステム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -11592,20 +11747,20 @@ function tileHash(x, y) {
 
 function getIsoPixelTile(kind, variant) {
   const v = variant & 7;
-  const key = `tile_hd4_${kind}_${v}`;
+  const key = `tile_hd5_${kind}_${v}`;
   if (PX_TILE_CACHE.has(key)) return PX_TILE_CACHE.get(key);
 
   const w = 54, h = 32;
   const p = new PixelCanvas(w, h);
   const palettes = {
-    plaza:  { base: '#f3e1b4', hi: '#f8e9c6', shd: '#ebd7a2', edge: '#d3b574' },
+    plaza:  { base: '#f3e1b4', hi: '#f7e8c4', shd: '#ead59f', edge: '#d3b574' },
     road:   { base: '#e8d4a7', hi: '#efe0ba', shd: '#dfc896', edge: '#c3a76e' },
-    turf:   { base: '#ddc898', hi: '#e5d4aa', shd: '#d4be8e', edge: '#bfa675', grass: '#74d692', grassD: '#38b566' },
+    turf:   { base: '#ddc898', hi: '#e4d2a7', shd: '#d4be8e', edge: '#bfa675', grass: '#74d692', grassD: '#38b566' },
     pier:   { base: '#b45309', hi: '#cc6e0c', shd: '#96430d', edge: '#5c2405' },
     canal:  { base: '#0ea5e9', hi: '#7dd3fc', shd: '#0284c7', edge: '#38bdf8' },
     canalBridge: { base: '#d97706', hi: '#f6d57a', shd: '#9a470e', edge: '#fde68a' },
-    dungeonFloor: { base: '#627084', hi: '#708096', shd: '#546276', edge: '#2c3747' },
-    dungeonPath:  { base: '#49566a', hi: '#57667d', shd: '#3e4a5c', edge: '#202936' },
+    dungeonFloor: { base: '#6b7483', hi: '#8590a1', mid2: '#626b7a', mid3: '#737d8d', shd: '#525b69', mortar: '#373e4a' },
+    dungeonPath:  { base: '#515a68', hi: '#687282', mid2: '#495260', mid3: '#586271', shd: '#3d4552', mortar: '#262c36' },
     area0:  { base: '#4ea86d', hi: '#59b879', shd: '#459a62', edge: '#2d7545' },
     road0:  { base: '#e2cc97', hi: '#ead8aa', shd: '#d8c088', edge: '#b89d65' },
     area1:  { base: '#42766f', hi: '#4e857e', shd: '#396861', edge: '#244743' },
@@ -11635,65 +11790,101 @@ function getIsoPixelTile(kind, variant) {
       const dxIso = (px - 26.5) / 27.0;
       const dyIso = (py - 15.5) / 16.0;
       const normDist = Math.abs(dxIso) + Math.abs(dyIso);
-      if (normDist > 1.035) continue;
-
-      const gx = px >> 1, gy = py >> 1;
-      const r = tileHash(gx * 7 + v * 31, gy * 11 + v * 17);
-      let col = pal.base;
+      if (normDist > 1.015) continue;
 
       if (isDungeonTile) {
-        if (r > 0.87) col = pal.hi;
-        else if (r < 0.13) col = pal.shd;
-        else if (r > 0.62 && r < 0.66 && (px & 1) === 0 && (py & 1) === 0) col = pal.shd;
+        // 等角投影(u, v)に沿ったシームレスな灰色石レンガ模様（高周波ノイズなし）
+        const u = (dxIso + dyIso) * 0.5 + 0.5;
+        const vCoord = (dyIso - dxIso) * 0.5 + 0.5;
+        const uc = Math.max(0, Math.min(0.9999, u));
+        const vc = Math.max(0, Math.min(0.9999, vCoord));
+        const row = Math.floor(vc * 2);
+        const bv = vc * 2 - row;
+        const uShift = (uc * 2 + (row & 1) * 0.5) % 2;
+        const colIdx = Math.floor(uShift);
+        const bu = uShift - colIdx;
+
+        let col = pal.base;
+        if (bu < 0.085 || bv < 0.11) {
+          col = pal.mortar;
+        } else {
+          const brickSeed = tileHash(colIdx + row * 5 + (v & 3) * 11, row * 7 + (v >> 1) * 13);
+          if (brickSeed > 0.66) col = pal.mid3;
+          else if (brickSeed < 0.33) col = pal.mid2;
+          if (bv < 0.22 || bu < 0.16) col = pal.hi;
+          else if (bv > 0.87 || bu > 0.91) col = pal.shd;
+        }
         p.dot(px, py, col);
         continue;
       }
 
-      if (r > 0.86) col = pal.hi;
-      else if (r < 0.14) col = pal.shd;
+      const gx = px >> 1, gy = py >> 1;
+      const r = tileHash(gx * 7 + v * 31, gy * 11 + v * 17);
+      let col = pal.base;
+      const inner = normDist <= 0.94;
+
+      if (inner) {
+        if (r > 0.88) col = pal.hi;
+        else if (r < 0.12) col = pal.shd;
+      }
 
       if (kind === 'pier' || kind === 'canalBridge') {
         if ((px + py * 2) % 8 === 0) col = pal.edge;
         else if ((px + py * 2) % 8 === 1) col = pal.hi;
-        if ((px % 13 === 0) && (py % 6 === 2)) col = '#fef08a';
+        if (inner && (gx % 7 === 0) && (gy % 3 === 1)) col = '#fef08a';
       } else if (kind === 'plaza') {
-        if (r > 0.96 && (px & 1) === 0 && (py & 1) === 0) col = '#f6d56f';
+        if (inner) {
+          const u = (dxIso + dyIso) * 0.5 + 0.5;
+          const vCoord = (dyIso - dxIso) * 0.5 + 0.5;
+          const bu = (u * 2) % 1, bv = (vCoord * 2) % 1;
+          if (bu < 0.06 || bv < 0.07) col = pal.shd;
+          else if (r > 0.95) col = '#f6dfab';
+        }
       } else if (kind === 'road' || kind.startsWith('road')) {
-        if (r > 0.93) col = pal.hi;
-        else if (r < 0.08) col = pal.shd;
+        if (inner) {
+          if (r > 0.92) col = pal.hi;
+          else if (r < 0.09) col = pal.shd;
+        }
       } else if (kind === 'turf') {
-        if (r > 0.91 && r < 0.95) col = pal.grass;
-        else if (r > 0.95) col = pal.grassD;
-        if (v === 2 && Math.abs(px - 26) <= 1 && Math.abs(py - 14) <= 1) col = '#f8fafc';
+        if (inner) {
+          if (r > 0.93 && r < 0.965) col = pal.grass;
+          else if (r >= 0.965) col = pal.grassD;
+          if (v === 2 && gx === 13 && gy === 7) col = '#f8fafc';
+        }
       } else if (kind === 'canal') {
-        if ((py % 6 === 0) && Math.abs(px - 26 + ((py + v * 5) % 8) - 4) < 5) col = pal.hi;
-        else if ((py % 6 === 1) && r > 0.70) col = pal.edge;
+        if ((gy % 3 === 0) && Math.abs(gx - 13 + ((gy + v * 2) % 4) - 2) < 3) col = pal.hi;
+        else if ((gy % 3 === 1) && r > 0.72) col = pal.edge;
         else if (r < 0.24) col = pal.shd;
       } else if (kind === 'area0' || kind === 'area5') {
-        if (r > 0.92 && py > 5 && py < 27) {
-          col = kind === 'area5' ? '#a855f7' : '#73d18f';
+        if (inner) {
+          if (r > 0.93 && py > 6 && py < 26) {
+            col = kind === 'area5' ? '#a855f7' : '#73d18f';
+          }
+          if (kind === 'area0' && (v === 3 || v === 6) && gx === 13 && gy === 7) {
+            col = '#fef08a';
+          }
+          if (kind === 'area5' && (v === 1 || v === 5) && gx === 13 && gy === 7) {
+            col = '#f0abfc';
+          }
         }
-        if (kind === 'area0' && (v === 3 || v === 6) && Math.abs(px - 26) <= 1 && Math.abs(py - 15) <= 1) {
-          col = (px === 26 && py === 15) ? '#f97316' : '#fef08a';
-        }
-        if (kind === 'area5' && (v === 1 || v === 5) && (px === 26 || px === 27) && py >= 14 && py <= 16) col = '#f0abfc';
       } else if (kind === 'area1' || kind === 'area7') {
-        if ((v === 2 || v === 5) && r > 0.95 && py > 8 && py < 24) {
+        if (inner && (v === 2 || v === 5) && r > 0.95 && py > 8 && py < 24) {
           col = kind === 'area7' ? '#67e8f9' : '#2dd4bf';
         }
       } else if (kind === 'area2') {
-        if ((v === 1 || v === 4) && ((Math.abs(px - 26) === Math.abs(py - 15) && Math.abs(px - 26) <= 2) || (px === 26 && Math.abs(py - 15) <= 2))) {
-          col = '#f8fcff';
-        } else if (r > 0.94) {
-          col = '#f0f9ff';
+        if (inner) {
+          if ((v === 1 || v === 4) && gx === 13 && gy === 7) col = '#f8fcff';
+          else if (r > 0.94) col = '#f0f9ff';
         }
       } else if (kind === 'area3' || kind === 'area8') {
-        if (v >= 5 && Math.abs(px - (18 + (v & 3) * 4) + Math.sin(py * 0.4) * 2) <= 1.0 && py >= 8 && py <= 22) {
-          col = (kind === 'area8') ? (py % 2 === 0 ? '#f43f5e' : '#fda4af') : (py % 2 === 0 ? '#fb923c' : '#fde047');
+        if (inner && v >= 5 && Math.abs(px - (18 + (v & 3) * 4) + Math.sin(py * 0.4) * 2) <= 1.0 && py >= 8 && py <= 22) {
+          col = (kind === 'area8') ? (gy % 2 === 0 ? '#f43f5e' : '#fda4af') : (gy % 2 === 0 ? '#fb923c' : '#fde047');
         }
       } else if (kind === 'area4' || kind === 'area6' || kind === 'area9') {
-        if (r > 0.95) col = '#ffffff';
-        else if (r > 0.91) col = '#fef08a';
+        if (inner) {
+          if (r > 0.96) col = '#ffffff';
+          else if (r > 0.92) col = '#fef08a';
+        }
       }
       p.dot(px, py, col);
     }
@@ -11706,8 +11897,8 @@ function getIsoPixelTile(kind, variant) {
   const cv = p.toCanvas();
   PX_TILE_CACHE.set(key, cv);
   return cv;
-        }
-  function getOrBuildBgCache(key, drawStaticFn) {
+}
+function getOrBuildBgCache(key, drawStaticFn) {
   if (bgCacheCv && bgCacheKey === key && bgCacheCv.width > 0 && bgCacheCv.height > 0) {
     return bgCacheCv;
   }
@@ -12112,7 +12303,7 @@ function getChunkTileBounds(ox, oy, sz, ms) {
     x: (rx / (TILE_W / 2) + ry / (TILE_H / 2)) / 2,
     y: (ry / (TILE_H / 2) - rx / (TILE_W / 2)) / 2
   });
-  const padPx = 120;
+  const padPx = 200;
   const c0 = toW(ox - padPx, oy - padPx);
   const c1 = toW(ox + sz + padPx, oy - padPx);
   const c2 = toW(ox - padPx, oy + sz + padPx);
@@ -12316,9 +12507,12 @@ function getOrBuildTerrainChunk(cx, cy) {
     }
   }
 
-  if (TERRAIN_CHUNK_CACHE.size >= 16) {
-    const oldestKey = TERRAIN_CHUNK_CACHE.keys().next().value;
-    if (oldestKey !== undefined) TERRAIN_CHUNK_CACHE.delete(oldestKey);
+  if (TERRAIN_CHUNK_CACHE.size >= 24) {
+    for (const oldestKey of Array.from(TERRAIN_CHUNK_CACHE.keys())) {
+      if (TERRAIN_CHUNK_CACHE.size < 20) break;
+      if (currentZone !== 'town' && oldestKey.startsWith('town_')) continue;
+      TERRAIN_CHUNK_CACHE.delete(oldestKey);
+    }
   }
   TERRAIN_CHUNK_CACHE.set(key, cv);
   return cv;
@@ -12390,11 +12584,9 @@ function drawMapBase() {
   const newKey = currentZone === 'town' ? 'town' : (currentZone === 'dungeon' ? 'dungeon' : ('field_' + currentAreaIdx));
   if (terrainCacheMapKey !== newKey) {
     terrainCacheMapKey = newKey;
-    TERRAIN_CHUNK_CACHE.clear();
   }
 
   const z = camZoom > 0.01 ? camZoom : 1.0;
-  const isUnitZoom = Math.abs(z - 1.0) < 0.001;
   const halfW = (viewW * 0.5) / z + 8;
   const halfH = (viewH * 0.5) / z + 8;
   const rawMinX = camX - halfW;
@@ -12409,26 +12601,33 @@ function drawMapBase() {
   const cy0 = Math.floor(rawMinY / sz);
   const cy1 = Math.floor(rawMaxY / sz);
 
-  const offX = isUnitZoom
-    ? (Math.round((-camX + viewW * 0.5) * canvasDpr) / canvasDpr)
-    : (-camX + viewW * 0.5);
-  const offY = isUnitZoom
-    ? (Math.round((-camY + viewH * 0.5) * canvasDpr) / canvasDpr)
-    : (-camY + viewH * 0.5);
+  const scaleFactor = z * canvasDpr;
+  const basePxX = (viewW * 0.5 - camX * z) * canvasDpr;
+  const basePxY = (viewH * 0.5 - camY * z) * canvasDpr;
 
+  // 物理デバイスピクセルの整数境界にチャンク同士をピタリと接続（隙間線・二重線・ごわごわゼロ）
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.imageSmoothingEnabled = false;
-  const bleed = isUnitZoom ? 0 : Math.min(1.5, 0.75 / z);
   for (let cy = cy0; cy <= cy1; cy++) {
+    const iy0 = Math.round(basePxY + cy * sz * scaleFactor);
+    const iy1 = Math.round(basePxY + (cy + 1) * sz * scaleFactor);
+    const ih = iy1 - iy0;
+    if (ih <= 0) continue;
     for (let cx = cx0; cx <= cx1; cx++) {
+      const ix0 = Math.round(basePxX + cx * sz * scaleFactor);
+      const ix1 = Math.round(basePxX + (cx + 1) * sz * scaleFactor);
+      const iw = ix1 - ix0;
+      if (iw <= 0) continue;
       const chunkCv = getOrBuildTerrainChunk(cx, cy);
-      ctx.drawImage(chunkCv, pad, pad, sz + bleed, sz + bleed, cx * sz + offX, cy * sz + offY, sz + bleed, sz + bleed);
+      ctx.drawImage(chunkCv, pad, pad, sz, sz, ix0, iy0, iw, ih);
     }
   }
+  ctx.restore();
 
   drawDynamicTerrainEffects();
-}
-
-function isScreenObjVisible(px, py, padX = 90, heightAbove = 220, padBelow = 40) {
+    }
+  function isScreenObjVisible(px, py, padX = 90, heightAbove = 220, padBelow = 40) {
   const z = camZoom > 0.01 ? camZoom : 1.0;
   const halfW = (viewW * 0.5) / z;
   const halfH = (viewH * 0.5) / z;
@@ -12691,8 +12890,8 @@ function drawMixBuilding() {
   if (isWeekendMixEvent()) {
     drawLabelPill(p.x, p.y - 141, '土日イベント開催中！ 配合成功率 +5% !', 'rgba(225, 29, 72, 0.95)');
   }
-                            }
-  function drawStorageBuilding() {
+}
+function drawStorageBuilding() {
   const p = worldToScreen(townStorage.x, townStorage.y);
   if (!isScreenObjVisible(p.x, p.y, 90, 140, 40)) return;
   const matP = worldToScreen(townStorage.tx, townStorage.ty);
@@ -13013,7 +13212,8 @@ function drawTownNpc(npc) {
   const p = worldToScreen(npc.x, npc.y);
   if (!isScreenObjVisible(p.x, p.y, 120, 75, 25)) return;
   const rx = Math.round(p.x), ry = Math.round(p.y);
-  const frame = npc.isStatic ? 0 : (Math.floor(npc.t * 4) % 2);
+  const isWaiting = (typeof npc.waitTimer === 'number' && npc.waitTimer > 0);
+  const frame = (npc.isStatic || isWaiting) ? 0 : (Math.floor(npc.t * 4) % 2);
 
   ctx.fillStyle = 'rgba(15,23,42,0.28)';
   ctx.beginPath(); ctx.ellipse(rx, ry + 7, 10, 5, 0, 0, Math.PI * 2); ctx.fill();
@@ -13235,8 +13435,8 @@ function drawFieldPillar(pl) {
     ctx.fillRect(Math.round(p.x - 2), cy - 4, 4, 8);
     ctx.fillRect(Math.round(p.x - 4), cy - 2, 8, 4);
   }
-}
-function getStagePropPixelSprite(kind) {
+         }
+  function getStagePropPixelSprite(kind) {
   const key = `sprop_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
 
@@ -13637,8 +13837,8 @@ function drawDropItem(c) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(rx - 2, fy - 6, 4, 12);
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
-              }
-  function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
+}
+function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
   if (isShiny) {
     const hue = Math.floor(Date.now() * 0.36) % 360;
     return {
@@ -14056,9 +14256,8 @@ function getMonsterLabelSprite(type, isShiny) {
     MONSTER_LABEL_CACHE.set(key, res);
   }
   return res;
-}
-
-function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
+      }
+  function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   const p = worldToScreen(wx, wy);
   if (!isScreenObjVisible(p.x, p.y, 95, 165, 45)) return;
 
@@ -14652,8 +14851,7 @@ function drawMinimap(force = false) {
   mCtx.fillStyle = '#22c55e';
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
 }
-
-function draw() {
+  function draw() {
   resizeGameCanvas();
   if (viewW <= 0 || viewH <= 0 || canvas.width <= 0 || canvas.height <= 0) return;
   if (ctx.isContextLost && ctx.isContextLost()) return;
@@ -14663,8 +14861,8 @@ function draw() {
   const origCamX = camX, origCamY = camY;
   const z = camZoom > 0.01 ? camZoom : 1.0;
   const snapStep = canvasDpr * z;
-  camX = Math.round(camX * snapStep) / snapStep;
-  camY = Math.round(camY * snapStep) / snapStep;
+  camX = (viewW * 0.5 * canvasDpr - Math.round((viewW * 0.5 - camX * z) * canvasDpr)) / snapStep;
+  camY = (viewH * 0.5 * canvasDpr - Math.round((viewH * 0.5 - camY * z) * canvasDpr)) / snapStep;
 
   ctx.save();
   try {
@@ -14851,6 +15049,33 @@ function draw() {
   }
 }
 
+function warmInitialTownChunks() {
+  if (!isTitleActive || currentZone !== 'town') return;
+  terrainCacheMapKey = 'town';
+  const z = camZoom > 0.01 ? camZoom : 1.0;
+  const halfW = (viewW * 0.5) / z + 8;
+  const halfH = (viewH * 0.5) / z + 8;
+  const sz = TERRAIN_CHUNK_SIZE;
+  const cx0 = Math.floor((camX - halfW) / sz);
+  const cx1 = Math.floor((camX + halfW) / sz);
+  const cy0 = Math.floor((camY - halfH) / sz);
+  const cy1 = Math.floor((camY + halfH) / sz);
+  const jobs = [];
+  for (let cy = cy0; cy <= cy1; cy++) {
+    for (let cx = cx0; cx <= cx1; cx++) {
+      jobs.push([cx, cy]);
+    }
+  }
+  let idx = 0;
+  const stepWarm = () => {
+    if (!isTitleActive || currentZone !== 'town' || idx >= jobs.length) return;
+    const [cx, cy] = jobs[idx++];
+    getOrBuildTerrainChunk(cx, cy);
+    if (idx < jobs.length) setTimeout(stepWarm, 35);
+  };
+  stepWarm();
+}
+
 let dailyEventCheckFrame = 0;
 function loop() {
   requestAnimationFrame(loop);
@@ -14877,6 +15102,7 @@ preloadInitialMonsterGifs();
 enterTown(false);
 refreshMissionStates(true);
 drawMinimap(true);
+setTimeout(warmInitialTownChunks, 120);
 loop();
 </script>
   <div style="position: fixed; bottom: 0; left: 0; width: 100%; height: 50px; display: flex; justify-content: center; align-items: center; z-index: 9999; background: rgba(0,0,0,0.6);">
