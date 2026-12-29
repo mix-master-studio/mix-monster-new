@@ -1727,7 +1727,7 @@
   @keyframes rainbowTitleShift {
     0%   { background-position: 0% 50%; }
     100% { background-position: 200% 50%; }
-  }
+                                }
   .title-equipped-box {
     display: flex;
     align-items: center;
@@ -1918,7 +1918,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-      }
+  }
   .audio-ctrl-box {
     background: #f0f9ff;
     border: 1.5px solid #7dd3fc;
@@ -2480,7 +2480,7 @@ let viewW = 540, viewH = 580, canvasDpr = 1;
 let lastCanvasBoxW = 0, lastCanvasBoxH = 0, lastCanvasBoxDpr = 0;
 
 function getCanvasDpr() {
-  return Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+  return Math.min(2, Math.max(1, window.devicePixelRatio || 1));
 }
 
 function resizeGameCanvas() {
@@ -2561,13 +2561,14 @@ if (typeof ResizeObserver === 'function') {
       }
     }).observe(cBoxObs);
   }
-}
-// ==========================================
-// UI・Canvas共通 Twemoji (SVG) 統一描画＆プリロード＆軽量Observer
+  }
+  // ==========================================
+// UI・Canvas共通 Twemoji (SVG) 統一描画＆ビットマップキャッシュ＆軽量Observer
 // ==========================================
 let twemojiReady = false;
 let isParsingTwemoji = false;
 const EMOJI_IMG_CACHE = {};
+const EMOJI_BITMAP_CACHE = {};
 const EMOJI_SEG_CACHE = new Map();
 const RICH_WIDTH_CACHE = new Map();
 const EMOJI_DETECT_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u200d\ufe0f]/u;
@@ -2605,17 +2606,48 @@ function getTwemojiUrl(emojiStr) {
   return `https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/${filtered.join('-')}.svg`;
 }
 
+function rasterizeTwemojiBitmap(emojiStr, img) {
+  if (!emojiStr || !img || !img.loaded) return null;
+  if (EMOJI_BITMAP_CACHE[emojiStr]) return EMOJI_BITMAP_CACHE[emojiStr];
+  try {
+    const cv = document.createElement('canvas');
+    cv.width = 48;
+    cv.height = 48;
+    const bc = cv.getContext('2d');
+    bc.imageSmoothingEnabled = true;
+    bc.imageSmoothingQuality = 'high';
+    bc.drawImage(img, 0, 0, 48, 48);
+    EMOJI_BITMAP_CACHE[emojiStr] = cv;
+    return cv;
+  } catch (e) {
+    return null;
+  }
+}
+
 function getTwemojiImage(emojiStr) {
   if (!emojiStr) return null;
   if (EMOJI_IMG_CACHE[emojiStr]) return EMOJI_IMG_CACHE[emojiStr];
   const img = new Image();
   img.crossOrigin = 'anonymous';
   img.loaded = false;
-  img.onload = () => { img.loaded = true; };
+  img.onload = () => {
+    img.loaded = true;
+    rasterizeTwemojiBitmap(emojiStr, img);
+  };
   img.onerror = () => { img.failed = true; };
   img.src = getTwemojiUrl(emojiStr);
   EMOJI_IMG_CACHE[emojiStr] = img;
   return img;
+}
+
+function getTwemojiDrawable(emojiStr) {
+  if (!emojiStr) return null;
+  if (EMOJI_BITMAP_CACHE[emojiStr]) return EMOJI_BITMAP_CACHE[emojiStr];
+  const img = getTwemojiImage(emojiStr);
+  if (img && img.loaded) {
+    return rasterizeTwemojiBitmap(emojiStr, img) || img;
+  }
+  return null;
 }
 
 function preloadAllGameEmojis() {
@@ -2714,12 +2746,12 @@ function drawRichText(c, text, x, y, opts = {}) {
     const seg = segs[i];
     const w = widths[i];
     if (seg.isEmoji) {
-      const img = getTwemojiImage(seg.text);
+      const drawable = getTwemojiDrawable(seg.text);
       const ix = curX + emGap * 0.5;
       const iy = y - emojiSize * 0.52;
-      if (img && img.loaded) {
+      if (drawable) {
         try {
-          c.drawImage(img, ix, iy, emojiSize, emojiSize);
+          c.drawImage(drawable, ix, iy, emojiSize, emojiSize);
         } catch (e) {}
       } else {
         if (strokeStyle && lineWidth > 0) {
@@ -2776,7 +2808,7 @@ function initTwemoji() {
     timerScheduled = false;
     const targets = Array.from(pendingTargets);
     pendingTargets.clear();
-    const limit = Math.min(targets.length, 40);
+    const limit = Math.min(targets.length, 24);
     for (let i = 0; i < limit; i++) {
       const el = targets[i];
       if (el && el.isConnected) parseElSafe(el);
@@ -2786,7 +2818,7 @@ function initTwemoji() {
         if (targets[i] && targets[i].isConnected) pendingTargets.add(targets[i]);
       }
       timerScheduled = true;
-      setTimeout(flushTargets, 24);
+      setTimeout(flushTargets, 40);
     }
   };
 
@@ -2814,7 +2846,7 @@ function initTwemoji() {
     }
     if (added && !timerScheduled) {
       timerScheduled = true;
-      setTimeout(flushTargets, 24);
+      setTimeout(flushTargets, 40);
     }
   });
   obs.observe(document.body, { childList: true, subtree: true });
@@ -2859,8 +2891,8 @@ function screenToWorld(sx, sy) {
     x: (dx / (TILE_W / 2) + dy / (TILE_H / 2)) / 2,
     y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2
   };
-  }
-  // ==========================================
+}
+// ==========================================
 // MP3 BGM（水都＆全10ステージ＆ダンジョン専用）＋ Web Audio API SE エンジン
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v3';
@@ -3408,7 +3440,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true 
 window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
-  // ==========================================
+// ==========================================
 // 全100種＋ダンジョンモンスター(No.101〜150)図鑑データ
 // ==========================================
 const MONSTER_SPECS = {
@@ -3563,7 +3595,7 @@ const MONSTER_SPECS = {
   d_chaosgod:    { no: 149, name: '混沌神カオス',       race: '謎系',   hp: 2605,  atk: 321,  exp: 6060,   baseLv: 49,  color: '#f43f5e', dark: '#1e1b4b', scale: 1.60, recipe: 'ダンジョン10Fで出現（配合時はNo.1になる）' },
   d_apocalypse:  { no: 150, name: '破滅神アポカリプス', race: '悪魔系', hp: 2700,  atk: 330,  exp: 6200,   baseLv: 50,  color: '#fbbf24', dark: '#450a0a', scale: 1.64, recipe: 'ダンジョン10Fで出現（配合時はNo.1になる）' }
 };
-Object.values(MONSTER_SPECS).forEach(s => {
+  Object.values(MONSTER_SPECS).forEach(s => {
   if (s.no <= 50) s.baseLv = Math.min(50, s.baseLv);
   else if (s.no <= 100) s.baseLv = Math.min(MONSTER_MAX_LV, s.no);
   else s.baseLv = Math.max(1, s.baseLv);
@@ -3695,8 +3727,8 @@ function updateDailyEventBadge(announceIfNew = false) {
     setLog(`🔥 ${info.label}イベント開催中！モンスター討伐の経験値とゴールドが2倍！（残り約${info.remMin}分）`);
   }
   lastDailyEventActive = info.active;
-  }
-  const AREAS = [
+}
+const AREAS = [
   { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,   skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee', 'spider', 'crab', 'fox', 'golem'] },
   { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 6,   skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['kingslime', 'orc', 'scorpion', 'penguin', 'wolf', 'kraken', 'polarbear', 'ghost', 'tiger', 'trex'] },
   { id: 2, name: '❄️ 蒼氷の雪原',           reqLv: 14,  skyTop: '#0c2340', skyBot: '#1e3a8a', tileA: '#7dd3fc', tileB: '#38bdf8', roadA: '#f0f9ff', roadB: '#e0f2fe', pool: ['knight', 'dragon', 'cerberus', 'phoenix', 'medusa', 'unicorn', 'vampire', 'devil', 'chaosdragon', 'seraph'] },
@@ -4256,7 +4288,7 @@ Object.keys(BASE_FIELD_FEATURES).forEach(k => {
     props: (src.props || []).map(pr => ({ x: pr.x * 2, y: pr.y * 2, kind: pr.kind }))
   };
 });
-  // ==========================================
+// ==========================================
 // 称号＆ミッション定義データ
 // ==========================================
 const PLAYER_TITLES = {
@@ -4280,9 +4312,8 @@ const PLAYER_TITLES = {
 
 function getTitleObj(titleId) {
   return (titleId && PLAYER_TITLES[titleId]) ? PLAYER_TITLES[titleId] : null;
-}
-
-const MISSION_DEFS = [
+                              }
+  const MISSION_DEFS = [
   // ===== 簡単（チュートリアル含む） =====
   {
     id: 'm_tut_port',
@@ -4700,6 +4731,11 @@ let fountainHealCooldown = 0;
 let stuckFrames = 0;
 let lastProgressX = player.x;
 let lastProgressY = player.y;
+let uiDirtyPending = false;
+
+function scheduleUIRender() {
+  uiDirtyPending = true;
+}
 
 function syncPlayerStatsFromParty(healToFull = false) {
   if (!party || party.length === 0) return;
@@ -4740,7 +4776,7 @@ function initAmbientParticles() {
 initAmbientParticles();
 
 function spawnStepParticle(wx, wy, color) {
-  if (stepParticles.length > 24) return;
+  if (stepParticles.length > 20) return;
   stepParticles.push({
     x: wx + (Math.random() - 0.5) * 0.25,
     y: wy + (Math.random() - 0.5) * 0.25,
@@ -4792,9 +4828,14 @@ function snapCameraToPlayer() {
   camY = Number.isFinite(raw.y) ? raw.y : 0;
 }
 
-function isBlocked(nx, ny) {
-  const ms = getMapSize();
-  if (currentZone === 'town') {
+// ==========================================
+// 高速マップ通行判定＆BFS用事前計算グリッド（O(1)判定）
+// ==========================================
+const NAV_GRID_CACHE = new Map();
+
+function isBlockedRaw(zone, areaIdx, nx, ny) {
+  const ms = zone === 'town' ? TOWN_MAP : (zone === 'dungeon' ? DUNGEON_MAP : FIELD_MAP);
+  if (zone === 'town') {
     const onPier = (ny >= 0.25 && ny <= 4.3 && (nx >= 19.2 && nx <= 24.8));
     if (!onPier && (nx < 4.3 || nx > ms.w - 4.3 || ny < 4.3 || ny > ms.h - 4.3)) return true;
     const tx = Math.floor(nx), ty = Math.floor(ny);
@@ -4813,20 +4854,24 @@ function isBlocked(nx, ny) {
     if (Math.hypot(nx - townPotionShop.x, ny - townPotionShop.y) < 0.95) return true;
     if (Math.hypot(nx - townTitleShop.x, ny - townTitleShop.y) < 0.95) return true;
     if (Math.hypot(nx - townDungeon.x, ny - townDungeon.y) < 0.98) return true;
-    for (let h of townHouses) {
+    for (let i = 0; i < townHouses.length; i++) {
+      const h = townHouses[i];
       if (Math.hypot(nx - h.x, ny - h.y) < 1.05) return true;
     }
-    for (let t of townTrees) {
+    for (let i = 0; i < townTrees.length; i++) {
+      const t = townTrees[i];
       if (Math.hypot(nx - t.x, ny - t.y) < 0.70) return true;
     }
-    for (let b of townBenches) {
+    for (let i = 0; i < townBenches.length; i++) {
+      const b = townBenches[i];
       if (Math.hypot(nx - b.x, ny - b.y) < 0.55) return true;
     }
-    for (let pl of townPlanters) {
+    for (let i = 0; i < townPlanters.length; i++) {
+      const pl = townPlanters[i];
       if (Math.hypot(nx - pl.x, ny - pl.y) < 0.55) return true;
     }
     return false;
-  } else if (currentZone === 'dungeon') {
+  } else if (zone === 'dungeon') {
     if (!isDungeonFloorTile(nx, ny)) return true;
     for (let i = 0; i < DUNGEON_PILLARS.length; i++) {
       const pl = DUNGEON_PILLARS[i];
@@ -4834,24 +4879,29 @@ function isBlocked(nx, ny) {
     }
     return false;
   } else {
-    if (!isFieldLandTile(currentAreaIdx, nx, ny)) return true;
+    if (!isFieldLandTile(areaIdx, nx, ny)) return true;
     if (ny > 81.3) return true;
-    const feat = FIELD_FEATURES[currentAreaIdx];
+    const feat = FIELD_FEATURES[areaIdx];
     if (feat) {
-      for (let pd of feat.ponds) {
+      for (let i = 0; i < feat.ponds.length; i++) {
+        const pd = feat.ponds[i];
         if (Math.hypot((nx - pd.x) / pd.rx, (ny - pd.y) / pd.ry) < 0.95) return true;
       }
-      for (let rk of feat.rocks) {
+      for (let i = 0; i < feat.rocks.length; i++) {
+        const rk = feat.rocks[i];
         if (Math.hypot(nx - rk.x, ny - rk.y) < 1.05) return true;
       }
-      for (let t of feat.trees) {
+      for (let i = 0; i < feat.trees.length; i++) {
+        const t = feat.trees[i];
         if (Math.hypot(nx - t.x, ny - t.y) < 0.72) return true;
       }
-      for (let pl of feat.pillars) {
+      for (let i = 0; i < feat.pillars.length; i++) {
+        const pl = feat.pillars[i];
         if (Math.hypot(nx - pl.x, ny - pl.y) < 0.88) return true;
       }
       if (feat.props) {
-        for (let pr of feat.props) {
+        for (let i = 0; i < feat.props.length; i++) {
+          const pr = feat.props[i];
           if (pr.kind === 'mushroomRing' || pr.kind === 'signpost') {
             if (pr.kind === 'signpost' && Math.hypot(nx - pr.x, ny - pr.y) < 0.55) return true;
             continue;
@@ -4863,6 +4913,49 @@ function isBlocked(nx, ny) {
     }
     return false;
   }
+}
+
+function getNavGridForCurrentMap() {
+  const key = currentZone === 'field' ? `field_${currentAreaIdx}` : currentZone;
+  if (NAV_GRID_CACHE.has(key)) return NAV_GRID_CACHE.get(key);
+
+  const ms = getMapSize();
+  const w = ms.w, h = ms.h;
+  const pathBlocked = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      pathBlocked[y * w + x] = isBlockedRaw(currentZone, currentAreaIdx, x + 0.5, y + 0.5) ? 1 : 0;
+    }
+  }
+  // 2x2タイル単位よりもさらに精密な 1x1タイルごとの 3値キャッシュ (0:完全通行可, 1:境界のため厳密判定必要, 2:完全通行不可)
+  const cellState = new Uint8Array(w * h);
+  const subSamples = [[0.02, 0.02], [0.5, 0.02], [0.98, 0.02], [0.02, 0.5], [0.5, 0.5], [0.98, 0.5], [0.02, 0.98], [0.5, 0.98], [0.98, 0.98]];
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let hasFree = false, hasBlk = false;
+      for (let s = 0; s < subSamples.length; s++) {
+        if (isBlockedRaw(currentZone, currentAreaIdx, x + subSamples[s][0], y + subSamples[s][1])) hasBlk = true;
+        else hasFree = true;
+        if (hasFree && hasBlk) break;
+      }
+      if (hasFree && hasBlk) cellState[y * w + x] = 1;
+      else if (hasBlk) cellState[y * w + x] = 2;
+      else cellState[y * w + x] = 0;
+    }
+  }
+  const obj = { w, h, pathBlocked, cellState };
+  NAV_GRID_CACHE.set(key, obj);
+  return obj;
+}
+
+function isBlocked(nx, ny) {
+  const nav = getNavGridForCurrentMap();
+  const ix = Math.floor(nx), iy = Math.floor(ny);
+  if (ix < 0 || ix >= nav.w || iy < 0 || iy >= nav.h) return true;
+  const st = nav.cellState[iy * nav.w + ix];
+  if (st === 0) return false;
+  if (st === 2) return true;
+  return isBlockedRaw(currentZone, currentAreaIdx, nx, ny);
 }
 
 function isNpcBlocked(nx, ny, selfNpc = null) {
@@ -4953,10 +5046,9 @@ function isBlockedForPath(nx, ny, avoidFacilityId = null) {
     if (isOtherFacilityTriggerZone(nx, ny, avoidFacilityId, 0.42)) return true;
   }
   return false;
-}
-
-// ==========================================
-// 凹型・浮遊島マップ対応 BFS経路探索（配列再利用でGCゼロ高速化）
+    }
+  // ==========================================
+// 凹型・浮遊島マップ対応 BFS経路探索（事前計算グリッド＋配列再利用で高速化）
 // ==========================================
 let playerPath = [];
 let pathGoalKey = '';
@@ -4973,8 +5065,9 @@ function clearPlayerPath() {
 }
 
 function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
-  const ms = getMapSize();
-  const w = ms.w, h = ms.h;
+  const nav = getNavGridForCurrentMap();
+  const w = nav.w, h = nav.h;
+  const pathBlocked = nav.pathBlocked;
   const sx = Math.max(0, Math.min(w - 1, Math.floor(startX)));
   const sy = Math.max(0, Math.min(h - 1, Math.floor(startY)));
   let gx = Math.max(0, Math.min(w - 1, Math.floor(goalX)));
@@ -4982,13 +5075,15 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
 
   if (sx === gx && sy === gy) return [{ x: goalX, y: goalY }];
 
-  if (isBlocked(gx + 0.5, gy + 0.5)) {
+  if (pathBlocked[gy * w + gx]) {
     let bestD = 999, bx = -1, by = -1;
     for (let dy = -2; dy <= 2; dy++) {
+      const ny = gy + dy;
+      if (ny < 0 || ny >= h) continue;
       for (let dx = -2; dx <= 2; dx++) {
-        const nx = gx + dx, ny = gy + dy;
-        if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
-        if (!isBlocked(nx + 0.5, ny + 0.5)) {
+        const nx = gx + dx;
+        if (nx < 0 || nx >= w) continue;
+        if (!pathBlocked[ny * w + nx]) {
           const d = Math.hypot(nx + 0.5 - goalX, ny + 0.5 - goalY);
           if (d < bestD) { bestD = d; bx = nx; by = ny; }
         }
@@ -5016,7 +5111,9 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
   queue[tail++] = startIdx;
   visited[startIdx] = 1;
 
+  const checkAvoid = Boolean(avoidFacilityId && currentZone === 'town');
   let found = false;
+
   while (head < tail) {
     const cur = queue[head++];
     if (cur === goalIdx) { found = true; break; }
@@ -5028,10 +5125,14 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
       if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
       const nIdx = ny * w + nx;
       if (visited[nIdx]) continue;
-      if (isBlockedForPath(nx + 0.5, ny + 0.5, avoidFacilityId)) continue;
+      if (pathBlocked[nIdx]) continue;
+      if (checkAvoid && isOtherFacilityTriggerZone(nx + 0.5, ny + 0.5, avoidFacilityId, 0.42)) continue;
       if (dx !== 0 && dy !== 0) {
-        if (isBlockedForPath(cx + dx + 0.5, cy + 0.5, avoidFacilityId) ||
-            isBlockedForPath(cx + 0.5, cy + dy + 0.5, avoidFacilityId)) continue;
+        const idxH = cy * w + (cx + dx);
+        const idxV = (cy + dy) * w + cx;
+        if (pathBlocked[idxH] || pathBlocked[idxV]) continue;
+        if (checkAvoid && (isOtherFacilityTriggerZone(cx + dx + 0.5, cy + 0.5, avoidFacilityId, 0.42) ||
+            isOtherFacilityTriggerZone(cx + 0.5, cy + dy + 0.5, avoidFacilityId, 0.42))) continue;
       }
       visited[nIdx] = 1;
       parent[nIdx] = cur;
@@ -5060,7 +5161,7 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
   }
   return rawPts;
 }
-  function spawnMonster(typeOverride = null) {
+function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field' && currentZone !== 'dungeon') return;
   let pool = null;
   if (currentZone === 'dungeon') {
@@ -5159,6 +5260,7 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
   pendingFacility = null;
   stuckFrames = 0;
   clearPlayerPath();
+  getNavGridForCurrentMap();
   if (typeof releaseUnusedZoneCaches === 'function') releaseUnusedZoneCaches('town');
   if (spawnPlace === 'dungeon') {
     player.x = townDungeon.tx;
@@ -5248,6 +5350,7 @@ async function enterField(areaIdx) {
   currentAreaIdx = areaIdx;
   currentZone = 'field';
   fieldSessionId++;
+  getNavGridForCurrentMap();
   if (typeof releaseUnusedZoneCaches === 'function') releaseUnusedZoneCaches('field');
   missionFlags.visitedPort = true;
   missionFlags.visitedField = true;
@@ -5331,6 +5434,7 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
   currentDungeonFloor = targetFloor;
   currentZone = 'dungeon';
   fieldSessionId++;
+  getNavGridForCurrentMap();
   if (typeof releaseUnusedZoneCaches === 'function') releaseUnusedZoneCaches('dungeon');
   missionFlags.visitedDungeon = true;
   if (targetFloor > missionFlags.maxDungeonFloor) missionFlags.maxDungeonFloor = targetFloor;
@@ -5561,7 +5665,6 @@ function buildSavePayload() {
 
 let saveDebounceTimer = 0;
 let saveDirtyPending = false;
-let lastSavedAtMs = 0;
 
 function flushSaveGameNow() {
   if (saveDebounceTimer) {
@@ -5569,7 +5672,6 @@ function flushSaveGameNow() {
     saveDebounceTimer = 0;
   }
   saveDirtyPending = false;
-  lastSavedAtMs = performance.now();
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(buildSavePayload()));
   } catch (e) {}
@@ -5580,16 +5682,11 @@ function saveGame(immediate = false) {
     flushSaveGameNow();
     return;
   }
-  const now = performance.now();
-  if (!saveDirtyPending && (now - lastSavedAtMs) >= 1200) {
-    flushSaveGameNow();
-    return;
-  }
   saveDirtyPending = true;
   if (!saveDebounceTimer) {
     saveDebounceTimer = setTimeout(() => {
       flushSaveGameNow();
-    }, 600);
+    }, 2500);
   }
 }
 
@@ -6068,8 +6165,8 @@ function getHeroPixelSprite(dir, frame, swinging) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-        }
-  function getCoffinPixelSprite(isShiny, floatFrame) {
+}
+function getCoffinPixelSprite(isShiny, floatFrame) {
   const f = floatFrame ? 1 : 0;
   const sh = isShiny ? 1 : 0;
   const key = `coffin_hd_${sh}_${f}`;
@@ -6116,14 +6213,14 @@ function getHeroPixelSprite(dir, frame, swinging) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-}
-// ==========================================
+          }
+  // ==========================================
 // 64×64 GIFモンスター＆建物・船デコーダ／静止画ポートレートエンジン
 // ==========================================
 const MONSTER_GIF_CACHE = new Map();
 const MONSTER_GIF_IMG_FALLBACK = new Map();
 const MONSTER_GIF_LRU = new Set();
-const MAX_ACTIVE_MONSTER_GIFS = 24;
+const MAX_ACTIVE_MONSTER_GIFS = 30;
 const ASSET_GIF_CACHE = new Map();
 const ASSET_GIF_IMG_FALLBACK = new Map();
 
@@ -6138,6 +6235,18 @@ const MAX_CONCURRENT_GIF_FETCHES = 4;
 
 const GIF_DECODE_QUEUE = [];
 let gifDecodeScheduled = false;
+
+const HSL_STR_CACHE = new Map();
+function getCachedHsl(h, s, l, a = 1) {
+  const qh = (((Math.round(h / 6) * 6) % 360) + 360) % 360;
+  const key = a < 1 ? `${qh}_${s}_${l}_${a}` : `${qh}_${s}_${l}`;
+  let str = HSL_STR_CACHE.get(key);
+  if (!str) {
+    str = a < 1 ? `hsla(${qh}, ${s}%, ${l}%, ${a})` : `hsl(${qh}, ${s}%, ${l}%)`;
+    if (HSL_STR_CACHE.size < 1024) HSL_STR_CACHE.set(key, str);
+  }
+  return str;
+}
 
 const TOWN_ASSET_GIFS = {
   castle:   ['エルディア城.gif'],
@@ -6704,7 +6813,7 @@ function touchMonsterGifLru(type) {
 }
 
 function evictOldMonsterGifs(aggressive = false) {
-  const limit = aggressive ? 14 : MAX_ACTIVE_MONSTER_GIFS;
+  const limit = aggressive ? 16 : MAX_ACTIVE_MONSTER_GIFS;
   if (MONSTER_GIF_LRU.size <= limit) return;
   const prot = getProtectedMonsterTypesSet();
   for (const oldType of Array.from(MONSTER_GIF_LRU)) {
@@ -7015,8 +7124,8 @@ function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
     return frameObj.shinyCanvases[sp];
   }
   return frameObj.canvas;
-        }
-  function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
+}
+function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
   const r = 17 * Math.max(0.85, sc || 1.0) * radiusScale;
   const ry = r * 0.54;
   const rot = timer * 1.4;
@@ -7026,23 +7135,23 @@ function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
   c.translate(0, cyOffset);
 
   c.globalAlpha = 0.24;
-  c.fillStyle = `hsl(${hue}, 95%, 68%)`;
+  c.fillStyle = getCachedHsl(hue, 95, 68);
   c.beginPath(); c.ellipse(0, 0, r * 1.18, ry * 1.18, 0, 0, Math.PI * 2); c.fill();
   c.globalAlpha = 0.26;
-  c.fillStyle = `hsl(${(hue + 120) % 360}, 95%, 72%)`;
+  c.fillStyle = getCachedHsl(hue + 120, 95, 72);
   c.beginPath(); c.ellipse(0, 0, r * 0.78, ry * 0.78, 0, 0, Math.PI * 2); c.fill();
   c.globalAlpha = 1;
 
-  c.strokeStyle = `hsl(${hue}, 95%, 70%)`;
+  c.strokeStyle = getCachedHsl(hue, 95, 70);
   c.lineWidth = 2.0;
   c.beginPath(); c.ellipse(0, 0, r, ry, 0, 0, Math.PI * 2); c.stroke();
 
-  c.strokeStyle = `hsl(${(hue + 140) % 360}, 95%, 78%)`;
+  c.strokeStyle = getCachedHsl(hue + 140, 95, 78);
   c.lineWidth = 1.2;
   c.beginPath(); c.ellipse(0, 0, r * 0.72, ry * 0.72, 0, 0, Math.PI * 2); c.stroke();
 
   for (let tri = 0; tri < 2; tri++) {
-    c.strokeStyle = tri === 0 ? `hsla(${(hue + 60) % 360}, 95%, 76%, 0.9)` : `hsla(${(hue + 220) % 360}, 95%, 76%, 0.9)`;
+    c.strokeStyle = tri === 0 ? getCachedHsl(hue + 60, 95, 76, 0.9) : getCachedHsl(hue + 220, 95, 76, 0.9);
     c.lineWidth = 1.2;
     c.beginPath();
     for (let i = 0; i <= 3; i++) {
@@ -7059,7 +7168,7 @@ function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
     const a = -rot * 1.3 + (i * Math.PI / 3);
     const px = Math.cos(a) * r * 0.98;
     const py = Math.sin(a) * ry * 0.98;
-    c.fillStyle = `hsl(${(hue + i * 60) % 360}, 100%, 78%)`;
+    c.fillStyle = getCachedHsl(hue + i * 60, 100, 78);
     c.fillRect(Math.round(px - 1.5), Math.round(py - 1.5), 3, 3);
   }
   c.restore();
@@ -7096,17 +7205,17 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
     const rr = auraRadius * pulse;
     c.save();
     c.globalAlpha = 0.28;
-    c.fillStyle = `hsl(${hue}, 95%, 68%)`;
+    c.fillStyle = getCachedHsl(hue, 95, 68);
     c.beginPath(); c.arc(0, cy, rr, 0, Math.PI * 2); c.fill();
     c.globalAlpha = 0.34;
-    c.fillStyle = `hsl(${(hue + 140) % 360}, 95%, 74%)`;
+    c.fillStyle = getCachedHsl(hue + 140, 95, 74);
     c.beginPath(); c.arc(0, cy, rr * 0.62, 0, Math.PI * 2); c.fill();
     c.globalAlpha = 0.95;
     for (let i = 0; i < 5; i++) {
       const a = timer * 3.0 + i * 1.25;
       const px = Math.round(Math.cos(a) * (auraRadius * 0.72));
       const py = Math.round(cy + Math.sin(a * 1.5) * (auraRadius * 0.48));
-      c.fillStyle = `hsl(${(hue + i * 72) % 360}, 100%, 78%)`;
+      c.fillStyle = getCachedHsl(hue + i * 72, 100, 78);
       c.fillRect(px - 1, py - 1, 3, 3);
       c.fillStyle = '#ffffff';
       c.fillRect(px, py, 1, 1);
@@ -7132,9 +7241,8 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
     c.fillRect(px, py, 2, 2);
   }
   c.restore();
-}
-
-function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0, atkOffsetX = 0, atkOffsetY = 0, atkScaleX = 1, atkScaleY = 1) {
+  }
+  function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0, atkOffsetX = 0, atkOffsetY = 0, atkScaleX = 1, atkScaleY = 1) {
   if (isDead) {
     const coffinFrame = Math.floor(Date.now() * 0.003) % 2;
     const coffinSprite = getCoffinPixelSprite(isShiny, coffinFrame);
@@ -7498,7 +7606,7 @@ function claimMissionReward(missionId) {
 }
 
 function claimAllMissions() {
-  const targets = MISSION_DEFS.filter(m => getMissionProgress(m.id ? m : m).isClaimable);
+  const targets = MISSION_DEFS.filter(m => getMissionProgress(m).isClaimable);
   if (targets.length === 0) return;
   let gotTitle = false;
   const rewardTexts = [];
@@ -7777,7 +7885,7 @@ function renderGuideModal() {
       `</div>`;
   }
 }
-  function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
+function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
   const modal = document.getElementById('confirmModal');
   const tEl = document.getElementById('confirmTitle');
   const bEl = document.getElementById('confirmBody');
@@ -7979,8 +8087,8 @@ function executeImportSaveData() {
     playSe('mixFail');
     showOverlayToast('❌ JSONの形式が正しくありません！');
   }
-}
-function confirmResetSaveData() {
+      }
+  function confirmResetSaveData() {
   playSe('ui');
   openConfirmModal(
     '🗑️ セーブデータ初期化の確認',
@@ -8190,7 +8298,8 @@ function healAtFountain(instant = false) {
       fountainHealCooldown = 22;
     }
     saveGame();
-    renderAllUI();
+    if (instant) renderAllUI();
+    else scheduleUIRender();
   } else if (instant) {
     playSe('ui');
     showOverlayToast(hasDead ? '⛪ 棺の仲間は魂の神殿で復活させよう！' : '💧 すでにみんなHP満タンです！');
@@ -8532,7 +8641,7 @@ function renderCastleModal() {
   if (cDungNorm) cDungNorm.textContent = `${dungNormCount}/${dungTotal}`;
   if (cDungSh) cDungSh.textContent = `${dungShinyCount}/${dungTotal}`;
 }
-  function updateMixPreviewAndButton() {
+function updateMixPreviewAndButton() {
   const preview = document.getElementById('mixPreview');
   const execBtn = document.getElementById('modalMixExecBtn');
   const hintEl = document.getElementById('mixSelectHint');
@@ -8711,9 +8820,8 @@ function confirmMixInModal() {
     'btn-mix',
     executeMixInModal
   );
-}
-
-function executeMixInModal() {
+      }
+  function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
   if ((party.length + box.length) < 3) {
@@ -9299,8 +9407,8 @@ function ensureZukanLazyObserver(rootEl) {
     }
   }, { root: rootEl, rootMargin: '180px 0px' });
   return zukanLazyObserver;
-    }
-  function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = false) {
+}
+function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = false) {
   const spec = MONSTER_SPECS[key];
   const hasNormal = discovered.includes(key);
   const hasShiny = shinyDiscovered.includes(key);
@@ -9467,8 +9575,8 @@ function renderZukanModal() {
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-}
-// ==========================================
+          }
+  // ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
 let rkLastErrorType = null;
@@ -9987,7 +10095,7 @@ async function publishToRankingBoard() {
     if (activeModal === 'board') renderBoardModal();
   }
 }
-  function renderBoardModal() {
+function renderBoardModal() {
   syncBestPlayerLv();
   const myCard = document.getElementById('boardMyScoreCard');
   const nameInp = document.getElementById('rankingNameInput');
@@ -10209,6 +10317,7 @@ function setHudTextIfChanged(id, val) {
 let lastMissionRefreshAtMs = 0;
 
 function renderAllUI() {
+  uiDirtyPending = false;
   setHudTextIfChanged('pLvText', player.lv);
   setHudTextIfChanged('pHpText', `${Math.ceil(player.hp)}/${player.maxHp}`);
   setHudTextIfChanged('pExpText', player.lv >= PLAYER_MAX_LV ? 'MAX' : `${player.exp}/${player.nextExp}`);
@@ -10255,9 +10364,8 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-}
-
-let targetMonster = null;
+        }
+  let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
@@ -10482,7 +10590,7 @@ function getDirection8(dx, dy) {
 }
 
 function pushFloatingEffect(ef) {
-  if (effects.length >= 48) effects.shift();
+  if (effects.length >= 28) effects.shift();
   effects.push(ef);
 }
 
@@ -10538,7 +10646,7 @@ function killPartyMate(mate) {
   showOverlayToast(`⚰️ ${spec.name}が倒れて棺に… 経験値が5%減少！`);
   setLog(`⚰️ ${spec.name} が倒れて棺になった！復活には都市の「⛪ 魂の神殿」へ！`);
   saveGame(true);
-  renderAllUI();
+  scheduleUIRender();
 }
 
 function applyEnemyDamageToTarget(enemyAtk, targetMate) {
@@ -10550,7 +10658,7 @@ function applyEnemyDamageToTarget(enemyAtk, targetMate) {
     if (targetMate.hp <= 0) {
       killPartyMate(targetMate);
     } else {
-      renderAllUI();
+      scheduleUIRender();
     }
     return false;
   }
@@ -10566,22 +10674,25 @@ function applyEnemyDamageToTarget(enemyAtk, targetMate) {
     showOverlayToast('💀 倒れた… 経験値が5%減少しました');
     return true;
   }
-  renderAllUI();
+  scheduleUIRender();
   return false;
 }
 
 function findNonOverlappingDropPos(baseX, baseY) {
-  const minDist = 0.85;
+  const minDistSq = 0.7225;
   const isClear = (px, py) => {
     if (isBlocked(px, py) || (currentZone === 'field' && isFieldPierTile(px, py))) return false;
     for (let i = 0; i < droppedCoins.length; i++) {
-      if (Math.hypot(droppedCoins[i].x - px, droppedCoins[i].y - py) < minDist) return false;
+      const dx = droppedCoins[i].x - px, dy = droppedCoins[i].y - py;
+      if (dx * dx + dy * dy < minDistSq) return false;
     }
     for (let i = 0; i < droppedItems.length; i++) {
-      if (Math.hypot(droppedItems[i].x - px, droppedItems[i].y - py) < minDist) return false;
+      const dx = droppedItems[i].x - px, dy = droppedItems[i].y - py;
+      if (dx * dx + dy * dy < minDistSq) return false;
     }
     for (let i = 0; i < droppedPotions.length; i++) {
-      if (Math.hypot(droppedPotions[i].x - px, droppedPotions[i].y - py) < minDist) return false;
+      const dx = droppedPotions[i].x - px, dy = droppedPotions[i].y - py;
+      if (dx * dx + dy * dy < minDistSq) return false;
     }
     return true;
   };
@@ -10628,6 +10739,10 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
     awardExp(gainExp);
 
     const coinAmt = getMonsterGoldDrop(mon.type) * dailyMult;
+    if (droppedCoins.length >= 45) {
+      const oldCoin = droppedCoins.shift();
+      if (oldCoin) gold += oldCoin.amount;
+    }
     const coinPos = findNonOverlappingDropPos(mon.x, mon.y);
     droppedCoins.push({
       amount: coinAmt,
@@ -10645,6 +10760,7 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
     }
     const gotMonDrop = dropChance > 0 && Math.random() < dropChance;
     if (gotMonDrop) {
+      if (droppedItems.length >= 30) droppedItems.shift();
       const monPos = findNonOverlappingDropPos(mon.x, mon.y);
       droppedItems.push({ type: mon.type, isShiny: Boolean(mon.isShiny), x: monPos.x, y: monPos.y, phase: 0 });
     }
@@ -10653,6 +10769,10 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
     const potionDropCount = gotPotionDrop ? (1 + Math.floor(Math.random() * 3)) : 0;
     if (gotPotionDrop) {
       for (let pi = 0; pi < potionDropCount; pi++) {
+        if (droppedPotions.length >= 30) {
+          droppedPotions.shift();
+          if (potions < MAX_POTIONS) potions++;
+        }
         const potPos = findNonOverlappingDropPos(mon.x, mon.y);
         droppedPotions.push({ x: potPos.x, y: potPos.y, phase: Math.random() * 6, warned: false });
       }
@@ -10670,7 +10790,7 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
       setLog(`💥 No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name} を討伐！(+${gainExp}EXP / 🪙${coinAmt}Gドロップ${dailyInfo.active ? ' 🔥2倍中!' : ''})`);
     }
     saveGame();
-    renderAllUI();
+    scheduleUIRender();
     const sess = fieldSessionId;
     setTimeout(() => {
       if ((currentZone === 'field' || (currentZone === 'dungeon' && DUNGEON_FLOOR_POOLS[currentDungeonFloor])) && fieldSessionId === sess) {
@@ -10694,7 +10814,7 @@ function triggerMonsterAttackMotion(entity, fromX, fromY, toX, toY, duration = 1
 }
 
 function spawnMonsterAttackEffect(type, startX, startY, targetX, targetY, kind = 'melee', isShiny = false) {
-  if (monsterAttackEffects.length > 44) {
+  if (monsterAttackEffects.length >= 28) {
     monsterAttackEffects.shift();
   }
   const spec = MONSTER_SPECS[type];
@@ -10717,7 +10837,7 @@ function spawnMonsterAttackEffect(type, startX, startY, targetX, targetY, kind =
     seed: Math.random() * 100
   });
 }
-  function tryMovePlayerWithCheck(dx, dy, step, checkFn) {
+function tryMovePlayerWithCheck(dx, dy, step, checkFn) {
   const len = Math.hypot(dx, dy) || 1;
   const nx = player.x + (dx / len) * step;
   const ny = player.y + (dy / len) * step;
@@ -10813,7 +10933,7 @@ function updateInteractPrompt() {
 function isLineWalkable(x0, y0, x1, y1, avoidFacilityId = null) {
   const dist = Math.hypot(x1 - x0, y1 - y0);
   if (dist < 0.25) return !isBlockedForPath(x1, y1, avoidFacilityId);
-  const steps = Math.min(120, Math.ceil(dist / 0.35));
+  const steps = Math.min(80, Math.ceil(dist / 0.42));
   for (let i = 1; i <= steps; i++) {
     const t = i / steps;
     if (isBlockedForPath(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, avoidFacilityId)) return false;
@@ -10867,11 +10987,12 @@ function moveMateTowards(mate, goalX, goalY, step) {
     if (mate.pathCd <= 0) {
       const found = findGridPath(mate.wx, mate.wy, goalX, goalY);
       mate.pathGoal = gKey;
-      mate.pathCd = 18;
       if (found && found.length > 0) {
         mate.path = found;
+        mate.pathCd = 24;
       } else {
         mate.path = null;
+        mate.pathCd = 45;
       }
     }
   }
@@ -11017,9 +11138,8 @@ function updateTownNpcWalk(npc) {
     npc.angle += Math.PI + (Math.random() - 0.5) * 0.6;
     npc.waitTimer = 25 + Math.floor(Math.random() * 35);
   }
-}
-
-function update() {
+        }
+  function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
   if (!Number.isFinite(player.x) || !Number.isFinite(player.y)) {
@@ -11092,7 +11212,7 @@ function update() {
           player.attackTimer = 60;
           playSe('slash');
           const tRef = targetMonster;
-          if (slashEffects.length >= 20) slashEffects.shift();
+          if (slashEffects.length >= 16) slashEffects.shift();
           slashEffects.push({
             x: tRef.x, y: tRef.y,
             angle: Math.atan2(tRef.y - player.y, tRef.x - player.x),
@@ -11239,11 +11359,11 @@ function update() {
         if (foundPath && foundPath.length > 0) {
           playerPath = foundPath;
           pathGoalKey = gKey;
-          pathRecalcCd = 18;
+          pathRecalcCd = 20;
         } else {
           playerPath = [];
           pathGoalKey = gKey;
-          pathRecalcCd = 18;
+          pathRecalcCd = 42;
           if (autoHunt) {
             if (targetMonster) {
               targetMonster.skipUntil = nowMs + 5000;
@@ -11417,7 +11537,7 @@ function update() {
       pr.age = (pr.age || 0) + 1;
       if (!pr.trail) pr.trail = [];
       pr.trail.push({ x: pr.x, y: pr.y });
-      if (pr.trail.length > 10) pr.trail.shift();
+      if (pr.trail.length > 7) pr.trail.shift();
       const pdx = pr.target.x - pr.x, pdy = pr.target.y - pr.y;
       const pdist = Math.hypot(pdx, pdy);
       if (pdist < 0.28) {
@@ -11451,7 +11571,7 @@ function update() {
       pr.age = (pr.age || 0) + 1;
       if (!pr.trail) pr.trail = [];
       pr.trail.push({ x: pr.x, y: pr.y });
-      if (pr.trail.length > 10) pr.trail.shift();
+      if (pr.trail.length > 7) pr.trail.shift();
       const pdx = tx - pr.x, pdy = ty - pr.y;
       const pdist = Math.hypot(pdx, pdy);
       if (pdist < 0.34) {
@@ -11477,7 +11597,7 @@ function update() {
         pushFloatingEffect({ x: c.x, y: c.y, text: `+${c.amount}G`, color: '#fde047', life: 34 });
         droppedCoins.splice(i, 1);
         saveGame();
-        renderAllUI();
+        scheduleUIRender();
       }
     }
 
@@ -11494,7 +11614,7 @@ function update() {
           setLog(`🧪 ドロップしたポーションを拾った！（現在 ${potions}/${MAX_POTIONS}個）`);
           droppedPotions.splice(i, 1);
           saveGame();
-          renderAllUI();
+          scheduleUIRender();
         } else if (!pItem.warned) {
           pItem.warned = true;
           showOverlayToast('⚠️ ポーションは99個までしか持てません！');
@@ -11517,7 +11637,7 @@ function update() {
           showOverlayToast(`✨ 仲間に加入！${isSh ? '🌈色違い ' : ''}No.${spec.no} ${spec.name}`);
           setLog(`✨『${isSh ? '🌈色違い ' : ''}No.${spec.no} ${spec.name}』をパーティーに加えた！`);
           droppedItems.splice(i, 1);
-          saveGame(true); renderAllUI();
+          saveGame(true); scheduleUIRender();
         } else if (box.length < boxCapacity) {
           playSe('get');
           box.push(createHench(c.type, null, false, isSh, false, false));
@@ -11526,7 +11646,7 @@ function update() {
           showOverlayToast(`📦 ボックスへ収納！${isSh ? '🌈色違い ' : ''}No.${spec.no} ${spec.name}`);
           setLog(`📦『${isSh ? '🌈色違い ' : ''}No.${spec.no} ${spec.name}』を水都の預かりボックスに送った！`);
           droppedItems.splice(i, 1);
-          saveGame(true); renderAllUI();
+          saveGame(true); scheduleUIRender();
         } else {
           setLog(`⚠️ パーティーも預かり所(${boxCapacity}体)も満杯です！都市で拡張か整理しよう！`);
         }
@@ -11724,8 +11844,8 @@ function update() {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-                }
-  // ==========================================
+}
+// ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・チャンク地形キャッシュシステム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -12001,9 +12121,8 @@ function drawDungeonBackdrop() {
     c.fillRect(0, 0, viewW, viewH);
   });
   ctx.drawImage(cached, 0, 0, viewW, viewH);
-}
-
-function drawFieldBackdrop() {
+                             }
+  function drawFieldBackdrop() {
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const key = `field_${currentAreaIdx}_${viewW}_${viewH}_${canvasDpr}`;
   const cached = getOrBuildBgCache(key, (c) => {
@@ -12626,8 +12745,8 @@ function drawMapBase() {
   ctx.restore();
 
   drawDynamicTerrainEffects();
-    }
-  function isScreenObjVisible(px, py, padX = 90, heightAbove = 220, padBelow = 40) {
+}
+function isScreenObjVisible(px, py, padX = 90, heightAbove = 220, padBelow = 40) {
   const z = camZoom > 0.01 ? camZoom : 1.0;
   const halfW = (viewW * 0.5) / z;
   const halfH = (viewH * 0.5) / z;
@@ -12692,9 +12811,9 @@ function drawFacilityIconBadge(x, y, kind) {
   ctx.fill();
   ctx.stroke();
 
-  const img = getTwemojiImage(st.emoji);
-  if (img && img.loaded) {
-    try { ctx.drawImage(img, x - 7.5, by - 7.5, 15, 15); } catch (e) {}
+  const drawable = getTwemojiDrawable(st.emoji);
+  if (drawable) {
+    try { ctx.drawImage(drawable, x - 7.5, by - 7.5, 15, 15); } catch (e) {}
   } else {
     ctx.font = `12px ${GAME_FONT_FAMILY}`;
     ctx.textAlign = 'center';
@@ -13037,9 +13156,8 @@ function drawPortAndShip(portObj, isReturnPort) {
       'rgba(147, 51, 234, 0.95)'
     );
   }
-}
-
-function drawDungeonStairs(posObj, isUp) {
+                              }
+  function drawDungeonStairs(posObj, isUp) {
   const p = worldToScreen(posObj.x, posObj.y);
   if (!isScreenObjVisible(p.x, p.y, 90, 100, 40)) return;
   const matP = worldToScreen(posObj.tx, posObj.ty);
@@ -13435,8 +13553,8 @@ function drawFieldPillar(pl) {
     ctx.fillRect(Math.round(p.x - 2), cy - 4, 4, 8);
     ctx.fillRect(Math.round(p.x - 4), cy - 2, 8, 4);
   }
-         }
-  function getStagePropPixelSprite(kind) {
+}
+function getStagePropPixelSprite(kind) {
   const key = `sprop_hd_${kind}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
 
@@ -13780,9 +13898,8 @@ function drawDropCoin(c) {
   ctx.beginPath(); ctx.ellipse(rx, fy, spinW, 5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fef9c3';
   ctx.fillRect(rx - 1, fy - 3, 2, 5);
-}
-
-function drawDropPotion(pItem) {
+      }
+  function drawDropPotion(pItem) {
   const p = worldToScreen(pItem.x, pItem.y);
   if (!isScreenObjVisible(p.x, p.y, 25, 35, 15)) return;
   const rx = Math.round(p.x);
@@ -13791,13 +13908,13 @@ function drawDropPotion(pItem) {
   ctx.beginPath(); ctx.ellipse(rx, Math.round(p.y + 5), 7, 3.5, 0, 0, Math.PI * 2); ctx.fill();
   const glowCv = getGlowSpriteCanvas('rgba(187, 247, 208, 0.9)', 'rgba(34, 197, 94, 0.3)', 14);
   ctx.drawImage(glowCv, rx - 14, fy - 14);
-  const img = getTwemojiImage('🧪');
-  if (img && img.loaded) {
+  const drawable = getTwemojiDrawable('🧪');
+  if (drawable) {
     ctx.save();
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     try {
-      ctx.drawImage(img, rx - 9, fy - 9, 18, 18);
+      ctx.drawImage(drawable, rx - 9, fy - 9, 18, 18);
     } catch (e) {}
     ctx.restore();
   } else {
@@ -13818,14 +13935,14 @@ function drawDropItem(c) {
   const fy = Math.round(p.y - 10 + Math.sin(c.phase) * 4);
   if (c.isShiny) {
     const hue = Math.floor(Date.now() * 0.25) % 360;
-    ctx.fillStyle = `hsla(${hue}, 95%, 70%, 0.45)`;
+    ctx.fillStyle = getCachedHsl(hue, 95, 70, 0.45);
     ctx.beginPath(); ctx.ellipse(rx, Math.round(p.y + 6), 12, 6, 0, 0, Math.PI * 2); ctx.fill();
     ctx.save();
     ctx.globalAlpha = 0.55;
-    ctx.fillStyle = `hsl(${hue}, 95%, 65%)`;
+    ctx.fillStyle = getCachedHsl(hue, 95, 65);
     ctx.beginPath(); ctx.arc(rx, fy, 14, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
-    ctx.fillStyle = `hsl(${(hue + 90) % 360}, 95%, 72%)`;
+    ctx.fillStyle = getCachedHsl(hue + 90, 95, 72);
     ctx.fillRect(rx - 4, fy - 4, 8, 8);
   } else {
     ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.ellipse(rx, Math.round(p.y + 6), 9, 4.5, 0, 0, Math.PI * 2); ctx.fill();
@@ -13843,10 +13960,10 @@ function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
     const hue = Math.floor(Date.now() * 0.36) % 360;
     return {
       core: '#ffffff',
-      light: `hsl(${hue}, 100%, 76%)`,
-      mid: `hsl(${(hue + 75) % 360}, 95%, 60%)`,
-      dark: `hsl(${(hue + 170) % 360}, 90%, 42%)`,
-      accent: `hsl(${(hue + 240) % 360}, 100%, 74%)`
+      light: getCachedHsl(hue, 100, 76),
+      mid: getCachedHsl(hue + 75, 95, 60),
+      dark: getCachedHsl(hue + 170, 90, 42),
+      accent: getCachedHsl(hue + 240, 100, 74)
     };
   }
   switch (race) {
@@ -14008,11 +14125,11 @@ function drawPlayerTitleBadge(px, py) {
 
     if (sk === 'rainbow') {
       const hue = Math.floor(t * 95) % 360;
-      grad.addColorStop(0, `hsl(${hue}, 95%, 55%)`);
-      grad.addColorStop(0.33, `hsl(${(hue + 90) % 360}, 95%, 55%)`);
-      grad.addColorStop(0.66, `hsl(${(hue + 180) % 360}, 95%, 55%)`);
-      grad.addColorStop(1, `hsl(${(hue + 270) % 360}, 95%, 55%)`);
-      glowCol = `hsl(${hue}, 100%, 70%)`;
+      grad.addColorStop(0, getCachedHsl(hue, 95, 55));
+      grad.addColorStop(0.33, getCachedHsl(hue + 90, 95, 55));
+      grad.addColorStop(0.66, getCachedHsl(hue + 180, 95, 55));
+      grad.addColorStop(1, getCachedHsl(hue + 270, 95, 55));
+      glowCol = getCachedHsl(hue, 100, 70);
     } else if (sk === 'abyss') {
       const p = 0.5 + 0.5 * Math.sin(t * 2.2);
       grad.addColorStop(0, '#0f172a');
@@ -14249,15 +14366,15 @@ function getMonsterLabelSprite(type, isShiny) {
   }
   const res = { cv, w, h };
   if (allReady) {
-    if (MONSTER_LABEL_CACHE.size >= 64) {
+    if (MONSTER_LABEL_CACHE.size >= 128) {
       const oldest = MONSTER_LABEL_CACHE.keys().next().value;
       if (oldest !== undefined) MONSTER_LABEL_CACHE.delete(oldest);
     }
     MONSTER_LABEL_CACHE.set(key, res);
   }
   return res;
-      }
-  function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
+}
+function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   const p = worldToScreen(wx, wy);
   if (!isScreenObjVisible(p.x, p.y, 95, 165, 45)) return;
 
@@ -14609,9 +14726,8 @@ function drawMonsterAttackEffect(ef) {
     }
   }
   ctx.restore();
-}
-
-function drawGodRays() {
+      }
+  function drawGodRays() {
   const curKey = `${currentZone}_${currentAreaIdx}_${viewW}_${viewH}_${canvasDpr}`;
   if (!godRaysCacheCv || godRaysCacheKey !== curKey) {
     const dpr = canvasDpr || 1;
@@ -14851,7 +14967,7 @@ function drawMinimap(force = false) {
   mCtx.fillStyle = '#22c55e';
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
 }
-  function draw() {
+function draw() {
   resizeGameCanvas();
   if (viewW <= 0 || viewH <= 0 || canvas.width <= 0 || canvas.height <= 0) return;
   if (ctx.isContextLost && ctx.isContextLost()) return;
@@ -15082,6 +15198,9 @@ function loop() {
   if (!isTitleActive && !document.hidden) {
     try {
       update();
+      if (uiDirtyPending) {
+        renderAllUI();
+      }
       if (!activeModal) {
         draw();
       }
