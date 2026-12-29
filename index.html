@@ -1727,7 +1727,7 @@
   @keyframes rainbowTitleShift {
     0%   { background-position: 0% 50%; }
     100% { background-position: 200% 50%; }
-                                }
+  }
   .title-equipped-box {
     display: flex;
     align-items: center;
@@ -2284,7 +2284,6 @@
     <div class="scroll-list-area" id="titleListArea"></div>
   </div>
 </div>
-
 <!-- 🪧 初心者案内所（項目別・見やすいガイド）モーダル -->
 <div id="guideModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card fixed-list-modal">
@@ -2344,7 +2343,7 @@
       <div class="modal-title">🏆 プレイヤーLvランキング掲示板</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
-    <div class="board-my-score-card" id="boardMyScoreCard"></div>
+    <div class="board-my-score-card" id="boardMyScoreCard" data-twemoji-done="1"></div>
     <div class="board-setup-box">
       <div class="panel-title"><span>✏️ プレイヤー名設定</span><span style="color:#0284c7;">最大16文字・週1回</span></div>
       <div class="rank-name-row">
@@ -2352,14 +2351,14 @@
         <button class="btn btn-swap" id="rankingNameSaveBtn" style="padding:4px 9px; font-size:10px; border-bottom-width:2px; flex-shrink:0;" onclick="saveRankingPlayerName()">💾 保存</button>
       </div>
       <div class="rank-cd-hint" id="rankingNameCdHint"></div>
-      <button class="btn btn-mix" id="publishRankingBtn" style="width:100%; padding:5px 6px; font-size:10.5px; border-bottom-width:2px;" onclick="publishToRankingBoard()">🏆 Lvと図鑑・パーティーをランキングに公開！</button>
+      <button class="btn btn-mix" id="publishRankingBtn" data-twemoji-done="1" style="width:100%; padding:5px 6px; font-size:10.5px; border-bottom-width:2px;" onclick="publishToRankingBoard()">🏆 Lvと図鑑・パーティーをランキングに公開！</button>
     </div>
     <div class="panel-title">
       <span>👑 プレイヤー レベルランキング（TOP 50）</span>
-      <button class="expand-box-btn" id="refreshRankingBtn" style="padding:2px 7px; font-size:9px;" onclick="manualRefreshRankingBoard()"><span class="rk-btn-icon">🔄</span> <span class="rk-btn-txt">更新</span></button>
+      <button class="expand-box-btn" id="refreshRankingBtn" data-twemoji-done="1" style="padding:2px 7px; font-size:9px;" onclick="manualRefreshRankingBoard()"><span class="rk-btn-icon">🔄</span> <span class="rk-btn-txt">更新</span></button>
     </div>
-    <div id="boardQuotaBanner" class="board-quota-banner hidden"></div>
-    <div id="boardRankingList" class="scroll-list-area"></div>
+    <div id="boardQuotaBanner" class="board-quota-banner hidden" data-twemoji-done="1"></div>
+    <div id="boardRankingList" class="scroll-list-area" data-twemoji-done="1"></div>
   </div>
 </div>
 <!-- ⚙️ 設定工房（音量・プレゼントコード・データ引継ぎ・初期化）モーダル -->
@@ -2476,11 +2475,11 @@ const RANKING_FETCH_LIMIT = 50;
 const RANKING_DISPLAY_LIMIT = 50;
 
 let isTitleActive = true;
-let viewW = 540, viewH = 580, canvasDpr = 1;
+let viewW = 540, viewH = 580, canvasDpr = 2;
 let lastCanvasBoxW = 0, lastCanvasBoxH = 0, lastCanvasBoxDpr = 0;
 
 function getCanvasDpr() {
-  return Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+  return Math.min(3, Math.max(2, window.devicePixelRatio || 1));
 }
 
 function resizeGameCanvas() {
@@ -2561,12 +2560,13 @@ if (typeof ResizeObserver === 'function') {
       }
     }).observe(cBoxObs);
   }
-  }
-  // ==========================================
-// UI・Canvas共通 Twemoji (SVG) 統一描画＆ビットマップキャッシュ＆軽量Observer
+}
+// ==========================================
+// UI・Canvas共通 Twemoji (SVG) 統一描画＆ビットマップキャッシュ＆直接HTML生成
 // ==========================================
 let twemojiReady = false;
 let isParsingTwemoji = false;
+const EMOJI_URL_CACHE = new Map();
 const EMOJI_IMG_CACHE = {};
 const EMOJI_BITMAP_CACHE = {};
 const EMOJI_SEG_CACHE = new Map();
@@ -2579,7 +2579,7 @@ const PRELOAD_EMOJIS = [
   '🔓', '🧬', '🌈', '⚰️', '❓', '💡', '✏️', '👑', '🎵', '🎶',
   '🔔', '📊', '💾', '📂', '🗑️', '⚠️', '💥', '💓', '⚗️', '🆙',
   '⬆️', '⬇️', '💀', '🍃', '➕', '🗡️', '💫', '💰', '🎉', '⭐',
-  '🎁', '🌅', '☀️', '🌙', '🚪', '🎯', '🌱', '👿', '🌟', '🪐', '🗝️'
+  '🎁', '🌅', '☀️', '🌙', '🚪', '🎯', '🌱', '👿', '🌟', '🪐', '🗝️', '⏳'
 ];
 const graphemeSegmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
   ? new Intl.Segmenter('ja', { granularity: 'grapheme' })
@@ -2587,23 +2587,72 @@ const graphemeSegmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
 
 function getTwemojiUrl(emojiStr) {
   if (!emojiStr) return '';
+  const cached = EMOJI_URL_CACHE.get(emojiStr);
+  if (cached) return cached;
+  let url = '';
   try {
-    if (typeof twemoji !== 'undefined') {
-      const tmp = document.createElement('span');
-      tmp.textContent = emojiStr;
-      twemoji.parse(tmp, { folder: 'svg', ext: '.svg' });
-      const img = tmp.querySelector('img.emoji');
-      if (img && img.src) return img.src;
+    if (typeof twemoji !== 'undefined' && twemoji.convert && typeof twemoji.convert.toCodePoint === 'function') {
+      const clean = emojiStr.indexOf('\u200d') < 0 ? emojiStr.replace(/\uFE0F/g, '') : emojiStr;
+      const code = twemoji.convert.toCodePoint(clean);
+      if (code) url = `https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/${code}.svg`;
     }
   } catch (e) {}
-  const cps = [];
-  for (const ch of emojiStr) {
-    const cp = ch.codePointAt(0);
-    if (cp) cps.push(cp.toString(16));
+  if (!url) {
+    const cps = [];
+    for (const ch of emojiStr) {
+      const cp = ch.codePointAt(0);
+      if (cp) cps.push(cp.toString(16));
+    }
+    const hasZwj = cps.includes('200d');
+    const filtered = hasZwj ? cps : cps.filter(c => c !== 'fe0f');
+    url = `https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/${filtered.join('-')}.svg`;
   }
-  const hasZwj = cps.includes('200d');
-  const filtered = hasZwj ? cps : cps.filter(c => c !== 'fe0f');
-  return `https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/${filtered.join('-')}.svg`;
+  if (EMOJI_URL_CACHE.size < 512) EMOJI_URL_CACHE.set(emojiStr, url);
+  return url;
+}
+
+function escapeEmojiAttr(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function toTwemojiHtml(str, escapeText = true) {
+  if (str === null || str === undefined) return '';
+  const s = String(str);
+  if (!s) return '';
+  if (!EMOJI_DETECT_RE.test(s)) {
+    return escapeText ? escapeHtml(s) : s;
+  }
+  const segs = splitEmojiSegments(s);
+  let out = '';
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i];
+    if (seg.isEmoji) {
+      const url = getTwemojiUrl(seg.text);
+      const alt = escapeEmojiAttr(seg.text);
+      out += `<img class="emoji" draggable="false" alt="${alt}" src="${url}">`;
+    } else {
+      out += escapeText ? escapeHtml(seg.text) : seg.text;
+    }
+  }
+  return out;
+}
+
+function replaceHtmlTextEmojis(html) {
+  if (!html) return '';
+  const s = String(html);
+  if (!EMOJI_DETECT_RE.test(s)) return s;
+  const parts = s.split(/(<[^>]+>)/g);
+  let out = '';
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (!part) continue;
+    if (part[0] === '<' && part[part.length - 1] === '>') {
+      out += part;
+    } else {
+      out += toTwemojiHtml(part, false);
+    }
+  }
+  return out;
 }
 
 function rasterizeTwemojiBitmap(emojiStr, img) {
@@ -2721,7 +2770,7 @@ function measureRichTextWidth(c, text, fontStr, emojiSize) {
 }
 
 function drawRichText(c, text, x, y, opts = {}) {
-  const fontStr = opts.font || `900 12px ${GAME_FONT_FAMILY}`;
+  const fontStr = opts.font || `800 12px ${GAME_FONT_FAMILY}`;
   const emojiSize = opts.emojiSize || 12;
   const fillStyle = opts.fillStyle || '#ffffff';
   const strokeStyle = opts.strokeStyle || null;
@@ -2767,6 +2816,7 @@ function drawRichText(c, text, x, y, opts = {}) {
         c.lineWidth = lineWidth;
         c.strokeStyle = strokeStyle;
         c.lineJoin = 'round';
+        c.lineCap = 'round';
         c.strokeText(seg.text, curX, y);
       }
       c.fillStyle = fillStyle;
@@ -2785,11 +2835,17 @@ function initTwemoji() {
   let obs = null;
   const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'CANVAS', 'IMG', 'SVG']);
 
+  const isTwemojiDoneElement = (el) => {
+    if (!el || el.nodeType !== Node.ELEMENT_NODE) return false;
+    if (el.dataset && el.dataset.twemojiDone === '1') return true;
+    return Boolean(el.closest && el.closest('[data-twemoji-done="1"]'));
+  };
+
   const parseElSafe = (el) => {
     if (!el || isParsingTwemoji) return;
     if (el.nodeType === Node.TEXT_NODE) el = el.parentElement;
     if (!el || el.nodeType !== Node.ELEMENT_NODE) return;
-    if (SKIP_TAGS.has(el.tagName)) return;
+    if (SKIP_TAGS.has(el.tagName) || isTwemojiDoneElement(el)) return;
     const rawTxt = el.textContent || '';
     if (!rawTxt || !EMOJI_DETECT_RE.test(rawTxt)) return;
     isParsingTwemoji = true;
@@ -2811,14 +2867,16 @@ function initTwemoji() {
     const limit = Math.min(targets.length, 24);
     for (let i = 0; i < limit; i++) {
       const el = targets[i];
-      if (el && el.isConnected) parseElSafe(el);
+      if (el && el.isConnected && !isTwemojiDoneElement(el)) parseElSafe(el);
     }
     if (targets.length > limit) {
       for (let i = limit; i < targets.length; i++) {
-        if (targets[i] && targets[i].isConnected) pendingTargets.add(targets[i]);
+        if (targets[i] && targets[i].isConnected && !isTwemojiDoneElement(targets[i])) pendingTargets.add(targets[i]);
       }
-      timerScheduled = true;
-      setTimeout(flushTargets, 40);
+      if (pendingTargets.size > 0) {
+        timerScheduled = true;
+        setTimeout(flushTargets, 40);
+      }
     }
   };
 
@@ -2827,17 +2885,18 @@ function initTwemoji() {
     let added = false;
     for (let i = 0; i < muts.length; i++) {
       const m = muts[i];
+      if (m.target && isTwemojiDoneElement(m.target)) continue;
       if (!m.addedNodes || m.addedNodes.length === 0) continue;
       for (let j = 0; j < m.addedNodes.length; j++) {
         const n = m.addedNodes[j];
         if (n.nodeType === Node.ELEMENT_NODE) {
-          if (SKIP_TAGS.has(n.tagName)) continue;
+          if (SKIP_TAGS.has(n.tagName) || isTwemojiDoneElement(n)) continue;
           if (EMOJI_DETECT_RE.test(n.textContent || '')) {
             pendingTargets.add(n);
             added = true;
           }
         } else if (n.nodeType === Node.TEXT_NODE) {
-          if (m.target && !SKIP_TAGS.has(m.target.tagName) && EMOJI_DETECT_RE.test(n.nodeValue || '')) {
+          if (m.target && !SKIP_TAGS.has(m.target.tagName) && !isTwemojiDoneElement(m.target) && EMOJI_DETECT_RE.test(n.nodeValue || '')) {
             pendingTargets.add(m.target);
             added = true;
           }
@@ -3077,8 +3136,7 @@ function applyAudioVolumes() {
   }
   syncAudioUI();
 }
-
-function syncAudioUI() {
+  function syncAudioUI() {
   const bSlider = document.getElementById('bgmVolSlider');
   const bText = document.getElementById('bgmVolText');
   const bBtn = document.getElementById('bgmMuteBtn');
@@ -3213,6 +3271,7 @@ function playNoiseBurst(dur, filterFreq, vol, targetGain, delay = 0) {
 function startGameFromTitle() {
   if (!isTitleActive) return;
   isTitleActive = false;
+  if (typeof resetLoopClock === 'function') resetLoopClock();
   const wrap = document.getElementById('gameWrapper');
   if (wrap) wrap.classList.remove('title-hidden');
   syncViewportLayout();
@@ -3424,8 +3483,11 @@ function playSe(type) {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     pauseAllMp3Bgm(false);
-  } else if (!isTitleActive && !audioState.bgmMuted && audioState.bgmVol > 0) {
-    startBgmForCurrentZone();
+  } else {
+    if (typeof resetLoopClock === 'function') resetLoopClock();
+    if (!isTitleActive && !audioState.bgmMuted && audioState.bgmVol > 0) {
+      startBgmForCurrentZone();
+    }
   }
 });
 
@@ -3711,7 +3773,8 @@ function updateDailyEventBadge(announceIfNew = false) {
       const txt = `${info.label} EXP&G 2倍 (残${info.remMin}分)`;
       if (el.dataset.lastTxt !== txt) {
         el.dataset.lastTxt = txt;
-        el.textContent = txt;
+        el.dataset.twemojiDone = '1';
+        el.innerHTML = toTwemojiHtml(txt, true);
       }
       el.classList.remove('hidden');
     } else {
@@ -3857,8 +3920,8 @@ function isFieldRoadTile(areaIdx, wx, wy) {
   const curveX = 21.5 + Math.sin(sy * 0.25) * 1.8;
   const curveY = 21.5 + Math.cos(sx * 0.22) * 1.8;
   return (Math.abs(sx - curveX) <= 1.0 && sy >= 6 && sy <= 39) || (Math.abs(sy - curveY) <= 0.95 && sx >= 7 && sx <= 36);
-}
-const MIX_TABLE = {
+    }
+  const MIX_TABLE = {
   'slime+slime': 'kingslime',
   'goblin+goblin': 'orc',
   'frog+bee': 'spider',
@@ -4312,8 +4375,8 @@ const PLAYER_TITLES = {
 
 function getTitleObj(titleId) {
   return (titleId && PLAYER_TITLES[titleId]) ? PLAYER_TITLES[titleId] : null;
-                              }
-  const MISSION_DEFS = [
+}
+const MISSION_DEFS = [
   // ===== 簡単（チュートリアル含む） =====
   {
     id: 'm_tut_port',
@@ -4618,7 +4681,7 @@ function getTitleObj(titleId) {
     reward: { type: 'title', titleId: 't_zukan200' }
   }
 ];
-let nextUid = 1;
+  let nextUid = 1;
 function createHench(type, lvOverride = null, isMixBorn = false, isShiny = false, isLocked = false, isStarter = false) {
   const spec = MONSTER_SPECS[type];
   const lv = Math.min(MONSTER_MAX_LV, Math.max(1, lvOverride || spec.baseLv));
@@ -4791,7 +4854,8 @@ function spawnStepParticle(wx, wy, color) {
 function showZoneBanner(text) {
   const el = document.getElementById('zoneBannerOverlay');
   if (!el) return;
-  el.textContent = text;
+  el.dataset.twemojiDone = '1';
+  el.innerHTML = toTwemojiHtml(text, true);
   el.classList.remove('show');
   void el.offsetWidth;
   el.classList.add('show');
@@ -4800,7 +4864,8 @@ function showZoneBanner(text) {
 function showOverlayToast(text) {
   const el = document.getElementById('toastOverlay');
   if (!el) return;
-  el.textContent = text;
+  el.dataset.twemojiDone = '1';
+  el.innerHTML = toTwemojiHtml(text, true);
   el.classList.remove('show');
   void el.offsetWidth;
   el.classList.add('show');
@@ -4927,7 +4992,6 @@ function getNavGridForCurrentMap() {
       pathBlocked[y * w + x] = isBlockedRaw(currentZone, currentAreaIdx, x + 0.5, y + 0.5) ? 1 : 0;
     }
   }
-  // 2x2タイル単位よりもさらに精密な 1x1タイルごとの 3値キャッシュ (0:完全通行可, 1:境界のため厳密判定必要, 2:完全通行不可)
   const cellState = new Uint8Array(w * h);
   const subSamples = [[0.02, 0.02], [0.5, 0.02], [0.98, 0.02], [0.02, 0.5], [0.5, 0.5], [0.98, 0.5], [0.02, 0.98], [0.5, 0.98], [0.98, 0.98]];
   for (let y = 0; y < h; y++) {
@@ -4960,7 +5024,6 @@ function isBlocked(nx, ny) {
 
 function isNpcBlocked(nx, ny, selfNpc = null) {
   if (nx < 4.7 || nx > TOWN_MAP.w - 4.7 || ny < 4.7 || ny > TOWN_MAP.h - 4.7) return true;
-  // 住民の体幅分の周囲チェック（水路の縁・壁際にめり込まないよう4方向も確認）
   const r = 0.28;
   const tx0 = Math.floor(nx - r), tx1 = Math.floor(nx + r);
   const ty0 = Math.floor(ny - r), ty1 = Math.floor(ny + r);
@@ -4970,7 +5033,6 @@ function isNpcBlocked(nx, ny, selfNpc = null) {
   const cu = (nx - townCastle.x) - (ny - townCastle.y);
   const cv = (nx - townCastle.x) + (ny - townCastle.y);
   if (((cu * cu) / (3.15 * 3.15) + ((cv + 0.35) * (cv + 0.35)) / (1.85 * 1.85)) < 1.0) return true;
-  // 背の高い建物の北西側（画面上の陰になって一瞬消える領域）も進入禁止にする
   if (nx < townCastle.x + 0.3 && ny < townCastle.y + 0.3 && Math.hypot(nx - townCastle.x, ny - townCastle.y) < 3.1) return true;
   if (Math.hypot(nx - townFountain.x, ny - townFountain.y) < townFountain.r + 0.38) return true;
   const facilities = [
@@ -5046,8 +5108,8 @@ function isBlockedForPath(nx, ny, avoidFacilityId = null) {
     if (isOtherFacilityTriggerZone(nx, ny, avoidFacilityId, 0.42)) return true;
   }
   return false;
-    }
-  // ==========================================
+}
+// ==========================================
 // 凹型・浮遊島マップ対応 BFS経路探索（事前計算グリッド＋配列再利用で高速化）
 // ==========================================
 let playerPath = [];
@@ -5318,6 +5380,7 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
   updateAtmosphereOverlay();
   renderAllUI();
   startBgmForCurrentZone();
+  if (typeof resetLoopClock === 'function') resetLoopClock();
   if (fromField) playSe('gate');
   showZoneBanner('🏰 水都エルディア・エルディア城広場');
   if (customMsg) {
@@ -5402,6 +5465,7 @@ async function enterField(areaIdx) {
   saveGame(true);
   renderAllUI();
   startBgmForCurrentZone();
+  if (typeof resetLoopClock === 'function') resetLoopClock();
   playSe('gate');
   showZoneBanner(`Stage ${areaIdx + 1}: ${AREAS[areaIdx].name}（推奨Lv.${AREAS[areaIdx].reqLv}以上）`);
   setLog(`⛵ 冒険船で航海し、Stage ${areaIdx + 1}『${AREAS[areaIdx].name}』の港に到着した！`);
@@ -5495,6 +5559,7 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
   saveGame(true);
   renderAllUI();
   startBgmForCurrentZone();
+  if (typeof resetLoopClock === 'function') resetLoopClock();
   playSe('gate');
   showZoneBanner(`⚔️ ダンジョン ${targetFloor}F`);
   if (floorPool && floorPool.length > 0) {
@@ -5505,9 +5570,8 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
     setLog(`⚔️ ダンジョン ${targetFloor}F に到着した！（※${targetFloor}Fのモンスターはまだ実装されていません）`);
   }
   if (!isTitleActive) draw();
-}
-
-function returnToTown() {
+    }
+  function returnToTown() {
   if (currentZone === 'town') return;
   if (currentZone === 'dungeon') {
     enterTown(true, '⚔️ ダンジョンから水都エルディアへ戻った！', 'dungeon');
@@ -5561,9 +5625,14 @@ function updateZoneUI() {
   const isDungeon = currentZone === 'dungeon';
   const bannerEl = document.getElementById('areaBanner');
   if (bannerEl) {
-    if (isTown) bannerEl.textContent = '🏰 水都エルディア・エルディア城広場';
-    else if (isDungeon) bannerEl.textContent = `⚔️ ダンジョン ${currentDungeonFloor}F`;
-    else bannerEl.textContent = `STG${currentAreaIdx + 1}: ${AREAS[currentAreaIdx].name}`;
+    const bannerTxt = isTown
+      ? '🏰 水都エルディア・エルディア城広場'
+      : (isDungeon ? `⚔️ ダンジョン ${currentDungeonFloor}F` : `STG${currentAreaIdx + 1}: ${AREAS[currentAreaIdx].name}`);
+    if (bannerEl.dataset.lastTxt !== bannerTxt) {
+      bannerEl.dataset.lastTxt = bannerTxt;
+      bannerEl.dataset.twemojiDone = '1';
+      bannerEl.innerHTML = toTwemojiHtml(bannerTxt, true);
+    }
   }
   const tag = document.getElementById('zoneTag');
   if (tag) {
@@ -5595,17 +5664,25 @@ function updateZoneUI() {
   const retBtn = document.getElementById('returnShipHudBtn');
   if (retBtn) {
     retBtn.classList.toggle('hidden', isTown);
-    if (isDungeon) {
-      retBtn.textContent = currentDungeonFloor === 1 ? '🚪 街へ戻る' : `⬇️ ${currentDungeonFloor - 1}Fへ`;
-    } else {
-      retBtn.textContent = '⛵ 水都へ戻る';
+    const retTxt = isDungeon
+      ? (currentDungeonFloor === 1 ? '🚪 街へ戻る' : `⬇️ ${currentDungeonFloor - 1}Fへ`)
+      : '⛵ 水都へ戻る';
+    if (retBtn.dataset.lastTxt !== retTxt) {
+      retBtn.dataset.lastTxt = retTxt;
+      retBtn.dataset.twemojiDone = '1';
+      retBtn.innerHTML = toTwemojiHtml(retTxt, true);
     }
   }
   const autoBtn = document.getElementById('autoHuntBtn');
   if (autoBtn) {
     const showAuto = currentZone === 'field' || (isDungeon && Boolean(DUNGEON_FLOOR_POOLS[currentDungeonFloor]));
     autoBtn.classList.toggle('hidden', !showAuto);
-    autoBtn.textContent = autoHunt ? '🔄 オート:ON' : '🔄 オート:OFF';
+    const autoTxt = autoHunt ? '🔄 オート:ON' : '🔄 オート:OFF';
+    if (autoBtn.dataset.lastTxt !== autoTxt) {
+      autoBtn.dataset.lastTxt = autoTxt;
+      autoBtn.dataset.twemojiDone = '1';
+      autoBtn.innerHTML = toTwemojiHtml(autoTxt, true);
+    }
     autoBtn.classList.toggle('active', autoHunt);
   }
 }
@@ -5624,7 +5701,8 @@ function setLog(msg) {
   const el = document.getElementById('logBox');
   if (el && el.dataset.lastLog !== msg) {
     el.dataset.lastLog = msg;
-    el.textContent = msg;
+    el.dataset.twemojiDone = '1';
+    el.innerHTML = toTwemojiHtml(msg, true);
   }
 }
 
@@ -6213,8 +6291,8 @@ function getCoffinPixelSprite(isShiny, floatFrame) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-          }
-  // ==========================================
+}
+// ==========================================
 // 64×64 GIFモンスター＆建物・船デコーダ／静止画ポートレートエンジン
 // ==========================================
 const MONSTER_GIF_CACHE = new Map();
@@ -6301,9 +6379,8 @@ function ensureDungeonExitImage() {
   img.src = encodeURI('ダンジョン出口.png');
   dungeonExitImg = img;
   return img;
-}
-
-const MONSTER_DRAW_SIZE_OVERRIDE = {
+  }
+  const MONSTER_DRAW_SIZE_OVERRIDE = {
   slime: 34,
   rabbit: 38,
   goblin: 42,
@@ -7241,7 +7318,7 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
     c.fillRect(px, py, 2, 2);
   }
   c.restore();
-  }
+        }
   function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0, atkOffsetX = 0, atkOffsetY = 0, atkScaleX = 1, atkScaleY = 1) {
   if (isDead) {
     const coffinFrame = Math.floor(Date.now() * 0.003) % 2;
@@ -7268,9 +7345,10 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
     drawShinyMagicCircle(c, timer, circleScale, 7, 1.0);
   }
 
-  c.save();
-  const pivotY = 8;
-  if (tiltAngle !== 0 || walkBobY !== 0 || atkScaleX !== 1 || atkScaleY !== 1) {
+  const needInnerXform = (tiltAngle !== 0 || walkBobY !== 0 || atkScaleX !== 1 || atkScaleY !== 1);
+  if (needInnerXform) {
+    c.save();
+    const pivotY = 8;
     c.translate(0, pivotY + walkBobY);
     if (tiltAngle !== 0) c.rotate(tiltAngle);
     if (atkScaleX !== 1 || atkScaleY !== 1) c.scale(atkScaleX, atkScaleY);
@@ -7289,7 +7367,9 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
       c.drawImage(fbImg, dx, dy, drawSize, drawSize);
     }
   }
-  c.restore();
+  if (needInnerXform) {
+    c.restore();
+  }
   c.restore();
 }
 
@@ -7394,7 +7474,7 @@ function buildTitleBadgeHtml(titleId, compact = false) {
   const cls = 'title-badge-pill' + styleCls;
   const sty = compact ? 'padding:1px 5px; font-size:8px;' : '';
   const icon = t.icon || (t.isRainbow ? '🌈' : '👑');
-  return `<span class="${cls}" style="${sty}">${icon} ${escapeHtml(t.name)}</span>`;
+  return `<span class="${cls}" style="${sty}">${toTwemojiHtml(icon, true)} ${toTwemojiHtml(t.name, true)}</span>`;
 }
 
 function getMissionProgress(mDef) {
@@ -7471,15 +7551,27 @@ function updateMissionTrackerUI() {
   if (!picked) {
     boxEl.classList.remove('claimable');
     boxEl.dataset.trackerMissionId = '';
-    if (headEl && headEl.textContent !== '🏆 ミッション制覇！') headEl.textContent = '🏆 ミッション制覇！';
+    if (headEl && headEl.dataset.raw !== '🏆 ミッション制覇！') {
+      headEl.dataset.raw = '🏆 ミッション制覇！';
+      headEl.dataset.twemojiDone = '1';
+      headEl.innerHTML = toTwemojiHtml('🏆 ミッション制覇！', true);
+    }
     if (diffEl) {
       if (diffEl.textContent !== '完了') diffEl.textContent = '完了';
       if (diffEl.className !== 'mission-diff-pill easy') diffEl.className = 'mission-diff-pill easy';
     }
-    if (titleEl && titleEl.textContent !== '全ミッション達成おめでとう！') titleEl.textContent = '全ミッション達成おめでとう！';
+    if (titleEl && titleEl.dataset.raw !== '全ミッション達成おめでとう！') {
+      titleEl.dataset.raw = '全ミッション達成おめでとう！';
+      titleEl.dataset.twemojiDone = '1';
+      titleEl.textContent = '全ミッション達成おめでとう！';
+    }
     const doneTxt = `${MISSION_DEFS.length}/${MISSION_DEFS.length}`;
     if (progEl && progEl.textContent !== doneTxt) progEl.textContent = doneTxt;
-    if (rewEl && rewEl.textContent !== 'タップで一覧') rewEl.textContent = 'タップで一覧';
+    if (rewEl && rewEl.dataset.raw !== 'タップで一覧') {
+      rewEl.dataset.raw = 'タップで一覧';
+      rewEl.dataset.twemojiDone = '1';
+      rewEl.textContent = 'タップで一覧';
+    }
     if (barEl && barEl.style.width !== '100%') barEl.style.width = '100%';
     return;
   }
@@ -7492,7 +7584,8 @@ function updateMissionTrackerUI() {
   const headTxt = st.isClaimable ? '🎁 達成！タップで受取' : (m.isTutorial ? '🌱 チュートリアル' : '🎯 次のミッション');
   if (headEl && headEl.dataset.raw !== headTxt) {
     headEl.dataset.raw = headTxt;
-    headEl.textContent = headTxt;
+    headEl.dataset.twemojiDone = '1';
+    headEl.innerHTML = toTwemojiHtml(headTxt, true);
   }
   if (diffEl) {
     const dTxt = m.diff === 'easy' ? '簡単' : (m.diff === 'normal' ? '普通' : '難しい');
@@ -7502,14 +7595,16 @@ function updateMissionTrackerUI() {
   }
   if (titleEl && titleEl.dataset.raw !== m.title) {
     titleEl.dataset.raw = m.title;
-    titleEl.textContent = m.title;
+    titleEl.dataset.twemojiDone = '1';
+    titleEl.innerHTML = toTwemojiHtml(m.title, true);
   }
   const pTxt = `${st.cur} / ${st.target}`;
   if (progEl && progEl.textContent !== pTxt) progEl.textContent = pTxt;
   const rTxt = `報酬:${formatMissionRewardShort(m.reward)}`;
   if (rewEl && rewEl.dataset.raw !== rTxt) {
     rewEl.dataset.raw = rTxt;
-    rewEl.textContent = rTxt;
+    rewEl.dataset.twemojiDone = '1';
+    rewEl.innerHTML = toTwemojiHtml(rTxt, true);
   }
   const wPct = `${Math.round((st.cur / Math.max(1, st.target)) * 100)}%`;
   if (barEl && barEl.style.width !== wPct) barEl.style.width = wPct;
@@ -7646,7 +7741,8 @@ function renderMissionModal() {
   if (clearEl) clearEl.textContent = `${clearedTotal} / ${MISSION_DEFS.length}`;
   if (claimAllBtn) {
     claimAllBtn.disabled = claimableTotal === 0;
-    claimAllBtn.textContent = claimableTotal > 0 ? `🎁 一括受取 (${claimableTotal}件)` : '🎁 一括受取';
+    claimAllBtn.dataset.twemojiDone = '1';
+    claimAllBtn.innerHTML = toTwemojiHtml(claimableTotal > 0 ? `🎁 一括受取 (${claimableTotal}件)` : '🎁 一括受取', true);
   }
 
   const filtered = MISSION_DEFS.filter(m => activeMissionTab === 'all' || m.diff === activeMissionTab);
@@ -7657,6 +7753,7 @@ function renderMissionModal() {
     return rank(sa) - rank(sb);
   });
 
+  listEl.dataset.twemojiDone = '1';
   listEl.innerHTML = '';
   const frag = document.createDocumentFragment();
   filtered.forEach(m => {
@@ -7672,15 +7769,16 @@ function renderMissionModal() {
     if (m.reward.type === 'title') {
       rewardBadgeHtml = `<span style="font-size:9.5px; font-weight:900; color:#475569;">報酬：</span>${buildTitleBadgeHtml(m.reward.titleId)}`;
     } else {
-      rewardBadgeHtml = `<span class="mission-reward-pill">🎁 報酬：${formatMissionRewardShort(m.reward)}</span>`;
+      rewardBadgeHtml = `<span class="mission-reward-pill">${toTwemojiHtml('🎁 報酬：' + formatMissionRewardShort(m.reward), true)}</span>`;
     }
 
+    const headIcon = st.isClaimed ? '✅ ' : (st.isClaimable ? '🎁 ' : '🎯 ');
     card.innerHTML =
       `<div class="mission-card-head">` +
-        `<div class="mission-card-title">${st.isClaimed ? '✅ ' : (st.isClaimable ? '🎁 ' : '🎯 ')}${escapeHtml(m.title)}</div>` +
+        `<div class="mission-card-title">${toTwemojiHtml(headIcon + m.title, true)}</div>` +
         `<span class="mission-diff-pill ${diffCls}">${diffLabel}</span>` +
       `</div>` +
-      `<div class="mission-card-desc">${escapeHtml(m.desc)}</div>` +
+      `<div class="mission-card-desc">${toTwemojiHtml(m.desc, true)}</div>` +
       `<div class="mission-prog-wrap">` +
         `<div class="mission-prog-bg"><div class="mission-prog-fill" style="width:${pct}%;"></div></div>` +
         `<span class="mission-prog-txt">${st.cur} / ${st.target}</span>` +
@@ -7700,7 +7798,7 @@ function renderMissionModal() {
       btn.textContent = '✓ 受取済';
     } else if (st.isClaimable) {
       btn.className = 'btn btn-mix';
-      btn.textContent = '🎁 受取';
+      btn.innerHTML = toTwemojiHtml('🎁 受取', true);
       btn.onclick = () => claimMissionReward(m.id);
     } else {
       btn.className = 'btn btn-swap';
@@ -7751,6 +7849,7 @@ function renderTitleShopModal() {
   const unequipBtn = document.getElementById('titleUnequipBtn');
   const listEl = document.getElementById('titleListArea');
   if (prevEl) {
+    prevEl.dataset.twemojiDone = '1';
     prevEl.innerHTML = equippedTitleId
       ? buildTitleBadgeHtml(equippedTitleId)
       : '<span style="font-size:11px; color:#cbd5e1; font-weight:800;">未設定（称号なし）</span>';
@@ -7758,6 +7857,7 @@ function renderTitleShopModal() {
   if (unequipBtn) unequipBtn.disabled = !equippedTitleId;
   if (!listEl) return;
 
+  listEl.dataset.twemojiDone = '1';
   listEl.innerHTML = '';
   const frag = document.createDocumentFragment();
   Object.values(PLAYER_TITLES).forEach(t => {
@@ -7770,7 +7870,7 @@ function renderTitleShopModal() {
     const left = document.createElement('div');
     left.style.cssText = 'min-width:0; flex:1;';
     left.innerHTML = `<div>${buildTitleBadgeHtml(t.id)}</div>` +
-      `<div style="font-size:9.5px; color:#475569; font-weight:800; margin-top:4px;">${owned ? '✨ 獲得済み！' : '🔒 '}${escapeHtml(t.desc)}</div>`;
+      `<div style="font-size:9.5px; color:#475569; font-weight:800; margin-top:4px;">${toTwemojiHtml((owned ? '✨ 獲得済み！' : '🔒 ') + t.desc, true)}</div>`;
     card.appendChild(left);
 
     const btn = document.createElement('button');
@@ -8820,7 +8920,7 @@ function confirmMixInModal() {
     'btn-mix',
     executeMixInModal
   );
-      }
+}
   function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
@@ -9575,7 +9675,7 @@ function renderZukanModal() {
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-          }
+}
   // ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
@@ -9847,6 +9947,7 @@ function ensureRankingLoadedOnOpen() {
 function updateRefreshBtnCooldownUI() {
   const btn = document.getElementById('refreshRankingBtn');
   if (!btn) return;
+  btn.dataset.twemojiDone = '1';
   const elapsed = Date.now() - rkLastManualRefreshAt;
   const remMs = Math.max(0, RANKING_REFRESH_CD_MS - elapsed);
   let nextDisabled = false;
@@ -9863,8 +9964,8 @@ function updateRefreshBtnCooldownUI() {
   }
   let iconSpan = btn.querySelector('.rk-btn-icon');
   let txtSpan = btn.querySelector('.rk-btn-txt');
-  if (!iconSpan || !txtSpan) {
-    btn.innerHTML = '<span class="rk-btn-icon">🔄</span> <span class="rk-btn-txt"></span>';
+  if (!iconSpan || !txtSpan || !iconSpan.querySelector('img.emoji')) {
+    btn.innerHTML = `<span class="rk-btn-icon">${toTwemojiHtml('🔄', false)}</span> <span class="rk-btn-txt"></span>`;
     txtSpan = btn.querySelector('.rk-btn-txt');
   }
   if (txtSpan && txtSpan.textContent !== nextTxt) {
@@ -10125,13 +10226,18 @@ function renderBoardModal() {
   }
   if (pubBtn) {
     pubBtn.disabled = rkIsSubmitting;
+    pubBtn.dataset.twemojiDone = '1';
     const pubTxt = rkIsSubmitting ? '⏳ ランキングへ送信中…' : '🏆 Lvと図鑑・称号・パーティーをランキングに公開！';
     if (pubBtn.dataset.lastTxt !== pubTxt) {
       pubBtn.dataset.lastTxt = pubTxt;
-      pubBtn.textContent = pubTxt;
+      pubBtn.innerHTML = toTwemojiHtml(pubTxt, true);
     }
   }
   updateRefreshBtnCooldownUI();
+
+  const crownEmojiHtml = toTwemojiHtml('👑', false);
+  const bookEmojiHtml = toTwemojiHtml('📖', false);
+  const rainbowEmojiHtml = toTwemojiHtml('🌈', false);
 
   const totalZukanFound = discovered.length + shinyDiscovered.length;
   const totalZukanMax = (ALL_SPECS_SORTED_ASC.length + DUNGEON_SPECS_SORTED_ASC.length) * 2;
@@ -10140,8 +10246,9 @@ function renderBoardModal() {
     : '';
   const myTitleHtml = equippedTitleId ? ` ${buildTitleBadgeHtml(equippedTitleId, true)}` : '';
 
+  myCard.dataset.twemojiDone = '1';
   myCard.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">` +
-    `<div style="min-width:0;"><div style="font-size:8.5px; color:#fde047; font-weight:900; display:flex; align-items:center; gap:4px; flex-wrap:wrap;"><span>👑 ${escapeHtml(playerName)}</span>${myTitleHtml}</div>` +
+    `<div style="min-width:0;"><div style="font-size:8.5px; color:#fde047; font-weight:900; display:flex; align-items:center; gap:4px; flex-wrap:wrap;"><span>${crownEmojiHtml} ${toTwemojiHtml(playerName, true)}</span>${myTitleHtml}</div>` +
     `<div style="font-size:13px; font-weight:900; color:#ffffff; line-height:1.15;">現在 Lv.${player.lv}</div></div>` +
     `<div style="text-align:right; font-size:8.5px; color:#cbd5e1; line-height:1.25; flex-shrink:0;">${publishedRanking ? `公開中：Lv.${publishedRanking.bestLv}${pubZkText}` : '未公開'}<br>討伐 ${killCount}体 / 図鑑 ${totalZukanFound}/${totalZukanMax}種</div></div>`;
 
@@ -10150,79 +10257,79 @@ function renderBoardModal() {
   const myUid = getOrCreateRankingUid();
 
   if (quotaBanner) {
+    quotaBanner.dataset.twemojiDone = '1';
     if (rkLastErrorType === 'quota' && entries.length > 0) {
       quotaBanner.className = 'board-quota-banner warn';
-      quotaBanner.textContent = '⚠️ 読込上限到達のため前回取得データを表示中（日本時間17時頃に自動復帰します）';
+      quotaBanner.innerHTML = toTwemojiHtml('⚠️ 読込上限到達のため前回取得データを表示中（日本時間17時頃に自動復帰します）', true);
     } else if (rkLastErrorType === 'network' && entries.length > 0) {
       quotaBanner.className = 'board-quota-banner warn';
-      quotaBanner.textContent = '⚠️ 通信エラーのため前回キャッシュデータを表示中です。';
+      quotaBanner.innerHTML = toTwemojiHtml('⚠️ 通信エラーのため前回キャッシュデータを表示中です。', true);
     } else {
       quotaBanner.className = 'board-quota-banner hidden';
       quotaBanner.textContent = '';
     }
   }
 
-  list.innerHTML = '';
+  list.dataset.twemojiDone = '1';
   if (rkIsLoading && entries.length === 0) {
-    list.innerHTML = `<div style="text-align:center; padding:22px 10px; font-size:11.5px; color:#475569; font-weight:800;">📡 ランキングを読み込んでいます…</div>`;
+    list.innerHTML = `<div style="text-align:center; padding:22px 10px; font-size:11.5px; color:#475569; font-weight:800;">${toTwemojiHtml('📡 ランキングを読み込んでいます…', true)}</div>`;
     return;
   }
   if (rkLastErrorType === 'quota' && entries.length === 0) {
-    list.innerHTML = `<div class="board-quota-banner">⚠️ アクセス集中によりサーバーの1日の読み込み上限に達しました。日本時間17時頃に復帰しますので、17時以降に再度お試しください。</div>`;
+    list.innerHTML = `<div class="board-quota-banner">${toTwemojiHtml('⚠️ アクセス集中によりサーバーの1日の読み込み上限に達しました。日本時間17時頃に復帰しますので、17時以降に再度お試しください。', true)}</div>`;
     return;
   }
   if (entries.length === 0) {
-    list.innerHTML = `<div style="text-align:center; padding:20px 10px; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:12px; font-size:11px; color:#64748b; font-weight:800;">🏆 まだランキングデータがありません。<br>「Lvと図鑑・称号・パーティーをランキングに公開！」から一番乗りで登録しよう！</div>`;
+    list.innerHTML = `<div style="text-align:center; padding:20px 10px; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:12px; font-size:11px; color:#64748b; font-weight:800;">${toTwemojiHtml('🏆 まだランキングデータがありません。', true)}<br>「Lvと図鑑・称号・パーティーをランキングに公開！」から一番乗りで登録しよう！</div>`;
     return;
   }
 
-  const frag = document.createDocumentFragment();
-  entries.forEach((entry, idx) => {
+  const htmlParts = [];
+  for (let idx = 0; idx < entries.length; idx++) {
+    const entry = entries[idx];
     const rank = idx + 1;
     const isMe = entry.uid === myUid;
-    const row = document.createElement('div');
-    row.className = 'board-row' + (rank === 1 ? ' top1' : '') + (isMe ? ' is-me' : '');
-
+    const rowCls = 'board-row' + (rank === 1 ? ' top1' : '') + (isMe ? ' is-me' : '');
     const zkDisp = typeof entry.zukanCount === 'number' ? `${entry.zukanCount}/${totalZukanMax}種` : `-/${totalZukanMax}種`;
     const entryTitleHtml = entry.titleId ? buildTitleBadgeHtml(entry.titleId, true) : '';
 
-    const head = document.createElement('div');
-    head.className = 'board-row-head';
-    head.innerHTML = `<div style="display:flex; align-items:center; min-width:0; flex:1;"><span class="board-rank-badge">${rank}</span>` +
-      `<div style="min-width:0; flex:1;"><div style="font-size:10.5px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(entry.name)}${isMe ? ' <span style="color:#0284c7; font-size:8.5px;">(あなた)</span>' : ''}</div>` +
-      `<div style="font-size:8px; color:#64748b; line-height:1.25; display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:1px;"><span>パ ${entry.party.length}体</span>${entryTitleHtml}</div></div></div>` +
-      `<div class="board-row-zukan">📖 ${zkDisp}</div>` +
-      `<div style="text-align:right; flex-shrink:0; line-height:1.15;"><div style="color:#d97706; font-size:12px; font-weight:900;">Lv.${entry.bestLv}</div></div>`;
-    row.appendChild(head);
-
-    const pRow = document.createElement('div');
-    pRow.className = 'board-party-row';
+    let chipsHtml = '';
     for (let i = 0; i < 3; i++) {
       const pm = entry.party[i];
       if (pm && MONSTER_SPECS[pm.type]) {
         const spec = MONSTER_SPECS[pm.type];
-        const chip = document.createElement('div');
-        chip.className = 'board-party-chip' + (pm.isShiny ? ' shiny' : '');
-        const img = createPortraitImg(pm.type, 18, pm.isShiny, false, '');
-        const txt = document.createElement('div');
-        txt.className = 'board-party-chip-txt';
-        txt.innerHTML = `<div class="board-party-chip-top">Lv.${pm.lv} No.${spec.no}</div><div class="board-party-chip-name">${pm.isShiny ? '🌈' : ''}${spec.name}</div>`;
-        chip.appendChild(img);
-        chip.appendChild(txt);
-        pRow.appendChild(chip);
+        const chipCls = 'board-party-chip' + (pm.isShiny ? ' shiny' : '');
+        const imgUrl = getPortraitDataUrl(pm.type, 18, pm.isShiny, false);
+        chipsHtml += `<div class="${chipCls}">` +
+          `<img alt="" src="${escapeEmojiAttr(imgUrl)}" data-static-mon="${pm.type}" data-portrait-size="18" data-portrait-shiny="${pm.isShiny ? 'true' : 'false'}" data-portrait-dead="false">` +
+          `<div class="board-party-chip-txt">` +
+            `<div class="board-party-chip-top">Lv.${pm.lv} No.${spec.no}</div>` +
+            `<div class="board-party-chip-name">${pm.isShiny ? rainbowEmojiHtml : ''}${escapeHtml(spec.name)}</div>` +
+          `</div>` +
+        `</div>`;
       } else {
-        const emp = document.createElement('div');
-        emp.className = 'board-party-chip';
-        emp.style.justifyContent = 'center';
-        emp.style.color = '#94a3b8';
-        emp.textContent = '空枠';
-        pRow.appendChild(emp);
+        chipsHtml += `<div class="board-party-chip" style="justify-content:center; color:#94a3b8;">空枠</div>`;
       }
     }
-    row.appendChild(pRow);
-    frag.appendChild(row);
-  });
-  list.appendChild(frag);
+
+    htmlParts.push(
+      `<div class="${rowCls}">` +
+        `<div class="board-row-head">` +
+          `<div style="display:flex; align-items:center; min-width:0; flex:1;">` +
+            `<span class="board-rank-badge">${rank}</span>` +
+            `<div style="min-width:0; flex:1;">` +
+              `<div style="font-size:10.5px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${toTwemojiHtml(entry.name, true)}${isMe ? ' <span style="color:#0284c7; font-size:8.5px;">(あなた)</span>' : ''}</div>` +
+              `<div style="font-size:8px; color:#64748b; line-height:1.25; display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:1px;"><span>パ ${entry.party.length}体</span>${entryTitleHtml}</div>` +
+            `</div>` +
+          `</div>` +
+          `<div class="board-row-zukan">${bookEmojiHtml} ${zkDisp}</div>` +
+          `<div style="text-align:right; flex-shrink:0; line-height:1.15;"><div style="color:#d97706; font-size:12px; font-weight:900;">Lv.${entry.bestLv}</div></div>` +
+        `</div>` +
+        `<div class="board-party-row">${chipsHtml}</div>` +
+      `</div>`
+    );
+  }
+  list.innerHTML = htmlParts.join('');
 }
 function renderDataModal() {
   syncAudioUI();
@@ -10266,7 +10373,7 @@ function renderMateHudStrip() {
       miniImg.alt = '';
       const infoDiv = document.createElement('div');
       infoDiv.className = 'mate-hud-info';
-      infoDiv.innerHTML = `<div class="mate-hud-name"></div>` +
+      infoDiv.innerHTML = `<div class="mate-hud-name" data-twemoji-done="1"></div>` +
         `<div class="mate-bar-bg"><div class="mate-hp-fill"></div></div>` +
         `<div class="mate-bar-bg"><div class="mate-exp-fill"></div></div>`;
       card.appendChild(miniImg);
@@ -10296,7 +10403,8 @@ function renderMateHudStrip() {
     const labelTxt = `${prefix}Lv${m.lv} ${spec.name}`;
     if (nameEl && nameEl.dataset.raw !== labelTxt) {
       nameEl.dataset.raw = labelTxt;
-      nameEl.textContent = labelTxt;
+      nameEl.dataset.twemojiDone = '1';
+      nameEl.innerHTML = toTwemojiHtml(labelTxt, true);
     }
     const hpW = `${hpPct}%`;
     const expW = `${expPct}%`;
@@ -10332,7 +10440,8 @@ function renderAllUI() {
     const potLabel = `🧪 ${potions}/${MAX_POTIONS}`;
     if (potBtn.dataset.lastVal !== potLabel) {
       potBtn.dataset.lastVal = potLabel;
-      potBtn.textContent = potLabel;
+      potBtn.dataset.twemojiDone = '1';
+      potBtn.innerHTML = toTwemojiHtml(potLabel, true);
     }
     potBtn.classList.toggle('empty', potions <= 0);
   }
@@ -10364,7 +10473,7 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-        }
+    }
   let targetMonster = null;
 let clickMarker = null;
 const keys = {};
@@ -10716,7 +10825,8 @@ function findNonOverlappingDropPos(baseX, baseY) {
   };
 }
 function damageWildMonster(mon, dmg, color, attackerMate = null) {
-  if (!wildMonsters.includes(mon)) return;
+  const mIdx = wildMonsters.indexOf(mon);
+  if (mIdx === -1) return;
   mon.isAggro = true;
   if (attackerMate && !attackerMate.dead && !mon.firstAttackerUid) {
     mon.firstAttackerUid = attackerMate.uid;
@@ -10726,7 +10836,7 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
   pushFloatingEffect({ x: mon.x, y: mon.y, text: `-${dmg}`, color: color || '#ffffff', life: 28 });
 
   if (mon.hp <= 0) {
-    wildMonsters = wildMonsters.filter(m => m !== mon);
+    wildMonsters.splice(mIdx, 1);
     if (targetMonster === mon) targetMonster = null;
     killCount++;
     if (currentZone === 'dungeon' && currentDungeonFloor >= 6) {
@@ -10922,7 +11032,8 @@ function updateInteractPrompt() {
     if (btn.className !== targetCls) btn.className = targetCls;
     if (btn.dataset.label !== label) {
       btn.dataset.label = label;
-      btn.textContent = label;
+      btn.dataset.twemojiDone = '1';
+      btn.innerHTML = toTwemojiHtml(label, true);
     }
   } else {
     if (!btn.classList.contains('hidden')) btn.className = 'interact-prompt hidden';
@@ -10931,12 +11042,15 @@ function updateInteractPrompt() {
 }
 
 function isLineWalkable(x0, y0, x1, y1, avoidFacilityId = null) {
-  const dist = Math.hypot(x1 - x0, y1 - y0);
-  if (dist < 0.25) return !isBlockedForPath(x1, y1, avoidFacilityId);
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const distSq = dx * dx + dy * dy;
+  if (distSq < 0.0625) return !isBlockedForPath(x1, y1, avoidFacilityId);
+  const dist = Math.sqrt(distSq);
   const steps = Math.min(80, Math.ceil(dist / 0.42));
   for (let i = 1; i <= steps; i++) {
     const t = i / steps;
-    if (isBlockedForPath(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, avoidFacilityId)) return false;
+    if (isBlockedForPath(x0 + dx * t, y0 + dy * t, avoidFacilityId)) return false;
   }
   return true;
 }
@@ -10974,8 +11088,9 @@ function moveMateTowards(mate, goalX, goalY, step) {
   if (mate.pathCd > 0) mate.pathCd--;
   const dx = goalX - mate.wx;
   const dy = goalY - mate.wy;
-  const dist = Math.hypot(dx, dy);
-  if (dist <= 0.08) return;
+  const distSq = dx * dx + dy * dy;
+  if (distSq <= 0.0064) return;
+  const dist = Math.sqrt(distSq);
 
   if (isLineWalkable(mate.wx, mate.wy, goalX, goalY)) {
     mate.path = null;
@@ -10998,8 +11113,11 @@ function moveMateTowards(mate, goalX, goalY, step) {
   }
 
   if (mate.path && mate.path.length > 0) {
-    while (mate.path.length > 1 && Math.hypot(mate.path[0].x - mate.wx, mate.path[0].y - mate.wy) < 0.35) {
-      mate.path.shift();
+    while (mate.path.length > 1) {
+      const pdx = mate.path[0].x - mate.wx;
+      const pdy = mate.path[0].y - mate.wy;
+      if (pdx * pdx + pdy * pdy < 0.1225) mate.path.shift();
+      else break;
     }
     const wp = mate.path[0];
     const wdx = wp.x - mate.wx;
@@ -11008,7 +11126,9 @@ function moveMateTowards(mate, goalX, goalY, step) {
     if (wdist > 0.04) {
       tryMoveMate(mate, wdx, wdy, Math.min(wdist, step));
     }
-    if (Math.hypot(wp.x - mate.wx, wp.y - mate.wy) < 0.32) {
+    const rdx = wp.x - mate.wx;
+    const rdy = wp.y - mate.wy;
+    if (rdx * rdx + rdy * rdy < 0.1024) {
       mate.path.shift();
     }
     return;
@@ -11021,8 +11141,7 @@ function updateMonsterMoveTilt(entity, moveDx, moveDy) {
   if (!entity) return;
   if (typeof entity.moveTilt !== 'number') entity.moveTilt = 0;
   if (typeof entity.walkPhase !== 'number') entity.walkPhase = 0;
-  const moveDist = Math.hypot(moveDx, moveDy);
-  if (moveDist > 2.5) {
+  if (moveDx * moveDx + moveDy * moveDy > 6.25) {
     entity.moveTilt = 0;
     return;
   }
@@ -11041,13 +11160,17 @@ function updateMonsterMoveTilt(entity, moveDx, moveDy) {
 
 function findNearestUnexpired(arr, nowMs) {
   let best = null;
-  let minD = Infinity;
-  for (let i = 0; i < arr.length; i++) {
+  let minD2 = Infinity;
+  const px = player.x;
+  const py = player.y;
+  for (let i = 0, len = arr.length; i < len; i++) {
     const item = arr[i];
     if (item.skipUntil && item.skipUntil > nowMs) continue;
-    const d = Math.hypot(item.x - player.x, item.y - player.y);
-    if (d < minD) {
-      minD = d;
+    const dx = item.x - px;
+    const dy = item.y - py;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < minD2) {
+      minD2 = d2;
       best = item;
     }
   }
@@ -11105,7 +11228,6 @@ function updateTownNpcWalk(npc) {
     return;
   }
 
-  // 障害物に当たったらワープせず滑らかに別方向へ旋回・壁スライド
   if (Math.abs(dx) > 0.004 && canStepTo(npc.x + Math.sign(dx) * speed * 0.85, npc.y)) {
     npc.x += Math.sign(dx) * speed * 0.85;
     npc.angle = dx >= 0 ? 0 : Math.PI;
@@ -11138,7 +11260,7 @@ function updateTownNpcWalk(npc) {
     npc.angle += Math.PI + (Math.random() - 0.5) * 0.6;
     npc.waitTimer = 25 + Math.floor(Math.random() * 35);
   }
-        }
+    }
   function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
@@ -11198,8 +11320,9 @@ function updateTownNpcWalk(npc) {
       stuckFrames = 0;
       clearPlayerPath();
     } else {
-      const mDist = Math.hypot(targetMonster.x - player.x, targetMonster.y - player.y);
-      if (mDist > 1.15) {
+      const mdx = targetMonster.x - player.x;
+      const mdy = targetMonster.y - player.y;
+      if (mdx * mdx + mdy * mdy > 1.3225) {
         player.targetX = targetMonster.x;
         player.targetY = targetMonster.y;
       } else {
@@ -11207,7 +11330,7 @@ function updateTownNpcWalk(npc) {
         player.targetY = player.y;
         stuckFrames = 0;
         clearPlayerPath();
-        player.dir = getDirection8(targetMonster.x - player.x, targetMonster.y - player.y);
+        player.dir = getDirection8(mdx, mdy);
         if (player.attackTimer <= 0) {
           player.attackTimer = 60;
           playSe('slash');
@@ -11215,7 +11338,7 @@ function updateTownNpcWalk(npc) {
           if (slashEffects.length >= 16) slashEffects.shift();
           slashEffects.push({
             x: tRef.x, y: tRef.y,
-            angle: Math.atan2(tRef.y - player.y, tRef.x - player.x),
+            angle: Math.atan2(mdy, mdx),
             color: '#38bdf8', life: 14, maxLife: 14
           });
           damageWildMonster(tRef, player.atk, '#fde047', null);
@@ -11224,7 +11347,8 @@ function updateTownNpcWalk(npc) {
     }
   }
 
-  party.forEach((mate, idx) => {
+  for (let idx = 0; idx < party.length; idx++) {
+    const mate = party[idx];
     if (typeof mate.wx !== 'number') mate.wx = player.x;
     if (typeof mate.wy !== 'number') mate.wy = player.y;
     if (typeof mate.pathCd !== 'number') mate.pathCd = 0;
@@ -11248,15 +11372,17 @@ function updateTownNpcWalk(npc) {
       mate.hp = 0;
       mate.moveTilt = 0;
       mate.atkAnimTimer = 0;
-      const fdist = Math.hypot(formPos.x - mate.wx, formPos.y - mate.wy);
-      if (fdist > 8.5) {
+      const fdx = formPos.x - mate.wx;
+      const fdy = formPos.y - mate.wy;
+      const fdistSq = fdx * fdx + fdy * fdy;
+      if (fdistSq > 72.25) {
         mate.wx = player.x;
         mate.wy = player.y;
         mate.path = null;
-      } else if (fdist > 0.15) {
+      } else if (fdistSq > 0.0225) {
         moveMateTowards(mate, formPos.x, formPos.y, mateStep);
       }
-      return;
+      continue;
     }
 
     if (isBattleZone && rangeType === 'melee' && targetMonster && wildMonsters.includes(targetMonster)) {
@@ -11267,16 +11393,21 @@ function updateTownNpcWalk(npc) {
         gx = targetMonster.x;
         gy = targetMonster.y;
       }
-      const mdist = Math.hypot(gx - mate.wx, gy - mate.wy);
-      if (mdist > 8.5 && Math.hypot(player.x - mate.wx, player.y - mate.wy) > 8.5) {
+      const gdx = gx - mate.wx;
+      const gdy = gy - mate.wy;
+      const mdistSq = gdx * gdx + gdy * gdy;
+      const pdxM = player.x - mate.wx;
+      const pdyM = player.y - mate.wy;
+      if (mdistSq > 72.25 && (pdxM * pdxM + pdyM * pdyM) > 72.25) {
         mate.wx = player.x;
         mate.wy = player.y;
         mate.path = null;
-      } else if (mdist > 0.16) {
+      } else if (mdistSq > 0.0256) {
         moveMateTowards(mate, gx, gy, mateStep);
       }
-      const enemyDist = Math.hypot(targetMonster.x - mate.wx, targetMonster.y - mate.wy);
-      if (enemyDist <= 1.35 && mate.atkCd <= 0) {
+      const edx = targetMonster.x - mate.wx;
+      const edy = targetMonster.y - mate.wy;
+      if ((edx * edx + edy * edy) <= 1.8225 && mate.atkCd <= 0) {
         mate.atkCd = getMonsterAtkCooldown(mate.type, true, mate.isShiny);
         mate.lungeTimer = 10;
         const tRef = targetMonster;
@@ -11285,18 +11416,21 @@ function updateTownNpcWalk(npc) {
         damageWildMonster(tRef, mate.atk, spec.color, mate);
       }
     } else if (isBattleZone && rangeType === 'mid' && targetMonster && wildMonsters.includes(targetMonster)) {
-      const enemyDist = Math.hypot(targetMonster.x - mate.wx, targetMonster.y - mate.wy);
-      if (enemyDist > 2.55) {
+      const edx = targetMonster.x - mate.wx;
+      const edy = targetMonster.y - mate.wy;
+      const enemyDistSq = edx * edx + edy * edy;
+      if (enemyDistSq > 6.5025) {
         moveMateTowards(mate, targetMonster.x, targetMonster.y, mateStep);
       } else {
-        const fdist = Math.hypot(formPos.x - mate.wx, formPos.y - mate.wy);
-        if (fdist > 8.5) {
+        const fdx = formPos.x - mate.wx;
+        const fdy = formPos.y - mate.wy;
+        if (fdx * fdx + fdy * fdy > 72.25) {
           mate.wx = player.x;
           mate.wy = player.y;
           mate.path = null;
         }
       }
-      if (enemyDist <= 2.75 && mate.atkCd <= 0) {
+      if (enemyDistSq <= 7.5625 && mate.atkCd <= 0) {
         mate.atkCd = getMonsterAtkCooldown(mate.type, false, mate.isShiny);
         playSe('magic');
         triggerMonsterAttackMotion(mate, mate.wx, mate.wy, targetMonster.x, targetMonster.y, 15);
@@ -11309,17 +11443,21 @@ function updateTownNpcWalk(npc) {
         });
       }
     } else {
-      const fdist = Math.hypot(formPos.x - mate.wx, formPos.y - mate.wy);
-      if (fdist > 8.5) {
+      const fdx = formPos.x - mate.wx;
+      const fdy = formPos.y - mate.wy;
+      const fdistSq = fdx * fdx + fdy * fdy;
+      if (fdistSq > 72.25) {
         mate.wx = player.x;
         mate.wy = player.y;
         mate.path = null;
-      } else if (fdist > 0.12) {
+      } else if (fdistSq > 0.0144) {
         moveMateTowards(mate, formPos.x, formPos.y, mateStep);
       }
 
       if (isBattleZone && rangeType === 'ranged' && targetMonster && wildMonsters.includes(targetMonster) && mate.atkCd <= 0) {
-        if (Math.hypot(targetMonster.x - mate.wx, targetMonster.y - mate.wy) <= 4.8) {
+        const edx = targetMonster.x - mate.wx;
+        const edy = targetMonster.y - mate.wy;
+        if (edx * edx + edy * edy <= 23.04) {
           mate.atkCd = getMonsterAtkCooldown(mate.type, false, mate.isShiny);
           playSe('magic');
           triggerMonsterAttackMotion(mate, mate.wx, mate.wy, targetMonster.x, targetMonster.y, 15);
@@ -11335,21 +11473,21 @@ function updateTownNpcWalk(npc) {
     }
 
     updateMonsterMoveTilt(mate, mate.wx - prevMateX, mate.wy - prevMateY);
-  });
+  }
 
   if (player.attackTimer > 0) player.attackTimer--;
 
   const goalDx = player.targetX - player.x, goalDy = player.targetY - player.y;
-  const goalDist = Math.hypot(goalDx, goalDy);
+  const goalDistSq = goalDx * goalDx + goalDy * goalDy;
   const step = pSpeed / 60;
 
-  if (goalDist > 0.06) {
+  if (goalDistSq > 0.0036) {
     let moveDx = goalDx, moveDy = goalDy;
     const avoidId = (!usingKeys && currentZone === 'town' && pendingFacility) ? pendingFacility : null;
     const needPathfinding = !usingKeys && (
       avoidId
         ? (!isLineWalkable(player.x, player.y, player.targetX, player.targetY, avoidId) || playerPath.length > 0)
-        : (goalDist > 1.35 || playerPath.length > 0)
+        : (goalDistSq > 1.8225 || playerPath.length > 0)
     );
     if (needPathfinding) {
       const gKey = Math.floor(player.targetX) + ',' + Math.floor(player.targetY) + ':' + (avoidId || '');
@@ -11369,20 +11507,29 @@ function updateTownNpcWalk(npc) {
               targetMonster.skipUntil = nowMs + 5000;
               targetMonster = null;
             }
-            droppedCoins.forEach(c => {
-              if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
-            });
-            droppedPotions.forEach(c => {
-              if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
-            });
-            droppedItems.forEach(c => {
-              if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
-            });
+            for (let i = 0; i < droppedCoins.length; i++) {
+              const c = droppedCoins[i];
+              const dx = c.x - player.targetX, dy = c.y - player.targetY;
+              if (dx * dx + dy * dy < 0.64) c.skipUntil = nowMs + 5000;
+            }
+            for (let i = 0; i < droppedPotions.length; i++) {
+              const c = droppedPotions[i];
+              const dx = c.x - player.targetX, dy = c.y - player.targetY;
+              if (dx * dx + dy * dy < 0.64) c.skipUntil = nowMs + 5000;
+            }
+            for (let i = 0; i < droppedItems.length; i++) {
+              const c = droppedItems[i];
+              const dx = c.x - player.targetX, dy = c.y - player.targetY;
+              if (dx * dx + dy * dy < 0.64) c.skipUntil = nowMs + 5000;
+            }
           }
         }
       }
-      while (playerPath.length > 1 && Math.hypot(playerPath[0].x - player.x, playerPath[0].y - player.y) < 0.38) {
-        playerPath.shift();
+      while (playerPath.length > 1) {
+        const pdx = playerPath[0].x - player.x;
+        const pdy = playerPath[0].y - player.y;
+        if (pdx * pdx + pdy * pdy < 0.1444) playerPath.shift();
+        else break;
       }
       if (playerPath.length > 0) {
         moveDx = playerPath[0].x - player.x;
@@ -11391,8 +11538,9 @@ function updateTownNpcWalk(npc) {
     }
 
     const moved = tryMovePlayer(moveDx, moveDy, step);
-    const actualProg = Math.hypot(player.x - lastProgressX, player.y - lastProgressY);
-    if (actualProg > 0.02) {
+    const progDx = player.x - lastProgressX, progDy = player.y - lastProgressY;
+    const actualProgSq = progDx * progDx + progDy * progDy;
+    if (actualProgSq > 0.0004) {
       stuckFrames = 0;
       lastProgressX = player.x;
       lastProgressY = player.y;
@@ -11400,7 +11548,7 @@ function updateTownNpcWalk(npc) {
       stuckFrames++;
     }
 
-    if (moved && actualProg > 0.005) {
+    if (moved && actualProgSq > 0.000025) {
       pathHistory.unshift({ x: player.x, y: player.y });
       if (pathHistory.length > 90) pathHistory.pop();
       player.dir = getDirection8(moveDx, moveDy);
@@ -11428,15 +11576,21 @@ function updateTownNpcWalk(npc) {
               targetMonster.skipUntil = nowMs + 5000;
               targetMonster = null;
             }
-            droppedCoins.forEach(c => {
-              if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
-            });
-            droppedPotions.forEach(c => {
-              if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
-            });
-            droppedItems.forEach(c => {
-              if (Math.hypot(c.x - player.targetX, c.y - player.targetY) < 0.8) c.skipUntil = nowMs + 5000;
-            });
+            for (let i = 0; i < droppedCoins.length; i++) {
+              const c = droppedCoins[i];
+              const dx = c.x - player.targetX, dy = c.y - player.targetY;
+              if (dx * dx + dy * dy < 0.64) c.skipUntil = nowMs + 5000;
+            }
+            for (let i = 0; i < droppedPotions.length; i++) {
+              const c = droppedPotions[i];
+              const dx = c.x - player.targetX, dy = c.y - player.targetY;
+              if (dx * dx + dy * dy < 0.64) c.skipUntil = nowMs + 5000;
+            }
+            for (let i = 0; i < droppedItems.length; i++) {
+              const c = droppedItems[i];
+              const dx = c.x - player.targetX, dy = c.y - player.targetY;
+              if (dx * dx + dy * dy < 0.64) c.skipUntil = nowMs + 5000;
+            }
           }
           clearPlayerPath();
           if (!pendingFacility) {
@@ -11475,8 +11629,10 @@ function updateTownNpcWalk(npc) {
     }
 
     let nowInside = null;
-    for (let t of TOWN_TRIGGERS) {
-      if (Math.hypot(player.x - t.x, player.y - t.y) <= t.r) {
+    for (let i = 0; i < TOWN_TRIGGERS.length; i++) {
+      const t = TOWN_TRIGGERS[i];
+      const dx = player.x - t.x, dy = player.y - t.y;
+      if (dx * dx + dy * dy <= t.r * t.r) {
         nowInside = t.id;
         break;
       }
@@ -11539,13 +11695,14 @@ function updateTownNpcWalk(npc) {
       pr.trail.push({ x: pr.x, y: pr.y });
       if (pr.trail.length > 7) pr.trail.shift();
       const pdx = pr.target.x - pr.x, pdy = pr.target.y - pr.y;
-      const pdist = Math.hypot(pdx, pdy);
-      if (pdist < 0.28) {
+      const pdistSq = pdx * pdx + pdy * pdy;
+      if (pdistSq < 0.0784) {
         const hitType = pr.attackerMate ? pr.attackerMate.type : 'slime';
         spawnMonsterAttackEffect(hitType, pr.prevX, pr.prevY, pr.target.x, pr.target.y, 'hit', pr.isShiny);
         damageWildMonster(pr.target, pr.dmg, pr.coreColor === '#fde047' ? '#fde047' : '#ffffff', pr.attackerMate || null);
         projectiles.splice(i, 1);
       } else {
+        const pdist = Math.sqrt(pdistSq);
         pr.x += (pdx / pdist) * 0.28;
         pr.y += (pdy / pdist) * 0.28;
       }
@@ -11573,13 +11730,14 @@ function updateTownNpcWalk(npc) {
       pr.trail.push({ x: pr.x, y: pr.y });
       if (pr.trail.length > 7) pr.trail.shift();
       const pdx = tx - pr.x, pdy = ty - pr.y;
-      const pdist = Math.hypot(pdx, pdy);
-      if (pdist < 0.34) {
+      const pdistSq = pdx * pdx + pdy * pdy;
+      if (pdistSq < 0.1156) {
         spawnMonsterAttackEffect(pr.sourceType || 'slime', pr.prevX, pr.prevY, tx, ty, 'hit', pr.isShiny);
         enemyProjectiles.splice(i, 1);
         const died = applyEnemyDamageToTarget(pr.atk, pr.targetMate);
         if (died) return;
       } else {
+        const pdist = Math.sqrt(pdistSq);
         pr.x += (pdx / pdist) * 0.22;
         pr.y += (pdy / pdist) * 0.22;
         pr.life--;
@@ -11590,8 +11748,8 @@ function updateTownNpcWalk(npc) {
     for (let i = droppedCoins.length - 1; i >= 0; i--) {
       const c = droppedCoins[i];
       c.phase += 0.14;
-      const cd = Math.hypot(player.x - c.x, player.y - c.y);
-      if (cd < 1.15) {
+      const cdx = player.x - c.x, cdy = player.y - c.y;
+      if (cdx * cdx + cdy * cdy < 1.3225) {
         gold += c.amount;
         playSe('coin');
         pushFloatingEffect({ x: c.x, y: c.y, text: `+${c.amount}G`, color: '#fde047', life: 34 });
@@ -11604,8 +11762,8 @@ function updateTownNpcWalk(npc) {
     for (let i = droppedPotions.length - 1; i >= 0; i--) {
       const pItem = droppedPotions[i];
       pItem.phase += 0.12;
-      const pd = Math.hypot(player.x - pItem.x, player.y - pItem.y);
-      if (pd < 1.15) {
+      const pdx = player.x - pItem.x, pdy = player.y - pItem.y;
+      if (pdx * pdx + pdy * pdy < 1.3225) {
         if (potions < MAX_POTIONS) {
           potions++;
           playSe('get');
@@ -11625,7 +11783,8 @@ function updateTownNpcWalk(npc) {
     for (let i = droppedItems.length - 1; i >= 0; i--) {
       const c = droppedItems[i];
       c.phase += 0.1;
-      if (Math.hypot(player.x - c.x, player.y - c.y) < 0.85) {
+      const idxDx = player.x - c.x, idxDy = player.y - c.y;
+      if (idxDx * idxDx + idxDy * idxDy < 0.7225) {
         const spec = MONSTER_SPECS[c.type];
         const isSh = Boolean(c.isShiny);
         if (party.length < 3) {
@@ -11653,7 +11812,9 @@ function updateTownNpcWalk(npc) {
       }
     }
 
-    for (let m of wildMonsters) {
+    const isFieldZone = (currentZone === 'field');
+    for (let mi = 0; mi < wildMonsters.length; mi++) {
+      const m = wildMonsters[mi];
       const prevMx = m.x;
       const prevMy = m.y;
       if (m.hurtTimer > 0) m.hurtTimer--;
@@ -11662,23 +11823,27 @@ function updateTownNpcWalk(npc) {
       const effNo = getEffectiveMonsterNo(m.type);
       const spec = MONSTER_SPECS[m.type];
       const eRangeType = getAttackRangeType(m.type);
-      const onPier = (px, py) => currentZone === 'field' && isFieldPierTile(px, py);
 
       if (!m.isAggro && m.isHostile) {
-        let nearDist = Math.hypot(player.x - m.x, player.y - m.y);
-        let nearTarget = { x: player.x, y: player.y, mate: null };
-        party.forEach(mt => {
-          if (mt.dead || mt.hp <= 0) return;
-          const d = Math.hypot(mt.wx - m.x, mt.wy - m.y);
-          if (d < nearDist) {
-            nearDist = d;
-            nearTarget = { x: mt.wx, y: mt.wy, mate: mt };
+        const pdx = player.x - m.x, pdy = player.y - m.y;
+        let nearDistSq = pdx * pdx + pdy * pdy;
+        let nearX = player.x, nearY = player.y, nearMate = null;
+        for (let pi = 0; pi < party.length; pi++) {
+          const mt = party[pi];
+          if (mt.dead || mt.hp <= 0) continue;
+          const dx = mt.wx - m.x, dy = mt.wy - m.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < nearDistSq) {
+            nearDistSq = d2;
+            nearX = mt.wx;
+            nearY = mt.wy;
+            nearMate = mt;
           }
-        });
-        if (nearDist <= 4.6 && !onPier(nearTarget.x, nearTarget.y)) {
+        }
+        if (nearDistSq <= 21.16 && !(isFieldZone && isFieldPierTile(nearX, nearY))) {
           m.isAggro = true;
-          if (nearTarget.mate && !m.firstAttackerUid) {
-            m.firstAttackerUid = nearTarget.mate.uid;
+          if (nearMate && !m.firstAttackerUid) {
+            m.firstAttackerUid = nearMate.uid;
           }
           if (!m.hostileAlerted) {
             m.hostileAlerted = true;
@@ -11696,8 +11861,10 @@ function updateTownNpcWalk(npc) {
         }
         const vx = aggroMate ? aggroMate.wx : player.x;
         const vy = aggroMate ? aggroMate.wy : player.y;
-        const vDist = Math.hypot(vx - m.x, vy - m.y);
-        if ((vDist >= 10.5 || onPier(vx, vy)) && targetMonster !== m) {
+        const vdx = vx - m.x, vdy = vy - m.y;
+        const vDistSq = vdx * vdx + vdy * vdy;
+        const vxOnPier = isFieldZone && isFieldPierTile(vx, vy);
+        if ((vDistSq >= 110.25 || vxOnPier) && targetMonster !== m) {
           m.isAggro = false;
           m.hostileAlerted = false;
           m.firstAttackerUid = null;
@@ -11710,21 +11877,22 @@ function updateTownNpcWalk(npc) {
         const stopDist = eRangeType === 'ranged' ? 4.3 : (eRangeType === 'mid' ? 2.55 : 1.25);
         const atkRange = eRangeType === 'ranged' ? 4.8 : (eRangeType === 'mid' ? 2.95 : 1.65);
 
-        if (vDist > stopDist && vDist < 10.5) {
+        if (vDistSq > stopDist * stopDist && vDistSq < 110.25) {
+          const vDist = Math.sqrt(vDistSq);
           const mStep = (m.chaseSpeed || 2.35) / 60;
-          const dx = ((vx - m.x) / vDist) * mStep;
-          const dy = ((vy - m.y) / vDist) * mStep;
+          const dx = (vdx / vDist) * mStep;
+          const dy = (vdy / vDist) * mStep;
           const nx = m.x + dx;
           const ny = m.y + dy;
-          if (!isBlocked(nx, ny) && !onPier(nx, ny)) {
+          if (!isBlocked(nx, ny) && !(isFieldZone && isFieldPierTile(nx, ny))) {
             m.x = nx; m.y = ny;
-          } else if (!isBlocked(nx, m.y) && !onPier(nx, m.y)) {
+          } else if (!isBlocked(nx, m.y) && !(isFieldZone && isFieldPierTile(nx, m.y))) {
             m.x = nx;
-          } else if (!isBlocked(m.x, ny) && !onPier(m.x, ny)) {
+          } else if (!isBlocked(m.x, ny) && !(isFieldZone && isFieldPierTile(m.x, ny))) {
             m.y = ny;
           }
         }
-        if (vDist <= atkRange && m.atkCd <= 0 && !onPier(vx, vy)) {
+        if (vDistSq <= atkRange * atkRange && m.atkCd <= 0 && !vxOnPier) {
           const normalWildCd = Math.max(24, 78 - Math.floor(effNo * 0.5)) * 2;
           const bonusWildRate = (currentZone === 'dungeon' || isDungeonMonsterType(m.type) ? 0.1 : 0) + (m.isShiny ? 0.2 : 0);
           m.atkCd = bonusWildRate > 0 ? Math.max(8, Math.round(60 / ((60 / normalWildCd) + bonusWildRate))) : normalWildCd;
@@ -11769,9 +11937,9 @@ function updateTownNpcWalk(npc) {
             if (Math.random() < 0.72) {
               m.state = 'wander';
               m.stateTimer = 55 + Math.floor(Math.random() * 110);
-              const homeDist = Math.hypot(m.x - m.sx, m.y - m.sy);
-              const baseAng = homeDist > 4.5
-                ? Math.atan2(m.sy - m.y, m.sx - m.x) + (Math.random() - 0.5) * 1.2
+              const hdx = m.x - m.sx, hdy = m.y - m.sy;
+              const baseAng = (hdx * hdx + hdy * hdy > 20.25)
+                ? Math.atan2(-hdy, -hdx) + (Math.random() - 0.5) * 1.2
                 : Math.random() * Math.PI * 2;
               const dist = 1.1 + Math.random() * 2.7;
               m.wanderTx = Math.max(5.0, Math.min(ms.w - 5.0, m.x + Math.cos(baseAng) * dist));
@@ -11786,19 +11954,20 @@ function updateTownNpcWalk(npc) {
         if (m.state === 'wander') {
           const wdx = m.wanderTx - m.x;
           const wdy = m.wanderTy - m.y;
-          const wDist = Math.hypot(wdx, wdy);
-          if (wDist < 0.18) {
+          const wDistSq = wdx * wdx + wdy * wdy;
+          if (wDistSq < 0.0324) {
             m.state = 'idle';
             m.stateTimer = 45 + Math.floor(Math.random() * 110);
           } else {
+            const wDist = Math.sqrt(wDistSq);
             const wStep = (m.wanderSpeed || 1.35) / 60;
             const nx = m.x + (wdx / wDist) * wStep;
             const ny = m.y + (wdy / wDist) * wStep;
-            if (!isBlocked(nx, ny) && !onPier(nx, ny)) {
+            if (!isBlocked(nx, ny) && !(isFieldZone && isFieldPierTile(nx, ny))) {
               m.x = nx; m.y = ny;
-            } else if (!isBlocked(nx, m.y) && !onPier(nx, m.y)) {
+            } else if (!isBlocked(nx, m.y) && !(isFieldZone && isFieldPierTile(nx, m.y))) {
               m.x = nx;
-            } else if (!isBlocked(m.x, ny) && !onPier(m.x, ny)) {
+            } else if (!isBlocked(m.x, ny) && !(isFieldZone && isFieldPierTile(m.x, ny))) {
               m.y = ny;
             } else {
               m.state = 'idle';
@@ -11812,7 +11981,8 @@ function updateTownNpcWalk(npc) {
     }
   }
 
-  ambientParticles.forEach(pt => {
+  for (let i = 0; i < ambientParticles.length; i++) {
+    const pt = ambientParticles[i];
     pt.phase += 0.04;
     pt.x += pt.vx + Math.sin(pt.phase) * 0.25;
     pt.y += (currentZone === 'field' && (currentAreaIdx === 0 || currentAreaIdx === 2)) ? 0.45 : pt.vy;
@@ -11820,7 +11990,7 @@ function updateTownNpcWalk(npc) {
     if (pt.y > viewH + 10) { pt.y = -10; pt.x = Math.random() * viewW; }
     if (pt.x < -10) { pt.x = viewW + 10; }
     if (pt.x > viewW + 10) { pt.x = -10; }
-  });
+  }
 
   for (let i = stepParticles.length - 1; i >= 0; i--) {
     const sp = stepParticles[i];
@@ -11913,7 +12083,6 @@ function getIsoPixelTile(kind, variant) {
       if (normDist > 1.015) continue;
 
       if (isDungeonTile) {
-        // 等角投影(u, v)に沿ったシームレスな灰色石レンガ模様（高周波ノイズなし）
         const u = (dxIso + dyIso) * 0.5 + 0.5;
         const vCoord = (dyIso - dxIso) * 0.5 + 0.5;
         const uc = Math.max(0, Math.min(0.9999, u));
@@ -12121,8 +12290,8 @@ function drawDungeonBackdrop() {
     c.fillRect(0, 0, viewW, viewH);
   });
   ctx.drawImage(cached, 0, 0, viewW, viewH);
-                             }
-  function drawFieldBackdrop() {
+}
+function drawFieldBackdrop() {
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const key = `field_${currentAreaIdx}_${viewW}_${viewH}_${canvasDpr}`;
   const cached = getOrBuildBgCache(key, (c) => {
@@ -12191,9 +12360,8 @@ function drawDungeonBackdrop() {
       ctx.fillRect(cx - 16, cy - 4, 32, 4);
     }
   }
-}
-
-function getFieldCliffPalette(areaIdx) {
+        }
+  function getFieldCliffPalette(areaIdx) {
   const cliffCols = [
     ['#365314', '#1a2e05', '#4ade80'],
     ['#28524c', '#183834', '#2dd4bf'],
@@ -12626,9 +12794,9 @@ function getOrBuildTerrainChunk(cx, cy) {
     }
   }
 
-  if (TERRAIN_CHUNK_CACHE.size >= 24) {
+  if (TERRAIN_CHUNK_CACHE.size >= 64) {
     for (const oldestKey of Array.from(TERRAIN_CHUNK_CACHE.keys())) {
-      if (TERRAIN_CHUNK_CACHE.size < 20) break;
+      if (TERRAIN_CHUNK_CACHE.size < 56) break;
       if (currentZone !== 'town' && oldestKey.startsWith('town_')) continue;
       TERRAIN_CHUNK_CACHE.delete(oldestKey);
     }
@@ -12724,7 +12892,6 @@ function drawMapBase() {
   const basePxX = (viewW * 0.5 - camX * z) * canvasDpr;
   const basePxY = (viewH * 0.5 - camY * z) * canvasDpr;
 
-  // 物理デバイスピクセルの整数境界にチャンク同士をピタリと接続（隙間線・二重線・ごわごわゼロ）
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.imageSmoothingEnabled = false;
@@ -12827,12 +12994,12 @@ function drawFacilityIconBadge(x, y, kind) {
 const PILL_SPRITE_CACHE = new Map();
 function drawLabelPill(x, y, text, bgColor) {
   const bg = bgColor || 'rgba(15, 23, 42, 0.88)';
-  const dpr = getCanvasDpr();
+  const dpr = Math.max(2, getCanvasDpr());
   const key = `${text}|${bg}|${dpr}`;
   let cached = PILL_SPRITE_CACHE.get(key);
 
   if (!cached || !cached.cv || cached.cv.width <= 0) {
-    const fontStr = `900 11px ${GAME_FONT_FAMILY}`;
+    const fontStr = `800 11.5px ${GAME_FONT_FAMILY}`;
     const emojiSize = 12;
     const layout = measureRichTextLayout(ctx, text, fontStr, emojiSize);
     let allEmojisReady = true;
@@ -12847,7 +13014,7 @@ function drawLabelPill(x, y, text, bgColor) {
     }
     const padX = 9;
     const w = Math.ceil(layout.totalW) + padX * 2;
-    const h = 22;
+    const h = 23;
     const cv = document.createElement('canvas');
     cv.width = Math.ceil((w + 4) * dpr);
     cv.height = Math.ceil((h + 4) * dpr);
@@ -12856,9 +13023,9 @@ function drawLabelPill(x, y, text, bgColor) {
     pc.imageSmoothingEnabled = true;
     pc.imageSmoothingQuality = 'high';
     pc.fillStyle = bg;
-    pc.strokeStyle = 'rgba(255, 255, 255, 0.82)';
+    pc.strokeStyle = 'rgba(255, 255, 255, 0.85)';
     pc.lineWidth = 1.2;
-    roundRectPath(pc, 2, 2, w, h, 11);
+    roundRectPath(pc, 2, 2, w, h, 11.5);
     pc.fill();
     pc.stroke();
     drawRichText(pc, text, 2 + w * 0.5, 2 + h * 0.5 + 0.5, {
@@ -12869,7 +13036,7 @@ function drawLabelPill(x, y, text, bgColor) {
     });
     cached = { cv, w: w + 4, h: h + 4 };
     if (allEmojisReady) {
-      if (PILL_SPRITE_CACHE.size >= 24) {
+      if (PILL_SPRITE_CACHE.size >= 32) {
         const oldest = PILL_SPRITE_CACHE.keys().next().value;
         if (oldest !== undefined) PILL_SPRITE_CACHE.delete(oldest);
       }
@@ -12880,8 +13047,8 @@ function drawLabelPill(x, y, text, bgColor) {
   ctx.save();
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  const px = Math.round((x - cached.w * 0.5) * dpr) / dpr;
-  const py = Math.round((y - cached.h * 0.5) * dpr) / dpr;
+  const px = Math.round((x - cached.w * 0.5) * canvasDpr) / canvasDpr;
+  const py = Math.round((y - cached.h * 0.5) * canvasDpr) / canvasDpr;
   ctx.drawImage(cached.cv, px, py, cached.w, cached.h);
   ctx.restore();
 }
@@ -13038,9 +13205,8 @@ function drawLibraryBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 96, 'library');
   drawLabelPill(p.x, p.y - 116, '📚 王立図書館（図鑑）', 'rgba(67, 56, 202, 0.92)');
-}
-
-function drawReviveBuilding() {
+            }
+  function drawReviveBuilding() {
   const p = worldToScreen(townRevive.x, townRevive.y);
   if (!isScreenObjVisible(p.x, p.y, 100, 145, 40)) return;
   const matP = worldToScreen(townRevive.tx, townRevive.ty);
@@ -13156,8 +13322,8 @@ function drawPortAndShip(portObj, isReturnPort) {
       'rgba(147, 51, 234, 0.95)'
     );
   }
-                              }
-  function drawDungeonStairs(posObj, isUp) {
+}
+function drawDungeonStairs(posObj, isUp) {
   const p = worldToScreen(posObj.x, posObj.y);
   if (!isScreenObjVisible(p.x, p.y, 90, 100, 40)) return;
   const matP = worldToScreen(posObj.tx, posObj.ty);
@@ -13291,14 +13457,15 @@ function getNpcPixelSprite(npc, frame) {
 
 const NPC_CHAT_CACHE = new Map();
 function getNpcChatSprite(text, isSailor) {
-  const dpr = getCanvasDpr();
+  const dpr = Math.max(2, getCanvasDpr());
   const key = `${isSailor ? 1 : 0}|${dpr}|${text}`;
   if (NPC_CHAT_CACHE.has(key)) return NPC_CHAT_CACHE.get(key);
+  const fontStr = `700 10.5px ${GAME_FONT_FAMILY}`;
   ctx.save();
-  ctx.font = `800 9.5px ${GAME_FONT_FAMILY}`;
-  const cw = Math.ceil(ctx.measureText(text).width) + 12;
+  ctx.font = fontStr;
+  const cw = Math.ceil(ctx.measureText(text).width) + 14;
   ctx.restore();
-  const ch = 18;
+  const ch = 20;
   const cv = document.createElement('canvas');
   cv.width = Math.ceil((cw + 4) * dpr);
   cv.height = Math.ceil((ch + 4) * dpr);
@@ -13312,7 +13479,7 @@ function getNpcChatSprite(text, isSailor) {
   roundRectPath(pc, 2, 2, cw, ch, 6);
   pc.fill();
   pc.stroke();
-  pc.font = `800 9.5px ${GAME_FONT_FAMILY}`;
+  pc.font = fontStr;
   pc.textAlign = 'center';
   pc.textBaseline = 'middle';
   pc.fillStyle = '#0f172a';
@@ -13345,7 +13512,8 @@ function drawTownNpc(npc) {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     const sx = Math.round((rx - sp.w * 0.5) * canvasDpr) / canvasDpr;
-    ctx.drawImage(sp.cv, sx, ry - 58, sp.w, sp.h);
+    const sy = Math.round((ry - 60) * canvasDpr) / canvasDpr;
+    ctx.drawImage(sp.cv, sx, sy, sp.w, sp.h);
     ctx.restore();
   }
 }
@@ -13796,9 +13964,8 @@ function getStagePropPixelSprite(kind) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-}
-
-function drawFieldProp(pr) {
+        }
+  function drawFieldProp(pr) {
   const p = worldToScreen(pr.x, pr.y);
   if (!isScreenObjVisible(p.x, p.y, 70, 95, 25)) return;
   const t = Date.now() * 0.004;
@@ -13898,8 +14065,8 @@ function drawDropCoin(c) {
   ctx.beginPath(); ctx.ellipse(rx, fy, spinW, 5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fef9c3';
   ctx.fillRect(rx - 1, fy - 3, 2, 5);
-      }
-  function drawDropPotion(pItem) {
+}
+function drawDropPotion(pItem) {
   const p = worldToScreen(pItem.x, pItem.y);
   if (!isScreenObjVisible(p.x, p.y, 25, 35, 15)) return;
   const rx = Math.round(p.x);
@@ -13910,13 +14077,12 @@ function drawDropCoin(c) {
   ctx.drawImage(glowCv, rx - 14, fy - 14);
   const drawable = getTwemojiDrawable('🧪');
   if (drawable) {
-    ctx.save();
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     try {
       ctx.drawImage(drawable, rx - 9, fy - 9, 18, 18);
     } catch (e) {}
-    ctx.restore();
+    ctx.imageSmoothingEnabled = false;
   } else {
     ctx.save();
     ctx.font = `15px ${GAME_FONT_FAMILY}`;
@@ -13937,11 +14103,10 @@ function drawDropItem(c) {
     const hue = Math.floor(Date.now() * 0.25) % 360;
     ctx.fillStyle = getCachedHsl(hue, 95, 70, 0.45);
     ctx.beginPath(); ctx.ellipse(rx, Math.round(p.y + 6), 12, 6, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.save();
     ctx.globalAlpha = 0.55;
     ctx.fillStyle = getCachedHsl(hue, 95, 65);
     ctx.beginPath(); ctx.arc(rx, fy, 14, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
+    ctx.globalAlpha = 1;
     ctx.fillStyle = getCachedHsl(hue + 90, 95, 72);
     ctx.fillRect(rx - 4, fy - 4, 8, 8);
   } else {
@@ -14000,25 +14165,25 @@ function drawFancyProjectile(pr, isEnemy) {
   }
 
   if (pr.trail && pr.trail.length > 0) {
-    for (let i = 0; i < pr.trail.length; i++) {
+    const tLen = pr.trail.length;
+    for (let i = 0; i < tLen; i++) {
       const tr = pr.trail[i];
       const tp = worldToScreen(tr.x, tr.y);
-      const frac = (i + 1) / (pr.trail.length + 1);
+      const frac = (i + 1) / (tLen + 1);
       const sz = Math.max(3, Math.round((isRanged ? 9 : 7) * frac));
       const jitX = Math.round(Math.sin(age * 0.7 + i * 2.1) * (1 - frac) * 5);
       const jitY = Math.round(Math.cos(age * 0.8 + i * 1.9) * (1 - frac) * 4);
       const tx = Math.round(tp.x - sz / 2) + jitX;
       const ty = Math.round(tp.y - 16 - sz / 2) + jitY;
-      ctx.save();
       ctx.globalAlpha = 0.32 + frac * 0.58;
       ctx.fillStyle = i % 2 === 0 ? pal.mid : pal.accent;
       ctx.fillRect(tx, ty, sz, sz);
-      if (i >= pr.trail.length - 4) {
+      if (i >= tLen - 4) {
         ctx.fillStyle = pal.light;
         ctx.fillRect(tx + 1, ty + 1, Math.max(2, sz - 2), Math.max(2, sz - 2));
       }
-      ctx.restore();
     }
+    ctx.globalAlpha = 1;
   }
 
   ctx.save();
@@ -14106,13 +14271,13 @@ function drawPlayerTitleBadge(px, py) {
   ctx.imageSmoothingQuality = 'high';
   const icon = tObj.icon || (tObj.isRainbow ? '🌈' : '👑');
   const label = `${icon}${tObj.name}`;
-  const fontStr = `900 9.5px ${GAME_FONT_FAMILY}`;
-  const emojiSize = 10;
+  const fontStr = `800 10.5px ${GAME_FONT_FAMILY}`;
+  const emojiSize = 11;
   const textW = measureRichTextWidth(ctx, label, fontStr, emojiSize);
-  const w = Math.ceil(textW) + 12;
-  const h = 16;
+  const w = Math.ceil(textW) + 14;
+  const h = 18;
   const bx = Math.round(px * canvasDpr) / canvasDpr;
-  const by = Math.round((py - 60) * canvasDpr) / canvasDpr;
+  const by = Math.round((py - 61) * canvasDpr) / canvasDpr;
   const sk = tObj.styleKey || (tObj.isRainbow ? 'rainbow' : 'default');
   const t = Date.now() * 0.002;
 
@@ -14121,7 +14286,7 @@ function drawPlayerTitleBadge(px, py) {
     let borderCol = '#ffffff';
     let glowCol = '#fde047';
     let textCol = '#ffffff';
-    let strokeCol = 'rgba(15, 23, 42, 0.90)';
+    let strokeCol = 'rgba(15, 23, 42, 0.88)';
 
     if (sk === 'rainbow') {
       const hue = Math.floor(t * 95) % 360;
@@ -14147,7 +14312,7 @@ function drawPlayerTitleBadge(px, py) {
       grad.addColorStop(1, '#db2777');
       borderCol = '#fef9c3';
       glowCol = '#f472b6';
-      strokeCol = 'rgba(131, 24, 67, 0.90)';
+      strokeCol = 'rgba(131, 24, 67, 0.88)';
     } else if (sk === 'indigo') {
       const p = 0.5 + 0.5 * Math.sin(t * 2.1);
       grad.addColorStop(0, '#312e81');
@@ -14174,7 +14339,7 @@ function drawPlayerTitleBadge(px, py) {
       borderCol = '#ffffff';
       glowCol = '#38bdf8';
       textCol = '#0f172a';
-      strokeCol = 'rgba(255, 255, 255, 0.90)';
+      strokeCol = 'rgba(255, 255, 255, 0.85)';
     } else if (sk === 'celestial') {
       const p = 0.5 + 0.5 * Math.sin(t * 2.2);
       grad.addColorStop(0, '#ffffff');
@@ -14184,7 +14349,7 @@ function drawPlayerTitleBadge(px, py) {
       borderCol = '#fde047';
       glowCol = '#fde047';
       textCol = '#78350f';
-      strokeCol = 'rgba(255, 255, 255, 0.95)';
+      strokeCol = 'rgba(255, 255, 255, 0.90)';
     } else {
       const p = 0.5 + 0.5 * Math.sin(t * 1.9);
       grad.addColorStop(0, '#090d16');
@@ -14206,7 +14371,7 @@ function drawPlayerTitleBadge(px, py) {
     ctx.fillStyle = grad;
     ctx.strokeStyle = borderCol;
     ctx.lineWidth = 1.4;
-    roundRectPath(ctx, bx - w / 2, by - h / 2, w, h, 8);
+    roundRectPath(ctx, bx - w / 2, by - h / 2, w, h, 9);
     ctx.fill();
     ctx.stroke();
     drawRichText(ctx, label, bx, by + 0.5, {
@@ -14214,7 +14379,7 @@ function drawPlayerTitleBadge(px, py) {
       emojiSize: emojiSize,
       fillStyle: textCol,
       strokeStyle: strokeCol,
-      lineWidth: 2.4,
+      lineWidth: 1.8,
       align: 'center'
     });
   } else {
@@ -14275,7 +14440,7 @@ function drawPlayerTitleBadge(px, py) {
     ctx.fillStyle = grad;
     ctx.strokeStyle = borderCol;
     ctx.lineWidth = 1.3;
-    roundRectPath(ctx, bx - w / 2, by - h / 2, w, h, 8);
+    roundRectPath(ctx, bx - w / 2, by - h / 2, w, h, 9);
     ctx.fill();
     ctx.stroke();
     drawRichText(ctx, label, bx, by + 0.5, {
@@ -14283,7 +14448,7 @@ function drawPlayerTitleBadge(px, py) {
       emojiSize: emojiSize,
       fillStyle: textCol,
       strokeStyle: strokeCol,
-      lineWidth: strokeCol ? 2.2 : 0,
+      lineWidth: strokeCol ? 1.7 : 0,
       align: 'center'
     });
   }
@@ -14322,21 +14487,21 @@ function drawPlayer() {
 }
 const MONSTER_LABEL_CACHE = new Map();
 function getMonsterLabelSprite(type, isShiny) {
-  const dpr = getCanvasDpr();
+  const dpr = Math.max(2, getCanvasDpr());
   const key = `${type}_${isShiny ? 1 : 0}_${dpr}`;
   if (MONSTER_LABEL_CACHE.has(key)) return MONSTER_LABEL_CACHE.get(key);
   const spec = MONSTER_SPECS[type];
   const nameLabel = `${isShiny ? '🌈' : ''}No.${spec.no} ${spec.name}`;
-  const fontStr = `900 9.5px ${GAME_FONT_FAMILY}`;
-  const emojiSize = 10;
+  const fontStr = `800 11px ${GAME_FONT_FAMILY}`;
+  const emojiSize = 11;
   const layout = measureRichTextLayout(ctx, nameLabel, fontStr, emojiSize);
   let allReady = true;
   if (isShiny) {
     const emImg = getTwemojiImage('🌈');
     if (!emImg || (!emImg.loaded && !emImg.failed)) allReady = false;
   }
-  const w = Math.ceil(layout.totalW) + 8;
-  const h = 18;
+  const w = Math.ceil(layout.totalW) + 10;
+  const h = 20;
   const cv = document.createElement('canvas');
   cv.width = Math.ceil(w * dpr);
   cv.height = Math.ceil(h * dpr);
@@ -14350,15 +14515,16 @@ function getMonsterLabelSprite(type, isShiny) {
       emojiSize: emojiSize,
       fillStyle: '#f9a8d4',
       strokeStyle: '#0f172a',
-      lineWidth: 2.8,
+      lineWidth: 2.0,
       align: 'center'
     });
   } else {
     lc.font = fontStr;
     lc.textAlign = 'center';
     lc.textBaseline = 'middle';
-    lc.lineWidth = 2.8;
+    lc.lineWidth = 2.0;
     lc.lineJoin = 'round';
+    lc.lineCap = 'round';
     lc.strokeStyle = '#0f172a';
     lc.strokeText(nameLabel, w * 0.5, h * 0.5);
     lc.fillStyle = '#ffffff';
@@ -14427,15 +14593,14 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
     const barW = Math.max(26, Math.round(drawSz * 0.62));
     const barY = Math.round(p.y - drawSz * 0.90 - 4);
     const barX = Math.round(p.x - barW / 2);
-    const labelY = barY - 8;
+    const labelY = barY - 9;
     const lblSp = getMonsterLabelSprite(type, mObj.isShiny);
-    ctx.save();
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     const lx = Math.round((p.x - lblSp.w * 0.5) * canvasDpr) / canvasDpr;
     const ly = Math.round((labelY - lblSp.h * 0.5) * canvasDpr) / canvasDpr;
     ctx.drawImage(lblSp.cv, lx, ly, lblSp.w, lblSp.h);
-    ctx.restore();
+    ctx.imageSmoothingEnabled = false;
 
     ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(barX, barY, barW, 4.5);
     ctx.fillStyle = isShiny ? '#e879f9' : '#4ade80';
@@ -14462,16 +14627,15 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
     ctx.fillRect(barX, barY + 4.5, Math.round(barW * expRatio), 2.5);
     if (isStarter) {
       drawRichText(ctx, '⭐', barX - 6, barY + 3, {
-        font: `900 10px ${GAME_FONT_FAMILY}`,
+        font: `800 10px ${GAME_FONT_FAMILY}`,
         emojiSize: 10,
         fillStyle: '#fde047',
         align: 'center'
       });
     }
   }
-}
-
-function drawMonsterAttackEffect(ef) {
+                      }
+  function drawMonsterAttackEffect(ef) {
   const pFrom = worldToScreen(ef.sx, ef.sy);
   const pTo = worldToScreen(ef.tx, ef.ty);
   if (!isScreenObjVisible(pFrom.x, pFrom.y, 110, 110, 110) && !isScreenObjVisible(pTo.x, pTo.y, 110, 110, 110)) return;
@@ -14484,7 +14648,8 @@ function drawMonsterAttackEffect(ef) {
   const sc = Math.max(1.25, Math.min(2.25, (ef.drawSize || 48) / 38));
 
   ctx.save();
-  ctx.globalAlpha = Math.max(0, Math.min(1, (ef.life / ef.maxLife) * 1.35));
+  const baseAlpha = Math.max(0, Math.min(1, (ef.life / ef.maxLife) * 1.35));
+  ctx.globalAlpha = baseAlpha;
 
   if (ef.kind === 'hit' || ef.kind === 'midCast' || ef.kind === 'rangedCast') {
     const ox = Math.round(ef.kind === 'hit' ? pTo.x : pFrom.x);
@@ -14500,11 +14665,10 @@ function drawMonsterAttackEffect(ef) {
     ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
 
     const flashR = Math.round((10 + (1 - prog) * 8) * sc);
-    ctx.save();
-    ctx.globalAlpha *= 0.45;
+    ctx.globalAlpha = baseAlpha * 0.45;
     ctx.fillStyle = pal.light;
     ctx.beginPath(); ctx.arc(0, 0, flashR, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
+    ctx.globalAlpha = baseAlpha;
 
     const crossArm = Math.round((14 - prog * 5) * sc);
     ctx.fillStyle = pal.core;
@@ -14536,17 +14700,15 @@ function drawMonsterAttackEffect(ef) {
   const impactY = Math.round(pFrom.y + (pTo.y - pFrom.y) * 0.72 - 16);
 
   const ringR = Math.round((10 + prog * 22) * sc);
-  ctx.save();
-  ctx.translate(impactX, impactY);
   ctx.strokeStyle = pal.mid;
   ctx.lineWidth = Math.max(2, Math.round(3.2 * (1 - prog * 0.5)));
-  ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(impactX, impactY, ringR, 0, Math.PI * 2); ctx.stroke();
   if (prog < 0.45) {
-    ctx.globalAlpha *= 0.42;
+    ctx.globalAlpha = baseAlpha * 0.42;
     ctx.fillStyle = pal.light;
-    ctx.beginPath(); ctx.arc(0, 0, Math.round(13 * sc), 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(impactX, impactY, Math.round(13 * sc), 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = baseAlpha;
   }
-  ctx.restore();
 
   const reachPx = Math.min(44 * sc, Math.max(24 * sc, dist * 0.75));
   const originX = Math.round(pFrom.x + (dx / dist) * Math.min(18, dist * 0.30));
@@ -14726,8 +14888,8 @@ function drawMonsterAttackEffect(ef) {
     }
   }
   ctx.restore();
-      }
-  function drawGodRays() {
+}
+function drawGodRays() {
   const curKey = `${currentZone}_${currentAreaIdx}_${viewW}_${viewH}_${canvasDpr}`;
   if (!godRaysCacheCv || godRaysCacheKey !== curKey) {
     const dpr = canvasDpr || 1;
@@ -14761,7 +14923,7 @@ function drawMonsterAttackEffect(ef) {
 
 const MINIMAP_SHAPE_CACHE = new Map();
 const FRAME_RENDER_LIST = [];
-let minimapFrameCounter = 0;
+let lastMinimapDrawAtMs = 0;
 let lastMinimapKey = '';
 let TOWN_MINIMAP_BG_CACHE = null;
 
@@ -14906,9 +15068,11 @@ function getTownMinimapBgCanvas(w, h) {
 
 function drawMinimap(force = false) {
   const curKey = `${currentZone}_${currentAreaIdx}_${currentDungeonFloor}`;
-  if (!force && curKey === lastMinimapKey && (++minimapFrameCounter % 3) !== 0) {
+  const nowMs = performance.now();
+  if (!force && curKey === lastMinimapKey && (nowMs - lastMinimapDrawAtMs) < 100) {
     return;
   }
+  lastMinimapDrawAtMs = nowMs;
   lastMinimapKey = curKey;
 
   const dpr = getCanvasDpr();
@@ -15010,18 +15174,23 @@ function draw() {
 
     if (clickMarker) {
       const mp = worldToScreen(clickMarker.x, clickMarker.y);
-      ctx.strokeStyle = `rgba(255, 255, 255, ${clickMarker.alpha})`; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.ellipse(mp.x, mp.y + 4, 14 * (1.3 - clickMarker.alpha * 0.4), 7 * (1.3 - clickMarker.alpha * 0.4), 0, 0, Math.PI * 2); ctx.stroke();
+      if (isScreenObjVisible(mp.x, mp.y, 30, 30, 30)) {
+        ctx.strokeStyle = `rgba(255, 255, 255, ${clickMarker.alpha})`; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(mp.x, mp.y + 4, 14 * (1.3 - clickMarker.alpha * 0.4), 7 * (1.3 - clickMarker.alpha * 0.4), 0, 0, Math.PI * 2); ctx.stroke();
+      }
     }
 
-    for (let i = 0; i < stepParticles.length; i++) {
-      const sp = stepParticles[i];
-      const p = worldToScreen(sp.x, sp.y);
-      ctx.globalAlpha = Math.max(0, sp.life / sp.maxLife);
-      ctx.fillStyle = sp.color;
-      ctx.fillRect(Math.round(p.x - sp.r), Math.round(p.y + 3), Math.round(sp.r * 2), Math.round(sp.r * 2));
+    if (stepParticles.length > 0) {
+      for (let i = 0; i < stepParticles.length; i++) {
+        const sp = stepParticles[i];
+        const p = worldToScreen(sp.x, sp.y);
+        if (!isScreenObjVisible(p.x, p.y, 16, 16, 16)) continue;
+        ctx.globalAlpha = Math.max(0, sp.life / sp.maxLife);
+        ctx.fillStyle = sp.color;
+        ctx.fillRect(Math.round(p.x - sp.r), Math.round(p.y + 3), Math.round(sp.r * 2), Math.round(sp.r * 2));
+      }
+      ctx.globalAlpha = 1;
     }
-    ctx.globalAlpha = 1;
 
     const renderList = FRAME_RENDER_LIST;
     renderList.length = 0;
@@ -15096,6 +15265,7 @@ function draw() {
     for (let i = 0; i < slashEffects.length; i++) {
       const sl = slashEffects[i];
       const sp = worldToScreen(sl.x, sl.y);
+      if (!isScreenObjVisible(sp.x, sp.y, 40, 40, 40)) continue;
       const prog = 1 - sl.life / sl.maxLife;
       ctx.save();
       ctx.translate(sp.x, sp.y - 12);
@@ -15129,14 +15299,15 @@ function draw() {
     for (let i = 0; i < effects.length; i++) {
       const ef = effects[i];
       const ep = worldToScreen(ef.x, ef.y);
+      if (!isScreenObjVisible(ep.x, ep.y, 90, 80, 30)) continue;
       const tx = Math.round(ep.x * canvasDpr) / canvasDpr;
       const ty = Math.round((ep.y - 36 - (45 - ef.life) * 0.4) * canvasDpr) / canvasDpr;
       drawRichText(ctx, ef.text, tx, ty, {
-        font: `900 13px ${GAME_FONT_FAMILY}`,
+        font: `800 13.5px ${GAME_FONT_FAMILY}`,
         emojiSize: 13.5,
         fillStyle: ef.color,
         strokeStyle: '#0f172a',
-        lineWidth: 3,
+        lineWidth: 2.2,
         align: 'center'
       });
     }
@@ -15192,24 +15363,68 @@ function warmInitialTownChunks() {
   stepWarm();
 }
 
-let dailyEventCheckFrame = 0;
-function loop() {
+const FIXED_STEP_MS = 1000 / 60;
+const MAX_FRAME_DELTA_MS = FIXED_STEP_MS * 5;
+const MAX_STEPS_PER_FRAME = 5;
+let lastLoopTimeMs = 0;
+let loopAccumulatorMs = 0;
+let lastDailyCheckAtMs = 0;
+
+function resetLoopClock() {
+  lastLoopTimeMs = performance.now();
+  loopAccumulatorMs = 0;
+}
+
+window.addEventListener('focus', resetLoopClock);
+
+function loop(nowMs) {
   requestAnimationFrame(loop);
-  if (!isTitleActive && !document.hidden) {
-    try {
-      update();
-      if (uiDirtyPending) {
-        renderAllUI();
-      }
-      if (!activeModal) {
-        draw();
-      }
-      if (++dailyEventCheckFrame >= 30) {
-        dailyEventCheckFrame = 0;
-        updateDailyEventBadge(true);
-      }
-    } catch (err) {}
+  if (typeof nowMs !== 'number' || !Number.isFinite(nowMs)) {
+    nowMs = performance.now();
   }
+  if (isTitleActive || document.hidden || isEnteringField) {
+    lastLoopTimeMs = nowMs;
+    loopAccumulatorMs = 0;
+    return;
+  }
+  if (activeModal) {
+    lastLoopTimeMs = nowMs;
+    loopAccumulatorMs = 0;
+    if (uiDirtyPending) renderAllUI();
+    if (nowMs - lastDailyCheckAtMs >= 500) {
+      lastDailyCheckAtMs = nowMs;
+      updateDailyEventBadge(true);
+    }
+    return;
+  }
+  if (lastLoopTimeMs <= 0) {
+    lastLoopTimeMs = nowMs;
+  }
+  let dt = nowMs - lastLoopTimeMs;
+  lastLoopTimeMs = nowMs;
+  if (dt < 0) dt = 0;
+  else if (dt > MAX_FRAME_DELTA_MS) dt = MAX_FRAME_DELTA_MS;
+  loopAccumulatorMs += dt;
+
+  try {
+    let steps = 0;
+    while (loopAccumulatorMs >= FIXED_STEP_MS && steps < MAX_STEPS_PER_FRAME) {
+      update();
+      loopAccumulatorMs -= FIXED_STEP_MS;
+      steps++;
+    }
+    if (steps >= MAX_STEPS_PER_FRAME && loopAccumulatorMs > FIXED_STEP_MS) {
+      loopAccumulatorMs = 0;
+    }
+    if (uiDirtyPending) {
+      renderAllUI();
+    }
+    draw();
+    if (nowMs - lastDailyCheckAtMs >= 500) {
+      lastDailyCheckAtMs = nowMs;
+      updateDailyEventBadge(true);
+    }
+  } catch (err) {}
 }
 
 syncViewportLayout();
@@ -15222,7 +15437,8 @@ enterTown(false);
 refreshMissionStates(true);
 drawMinimap(true);
 setTimeout(warmInitialTownChunks, 120);
-loop();
+resetLoopClock();
+requestAnimationFrame(loop);
 </script>
   <div style="position: fixed; bottom: 0; left: 0; width: 100%; height: 50px; display: flex; justify-content: center; align-items: center; z-index: 9999; background: rgba(0,0,0,0.6);">
     <!-- admax -->
