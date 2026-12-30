@@ -128,6 +128,82 @@
     100% { transform: scale(1.05); opacity: 1; }
   }
 
+  /* ===== タイトル後・水都入国ローディング画面 ===== */
+  .title-loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 540px;
+    height: calc(100vh - 50px);
+    height: calc(100dvh - 50px);
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    z-index: 9050;
+    background: radial-gradient(circle at 50% 30%, rgba(14, 116, 144, 0.94) 0%, rgba(15, 23, 42, 0.98) 70%, #0b1120 100%);
+    box-shadow: 0 0 42px rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    user-select: none;
+    transition: opacity 0.4s ease;
+  }
+  .title-loading-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .title-loading-card {
+    width: 100%;
+    max-width: 340px;
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(30, 58, 138, 0.88));
+    border: 2px solid rgba(253, 224, 71, 0.82);
+    border-radius: 18px;
+    padding: 20px 18px;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    color: #f8fafc;
+  }
+  .title-loading-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #fef08a;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  }
+  .title-loading-sub {
+    font-size: 11px;
+    font-weight: 800;
+    color: #bae6fd;
+    margin-bottom: 12px;
+    min-height: 16px;
+  }
+  .title-loading-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1.5px solid rgba(125, 211, 252, 0.55);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .title-loading-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #34d399, #fde047);
+    border-radius: 999px;
+    transition: width 0.22s ease;
+  }
+  .title-loading-pct {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #fde68a;
+    letter-spacing: 0.5px;
+  }
+
   .game-wrapper {
     position: fixed;
     top: 0;
@@ -658,7 +734,6 @@
     white-space: nowrap;
     color: #fef08a;
   }
-
   .mate-hud-strip {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2036,6 +2111,18 @@
   <div class="start-tap-btn">Tap to start</div>
 </div>
 
+<!-- タイトル後・水都エルディア入国ローディング画面 -->
+<div id="titleLoadingOverlay" class="title-loading-overlay hidden">
+  <div class="title-loading-card">
+    <div class="title-loading-title" id="titleLoadingTitle">🏰 水都エルディアへ入国中…</div>
+    <div class="title-loading-sub" id="titleLoadingSub">街の地形と施設を準備しています…</div>
+    <div class="title-loading-bar-bg">
+      <div class="title-loading-bar-fill" id="titleLoadingBar"></div>
+    </div>
+    <div class="title-loading-pct" id="titleLoadingPct">0%</div>
+  </div>
+</div>
+
 <div class="game-wrapper title-hidden" id="gameWrapper">
   <div class="canvas-box" id="canvasBox">
     <canvas id="gameCanvas" width="540" height="580"></canvas>
@@ -2474,6 +2561,7 @@ const RANKING_FETCH_LIMIT = 50;
 const RANKING_DISPLAY_LIMIT = 50;
 
 let isTitleActive = true;
+let isStartingFromTitle = false;
 let viewW = 540, viewH = 580, canvasDpr = 2;
 let lastCanvasBoxW = 0, lastCanvasBoxH = 0, lastCanvasBoxDpr = 0;
 let drawDirty = true;
@@ -2524,6 +2612,7 @@ function resizeGameCanvas() {
 function syncViewportLayout() {
   const wrap = document.getElementById('gameWrapper');
   const startScr = document.getElementById('startScreen');
+  const loadScr = document.getElementById('titleLoadingOverlay');
   const vv = window.visualViewport;
   if (vv && vv.width > 0 && vv.height > 0) {
     const w = Math.min(540, Math.floor(vv.width));
@@ -2545,6 +2634,14 @@ function syncViewportLayout() {
       startScr.style.top = `${topOffset}px`;
       startScr.style.left = `${leftOffset}px`;
       startScr.style.transform = 'none';
+    }
+    if (loadScr) {
+      loadScr.style.width = `${w}px`;
+      loadScr.style.maxWidth = '540px';
+      loadScr.style.height = `${h}px`;
+      loadScr.style.top = `${topOffset}px`;
+      loadScr.style.left = `${leftOffset}px`;
+      loadScr.style.transform = 'none';
     }
   }
   resizeGameCanvas();
@@ -2833,8 +2930,7 @@ function drawRichText(c, text, x, y, opts = {}) {
   }
   c.restore();
 }
-
-function initTwemoji() {
+  function initTwemoji() {
   preloadAllGameEmojis();
   if (typeof twemoji === 'undefined' || twemojiReady) return;
   twemojiReady = true;
@@ -3044,7 +3140,8 @@ function fadeBgmAudioTo(au, targetVol, durationMs = 260) {
   };
   au._fadeRafId = requestAnimationFrame(step);
 }
-  function getOrCreateBgmAudio(trackKey) {
+
+function getOrCreateBgmAudio(trackKey) {
   if (audioState.bgmAudios[trackKey]) return audioState.bgmAudios[trackKey];
   const fileName = BGM_MP3_FILES[trackKey];
   if (!fileName) return null;
@@ -3105,7 +3202,8 @@ function ensureAudioContext() {
     if (!AudioCtx) return null;
     audioState.ctx = new AudioCtx();
     audioState.seGain = audioState.ctx.createGain();
-    audioState.seGain.gain.setValueAtTime(0, audioState.ctx.currentTime);
+    const initSe = audioState.seMuted ? 0 : (audioState.seVol / 100) * 1.10;
+    audioState.seGain.gain.setValueAtTime(initSe, audioState.ctx.currentTime);
     audioState.seGain.connect(audioState.ctx.destination);
     applyAudioVolumes();
   }
@@ -3152,7 +3250,8 @@ function applyAudioVolumes() {
   }
   syncAudioUI();
 }
-  function syncAudioUI() {
+
+function syncAudioUI() {
   const bSlider = document.getElementById('bgmVolSlider');
   const bText = document.getElementById('bgmVolText');
   const bBtn = document.getElementById('bgmMuteBtn');
@@ -3284,10 +3383,107 @@ function playNoiseBurst(dur, filterFreq, vol, targetGain, delay = 0) {
   src.stop(t0 + dur + 0.02);
 }
 
-function startGameFromTitle() {
-  if (!isTitleActive) return;
+function setTitleLoadingProgress(pct, subText) {
+  const bar = document.getElementById('titleLoadingBar');
+  const pctEl = document.getElementById('titleLoadingPct');
+  const subEl = document.getElementById('titleLoadingSub');
+  const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+  if (bar) bar.style.width = `${clamped}%`;
+  if (pctEl) pctEl.textContent = `${clamped}%`;
+  if (subEl && subText && subEl.dataset.raw !== subText) {
+    subEl.dataset.raw = subText;
+    subEl.dataset.twemojiDone = '1';
+    subEl.innerHTML = toTwemojiHtml(subText, true);
+  }
+}
+
+function unlockTownBgmSynchronously() {
+  const au = getOrCreateBgmAudio('town');
+  if (!au || au._mp3Failed || audioState.bgmMuted || audioState.bgmVol <= 0) return;
+  try {
+    au.volume = 0;
+    const p = au.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        audioState.bgmNeedRetry = false;
+        if (audioState.currentTrack !== 'town') {
+          try {
+            au.pause();
+            if (au.currentTime > 0.04) au.currentTime = 0;
+          } catch (e) {}
+        }
+      }).catch(() => {
+        audioState.bgmNeedRetry = true;
+      });
+    }
+  } catch (e) {}
+}
+
+async function startGameFromTitle() {
+  if (!isTitleActive || isStartingFromTitle) return;
+  isStartingFromTitle = true;
+
+  ensureAudioContext();
+  if (audioState.ctx) {
+    if (audioState.ctx.state === 'running') {
+      playSe('get');
+    } else {
+      audioState.ctx.resume().then(() => {
+        playSe('get');
+      }).catch(() => {});
+    }
+  }
+  unlockTownBgmSynchronously();
+
+  const loadOverlay = document.getElementById('titleLoadingOverlay');
+  if (loadOverlay) {
+    loadOverlay.classList.remove('fade-out', 'hidden');
+  }
+  setTitleLoadingProgress(4, '水都エルディアへの入国準備を開始しています…');
+
+  const scr = document.getElementById('startScreen');
+  if (scr) {
+    scr.classList.add('fade-out');
+    setTimeout(() => scr.classList.add('hidden'), 360);
+  }
+
+  syncViewportLayout();
+  const loadStartMs = performance.now();
+
+  try {
+    setTitleLoadingProgress(10, '水都エルディアの地形データを展開中…');
+    if (typeof prebuildInitialTownChunksAsync === 'function') {
+      await prebuildInitialTownChunksAsync(ratio => {
+        setTitleLoadingProgress(10 + ratio * 28, '水都エルディアの地形データを展開中…');
+      });
+    }
+
+    setTitleLoadingProgress(40, '街の施設・建物グラフィックを読み込み中…');
+    if (typeof preloadTownAssetGifsAsync === 'function') {
+      await preloadTownAssetGifsAsync(4000, ratio => {
+        setTitleLoadingProgress(40 + ratio * 34, '街の施設・建物グラフィックを読み込み中…');
+      });
+    }
+
+    setTitleLoadingProgress(76, '仲間モンスターを召喚準備中…');
+    if (typeof preloadInitialMonsterGifsAsync === 'function') {
+      await preloadInitialMonsterGifsAsync(2800, ratio => {
+        setTitleLoadingProgress(76 + ratio * 20, '仲間モンスターを召喚準備中…');
+      });
+    }
+  } catch (e) {}
+
+  setTitleLoadingProgress(98, '入国手続き完了！街へ案内しています…');
+  const elapsed = performance.now() - loadStartMs;
+  if (elapsed < 420) {
+    await new Promise(res => setTimeout(res, 420 - elapsed));
+  }
+  setTitleLoadingProgress(100, '✨ ようこそ、水都エルディアへ！');
+
   isTitleActive = false;
+  isStartingFromTitle = false;
   if (typeof resetLoopClock === 'function') resetLoopClock();
+
   const wrap = document.getElementById('gameWrapper');
   if (wrap) wrap.classList.remove('title-hidden');
   syncViewportLayout();
@@ -3295,25 +3491,18 @@ function startGameFromTitle() {
   updateDailyEventBadge(true);
   if (typeof refreshMissionStates === 'function') refreshMissionStates();
   if (typeof updateMissionTrackerUI === 'function') updateMissionTrackerUI();
-  if (typeof preloadTownAssetGifs === 'function') preloadTownAssetGifs();
-  if (typeof preloadInitialMonsterGifs === 'function') preloadInitialMonsterGifs();
+  drawMinimap(true);
   drawDirty = false;
   draw();
-  ensureAudioContext();
-  setTimeout(() => {
+
+  if (!document.hidden) {
     startBgmForCurrentZone();
-    if (audioState.ctx && audioState.ctx.state === 'running') {
-      playSe('get');
-    } else if (audioState.ctx) {
-      audioState.ctx.resume().then(() => {
-        playSe('get');
-      }).catch(() => {});
-    }
-  }, 50);
-  const scr = document.getElementById('startScreen');
-  if (scr) {
-    scr.classList.add('fade-out');
-    setTimeout(() => scr.classList.add('hidden'), 360);
+  }
+
+  await new Promise(res => setTimeout(res, 120));
+  if (loadOverlay) {
+    loadOverlay.classList.add('fade-out');
+    setTimeout(() => loadOverlay.classList.add('hidden'), 420);
   }
 }
 
@@ -3519,7 +3708,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true 
 window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
-  // ==========================================
+// ==========================================
 // 全100種＋ダンジョンモンスター(No.101〜150)図鑑データ
 // ==========================================
 const MONSTER_SPECS = {
@@ -3731,8 +3920,9 @@ function getMonsterSpeedLabel(type, isShiny = false) {
   const bonusRate = (isDungeonMonsterType(type) ? 0.1 : 0) + (isShiny ? 0.2 : 0);
   const rate = (60 / baseNoBonusCd) + bonusRate;
   return rate.toFixed(1) + '回/秒';
-                                         }
-  function getPlayerMoveSpeed() {
+}
+
+function getPlayerMoveSpeed() {
   return 4.4 + (player.lv - 1) * 0.0045;
 }
 
@@ -4232,7 +4422,7 @@ const townNpcs = [
   { col: '#a78bfa', hair: '#fef08a', sx: 36.5, sy: 31.2, x: 36.5, y: 31.2, angle: 2.9,  walkTimer: 80,  waitTimer: 15, chat: '南の水路の先には設定工房があるんだって。', t: 4.9 },
   { col: '#fbbf24', hair: '#92400e', sx: 20.5, sy: 37.8, x: 20.5, y: 37.8, angle: 0.2,  walkTimer: 90,  waitTimer: 0,  chat: '南端の工房で音量調整や引継ぎ・コード入力ができるぞ！', t: 0.9 }
 ];
-  const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 80.4, label: '⚓ 帰還の港' };
+const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 80.4, label: '⚓ 帰還の港' };
 const BASE_FIELD_FEATURES = {
   0: {
     ponds: [{ x: 12.5, y: 16.0, rx: 2.1, ry: 1.5 }, { x: 30.5, y: 25.5, rx: 2.0, ry: 1.5 }, { x: 14.5, y: 30.0, rx: 1.8, ry: 1.3 }],
@@ -4367,7 +4557,7 @@ Object.keys(BASE_FIELD_FEATURES).forEach(k => {
     props: (src.props || []).map(pr => ({ x: pr.x * 2, y: pr.y * 2, kind: pr.kind }))
   };
 });
-// ==========================================
+  // ==========================================
 // 称号＆ミッション定義データ
 // ==========================================
 const PLAYER_TITLES = {
@@ -4391,8 +4581,9 @@ const PLAYER_TITLES = {
 
 function getTitleObj(titleId) {
   return (titleId && PLAYER_TITLES[titleId]) ? PLAYER_TITLES[titleId] : null;
-  }
-  const MISSION_DEFS = [
+}
+
+const MISSION_DEFS = [
   // ===== 簡単（チュートリアル含む） =====
   {
     id: 'm_tut_port',
@@ -4697,7 +4888,7 @@ function getTitleObj(titleId) {
     reward: { type: 'title', titleId: 't_zukan200' }
   }
 ];
-  let nextUid = 1;
+let nextUid = 1;
 function createHench(type, lvOverride = null, isMixBorn = false, isShiny = false, isLocked = false, isStarter = false) {
   const spec = MONSTER_SPECS[type];
   const lv = Math.min(MONSTER_MAX_LV, Math.max(1, lvOverride || spec.baseLv));
@@ -5126,7 +5317,7 @@ function isBlockedForPath(nx, ny, avoidFacilityId = null) {
     if (isOtherFacilityTriggerZone(nx, ny, avoidFacilityId, 0.42)) return true;
   }
   return false;
-                       }
+        }
   // ==========================================
 // 凹型・浮遊島マップ対応 BFS経路探索（事前計算グリッド＋配列再利用で高速化）
 // ==========================================
@@ -5598,7 +5789,7 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
     draw();
   }
 }
-  function returnToTown() {
+function returnToTown() {
   if (currentZone === 'town') return;
   if (currentZone === 'dungeon') {
     enterTown(true, '⚔️ ダンジョンから水都エルディアへ戻った！', 'dungeon');
@@ -5801,7 +5992,8 @@ window.addEventListener('pagehide', () => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && saveDirtyPending) flushSaveGameNow();
 });
-  function applySaveDataObject(d) {
+
+function applySaveDataObject(d) {
   if (!d || typeof d !== 'object') return false;
   if (typeof d.nextUid === 'number') nextUid = d.nextUid;
   if (typeof d.gold === 'number') gold = Math.max(0, Math.floor(d.gold));
@@ -6622,7 +6814,7 @@ function lzwDecodeGif(minCodeSize, data, pixelCount) {
     oldCode = code;
   }
   return output;
-             }
+  }
   function decodeGifBuffer(arrayBuffer, opts = null) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length < 13) throw new Error('GIF_TOO_SHORT');
@@ -7011,6 +7203,38 @@ function preloadTownAssetGifs() {
   ensureDungeonExitImage();
 }
 
+function preloadTownAssetGifsAsync(timeoutMs = 4000, onProgress = null) {
+  const keys = Object.keys(TOWN_ASSET_GIFS);
+  const total = keys.length + 3;
+  let done = 0;
+  const bump = () => {
+    done++;
+    if (onProgress) onProgress(Math.min(1, done / Math.max(1, total)));
+  };
+  const gifPromises = keys.map(k =>
+    Promise.resolve(ensureAssetGifLoaded(k)).then(bump, bump)
+  );
+  const waitImg = (img) => new Promise(res => {
+    if (!img || img.loaded || img.failed || img.complete) {
+      bump();
+      res();
+      return;
+    }
+    const fin = () => { bump(); res(); };
+    img.addEventListener('load', fin, { once: true });
+    img.addEventListener('error', fin, { once: true });
+  });
+  const stairPromises = [
+    waitImg(ensureDungeonUpStairImage()),
+    waitImg(ensureDungeonDownStairImage()),
+    waitImg(ensureDungeonExitImage())
+  ];
+  return Promise.race([
+    Promise.all([...gifPromises, ...stairPromises]),
+    new Promise(res => setTimeout(res, timeoutMs))
+  ]);
+}
+
 function getAssetGifFrame(assetKey, timerSec) {
   ensureAssetGifLoaded(assetKey);
   const entry = ASSET_GIF_CACHE.get(assetKey);
@@ -7197,6 +7421,32 @@ function preloadInitialMonsterGifs() {
   party.forEach(m => addType(m.type, true));
 }
 
+function preloadInitialMonsterGifsAsync(timeoutMs = 2800, onProgress = null) {
+  const seen = new Set();
+  const list = [];
+  const addType = (t) => {
+    if (t && MONSTER_SPECS[t] && !seen.has(t)) {
+      seen.add(t);
+      list.push(t);
+    }
+  };
+  party.forEach(m => addType(m.type));
+  if (list.length === 0) addType('slime');
+  let done = 0;
+  const total = Math.max(1, list.length);
+  const bump = () => {
+    done++;
+    if (onProgress) onProgress(Math.min(1, done / total));
+  };
+  const promises = list.map(t =>
+    Promise.resolve(ensureMonsterGifLoaded(t, true)).then(bump, bump)
+  );
+  return Promise.race([
+    Promise.all(promises),
+    new Promise(res => setTimeout(res, timeoutMs))
+  ]);
+}
+
 function getMonsterGifFrameCanvas(type, timerSec, flashWhite, isShiny) {
   ensureMonsterGifLoaded(type);
   const entry = MONSTER_GIF_CACHE.get(type);
@@ -7277,9 +7527,8 @@ function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
     c.fillRect(Math.round(px - 1.5), Math.round(py - 1.5), 3, 3);
   }
   c.restore();
-}
-
-const AURA_SPRITE_CACHE = new Map();
+    }
+  const AURA_SPRITE_CACHE = new Map();
 function getAuraSpriteCanvas(color) {
   const key = color || '#38bdf8';
   if (AURA_SPRITE_CACHE.has(key)) return AURA_SPRITE_CACHE.get(key);
@@ -7346,8 +7595,8 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
     c.fillRect(px, py, 2, 2);
   }
   c.restore();
-               }
-  function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0, atkOffsetX = 0, atkOffsetY = 0, atkScaleX = 1, atkScaleY = 1) {
+}
+function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0, atkOffsetX = 0, atkOffsetY = 0, atkScaleX = 1, atkScaleY = 1) {
   if (isDead) {
     const coffinFrame = Math.floor(Date.now() * 0.003) % 2;
     const coffinSprite = getCoffinPixelSprite(isShiny, coffinFrame);
@@ -7491,8 +7740,8 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   }
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
-    }
-  // ==========================================
+}
+// ==========================================
 // UI・ミッション・称号・施設モーダル制御
 // ==========================================
 function buildTitleBadgeHtml(titleId, compact = false) {
@@ -8015,8 +8264,8 @@ function renderGuideModal() {
         `</ul>` +
       `</div>`;
   }
-}
-function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
+    }
+  function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
   const modal = document.getElementById('confirmModal');
   const tEl = document.getElementById('confirmTitle');
   const bEl = document.getElementById('confirmBody');
@@ -8271,8 +8520,8 @@ function confirmResetSaveData() {
       showOverlayToast('🗑️ セーブデータを初期化しました');
     }
   );
-  }
-  function usePotion() {
+}
+function usePotion() {
   if (potions <= 0) {
     playSe('close');
     showOverlayToast('⚠️ ポーションを持っていません！（ポーション屋やステージで入手）');
@@ -8824,9 +9073,8 @@ function refreshMixGridSelectionClasses() {
     const uid = Number(sl.dataset.uid);
     sl.classList.toggle('selected', mixSelectedUids.includes(uid));
   });
-}
-
-function renderMixModal() {
+      }
+  function renderMixModal() {
   const mixGoldEl = document.getElementById('mixGoldText');
   if (mixGoldEl) mixGoldEl.textContent = `${gold.toLocaleString()} G`;
 
@@ -8953,8 +9201,8 @@ function confirmMixInModal() {
     'btn-mix',
     executeMixInModal
   );
-    }
-  function executeMixInModal() {
+}
+function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
   if ((party.length + box.length) < 3) {
@@ -9606,9 +9854,8 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
       `<div style="font-size:9px; color:#64748b; margin-top:3px;">💡 ${isShinyMode ? '色違い確率0.5%(速度+0.2)！ ' : (isDungeonMode ? 'ダンジョンモンスター(速度+0.1)！ ' : '')}${spec.recipe}</div>`;
   }
   return card;
-}
-
-function renderZukanModal() {
+    }
+  function renderZukanModal() {
   const zGrid = document.getElementById('zukanGrid');
   if (!zGrid) return;
   const token = ++zukanRenderToken;
@@ -9708,8 +9955,8 @@ function renderZukanModal() {
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-    }
-  // ==========================================
+}
+// ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
 let rkLastErrorType = null;
@@ -10444,7 +10691,7 @@ function renderMateHudStrip() {
     if (hpFill && hpFill.style.width !== hpW) hpFill.style.width = hpW;
     if (expFill && expFill.style.width !== expW) expFill.style.width = expW;
   }
-    }
+      }
   function setHudTextIfChanged(id, val) {
   const el = document.getElementById(id);
   const str = String(val);
@@ -10505,8 +10752,8 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-    }
-  let targetMonster = null;
+}
+let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
@@ -11296,7 +11543,7 @@ function updateTownNpcWalk(npc) {
     npc.angle += Math.PI + (Math.random() - 0.5) * 0.6;
     npc.waitTimer = 25 + Math.floor(Math.random() * 35);
   }
-    }
+      }
   function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
@@ -12050,8 +12297,8 @@ function updateTownNpcWalk(npc) {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-                }
-  // ==========================================
+}
+// ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・チャンク地形キャッシュシステム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -12325,8 +12572,8 @@ function drawDungeonBackdrop() {
     c.fillRect(0, 0, viewW, viewH);
   });
   ctx.drawImage(cached, 0, 0, viewW, viewH);
-}
-function drawFieldBackdrop() {
+      }
+  function drawFieldBackdrop() {
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const key = `field_${currentAreaIdx}_${viewW}_${viewH}_${canvasDpr}`;
   const cached = getOrBuildBgCache(key, (c) => {
@@ -12946,8 +13193,8 @@ function drawMapBase() {
   ctx.restore();
 
   drawDynamicTerrainEffects();
-    }
-  function isScreenObjVisible(px, py, padX = 90, heightAbove = 220, padBelow = 40) {
+}
+function isScreenObjVisible(px, py, padX = 90, heightAbove = 220, padBelow = 40) {
   const z = camZoom > 0.01 ? camZoom : 1.0;
   const halfW = (viewW * 0.5) / z;
   const halfH = (viewH * 0.5) / z;
@@ -13211,7 +13458,7 @@ function drawMixBuilding() {
     drawLabelPill(p.x, p.y - 141, '土日イベント開催中！ 配合成功率 +5% !', 'rgba(225, 29, 72, 0.95)');
   }
 }
-function drawStorageBuilding() {
+  function drawStorageBuilding() {
   const p = worldToScreen(townStorage.x, townStorage.y);
   if (!isScreenObjVisible(p.x, p.y, 90, 140, 40)) return;
   const matP = worldToScreen(townStorage.tx, townStorage.ty);
@@ -13709,8 +13956,8 @@ function drawFieldRock(rk) {
   ctx.fillStyle = 'rgba(15,23,42,0.26)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 3), Math.round(p.y + 8), 19, 9, 0, 0, Math.PI * 2); ctx.fill();
   const sprite = getRockPixelSprite(currentAreaIdx);
   drawPixelSprite(ctx, sprite, p.x, p.y + 9, 1.65 * (28 / sprite.width), 0.5, 0.90);
-    }
-  function getPillarPixelSprite(areaIdx) {
+}
+function getPillarPixelSprite(areaIdx) {
   const key = `pillar_hd_${areaIdx}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(42, 64);
@@ -13996,7 +14243,7 @@ function getStagePropPixelSprite(kind) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-}
+           }
   function drawFieldProp(pr) {
   const p = worldToScreen(pr.x, pr.y);
   if (!isScreenObjVisible(p.x, p.y, 70, 95, 25)) return;
@@ -14515,8 +14762,8 @@ function drawPlayer() {
   ctx.fillRect(barX, barY + 4.5, Math.round(barW * expRatio), 2.5);
 
   drawPlayerTitleBadge(p.x, p.y);
-            }
-  const MONSTER_LABEL_CACHE = new Map();
+}
+const MONSTER_LABEL_CACHE = new Map();
 function getMonsterLabelSprite(type, isShiny) {
   const dpr = Math.max(2, getCanvasDpr());
   const key = `${type}_${isShiny ? 1 : 0}_${dpr}`;
@@ -14665,8 +14912,8 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
       });
     }
   }
-}
-function drawMonsterAttackEffect(ef) {
+                                        }
+  function drawMonsterAttackEffect(ef) {
   const pFrom = worldToScreen(ef.sx, ef.sy);
   const pTo = worldToScreen(ef.tx, ef.ty);
   if (!isScreenObjVisible(pFrom.x, pFrom.y, 110, 110, 110) && !isScreenObjVisible(pTo.x, pTo.y, 110, 110, 110)) return;
@@ -15351,8 +15598,8 @@ function drawMinimap(force = false) {
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse + 0.9, 0, Math.PI * 2); mCtx.fill();
   mCtx.fillStyle = '#22c55e';
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
-        }
-  function draw() {
+}
+function draw() {
   drawDirty = false;
   resizeGameCanvas();
   if (viewW <= 0 || viewH <= 0 || canvas.width <= 0 || canvas.height <= 0) return;
@@ -15555,10 +15802,9 @@ function drawMinimap(force = false) {
     camY = origCamY;
     ctx.restore();
   }
-}
-
-function warmInitialTownChunks() {
-  if (!isTitleActive || currentZone !== 'town') return;
+                   }
+  function warmInitialTownChunks() {
+  if (!isTitleActive || isStartingFromTitle || currentZone !== 'town') return;
   terrainCacheMapKey = 'town';
   const z = camZoom > 0.01 ? camZoom : 1.0;
   const halfW = (viewW * 0.5) / z + 8;
@@ -15576,12 +15822,72 @@ function warmInitialTownChunks() {
   }
   let idx = 0;
   const stepWarm = () => {
-    if (!isTitleActive || currentZone !== 'town' || idx >= jobs.length) return;
+    if (!isTitleActive || isStartingFromTitle || currentZone !== 'town' || idx >= jobs.length) return;
     const [cx, cy] = jobs[idx++];
     getOrBuildTerrainChunk(cx, cy);
     if (idx < jobs.length) setTimeout(stepWarm, 35);
   };
   stepWarm();
+}
+
+function prebuildInitialTownChunksAsync(onProgress = null) {
+  return new Promise(resolve => {
+    if (currentZone !== 'town') {
+      if (onProgress) onProgress(1);
+      resolve();
+      return;
+    }
+    terrainCacheMapKey = 'town';
+    getNavGridForCurrentMap();
+    getTownMinimapBgCanvas(78, 78);
+    preloadAllGameEmojis();
+
+    const z = camZoom > 0.01 ? camZoom : 1.0;
+    const halfW = (viewW * 0.5) / z + 8;
+    const halfH = (viewH * 0.5) / z + 8;
+    const sz = TERRAIN_CHUNK_SIZE;
+    const cx0 = Math.floor((camX - halfW) / sz);
+    const cx1 = Math.floor((camX + halfW) / sz);
+    const cy0 = Math.floor((camY - halfH) / sz);
+    const cy1 = Math.floor((camY + halfH) / sz);
+
+    const seen = new Set();
+    const jobs = [];
+    const pushJob = (cx, cy) => {
+      const k = `${cx}_${cy}`;
+      if (seen.has(k)) return;
+      seen.add(k);
+      jobs.push([cx, cy]);
+    };
+
+    for (let cy = cy0; cy <= cy1; cy++) {
+      for (let cx = cx0; cx <= cx1; cx++) {
+        pushJob(cx, cy);
+      }
+    }
+    for (let cy = 0; cy <= 2; cy++) {
+      for (let cx = -2; cx <= 2; cx++) {
+        pushJob(cx, cy);
+      }
+    }
+
+    const total = Math.max(1, jobs.length);
+    let idx = 0;
+    const stepBuild = () => {
+      const batchEnd = Math.min(jobs.length, idx + 2);
+      while (idx < batchEnd) {
+        const [cx, cy] = jobs[idx++];
+        getOrBuildTerrainChunk(cx, cy);
+      }
+      if (onProgress) onProgress(Math.min(1, idx / total));
+      if (idx < jobs.length) {
+        setTimeout(stepBuild, 0);
+      } else {
+        resolve();
+      }
+    };
+    stepBuild();
+  });
 }
 
 const FIXED_STEP_MS = 1000 / 60;
