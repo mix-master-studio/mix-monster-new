@@ -2244,7 +2244,6 @@
     </div>
   </div>
 </div>
-
 <!-- 🎯 ミッションモーダル -->
 <div id="missionModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card fixed-list-modal">
@@ -2567,8 +2566,8 @@ if (typeof ResizeObserver === 'function') {
       }
     }).observe(cBoxObs);
   }
-  }
-  // ==========================================
+}
+// ==========================================
 // UI・Canvas共通 Twemoji (SVG) 統一描画＆ビットマップキャッシュ＆直接HTML生成
 // ==========================================
 let twemojiReady = false;
@@ -3045,8 +3044,7 @@ function fadeBgmAudioTo(au, targetVol, durationMs = 260) {
   };
   au._fadeRafId = requestAnimationFrame(step);
 }
-
-function getOrCreateBgmAudio(trackKey) {
+  function getOrCreateBgmAudio(trackKey) {
   if (audioState.bgmAudios[trackKey]) return audioState.bgmAudios[trackKey];
   const fileName = BGM_MP3_FILES[trackKey];
   if (!fileName) return null;
@@ -3733,9 +3731,8 @@ function getMonsterSpeedLabel(type, isShiny = false) {
   const bonusRate = (isDungeonMonsterType(type) ? 0.1 : 0) + (isShiny ? 0.2 : 0);
   const rate = (60 / baseNoBonusCd) + bonusRate;
   return rate.toFixed(1) + '回/秒';
-}
-
-function getPlayerMoveSpeed() {
+                                         }
+  function getPlayerMoveSpeed() {
   return 4.4 + (player.lv - 1) * 0.0045;
 }
 
@@ -4394,8 +4391,8 @@ const PLAYER_TITLES = {
 
 function getTitleObj(titleId) {
   return (titleId && PLAYER_TITLES[titleId]) ? PLAYER_TITLES[titleId] : null;
-}
-const MISSION_DEFS = [
+  }
+  const MISSION_DEFS = [
   // ===== 簡単（チュートリアル含む） =====
   {
     id: 'm_tut_port',
@@ -4999,8 +4996,9 @@ function isBlockedRaw(zone, areaIdx, nx, ny) {
     }
     return false;
   }
-  }
-  function getNavGridForCurrentMap() {
+}
+
+function getNavGridForCurrentMap() {
   const key = currentZone === 'field' ? `field_${currentAreaIdx}` : currentZone;
   if (NAV_GRID_CACHE.has(key)) return NAV_GRID_CACHE.get(key);
 
@@ -5128,8 +5126,8 @@ function isBlockedForPath(nx, ny, avoidFacilityId = null) {
     if (isOtherFacilityTriggerZone(nx, ny, avoidFacilityId, 0.42)) return true;
   }
   return false;
-}
-// ==========================================
+                       }
+  // ==========================================
 // 凹型・浮遊島マップ対応 BFS経路探索（事前計算グリッド＋配列再利用で高速化）
 // ==========================================
 let playerPath = [];
@@ -5913,8 +5911,8 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
-}
-// ==========================================
+      }
+  // ==========================================
 // HD-2D 高精細ピクセルアートエンジン＆64x64 GIFモンスター／建物・船描画システム
 // ==========================================
 const PX_SPRITE_CACHE = new Map();
@@ -6552,8 +6550,8 @@ function decodeGifBufferAsync(buf, highPriority = false, opts = null) {
       setTimeout(pumpGifDecodeQueue, isTitleActive ? 0 : 12);
     }
   });
-         }
-  function lzwDecodeGif(minCodeSize, data, pixelCount) {
+}
+function lzwDecodeGif(minCodeSize, data, pixelCount) {
   const clearCode = 1 << minCodeSize;
   const eoiCode = clearCode + 1;
   let codeSize = minCodeSize + 1;
@@ -6624,9 +6622,8 @@ function decodeGifBufferAsync(buf, highPriority = false, opts = null) {
     oldCode = code;
   }
   return output;
-}
-
-function decodeGifBuffer(arrayBuffer, opts = null) {
+             }
+  function decodeGifBuffer(arrayBuffer, opts = null) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length < 13) throw new Error('GIF_TOO_SHORT');
   const sig = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5]);
@@ -7494,8 +7491,8 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   }
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
-}
-// ==========================================
+    }
+  // ==========================================
 // UI・ミッション・称号・施設モーダル制御
 // ==========================================
 function buildTitleBadgeHtml(titleId, compact = false) {
@@ -8221,8 +8218,8 @@ function executeImportSaveData() {
     playSe('mixFail');
     showOverlayToast('❌ JSONの形式が正しくありません！');
   }
-  }
-  function confirmResetSaveData() {
+}
+function confirmResetSaveData() {
   playSe('ui');
   openConfirmModal(
     '🗑️ セーブデータ初期化の確認',
@@ -8274,9 +8271,8 @@ function executeImportSaveData() {
       showOverlayToast('🗑️ セーブデータを初期化しました');
     }
   );
-}
-
-function usePotion() {
+  }
+  function usePotion() {
   if (potions <= 0) {
     playSe('close');
     showOverlayToast('⚠️ ポーションを持っていません！（ポーション屋やステージで入手）');
@@ -8957,7 +8953,7 @@ function confirmMixInModal() {
     'btn-mix',
     executeMixInModal
   );
-}
+    }
   function executeMixInModal() {
   if (isMixingAnim) return;
   if (mixSelectedUids.length !== 2) return;
@@ -9166,7 +9162,7 @@ function buildStorageStatHtml(m, spec, isPartyCompact = false) {
   const spdText = getMonsterSpeedLabel(m.type, m.isShiny);
   const speedNote = (isDungeonMonsterType(m.type) ? '(⚔️+0.1)' : '') + (m.isShiny ? '(🌈+0.2)' : '');
   if (isPartyCompact) {
-    const rType = getAttackRangeType(m.type);
+    const rType = getAttackRangeLabel(m.type);
     const roleShort = rType === 'melee' ? '近' : (rType === 'mid' ? '中' : '遠');
     const shinyHtml = m.isShiny ? `<div class="shiny-tag">🌈色違い</div>` : '';
     return `${shinyHtml}<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div>` +
@@ -10448,9 +10444,8 @@ function renderMateHudStrip() {
     if (hpFill && hpFill.style.width !== hpW) hpFill.style.width = hpW;
     if (expFill && expFill.style.width !== expW) expFill.style.width = expW;
   }
-}
-
-function setHudTextIfChanged(id, val) {
+    }
+  function setHudTextIfChanged(id, val) {
   const el = document.getElementById(id);
   const str = String(val);
   if (el && el.dataset.lastVal !== str) {
@@ -11301,7 +11296,7 @@ function updateTownNpcWalk(npc) {
     npc.angle += Math.PI + (Math.random() - 0.5) * 0.6;
     npc.waitTimer = 25 + Math.floor(Math.random() * 35);
   }
-        }
+    }
   function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
@@ -12055,8 +12050,8 @@ function updateTownNpcWalk(npc) {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-}
-// ==========================================
+                }
+  // ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・チャンク地形キャッシュシステム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -12074,8 +12069,8 @@ function tileHash(x, y) {
   let h = ((x | 0) * 374761393 + (y | 0) * 668265263) | 0;
   h = Math.imul(h ^ (h >>> 13), 1274126177);
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-    }
-  function getIsoPixelTile(kind, variant) {
+}
+function getIsoPixelTile(kind, variant) {
   const v = variant & 7;
   const key = `tile_hd5_${kind}_${v}`;
   if (PX_TILE_CACHE.has(key)) return PX_TILE_CACHE.get(key);
@@ -12843,8 +12838,8 @@ function getOrBuildTerrainChunk(cx, cy) {
   }
   TERRAIN_CHUNK_CACHE.set(key, cv);
   return cv;
-                             }
-  function drawDynamicTerrainEffects() {
+}
+function drawDynamicTerrainEffects() {
   const t = Date.now() * 0.003;
   if (currentZone === 'town') {
     const ms = TOWN_MAP;
@@ -12951,8 +12946,8 @@ function drawMapBase() {
   ctx.restore();
 
   drawDynamicTerrainEffects();
-}
-function isScreenObjVisible(px, py, padX = 90, heightAbove = 220, padBelow = 40) {
+    }
+  function isScreenObjVisible(px, py, padX = 90, heightAbove = 220, padBelow = 40) {
   const z = camZoom > 0.01 ? camZoom : 1.0;
   const halfW = (viewW * 0.5) / z;
   const halfH = (viewH * 0.5) / z;
@@ -13601,8 +13596,8 @@ function drawTownPlanter(pl) {
   }
   const sprite = PX_SPRITE_CACHE.get(key);
   drawPixelSprite(ctx, sprite, p.x, p.y + 8, 1.6 * (18 / sprite.width), 0.5, 0.88);
-            }
-  function drawTownFountain() {
+}
+function drawTownFountain() {
   const p = worldToScreen(townFountain.x, townFountain.y);
   if (!isScreenObjVisible(p.x, p.y, 100, 130, 50)) return;
   const matP = worldToScreen(townFountain.tx, townFountain.ty);
@@ -13714,9 +13709,8 @@ function drawFieldRock(rk) {
   ctx.fillStyle = 'rgba(15,23,42,0.26)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 3), Math.round(p.y + 8), 19, 9, 0, 0, Math.PI * 2); ctx.fill();
   const sprite = getRockPixelSprite(currentAreaIdx);
   drawPixelSprite(ctx, sprite, p.x, p.y + 9, 1.65 * (28 / sprite.width), 0.5, 0.90);
-}
-
-function getPillarPixelSprite(areaIdx) {
+    }
+  function getPillarPixelSprite(areaIdx) {
   const key = `pillar_hd_${areaIdx}`;
   if (PX_SPRITE_CACHE.has(key)) return PX_SPRITE_CACHE.get(key);
   const p = new PixelCanvas(42, 64);
@@ -14179,7 +14173,7 @@ function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
     case '鉄系': return { core: '#ffffff', light: '#e2e8f0', mid: '#64748b', dark: '#1e293b', accent: '#94a3b8' };
     case '謎系': return { core: '#ffffff', light: '#e0e7ff', mid: '#818cf8', dark: '#3730a3', accent: '#f472b6' };
     case '竜系': return { core: '#ffffff', light: '#fde047', mid: '#f97316', dark: '#991b1b', accent: '#ef4444' };
-    case '神聖系': return { core: '#ffffff', light: '#fef9c3', mid: '#fde047', dark: '#b45309', accent: '#38bdf8' };
+    case '神聖系': return { core: '#ffffff', light: '#fefce8', mid: '#fde047', dark: '#eab308', accent: '#bae6fd' };
     default: return { core: '#ffffff', light: '#fef08a', mid: fallbackCol || '#38bdf8', dark: fallbackDark || '#0369a1', accent: '#ffffff' };
   }
 }
@@ -14299,8 +14293,8 @@ function drawFancyProjectile(pr, isEnemy) {
     ctx.fillRect(-1, -2, 6, 4);
   }
   ctx.restore();
-        }
-  function drawPlayerTitleBadge(px, py) {
+}
+function drawPlayerTitleBadge(px, py) {
   const tObj = getTitleObj(equippedTitleId);
   if (!tObj) return;
   ctx.save();
@@ -14521,8 +14515,8 @@ function drawPlayer() {
   ctx.fillRect(barX, barY + 4.5, Math.round(barW * expRatio), 2.5);
 
   drawPlayerTitleBadge(p.x, p.y);
-}
-const MONSTER_LABEL_CACHE = new Map();
+            }
+  const MONSTER_LABEL_CACHE = new Map();
 function getMonsterLabelSprite(type, isShiny) {
   const dpr = Math.max(2, getCanvasDpr());
   const key = `${type}_${isShiny ? 1 : 0}_${dpr}`;
@@ -14682,7 +14676,7 @@ function drawMonsterAttackEffect(ef) {
   const ang = Math.atan2(dy, dx);
   const prog = 1 - ef.life / ef.maxLife;
   const pal = getRaceAttackPalette(ef.race, ef.color, ef.dark, ef.isShiny);
-  const sc = Math.max(1.25, Math.min(2.25, (ef.drawSize || 48) / 38));
+  const sc = 1.45;
 
   ctx.save();
   const baseAlpha = Math.max(0, Math.min(1, (ef.life / ef.maxLife) * 1.35));
@@ -14693,68 +14687,92 @@ function drawMonsterAttackEffect(ef) {
     const oy = Math.round((ef.kind === 'hit' ? pTo.y : pFrom.y) - 16);
     ctx.translate(ox, oy);
 
+    const ringR = Math.round((8 + prog * (ef.kind === 'hit' ? 23 : 17)) * sc);
     if (ef.race === '悪魔系' && !ef.isShiny) {
-      const voidR = Math.round((12 + prog * (ef.kind === 'hit' ? 24 : 18)) * sc);
-      ctx.globalAlpha = baseAlpha * 0.55;
+      ctx.globalAlpha = baseAlpha * 0.56;
       ctx.fillStyle = '#090414';
-      ctx.beginPath(); ctx.arc(0, 0, Math.round(voidR * 0.86), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, Math.round(ringR * 0.88), 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = baseAlpha;
       ctx.strokeStyle = '#090414';
-      ctx.lineWidth = Math.max(3, Math.round(5.2 * (1 - prog * 0.4)));
-      ctx.beginPath(); ctx.arc(0, 0, voidR, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = Math.max(3, Math.round(5.0 * (1 - prog * 0.4)));
+      ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
       ctx.strokeStyle = pal.mid;
-      ctx.lineWidth = Math.max(2, Math.round(2.8 * (1 - prog * 0.4)));
-      ctx.beginPath(); ctx.arc(0, 0, Math.round(voidR * 0.82), 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = Math.max(2, Math.round(2.6 * (1 - prog * 0.4)));
+      ctx.beginPath(); ctx.arc(0, 0, Math.round(ringR * 0.82), 0, Math.PI * 2); ctx.stroke();
     } else if (ef.race === '鉄系' && !ef.isShiny) {
       const shockR = Math.round((9 + prog * (ef.kind === 'hit' ? 22 : 16)) * sc);
       ctx.strokeStyle = '#0f172a';
       ctx.lineWidth = Math.max(3.5, Math.round(5.5 * (1 - prog * 0.45)));
-      ctx.strokeRect(-shockR, -shockR, shockR * 2, shockR * 2);
+      ctx.beginPath(); ctx.arc(0, 0, shockR, 0, Math.PI * 2); ctx.stroke();
       ctx.strokeStyle = pal.light;
-      ctx.lineWidth = Math.max(2, Math.round(3.0 * (1 - prog * 0.45)));
-      ctx.strokeRect(-shockR + 1, -shockR + 1, shockR * 2 - 2, shockR * 2 - 2);
-      const coreSz = Math.round((9 + (1 - prog) * 7) * sc);
+      ctx.lineWidth = Math.max(2, Math.round(2.8 * (1 - prog * 0.45)));
+      ctx.beginPath(); ctx.arc(0, 0, Math.round(shockR * 0.78), 0, Math.PI * 2); ctx.stroke();
+      const impactR = Math.round((8 + (1 - prog) * 6) * sc);
       ctx.fillStyle = '#334155';
-      ctx.fillRect(-coreSz, -coreSz, coreSz * 2, coreSz * 2);
+      ctx.beginPath(); ctx.arc(0, 0, impactR, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal.core;
+      ctx.beginPath(); ctx.arc(0, 0, Math.max(3, Math.round(impactR * 0.5)), 0, Math.PI * 2); ctx.fill();
+    } else if (ef.race === '神聖系') {
+      ctx.globalAlpha = baseAlpha * 0.50;
       ctx.fillStyle = pal.light;
-      ctx.fillRect(-coreSz + 2, -coreSz + 2, coreSz * 2 - 4, 3);
+      ctx.beginPath(); ctx.arc(0, 0, Math.round(ringR * 0.96), 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = baseAlpha;
+      ctx.strokeStyle = pal.mid;
+      ctx.lineWidth = Math.max(2.5, Math.round(4.4 * (1 - prog * 0.45)));
+      ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = pal.core;
+      ctx.lineWidth = Math.max(1.8, Math.round(2.5 * (1 - prog * 0.35)));
+      ctx.beginPath(); ctx.arc(0, 0, Math.round(ringR * 0.68), 0, Math.PI * 2); ctx.stroke();
+      const raySpin = prog * 1.4 + ef.seed;
+      for (let r = 0; r < 6; r++) {
+        const ra = raySpin + (r * Math.PI) / 3;
+        const rLen = Math.round((11 + prog * 14) * sc);
+        ctx.strokeStyle = r % 2 === 0 ? pal.core : pal.mid;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(Math.round(Math.cos(ra) * 5 * sc), Math.round(Math.sin(ra) * 5 * sc));
+        ctx.lineTo(Math.round(Math.cos(ra) * rLen), Math.round(Math.sin(ra) * rLen));
+        ctx.stroke();
+      }
     } else {
-      const ringR = Math.round((8 + prog * (ef.kind === 'hit' ? 24 : 18)) * sc);
       ctx.strokeStyle = pal.dark;
       ctx.lineWidth = Math.max(3, Math.round(4.5 * (1 - prog * 0.45)));
       ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
       ctx.strokeStyle = prog < 0.35 ? pal.core : pal.mid;
       ctx.lineWidth = Math.max(2, Math.round(2.6 * (1 - prog * 0.4)));
       ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
-
-      const flashR = Math.round((10 + (1 - prog) * 8) * sc);
-      ctx.globalAlpha = baseAlpha * 0.45;
+      const flashR = Math.round((9 + (1 - prog) * 7) * sc);
+      ctx.globalAlpha = baseAlpha * 0.42;
       ctx.fillStyle = pal.light;
       ctx.beginPath(); ctx.arc(0, 0, flashR, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = baseAlpha;
     }
 
-    const crossArm = Math.round((14 - prog * 5) * sc);
-    ctx.fillStyle = (ef.race === '悪魔系' && !ef.isShiny) ? pal.light : pal.core;
-    ctx.fillRect(-crossArm, -2, crossArm * 2, 4);
-    ctx.fillRect(-2, -crossArm, 4, crossArm * 2);
-
+    const orbCount = ef.kind === 'hit' ? 10 : (ef.kind === 'rangedCast' ? 8 : 6);
+    const maxPush = (ef.kind === 'hit' ? 28 : 22) * sc;
     ctx.rotate(ang);
-    const spreadCount = ef.kind === 'hit' ? 12 : (ef.kind === 'rangedCast' ? 9 : 7);
-    const maxPush = (ef.kind === 'hit' ? 32 : 24) * sc;
-    const baseForward = (ef.kind === 'hit' ? 4 : 8) * sc;
-    for (let i = 0; i < spreadCount; i++) {
+    for (let i = 0; i < orbCount; i++) {
+      const spin = (ef.race === '謎系' || ef.race === '自然系' || ef.race === '鳥系' || ef.race === '水系')
+        ? prog * 2.1
+        : prog * 0.65;
       const fan = ef.kind === 'hit'
-        ? (i * (Math.PI * 2) / spreadCount) + Math.sin(ef.seed + i) * 0.25
-        : (i - (spreadCount - 1) / 2) * 0.30 + Math.sin(ef.seed + i * 1.7) * 0.12;
-      const d = baseForward + prog * maxPush * (0.68 + (i % 3) * 0.18);
+        ? (i * (Math.PI * 2) / orbCount) + spin + Math.sin(ef.seed + i) * 0.2
+        : (i - (orbCount - 1) / 2) * 0.32 + Math.sin(ef.seed + i * 1.7 + prog * 4) * 0.14;
+      const d = (6 + prog * maxPush) * (0.68 + (i % 3) * 0.18);
       const px = Math.round(Math.cos(fan) * d);
       const py = Math.round(Math.sin(fan) * d);
-      const sz = Math.round(((i % 3 === 0) ? 6 : ((i % 2 === 0) ? 5 : 4)) * Math.min(1.5, sc * 0.9));
-      ctx.fillStyle = pal.dark;
-      ctx.fillRect(px - Math.floor(sz / 2) - 1, py - Math.floor(sz / 2) - 1, sz + 2, sz + 2);
-      ctx.fillStyle = (i % 3 === 0) ? pal.core : ((i % 2 === 0) ? pal.mid : pal.accent);
-      ctx.fillRect(px - Math.floor(sz / 2), py - Math.floor(sz / 2), sz, sz);
+      const rSz = (i % 3 === 0) ? 4 : 3;
+      if (ef.race === '鉄系' || ef.race === '竜系') {
+        ctx.fillStyle = pal.dark;
+        ctx.fillRect(px - rSz, py - rSz, rSz * 2, rSz * 2);
+        ctx.fillStyle = i % 2 === 0 ? pal.core : pal.mid;
+        ctx.fillRect(px - rSz + 1, py - rSz + 1, rSz * 2 - 2, rSz * 2 - 2);
+      } else {
+        ctx.fillStyle = pal.dark;
+        ctx.beginPath(); ctx.arc(px, py, rSz + 1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = (i % 3 === 0) ? pal.core : ((i % 2 === 0) ? pal.mid : pal.accent);
+        ctx.beginPath(); ctx.arc(px, py, rSz, 0, Math.PI * 2); ctx.fill();
+      }
     }
     ctx.restore();
     return;
@@ -14763,7 +14781,7 @@ function drawMonsterAttackEffect(ef) {
   const impactX = Math.round(pFrom.x + (pTo.x - pFrom.x) * 0.72);
   const impactY = Math.round(pFrom.y + (pTo.y - pFrom.y) * 0.72 - 16);
 
-  const ringR = Math.round((10 + prog * 22) * sc);
+  const ringR = Math.round((10 + prog * 21) * sc);
   if (ef.race === '悪魔系' && !ef.isShiny) {
     ctx.globalAlpha = baseAlpha * 0.45;
     ctx.fillStyle = '#090414';
@@ -14779,17 +14797,17 @@ function drawMonsterAttackEffect(ef) {
     ctx.strokeStyle = pal.mid;
     ctx.lineWidth = Math.max(2, Math.round(3.2 * (1 - prog * 0.5)));
     ctx.beginPath(); ctx.arc(impactX, impactY, ringR, 0, Math.PI * 2); ctx.stroke();
-    if (prog < 0.45) {
+    if (prog < 0.48) {
       ctx.globalAlpha = baseAlpha * 0.42;
       ctx.fillStyle = pal.light;
-      ctx.beginPath(); ctx.arc(impactX, impactY, Math.round(13 * sc), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(impactX, impactY, Math.round(12 * sc), 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = baseAlpha;
     }
   }
 
-  const reachPx = Math.min(44 * sc, Math.max(24 * sc, dist * 0.75));
-  const originX = Math.round(pFrom.x + (dx / dist) * Math.min(18, dist * 0.30));
-  const originY = Math.round(pFrom.y - 16 + (dy / dist) * Math.min(18, dist * 0.30));
+  const reachPx = Math.round(34 * sc);
+  const originX = Math.round(pFrom.x + (dx / dist) * Math.min(16, dist * 0.28));
+  const originY = Math.round(pFrom.y - 16 + (dy / dist) * Math.min(16, dist * 0.28));
   ctx.translate(originX, originY);
   ctx.rotate(ang);
 
@@ -14797,34 +14815,36 @@ function drawMonsterAttackEffect(ef) {
   switch (ef.race) {
     case '水系': {
       for (let i = -3; i <= 3; i++) {
-        const arcX = Math.round(push * (1 - Math.abs(i) * 0.10)) + Math.round(8 * sc);
+        const wave = Math.sin(prog * Math.PI * 3 + i * 0.9) * 3.5;
+        const arcX = Math.round(push * (1 - Math.abs(i) * 0.08)) + Math.round((8 + wave) * sc * 0.7);
         const arcY = Math.round(i * (4.8 + prog * 3.0) * sc);
         ctx.fillStyle = pal.dark;
-        ctx.fillRect(arcX - 2, arcY - 4, 8, 8);
+        ctx.beginPath(); ctx.arc(arcX, arcY, 5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = Math.abs(i) <= 1 ? pal.core : pal.mid;
-        ctx.fillRect(arcX - 1, arcY - 3, 6, 6);
+        ctx.beginPath(); ctx.arc(arcX, arcY, 3.6, 0, Math.PI * 2); ctx.fill();
       }
       for (let k = 0; k < 10; k++) {
-        const sprA = (k - 4.5) * 0.23;
+        const sprA = (k - 4.5) * 0.23 + Math.sin(prog * 6 + k) * 0.12;
         const sprD = (8 + prog * (reachPx + 14)) * (0.72 + (k % 3) * 0.16);
         const sx = Math.round(Math.cos(sprA) * sprD);
         const sy = Math.round(Math.sin(sprA) * sprD);
         ctx.fillStyle = pal.dark;
-        ctx.fillRect(sx - 1, sy - 1, 6, 6);
+        ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = k % 2 === 0 ? pal.light : pal.accent;
-        ctx.fillRect(sx, sy, 4, 4);
+        ctx.beginPath(); ctx.arc(sx, sy, 2.2, 0, Math.PI * 2); ctx.fill();
       }
       break;
     }
     case '獣系': {
+      const swipeArc = (prog - 0.5) * 0.55;
       [-9, 0, 9].forEach((baseY, idx) => {
-        const rowY = Math.round(baseY * sc);
-        const len = Math.round((18 + prog * 24) * sc);
-        const startX = Math.round((2 + idx * 3) * sc);
+        const rowY = Math.round((baseY + Math.sin(prog * Math.PI) * (idx - 1) * 2.5) * sc);
+        const len = Math.round((16 + prog * 24) * sc);
+        const startX = Math.round((2 + idx * 3 + prog * 10) * sc);
         for (let s = 0; s < len; s += 3) {
           const tFrac = s / len;
           const cx = startX + s;
-          const cy = rowY + Math.round((tFrac - 0.5) * 4 * sc);
+          const cy = rowY + Math.round((tFrac - 0.5) * 5 * sc + swipeArc * s * 0.25);
           ctx.fillStyle = pal.dark;
           ctx.fillRect(cx - 1, cy - 1, 6, 5);
           ctx.fillStyle = tFrac > 0.65 ? pal.core : (idx === 1 ? pal.light : pal.mid);
@@ -14836,28 +14856,32 @@ function drawMonsterAttackEffect(ef) {
     case '自然系': {
       ctx.strokeStyle = pal.dark;
       ctx.lineWidth = 6;
-      ctx.beginPath(); ctx.arc(Math.round(push * 0.6), 0, Math.round(18 * sc), -1.1, 1.1); ctx.stroke();
+      ctx.beginPath(); ctx.arc(Math.round(push * 0.6), 0, Math.round(17 * sc), -1.1 + prog * 0.5, 1.1 + prog * 0.5); ctx.stroke();
       ctx.strokeStyle = pal.mid;
       ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.arc(Math.round(push * 0.6), 0, Math.round(18 * sc), -1.0, 1.0); ctx.stroke();
+      ctx.beginPath(); ctx.arc(Math.round(push * 0.6), 0, Math.round(17 * sc), -1.0 + prog * 0.5, 1.0 + prog * 0.5); ctx.stroke();
       for (let i = 0; i < 10; i++) {
-        const fan = (i - 4.5) * 0.22;
+        const swirl = prog * 2.4 + (i % 2 === 0 ? 0.3 : -0.3);
+        const fan = (i - 4.5) * 0.22 + Math.sin(swirl + i) * 0.25;
         const d = (6 + prog * (reachPx + 12)) * (0.65 + (i % 3) * 0.16);
         const lx = Math.round(Math.cos(fan) * d);
         const ly = Math.round(Math.sin(fan) * d);
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(swirl + i);
         ctx.fillStyle = pal.dark;
-        ctx.fillRect(lx - 2, ly - 2, 8, 5);
+        ctx.fillRect(-4, -2, 8, 5);
         ctx.fillStyle = i % 2 === 0 ? pal.mid : pal.accent;
-        ctx.fillRect(lx - 1, ly - 1, 6, 3);
+        ctx.fillRect(-3, -1, 6, 3);
+        ctx.restore();
       }
       ctx.fillStyle = pal.core;
-      ctx.fillRect(push + 6, -2, Math.round(10 * sc), 4);
+      ctx.beginPath(); ctx.ellipse(push + 8, 0, Math.round(6 * sc), 2.5, 0, 0, Math.PI * 2); ctx.fill();
       break;
     }
     case '悪魔系': {
-      // 闇っぽい攻撃エフェクト：漆黒の闇オーラ＆三日月型の暗黒斬撃＋紫黒の瘴気
-      const slashCenter = Math.round(push * 0.65 + 4 * sc);
-      const slashR = Math.round(19 * sc);
+      const slashCenter = Math.round(push * 0.68 + 4 * sc);
+      const slashR = Math.round(18 * sc);
 
       ctx.globalAlpha = baseAlpha * 0.72;
       ctx.fillStyle = pal.dark;
@@ -14871,18 +14895,17 @@ function drawMonsterAttackEffect(ef) {
       ctx.globalAlpha = baseAlpha;
 
       ctx.strokeStyle = pal.dark;
-      ctx.lineWidth = Math.round(7 * sc);
+      ctx.lineWidth = Math.round(6.5 * sc);
       ctx.beginPath(); ctx.arc(slashCenter - Math.round(4 * sc), 0, slashR, -1.18, 1.18); ctx.stroke();
 
       ctx.strokeStyle = pal.mid;
-      ctx.lineWidth = Math.round(3.6 * sc);
+      ctx.lineWidth = Math.round(3.4 * sc);
       ctx.beginPath(); ctx.arc(slashCenter - Math.round(2 * sc), 0, slashR - 1, -1.05, 1.05); ctx.stroke();
 
       ctx.strokeStyle = pal.light;
       ctx.lineWidth = Math.max(1.5, Math.round(1.8 * sc));
       ctx.beginPath(); ctx.arc(slashCenter, 0, slashR - 2, -0.85, 0.85); ctx.stroke();
 
-      // 闇の裂け目（漆黒の牙がターゲットに向かって伸びる）
       const clawLen = Math.round((14 + prog * 18) * sc);
       [-7, 0, 7].forEach((cyBase, cIdx) => {
         const yOff = Math.round(cyBase * sc);
@@ -14891,7 +14914,7 @@ function drawMonsterAttackEffect(ef) {
         for (let s = 0; s < segs; s++) {
           const t = s / segs;
           const x = startX + Math.round(t * clawLen);
-          const y = Math.round(yOff * (1 - t * 0.45));
+          const y = Math.round(yOff * (1 - t * 0.45) + Math.sin(prog * 8 + s) * 1.5);
           const thick = Math.max(2, Math.round((5 - s * 0.7) * sc * 0.7));
           ctx.fillStyle = pal.dark;
           ctx.fillRect(x - 1, y - Math.floor(thick / 2) - 1, 6, thick + 2);
@@ -14900,9 +14923,8 @@ function drawMonsterAttackEffect(ef) {
         }
       });
 
-      // 周囲を漂う漆黒＆紫の闇瘴気パーティクル
       for (let i = 0; i < 8; i++) {
-        const a = (i * 0.78) + prog * 1.4 + ef.seed;
+        const a = (i * 0.78) + prog * 2.2 + ef.seed;
         const rad = Math.round((8 + prog * 20) * sc * (0.65 + (i % 3) * 0.2));
         const wx = slashCenter + Math.round(Math.cos(a) * rad);
         const wy = Math.round(Math.sin(a) * rad * 0.8);
@@ -14916,85 +14938,82 @@ function drawMonsterAttackEffect(ef) {
     }
     case '虫系': {
       [[-8, 6], [0, 0], [8, 3], [-4, 10]].forEach(([by, off], idx) => {
-        const ny = Math.round(by * sc);
-        const nx = Math.round((6 + off) * sc + prog * (reachPx + 6));
+        const ny = Math.round((by + Math.sin(prog * 10 + idx) * 2) * sc);
+        const nx = Math.round((6 + off) * sc + prog * (reachPx + 8));
         const nl = Math.round(14 * sc);
         ctx.fillStyle = pal.dark;
         ctx.fillRect(nx - nl - 1, ny - 2, nl + 4, 5);
         ctx.fillStyle = idx === 1 ? pal.core : pal.mid;
         ctx.fillRect(nx - nl, ny - 1, nl, 3);
         ctx.fillStyle = pal.accent;
-        ctx.fillRect(nx + 1, ny - 1, 4, 3);
+        ctx.beginPath(); ctx.arc(nx + 2, ny, 2.5, 0, Math.PI * 2); ctx.fill();
       });
       break;
     }
     case '鳥系': {
+      const gustRoll = Math.sin(prog * Math.PI * 2) * 3;
       for (let i = -4; i <= 4; i++) {
-        const wx = push + Math.round((12 - Math.abs(i) * 2.4) * sc);
-        const wy = Math.round(i * 4.2 * sc);
+        const wx = push + Math.round((12 - Math.abs(i) * 2.4 + gustRoll) * sc);
+        const wy = Math.round((i * 4.2 + Math.cos(prog * 8 + i) * 2) * sc);
         ctx.fillStyle = pal.dark;
         ctx.fillRect(wx - 2, wy - 2, 7, 5);
         ctx.fillStyle = Math.abs(i) <= 1 ? pal.core : pal.mid;
         ctx.fillRect(wx - 1, wy - 1, 5, 3);
       }
       ctx.fillStyle = pal.accent;
-      ctx.fillRect(push, -Math.round(14 * sc), 5, 4);
-      ctx.fillRect(push, Math.round(11 * sc), 5, 4);
+      ctx.fillRect(push, -Math.round((14 - prog * 4) * sc), 6, 4);
+      ctx.fillRect(push, Math.round((11 - prog * 4) * sc), 6, 4);
       break;
     }
     case '鉄系': {
-      // 固そうな攻撃エフェクト：重厚な鋼鉄ブロック打撃＋金属ハイライト＋硬質破片スパーク
-      const headW = Math.round(14 * sc);
-      const headH = Math.round(18 * sc);
-      const hx = Math.round(push + 4 * sc);
+      // 重厚な打撃エフェクト（十字なし）：突進する鉄拳/ハンマー打撃＋円弧衝撃波＋飛び散る鉄片火花
+      const headW = Math.round(13 * sc);
+      const headH = Math.round(17 * sc);
+      const lunge = Math.sin(Math.min(1, prog * 1.45) * Math.PI * 0.5);
+      const hx = Math.round((4 + lunge * reachPx) * 0.95);
       const halfH = Math.floor(headH / 2);
 
-      // 剛鉄のアーム／シャフト
+      // 打撃の推進軌跡ライン
       ctx.fillStyle = pal.dark;
-      ctx.fillRect(Math.max(-4, hx - Math.round(14 * sc)), -4, Math.round(14 * sc) + 2, 8);
+      ctx.fillRect(Math.max(-4, hx - Math.round(15 * sc)), -4, Math.round(15 * sc) + 2, 8);
       ctx.fillStyle = pal.mid;
-      ctx.fillRect(Math.max(-3, hx - Math.round(13 * sc)), -2, Math.round(13 * sc), 4);
+      ctx.fillRect(Math.max(-3, hx - Math.round(14 * sc)), -2, Math.round(14 * sc), 4);
 
-      // 重厚な鋼鉄ブロックヘッド（外枠・暗い鋼・本体・面取り銀ハイライト）
+      // 重厚な鋼鉄ブロックヘッド
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(hx - 1, -halfH - 1, headW + 2, headH + 2);
       ctx.fillRect(hx + headW, -halfH + 2, 3, headH - 4);
-
       ctx.fillStyle = pal.dark;
       ctx.fillRect(hx, -halfH, headW, headH);
       ctx.fillStyle = pal.mid;
       ctx.fillRect(hx + 1, -halfH + 1, headW - 2, headH - 3);
       ctx.fillStyle = pal.accent;
       ctx.fillRect(hx + 2, -halfH + 1, headW - 4, Math.max(4, Math.floor(headH * 0.42)));
-
-      // 硬い金属光沢（白銀ベベル＆斜め反射）
       ctx.fillStyle = pal.light;
       ctx.fillRect(hx + 2, -halfH + 1, headW - 4, 3);
       ctx.fillStyle = pal.core;
       ctx.fillRect(hx + headW - 4, -halfH + 2, 3, headH - 5);
-      ctx.fillRect(hx + 4, -halfH + 4, 3, 4);
 
-      // 四隅のリベット（鋲）
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(hx + 2, -halfH + 3, 2, 2);
-      ctx.fillRect(hx + 2, halfH - 5, 2, 2);
-      ctx.fillRect(hx + headW - 5, -halfH + 3, 2, 2);
-      ctx.fillRect(hx + headW - 5, halfH - 5, 2, 2);
-
-      // 衝突点の硬質な金属衝撃クロス
+      // 衝突点の重たい打撃衝撃波（円弧波＋集中打撃フラッシュ、十字なし）
       const tipX = hx + headW + 3;
-      const sparkArm = Math.round((10 + (1 - prog) * 6) * sc);
-      ctx.fillStyle = pal.dark;
-      ctx.fillRect(tipX - 2, -sparkArm - 1, 5, sparkArm * 2 + 2);
-      ctx.fillRect(tipX - sparkArm - 1, -2, sparkArm * 2 + 2, 5);
-      ctx.fillStyle = pal.core;
-      ctx.fillRect(tipX - 1, -sparkArm, 3, sparkArm * 2);
-      ctx.fillRect(tipX - sparkArm, -1, sparkArm * 2, 3);
+      const waveR = Math.round((9 + prog * 16) * sc);
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = Math.max(3, Math.round(5.0 * (1 - prog * 0.4)));
+      ctx.beginPath(); ctx.arc(tipX - 3, 0, waveR, -1.05, 1.05); ctx.stroke();
+      ctx.strokeStyle = pal.core;
+      ctx.lineWidth = Math.max(2, Math.round(2.8 * (1 - prog * 0.4)));
+      ctx.beginPath(); ctx.arc(tipX - 2, 0, waveR, -0.95, 0.95); ctx.stroke();
 
-      // バキッと飛び散る硬質な鉄片・火花スパーク
-      for (let k = 0; k < 8; k++) {
-        const a = (k - 3.5) * 0.36;
-        const sd = Math.round((7 + prog * 20) * sc * (0.8 + (k % 2) * 0.25));
+      const dentR = Math.round((6 + (1 - prog) * 5) * sc);
+      ctx.fillStyle = pal.light;
+      ctx.beginPath(); ctx.arc(tipX + 2, 0, dentR, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal.core;
+      ctx.beginPath(); ctx.arc(tipX + 2, 0, Math.max(2, Math.round(dentR * 0.52)), 0, Math.PI * 2); ctx.fill();
+
+      // 周囲に弾け飛ぶ金属片と打撃スパーク
+      for (let k = 0; k < 9; k++) {
+        const a = (k - 4) * 0.34;
+        const sd = Math.round((6 + prog * 22) * sc * (0.78 + (k % 2) * 0.25));
         const sx = tipX + Math.round(Math.cos(a) * sd);
         const sy = Math.round(Math.sin(a) * sd);
         ctx.fillStyle = '#0f172a';
@@ -15005,48 +15024,88 @@ function drawMonsterAttackEffect(ef) {
       break;
     }
     case '謎系': {
+      // 回転する魔導リング＆菱形オーブ（十字なし）
       for (let r = 0; r < 3; r++) {
-        const rx = Math.round((6 + r * 9) * sc + prog * 14 * sc);
-        const h = Math.round((9 - r * 1.5) * sc);
-        ctx.fillStyle = pal.dark;
-        ctx.fillRect(rx - 2, -h - 1, 5, h * 2 + 2);
-        ctx.fillRect(rx - h - 1, -2, h * 2 + 2, 5);
-        ctx.fillStyle = r === 2 ? pal.core : (r === 1 ? pal.accent : pal.mid);
-        ctx.fillRect(rx - 1, -h, 3, h * 2);
-        ctx.fillRect(rx - h, -1, h * 2, 3);
+        const rx = Math.round((8 + r * 9) * sc + prog * 16 * sc);
+        const ringRad = Math.round((9 - r * 1.4) * sc);
+        ctx.strokeStyle = pal.dark;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.ellipse(rx, 0, Math.max(3, Math.round(ringRad * 0.55)), ringRad, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = r === 2 ? pal.core : (r === 1 ? pal.accent : pal.mid);
+        ctx.lineWidth = 2.0;
+        ctx.beginPath(); ctx.ellipse(rx, 0, Math.max(2, Math.round(ringRad * 0.55)), ringRad, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      for (let k = 0; k < 6; k++) {
+        const a = prog * 5.2 + (k * Math.PI) / 3;
+        const ox = Math.round(push * 0.75 + 10 * sc + Math.cos(a) * 11 * sc);
+        const oy = Math.round(Math.sin(a) * 11 * sc);
+        ctx.fillStyle = k % 2 === 0 ? pal.core : pal.accent;
+        ctx.beginPath(); ctx.arc(ox, oy, 2.8, 0, Math.PI * 2); ctx.fill();
       }
       break;
     }
     case '竜系': {
       for (let i = 0; i < 11; i++) {
-        const fan = (i - 5) * 0.17;
+        const fan = (i - 5) * 0.17 + Math.sin(prog * 8 + i) * 0.05;
         const d = (6 + prog * (reachPx + 14)) * (0.62 + (i % 3) * 0.18);
         const fx = Math.round(Math.cos(fan) * d);
         const fy = Math.round(Math.sin(fan) * d);
         ctx.fillStyle = pal.dark;
-        ctx.fillRect(fx - 4, fy - 4, 9, 9);
+        ctx.beginPath(); ctx.arc(fx, fy, 5.2, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = i % 2 === 0 ? pal.mid : pal.accent;
-        ctx.fillRect(fx - 3, fy - 3, 7, 7);
+        ctx.beginPath(); ctx.arc(fx, fy, 3.8, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = pal.core;
-        ctx.fillRect(fx - 1, fy - 1, 3, 3);
+        ctx.beginPath(); ctx.arc(fx, fy, 1.8, 0, Math.PI * 2); ctx.fill();
       }
       break;
     }
     default: {
+      // 神聖系：光っぽい攻撃エフェクト（十字なし・広がる光輪＋輝く光線ビーム＋光の粒子）
       const hx = push + Math.round(10 * sc);
-      const arm = Math.round(14 * sc);
-      ctx.fillStyle = pal.dark;
-      ctx.fillRect(hx - arm - 1, -4, arm * 2 + 2, 8);
-      ctx.fillRect(hx - 4, -arm - 1, 8, arm * 2 + 2);
+      const haloR = Math.round((11 + prog * 13) * sc);
+
+      ctx.globalAlpha = baseAlpha * 0.52;
+      ctx.fillStyle = pal.light;
+      ctx.beginPath(); ctx.arc(hx, 0, Math.round(haloR * 1.15), 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = baseAlpha;
+
+      // ターゲットへ伸びる光の帯（光線）
+      const beamLen = Math.round((18 + prog * 24) * sc);
       ctx.fillStyle = pal.mid;
-      ctx.fillRect(hx - arm, -3, arm * 2, 6);
-      ctx.fillRect(hx - 3, -arm, 6, arm * 2);
+      ctx.fillRect(Math.max(-2, hx - beamLen), -5, beamLen, 10);
+      ctx.fillStyle = pal.light;
+      ctx.fillRect(Math.max(0, hx - beamLen + 2), -3, beamLen - 2, 6);
       ctx.fillStyle = pal.core;
-      ctx.fillRect(hx - Math.round(arm * 0.7), -1, Math.round(arm * 1.4), 3);
-      ctx.fillRect(hx - 1, -Math.round(arm * 0.7), 3, Math.round(arm * 1.4));
-      ctx.fillStyle = pal.accent;
-      ctx.fillRect(hx + arm - 3, -arm + 2, 5, 5);
-      ctx.fillRect(hx + arm - 3, arm - 7, 5, 5);
+      ctx.fillRect(Math.max(2, hx - Math.round(beamLen * 0.7)), -1.5, Math.round(beamLen * 0.7), 3);
+
+      // 輝く光の二重リング
+      ctx.strokeStyle = pal.mid;
+      ctx.lineWidth = Math.max(2, Math.round(3.4 * (1 - prog * 0.4)));
+      ctx.beginPath(); ctx.arc(hx, 0, haloR, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = pal.core;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath(); ctx.arc(hx, 0, Math.round(haloR * 0.62), 0, Math.PI * 2); ctx.stroke();
+
+      // 光のコア＆回転する光の筋（6方向・十字ではない）
+      ctx.fillStyle = pal.core;
+      ctx.beginPath(); ctx.arc(hx, 0, Math.round(5.5 * sc), 0, Math.PI * 2); ctx.fill();
+      const spin = prog * 1.8 + ef.seed;
+      for (let i = 0; i < 6; i++) {
+        const a = spin + (i * Math.PI) / 3;
+        const r1 = Math.round(5 * sc);
+        const r2 = Math.round((14 + prog * 9) * sc);
+        ctx.strokeStyle = i % 2 === 0 ? pal.core : pal.mid;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(hx + Math.round(Math.cos(a) * r1), Math.round(Math.sin(a) * r1));
+        ctx.lineTo(hx + Math.round(Math.cos(a) * r2), Math.round(Math.sin(a) * r2));
+        ctx.stroke();
+
+        const px = hx + Math.round(Math.cos(a + 0.3) * (r2 + 3));
+        const py = Math.round(Math.sin(a + 0.3) * (r2 + 3));
+        ctx.fillStyle = i % 2 === 0 ? pal.core : pal.accent;
+        ctx.beginPath(); ctx.arc(px, py, 2.4, 0, Math.PI * 2); ctx.fill();
+      }
       break;
     }
   }
@@ -15082,8 +15141,8 @@ function drawGodRays() {
     godRaysCacheKey = curKey;
   }
   ctx.drawImage(godRaysCacheCv, 0, 0, viewW, viewH);
-                   }
-  const MINIMAP_SHAPE_CACHE = new Map();
+}
+const MINIMAP_SHAPE_CACHE = new Map();
 const FRAME_RENDER_LIST = [];
 let lastMinimapDrawAtMs = 0;
 let lastMinimapKey = '';
@@ -15292,8 +15351,8 @@ function drawMinimap(force = false) {
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse + 0.9, 0, Math.PI * 2); mCtx.fill();
   mCtx.fillStyle = '#22c55e';
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
-}
-function draw() {
+        }
+  function draw() {
   drawDirty = false;
   resizeGameCanvas();
   if (viewW <= 0 || viewH <= 0 || canvas.width <= 0 || canvas.height <= 0) return;
