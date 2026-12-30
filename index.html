@@ -2477,9 +2477,14 @@ const RANKING_DISPLAY_LIMIT = 50;
 let isTitleActive = true;
 let viewW = 540, viewH = 580, canvasDpr = 2;
 let lastCanvasBoxW = 0, lastCanvasBoxH = 0, lastCanvasBoxDpr = 0;
+let drawDirty = true;
+
+function markDrawDirty() {
+  drawDirty = true;
+}
 
 function getCanvasDpr() {
-  return Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+  return Math.min(2, Math.max(1.5, window.devicePixelRatio || 1));
 }
 
 function resizeGameCanvas() {
@@ -2513,6 +2518,7 @@ function resizeGameCanvas() {
   if (typeof bgCacheCv !== 'undefined') {
     bgCacheCv = null;
   }
+  drawDirty = true;
   return true;
 }
 
@@ -2556,12 +2562,13 @@ if (typeof ResizeObserver === 'function') {
   if (cBoxObs) {
     new ResizeObserver(() => {
       if (resizeGameCanvas() && !isTitleActive && typeof draw === 'function') {
+        drawDirty = false;
         draw();
       }
     }).observe(cBoxObs);
   }
-}
-// ==========================================
+  }
+  // ==========================================
 // UI・Canvas共通 Twemoji (SVG) 統一描画＆ビットマップキャッシュ＆直接HTML生成
 // ==========================================
 let twemojiReady = false;
@@ -2682,6 +2689,7 @@ function getTwemojiImage(emojiStr) {
   img.onload = () => {
     img.loaded = true;
     rasterizeTwemojiBitmap(emojiStr, img);
+    markDrawDirty();
   };
   img.onerror = () => { img.failed = true; };
   img.src = getTwemojiUrl(emojiStr);
@@ -2927,11 +2935,21 @@ function roundRectPath(c, x, y, w, h, r) {
 }
 
 let camX = 0, camY = 0, camZoom = 1.0;
-function adjustZoom(delta) {
+let lastZoomToastAt = 0;
+function adjustZoom(delta, isContinuous = false) {
   if (!Number.isFinite(delta)) return;
-  camZoom = Math.max(0.50, Math.min(1.85, Math.round((camZoom + delta) * 100) / 100));
-  playSe('ui');
-  showOverlayToast(`🔍 ズーム: ${Math.round(camZoom * 100)}%`);
+  const nextZoom = Math.max(0.50, Math.min(1.85, Math.round((camZoom + delta) * 100) / 100));
+  if (nextZoom === camZoom) return;
+  camZoom = nextZoom;
+  markDrawDirty();
+  if (!isContinuous) {
+    playSe('ui');
+  }
+  const nowMs = performance.now();
+  if (!isContinuous || (nowMs - lastZoomToastAt) >= 180) {
+    lastZoomToastAt = nowMs;
+    showOverlayToast(`🔍 ズーム: ${Math.round(camZoom * 100)}%`, !isContinuous);
+  }
 }
 function worldToScreenRaw(wx, wy) {
   return { x: (wx - wy) * (TILE_W / 2), y: (wx + wy) * (TILE_H / 2) };
@@ -3281,6 +3299,7 @@ function startGameFromTitle() {
   if (typeof updateMissionTrackerUI === 'function') updateMissionTrackerUI();
   if (typeof preloadTownAssetGifs === 'function') preloadTownAssetGifs();
   if (typeof preloadInitialMonsterGifs === 'function') preloadInitialMonsterGifs();
+  drawDirty = false;
   draw();
   ensureAudioContext();
   setTimeout(() => {
@@ -3502,7 +3521,7 @@ window.addEventListener('pointerdown', unlockAudioOnFirstInput, { passive: true 
 window.addEventListener('keydown', unlockAudioOnFirstInput, { passive: true });
 
 loadAudioSettings();
-// ==========================================
+  // ==========================================
 // 全100種＋ダンジョンモンスター(No.101〜150)図鑑データ
 // ==========================================
 const MONSTER_SPECS = {
@@ -3920,8 +3939,8 @@ function isFieldRoadTile(areaIdx, wx, wy) {
   const curveX = 21.5 + Math.sin(sy * 0.25) * 1.8;
   const curveY = 21.5 + Math.cos(sx * 0.22) * 1.8;
   return (Math.abs(sx - curveX) <= 1.0 && sy >= 6 && sy <= 39) || (Math.abs(sy - curveY) <= 0.95 && sx >= 7 && sx <= 36);
-    }
-  const MIX_TABLE = {
+}
+const MIX_TABLE = {
   'slime+slime': 'kingslime',
   'goblin+goblin': 'orc',
   'frog+bee': 'spider',
@@ -4216,7 +4235,7 @@ const townNpcs = [
   { col: '#a78bfa', hair: '#fef08a', sx: 36.5, sy: 31.2, x: 36.5, y: 31.2, angle: 2.9,  walkTimer: 80,  waitTimer: 15, chat: '南の水路の先には設定工房があるんだって。', t: 4.9 },
   { col: '#fbbf24', hair: '#92400e', sx: 20.5, sy: 37.8, x: 20.5, y: 37.8, angle: 0.2,  walkTimer: 90,  waitTimer: 0,  chat: '南端の工房で音量調整や引継ぎ・コード入力ができるぞ！', t: 0.9 }
 ];
-const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 80.4, label: '⚓ 帰還の港' };
+  const fieldReturnPort = { x: 43.0, y: 84.0, tx: 43.0, ty: 80.4, label: '⚓ 帰還の港' };
 const BASE_FIELD_FEATURES = {
   0: {
     ponds: [{ x: 12.5, y: 16.0, rx: 2.1, ry: 1.5 }, { x: 30.5, y: 25.5, rx: 2.0, ry: 1.5 }, { x: 14.5, y: 30.0, rx: 1.8, ry: 1.3 }],
@@ -4861,14 +4880,16 @@ function showZoneBanner(text) {
   el.classList.add('show');
 }
 
-function showOverlayToast(text) {
+function showOverlayToast(text, restartAnim = true) {
   const el = document.getElementById('toastOverlay');
   if (!el) return;
   el.dataset.twemojiDone = '1';
   el.innerHTML = toTwemojiHtml(text, true);
-  el.classList.remove('show');
-  void el.offsetWidth;
-  el.classList.add('show');
+  if (restartAnim || !el.classList.contains('show')) {
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+  }
 }
 
 function updateAtmosphereOverlay() {
@@ -4978,9 +4999,8 @@ function isBlockedRaw(zone, areaIdx, nx, ny) {
     }
     return false;
   }
-}
-
-function getNavGridForCurrentMap() {
+  }
+  function getNavGridForCurrentMap() {
   const key = currentZone === 'field' ? `field_${currentAreaIdx}` : currentZone;
   if (NAV_GRID_CACHE.has(key)) return NAV_GRID_CACHE.get(key);
 
@@ -5388,7 +5408,10 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
   } else {
     setLog(fromField ? '⛵ 船で水都エルディアに帰港！HP回復は城南の「💧 回復の泉」の○へ、棺の復活は「⛪ 魂の神殿」へ！' : '🏰 Mix Monster Labへようこそ！左のミッションガイドに沿って冒険しよう！');
   }
-  if (!isTitleActive) draw();
+  if (!isTitleActive) {
+    drawDirty = false;
+    draw();
+  }
 }
 
 async function enterField(areaIdx) {
@@ -5469,7 +5492,10 @@ async function enterField(areaIdx) {
   playSe('gate');
   showZoneBanner(`Stage ${areaIdx + 1}: ${AREAS[areaIdx].name}（推奨Lv.${AREAS[areaIdx].reqLv}以上）`);
   setLog(`⛵ 冒険船で航海し、Stage ${areaIdx + 1}『${AREAS[areaIdx].name}』の港に到着した！`);
-  if (!isTitleActive) draw();
+  if (!isTitleActive) {
+    drawDirty = false;
+    draw();
+  }
 }
 
 async function enterDungeon(floor = 1, fromDir = 'enter') {
@@ -5569,8 +5595,11 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
   } else {
     setLog(`⚔️ ダンジョン ${targetFloor}F に到着した！（※${targetFloor}Fのモンスターはまだ実装されていません）`);
   }
-  if (!isTitleActive) draw();
-    }
+  if (!isTitleActive) {
+    drawDirty = false;
+    draw();
+  }
+}
   function returnToTown() {
   if (currentZone === 'town') return;
   if (currentZone === 'dungeon') {
@@ -5774,8 +5803,7 @@ window.addEventListener('pagehide', () => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && saveDirtyPending) flushSaveGameNow();
 });
-
-function applySaveDataObject(d) {
+  function applySaveDataObject(d) {
   if (!d || typeof d !== 'object') return false;
   if (typeof d.nextUid === 'number') nextUid = d.nextUid;
   if (typeof d.gold === 'number') gold = Math.max(0, Math.floor(d.gold));
@@ -6352,7 +6380,7 @@ function ensureDungeonUpStairImage() {
   if (dungeonUpStairImg) return dungeonUpStairImg;
   const img = new Image();
   img.loaded = false;
-  img.onload = () => { img.loaded = true; };
+  img.onload = () => { img.loaded = true; markDrawDirty(); };
   img.onerror = () => { img.failed = true; };
   img.src = encodeURI('ダンジョン上り階段.png');
   dungeonUpStairImg = img;
@@ -6363,7 +6391,7 @@ function ensureDungeonDownStairImage() {
   if (dungeonDownStairImg) return dungeonDownStairImg;
   const img = new Image();
   img.loaded = false;
-  img.onload = () => { img.loaded = true; };
+  img.onload = () => { img.loaded = true; markDrawDirty(); };
   img.onerror = () => { img.failed = true; };
   img.src = encodeURI('ダンジョン降り階段.png');
   dungeonDownStairImg = img;
@@ -6374,13 +6402,13 @@ function ensureDungeonExitImage() {
   if (dungeonExitImg) return dungeonExitImg;
   const img = new Image();
   img.loaded = false;
-  img.onload = () => { img.loaded = true; };
+  img.onload = () => { img.loaded = true; markDrawDirty(); };
   img.onerror = () => { img.failed = true; };
   img.src = encodeURI('ダンジョン出口.png');
   dungeonExitImg = img;
   return img;
-  }
-  const MONSTER_DRAW_SIZE_OVERRIDE = {
+}
+const MONSTER_DRAW_SIZE_OVERRIDE = {
   slime: 34,
   rabbit: 38,
   goblin: 42,
@@ -6524,9 +6552,8 @@ function decodeGifBufferAsync(buf, highPriority = false, opts = null) {
       setTimeout(pumpGifDecodeQueue, isTitleActive ? 0 : 12);
     }
   });
-}
-
-function lzwDecodeGif(minCodeSize, data, pixelCount) {
+         }
+  function lzwDecodeGif(minCodeSize, data, pixelCount) {
   const clearCode = 1 << minCodeSize;
   const eoiCode = clearCode + 1;
   let codeSize = minCodeSize + 1;
@@ -6916,6 +6943,7 @@ function releaseUnusedZoneCaches(targetZone) {
   if (typeof bgCacheCv !== 'undefined') bgCacheCv = null;
   if (typeof godRaysCacheCv !== 'undefined') godRaysCacheCv = null;
   evictOldMonsterGifs(true);
+  markDrawDirty();
 }
 
 function ensureAssetGifLoaded(assetKey) {
@@ -6940,6 +6968,7 @@ function ensureAssetGifLoaded(assetKey) {
       img.onload = () => {
         img.loaded = true;
         ASSET_GIF_IMG_FALLBACK.set(assetKey, img);
+        markDrawDirty();
         resolve();
       };
       img.onerror = () => loadFb(idx + 1);
@@ -6965,6 +6994,7 @@ function ensureAssetGifLoaded(assetKey) {
             entry.status = 'ready';
             entry.url = url;
             entry.data = decoded;
+            markDrawDirty();
             resolve();
           })
           .catch(() => tryFetch(idx + 1)),
@@ -7051,6 +7081,7 @@ function onMonsterGifReady(type) {
     const isDd = cv.dataset.portraitDead === 'true';
     renderPortraitCanvas(cv, type, sz, isSh, isDd);
   });
+  markDrawDirty();
 }
 
 function loadMonsterFallbackImage(type, cands, onDone) {
@@ -7318,7 +7349,7 @@ function drawMonsterAura(c, spec, timer, flashWhite, isShiny, auraRadius = 24) {
     c.fillRect(px, py, 2, 2);
   }
   c.restore();
-        }
+               }
   function drawMonsterArt(c, type, cx, cy, sc, timer, flashWhite, isShiny = false, isDead = false, tiltAngle = 0, walkBobY = 0, atkOffsetX = 0, atkOffsetY = 0, atkScaleX = 1, atkScaleY = 1) {
   if (isDead) {
     const coffinFrame = Math.floor(Date.now() * 0.003) % 2;
@@ -7841,7 +7872,10 @@ function equipPlayerTitle(titleId) {
     showOverlayToast('称号を外しました');
   }
   renderTitleShopModal();
-  if (!isTitleActive) draw();
+  if (!isTitleActive) {
+    drawDirty = false;
+    draw();
+  }
 }
 
 function renderTitleShopModal() {
@@ -8187,7 +8221,7 @@ function executeImportSaveData() {
     playSe('mixFail');
     showOverlayToast('❌ JSONの形式が正しくありません！');
   }
-      }
+  }
   function confirmResetSaveData() {
   playSe('ui');
   openConfirmModal(
@@ -8557,7 +8591,10 @@ function closeFacilityModal() {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
   });
-  if (!isTitleActive) draw();
+  if (!isTitleActive) {
+    drawDirty = false;
+    draw();
+  }
 }
 function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
@@ -9675,7 +9712,7 @@ function renderZukanModal() {
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-}
+    }
   // ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
@@ -10513,7 +10550,11 @@ canvas.addEventListener('touchmove', e => {
     );
     const factor = dist / touchDistanceStart;
     if (Number.isFinite(factor)) {
-      camZoom = Math.max(0.50, Math.min(1.85, Math.round(touchZoomStart * factor * 100) / 100));
+      const nextZoom = Math.max(0.50, Math.min(1.85, Math.round(touchZoomStart * factor * 100) / 100));
+      if (nextZoom !== camZoom) {
+        camZoom = nextZoom;
+        markDrawDirty();
+      }
     }
   }
 }, { passive: false });
@@ -10529,7 +10570,7 @@ canvas.addEventListener('wheel', e => {
   if (isTitleActive || isEnteringField) return;
   e.preventDefault();
   const delta = e.deltaY < 0 ? 0.12 : -0.12;
-  adjustZoom(delta);
+  adjustZoom(delta, true);
 }, { passive: false });
 
 function handlePointer(clientX, clientY) {
@@ -11260,7 +11301,7 @@ function updateTownNpcWalk(npc) {
     npc.angle += Math.PI + (Math.random() - 0.5) * 0.6;
     npc.waitTimer = 25 + Math.floor(Math.random() * 35);
   }
-    }
+        }
   function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
@@ -12033,9 +12074,8 @@ function tileHash(x, y) {
   let h = ((x | 0) * 374761393 + (y | 0) * 668265263) | 0;
   h = Math.imul(h ^ (h >>> 13), 1274126177);
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-}
-
-function getIsoPixelTile(kind, variant) {
+    }
+  function getIsoPixelTile(kind, variant) {
   const v = variant & 7;
   const key = `tile_hd5_${kind}_${v}`;
   if (PX_TILE_CACHE.has(key)) return PX_TILE_CACHE.get(key);
@@ -12360,8 +12400,8 @@ function drawFieldBackdrop() {
       ctx.fillRect(cx - 16, cy - 4, 32, 4);
     }
   }
-        }
-  function getFieldCliffPalette(areaIdx) {
+}
+function getFieldCliffPalette(areaIdx) {
   const cliffCols = [
     ['#365314', '#1a2e05', '#4ade80'],
     ['#28524c', '#183834', '#2dd4bf'],
@@ -12803,9 +12843,8 @@ function getOrBuildTerrainChunk(cx, cy) {
   }
   TERRAIN_CHUNK_CACHE.set(key, cv);
   return cv;
-}
-
-function drawDynamicTerrainEffects() {
+                             }
+  function drawDynamicTerrainEffects() {
   const t = Date.now() * 0.003;
   if (currentZone === 'town') {
     const ms = TOWN_MAP;
@@ -13205,8 +13244,8 @@ function drawLibraryBuilding() {
 
   drawFacilityIconBadge(p.x, p.y - 96, 'library');
   drawLabelPill(p.x, p.y - 116, '📚 王立図書館（図鑑）', 'rgba(67, 56, 202, 0.92)');
-            }
-  function drawReviveBuilding() {
+}
+function drawReviveBuilding() {
   const p = worldToScreen(townRevive.x, townRevive.y);
   if (!isScreenObjVisible(p.x, p.y, 100, 145, 40)) return;
   const matP = worldToScreen(townRevive.tx, townRevive.ty);
@@ -13562,9 +13601,8 @@ function drawTownPlanter(pl) {
   }
   const sprite = PX_SPRITE_CACHE.get(key);
   drawPixelSprite(ctx, sprite, p.x, p.y + 8, 1.6 * (18 / sprite.width), 0.5, 0.88);
-}
-
-function drawTownFountain() {
+            }
+  function drawTownFountain() {
   const p = worldToScreen(townFountain.x, townFountain.y);
   if (!isScreenObjVisible(p.x, p.y, 100, 130, 50)) return;
   const matP = worldToScreen(townFountain.tx, townFountain.ty);
@@ -13964,7 +14002,7 @@ function getStagePropPixelSprite(kind) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-        }
+}
   function drawFieldProp(pr) {
   const p = worldToScreen(pr.x, pr.y);
   if (!isScreenObjVisible(p.x, p.y, 70, 95, 25)) return;
@@ -14135,10 +14173,10 @@ function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
     case '水系': return { core: '#ffffff', light: '#e0f2fe', mid: '#38bdf8', dark: '#0284c7', accent: '#67e8f9' };
     case '獣系': return { core: '#ffffff', light: '#fef08a', mid: '#fb923c', dark: '#c2410c', accent: '#f97316' };
     case '自然系': return { core: '#fef9c3', light: '#bbf7d0', mid: '#4ade80', dark: '#15803d', accent: '#a3e635' };
-    case '悪魔系': return { core: '#fdf4ff', light: '#f0abfc', mid: '#a855f7', dark: '#4c0519', accent: '#e11d48' };
+    case '悪魔系': return { core: '#f3e8ff', light: '#c084fc', mid: '#6b21a8', dark: '#090414', accent: '#4c1d95' };
     case '虫系': return { core: '#fef9c3', light: '#d9f99d', mid: '#84cc16', dark: '#3f6212', accent: '#c084fc' };
     case '鳥系': return { core: '#ffffff', light: '#e0f2fe', mid: '#7dd3fc', dark: '#0369a1', accent: '#fde047' };
-    case '鉄系': return { core: '#ffffff', light: '#f1f5f9', mid: '#94a3b8', dark: '#334155', accent: '#f59e0b' };
+    case '鉄系': return { core: '#ffffff', light: '#e2e8f0', mid: '#64748b', dark: '#1e293b', accent: '#94a3b8' };
     case '謎系': return { core: '#ffffff', light: '#e0e7ff', mid: '#818cf8', dark: '#3730a3', accent: '#f472b6' };
     case '竜系': return { core: '#ffffff', light: '#fde047', mid: '#f97316', dark: '#991b1b', accent: '#ef4444' };
     case '神聖系': return { core: '#ffffff', light: '#fef9c3', mid: '#fde047', dark: '#b45309', accent: '#38bdf8' };
@@ -14261,9 +14299,8 @@ function drawFancyProjectile(pr, isEnemy) {
     ctx.fillRect(-1, -2, 6, 4);
   }
   ctx.restore();
-}
-
-function drawPlayerTitleBadge(px, py) {
+        }
+  function drawPlayerTitleBadge(px, py) {
   const tObj = getTitleObj(equippedTitleId);
   if (!tObj) return;
   ctx.save();
@@ -14634,8 +14671,8 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
       });
     }
   }
-                      }
-  function drawMonsterAttackEffect(ef) {
+}
+function drawMonsterAttackEffect(ef) {
   const pFrom = worldToScreen(ef.sx, ef.sy);
   const pTo = worldToScreen(ef.tx, ef.ty);
   if (!isScreenObjVisible(pFrom.x, pFrom.y, 110, 110, 110) && !isScreenObjVisible(pTo.x, pTo.y, 110, 110, 110)) return;
@@ -14656,22 +14693,49 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
     const oy = Math.round((ef.kind === 'hit' ? pTo.y : pFrom.y) - 16);
     ctx.translate(ox, oy);
 
-    const ringR = Math.round((8 + prog * (ef.kind === 'hit' ? 24 : 18)) * sc);
-    ctx.strokeStyle = pal.dark;
-    ctx.lineWidth = Math.max(3, Math.round(4.5 * (1 - prog * 0.45)));
-    ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = prog < 0.35 ? pal.core : pal.mid;
-    ctx.lineWidth = Math.max(2, Math.round(2.6 * (1 - prog * 0.4)));
-    ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
+    if (ef.race === '悪魔系' && !ef.isShiny) {
+      const voidR = Math.round((12 + prog * (ef.kind === 'hit' ? 24 : 18)) * sc);
+      ctx.globalAlpha = baseAlpha * 0.55;
+      ctx.fillStyle = '#090414';
+      ctx.beginPath(); ctx.arc(0, 0, Math.round(voidR * 0.86), 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = baseAlpha;
+      ctx.strokeStyle = '#090414';
+      ctx.lineWidth = Math.max(3, Math.round(5.2 * (1 - prog * 0.4)));
+      ctx.beginPath(); ctx.arc(0, 0, voidR, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = pal.mid;
+      ctx.lineWidth = Math.max(2, Math.round(2.8 * (1 - prog * 0.4)));
+      ctx.beginPath(); ctx.arc(0, 0, Math.round(voidR * 0.82), 0, Math.PI * 2); ctx.stroke();
+    } else if (ef.race === '鉄系' && !ef.isShiny) {
+      const shockR = Math.round((9 + prog * (ef.kind === 'hit' ? 22 : 16)) * sc);
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = Math.max(3.5, Math.round(5.5 * (1 - prog * 0.45)));
+      ctx.strokeRect(-shockR, -shockR, shockR * 2, shockR * 2);
+      ctx.strokeStyle = pal.light;
+      ctx.lineWidth = Math.max(2, Math.round(3.0 * (1 - prog * 0.45)));
+      ctx.strokeRect(-shockR + 1, -shockR + 1, shockR * 2 - 2, shockR * 2 - 2);
+      const coreSz = Math.round((9 + (1 - prog) * 7) * sc);
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(-coreSz, -coreSz, coreSz * 2, coreSz * 2);
+      ctx.fillStyle = pal.light;
+      ctx.fillRect(-coreSz + 2, -coreSz + 2, coreSz * 2 - 4, 3);
+    } else {
+      const ringR = Math.round((8 + prog * (ef.kind === 'hit' ? 24 : 18)) * sc);
+      ctx.strokeStyle = pal.dark;
+      ctx.lineWidth = Math.max(3, Math.round(4.5 * (1 - prog * 0.45)));
+      ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = prog < 0.35 ? pal.core : pal.mid;
+      ctx.lineWidth = Math.max(2, Math.round(2.6 * (1 - prog * 0.4)));
+      ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
 
-    const flashR = Math.round((10 + (1 - prog) * 8) * sc);
-    ctx.globalAlpha = baseAlpha * 0.45;
-    ctx.fillStyle = pal.light;
-    ctx.beginPath(); ctx.arc(0, 0, flashR, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = baseAlpha;
+      const flashR = Math.round((10 + (1 - prog) * 8) * sc);
+      ctx.globalAlpha = baseAlpha * 0.45;
+      ctx.fillStyle = pal.light;
+      ctx.beginPath(); ctx.arc(0, 0, flashR, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = baseAlpha;
+    }
 
     const crossArm = Math.round((14 - prog * 5) * sc);
-    ctx.fillStyle = pal.core;
+    ctx.fillStyle = (ef.race === '悪魔系' && !ef.isShiny) ? pal.light : pal.core;
     ctx.fillRect(-crossArm, -2, crossArm * 2, 4);
     ctx.fillRect(-2, -crossArm, 4, crossArm * 2);
 
@@ -14700,14 +14764,27 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   const impactY = Math.round(pFrom.y + (pTo.y - pFrom.y) * 0.72 - 16);
 
   const ringR = Math.round((10 + prog * 22) * sc);
-  ctx.strokeStyle = pal.mid;
-  ctx.lineWidth = Math.max(2, Math.round(3.2 * (1 - prog * 0.5)));
-  ctx.beginPath(); ctx.arc(impactX, impactY, ringR, 0, Math.PI * 2); ctx.stroke();
-  if (prog < 0.45) {
-    ctx.globalAlpha = baseAlpha * 0.42;
-    ctx.fillStyle = pal.light;
-    ctx.beginPath(); ctx.arc(impactX, impactY, Math.round(13 * sc), 0, Math.PI * 2); ctx.fill();
+  if (ef.race === '悪魔系' && !ef.isShiny) {
+    ctx.globalAlpha = baseAlpha * 0.45;
+    ctx.fillStyle = '#090414';
+    ctx.beginPath(); ctx.arc(impactX, impactY, Math.round(ringR * 0.85), 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = baseAlpha;
+    ctx.strokeStyle = '#090414';
+    ctx.lineWidth = Math.max(3, Math.round(4.6 * (1 - prog * 0.45)));
+    ctx.beginPath(); ctx.arc(impactX, impactY, ringR, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = pal.mid;
+    ctx.lineWidth = Math.max(1.8, Math.round(2.4 * (1 - prog * 0.5)));
+    ctx.beginPath(); ctx.arc(impactX, impactY, Math.round(ringR * 0.78), 0, Math.PI * 2); ctx.stroke();
+  } else {
+    ctx.strokeStyle = pal.mid;
+    ctx.lineWidth = Math.max(2, Math.round(3.2 * (1 - prog * 0.5)));
+    ctx.beginPath(); ctx.arc(impactX, impactY, ringR, 0, Math.PI * 2); ctx.stroke();
+    if (prog < 0.45) {
+      ctx.globalAlpha = baseAlpha * 0.42;
+      ctx.fillStyle = pal.light;
+      ctx.beginPath(); ctx.arc(impactX, impactY, Math.round(13 * sc), 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = baseAlpha;
+    }
   }
 
   const reachPx = Math.min(44 * sc, Math.max(24 * sc, dist * 0.75));
@@ -14778,20 +14855,63 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
       break;
     }
     case '悪魔系': {
-      const span = Math.round(18 * sc);
-      for (let s = 0; s < span; s += 2) {
-        const fx = Math.round(4 * sc + prog * 14 * sc) + s;
-        const fy = Math.round((s - span * 0.5) * 0.72);
+      // 闇っぽい攻撃エフェクト：漆黒の闇オーラ＆三日月型の暗黒斬撃＋紫黒の瘴気
+      const slashCenter = Math.round(push * 0.65 + 4 * sc);
+      const slashR = Math.round(19 * sc);
+
+      ctx.globalAlpha = baseAlpha * 0.72;
+      ctx.fillStyle = pal.dark;
+      ctx.beginPath();
+      ctx.ellipse(slashCenter + Math.round(4 * sc), 0, Math.round(16 * sc), Math.round(12 * sc), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = pal.accent;
+      ctx.beginPath();
+      ctx.ellipse(slashCenter + Math.round(2 * sc), 0, Math.round(11 * sc), Math.round(7 * sc), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = baseAlpha;
+
+      ctx.strokeStyle = pal.dark;
+      ctx.lineWidth = Math.round(7 * sc);
+      ctx.beginPath(); ctx.arc(slashCenter - Math.round(4 * sc), 0, slashR, -1.18, 1.18); ctx.stroke();
+
+      ctx.strokeStyle = pal.mid;
+      ctx.lineWidth = Math.round(3.6 * sc);
+      ctx.beginPath(); ctx.arc(slashCenter - Math.round(2 * sc), 0, slashR - 1, -1.05, 1.05); ctx.stroke();
+
+      ctx.strokeStyle = pal.light;
+      ctx.lineWidth = Math.max(1.5, Math.round(1.8 * sc));
+      ctx.beginPath(); ctx.arc(slashCenter, 0, slashR - 2, -0.85, 0.85); ctx.stroke();
+
+      // 闇の裂け目（漆黒の牙がターゲットに向かって伸びる）
+      const clawLen = Math.round((14 + prog * 18) * sc);
+      [-7, 0, 7].forEach((cyBase, cIdx) => {
+        const yOff = Math.round(cyBase * sc);
+        const startX = Math.round(push * 0.45 + (cIdx === 1 ? 6 : 2) * sc);
+        const segs = 5;
+        for (let s = 0; s < segs; s++) {
+          const t = s / segs;
+          const x = startX + Math.round(t * clawLen);
+          const y = Math.round(yOff * (1 - t * 0.45));
+          const thick = Math.max(2, Math.round((5 - s * 0.7) * sc * 0.7));
+          ctx.fillStyle = pal.dark;
+          ctx.fillRect(x - 1, y - Math.floor(thick / 2) - 1, 6, thick + 2);
+          ctx.fillStyle = s >= segs - 2 ? pal.light : pal.mid;
+          ctx.fillRect(x, y - Math.floor(thick / 2), 5, thick);
+        }
+      });
+
+      // 周囲を漂う漆黒＆紫の闇瘴気パーティクル
+      for (let i = 0; i < 8; i++) {
+        const a = (i * 0.78) + prog * 1.4 + ef.seed;
+        const rad = Math.round((8 + prog * 20) * sc * (0.65 + (i % 3) * 0.2));
+        const wx = slashCenter + Math.round(Math.cos(a) * rad);
+        const wy = Math.round(Math.sin(a) * rad * 0.8);
+        const sz = (i % 2 === 0) ? 5 : 4;
         ctx.fillStyle = pal.dark;
-        ctx.fillRect(fx - 2, fy - 2, 6, 6);
-        ctx.fillRect(fx - 2, -fy - 2, 6, 6);
-        ctx.fillStyle = pal.mid;
-        ctx.fillRect(fx - 1, fy - 1, 4, 4);
-        ctx.fillStyle = pal.accent;
-        ctx.fillRect(fx - 1, -fy - 1, 4, 4);
+        ctx.fillRect(wx - 1, wy - 1, sz + 2, sz + 2);
+        ctx.fillStyle = (i % 3 === 0) ? pal.light : pal.mid;
+        ctx.fillRect(wx, wy, sz, sz);
       }
-      ctx.fillStyle = pal.core;
-      ctx.fillRect(push + Math.round(8 * sc), -3, 6, 6);
       break;
     }
     case '虫系': {
@@ -14823,21 +14943,64 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
       break;
     }
     case '鉄系': {
-      const slabH = Math.round(22 * sc);
-      const slabW = Math.round(10 * sc);
+      // 固そうな攻撃エフェクト：重厚な鋼鉄ブロック打撃＋金属ハイライト＋硬質破片スパーク
+      const headW = Math.round(14 * sc);
+      const headH = Math.round(18 * sc);
+      const hx = Math.round(push + 4 * sc);
+      const halfH = Math.floor(headH / 2);
+
+      // 剛鉄のアーム／シャフト
       ctx.fillStyle = pal.dark;
-      ctx.fillRect(push, -Math.floor(slabH / 2) - 1, slabW + 2, slabH + 2);
+      ctx.fillRect(Math.max(-4, hx - Math.round(14 * sc)), -4, Math.round(14 * sc) + 2, 8);
       ctx.fillStyle = pal.mid;
-      ctx.fillRect(push + 1, -Math.floor(slabH / 2), slabW, slabH);
+      ctx.fillRect(Math.max(-3, hx - Math.round(13 * sc)), -2, Math.round(13 * sc), 4);
+
+      // 重厚な鋼鉄ブロックヘッド（外枠・暗い鋼・本体・面取り銀ハイライト）
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(hx - 1, -halfH - 1, headW + 2, headH + 2);
+      ctx.fillRect(hx + headW, -halfH + 2, 3, headH - 4);
+
+      ctx.fillStyle = pal.dark;
+      ctx.fillRect(hx, -halfH, headW, headH);
+      ctx.fillStyle = pal.mid;
+      ctx.fillRect(hx + 1, -halfH + 1, headW - 2, headH - 3);
+      ctx.fillStyle = pal.accent;
+      ctx.fillRect(hx + 2, -halfH + 1, headW - 4, Math.max(4, Math.floor(headH * 0.42)));
+
+      // 硬い金属光沢（白銀ベベル＆斜め反射）
+      ctx.fillStyle = pal.light;
+      ctx.fillRect(hx + 2, -halfH + 1, headW - 4, 3);
       ctx.fillStyle = pal.core;
-      ctx.fillRect(push + 3, -Math.floor(slabH * 0.35), Math.max(3, slabW - 4), Math.floor(slabH * 0.7));
+      ctx.fillRect(hx + headW - 4, -halfH + 2, 3, headH - 5);
+      ctx.fillRect(hx + 4, -halfH + 4, 3, 4);
+
+      // 四隅のリベット（鋲）
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(hx + 2, -halfH + 3, 2, 2);
+      ctx.fillRect(hx + 2, halfH - 5, 2, 2);
+      ctx.fillRect(hx + headW - 5, -halfH + 3, 2, 2);
+      ctx.fillRect(hx + headW - 5, halfH - 5, 2, 2);
+
+      // 衝突点の硬質な金属衝撃クロス
+      const tipX = hx + headW + 3;
+      const sparkArm = Math.round((10 + (1 - prog) * 6) * sc);
+      ctx.fillStyle = pal.dark;
+      ctx.fillRect(tipX - 2, -sparkArm - 1, 5, sparkArm * 2 + 2);
+      ctx.fillRect(tipX - sparkArm - 1, -2, sparkArm * 2 + 2, 5);
+      ctx.fillStyle = pal.core;
+      ctx.fillRect(tipX - 1, -sparkArm, 3, sparkArm * 2);
+      ctx.fillRect(tipX - sparkArm, -1, sparkArm * 2, 3);
+
+      // バキッと飛び散る硬質な鉄片・火花スパーク
       for (let k = 0; k < 8; k++) {
-        const a = (k - 3.5) * 0.34;
-        const sd = Math.round((10 + prog * 18) * sc);
-        const sx = push + slabW + Math.round(Math.cos(a) * sd);
+        const a = (k - 3.5) * 0.36;
+        const sd = Math.round((7 + prog * 20) * sc * (0.8 + (k % 2) * 0.25));
+        const sx = tipX + Math.round(Math.cos(a) * sd);
         const sy = Math.round(Math.sin(a) * sd);
-        ctx.fillStyle = pal.accent;
-        ctx.fillRect(sx - 2, sy - 2, 5, 4);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(sx - 3, sy - 3, 6, 6);
+        ctx.fillStyle = k % 3 === 0 ? pal.core : (k % 2 === 0 ? pal.light : pal.mid);
+        ctx.fillRect(sx - 2, sy - 2, 4, 4);
       }
       break;
     }
@@ -14919,9 +15082,8 @@ function drawGodRays() {
     godRaysCacheKey = curKey;
   }
   ctx.drawImage(godRaysCacheCv, 0, 0, viewW, viewH);
-}
-
-const MINIMAP_SHAPE_CACHE = new Map();
+                   }
+  const MINIMAP_SHAPE_CACHE = new Map();
 const FRAME_RENDER_LIST = [];
 let lastMinimapDrawAtMs = 0;
 let lastMinimapKey = '';
@@ -15132,6 +15294,7 @@ function drawMinimap(force = false) {
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
 }
 function draw() {
+  drawDirty = false;
   resizeGameCanvas();
   if (viewW <= 0 || viewH <= 0 || canvas.width <= 0 || canvas.height <= 0) return;
   if (ctx.isContextLost && ctx.isContextLost()) return;
@@ -15149,7 +15312,6 @@ function draw() {
     ctx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
     ctx.imageSmoothingEnabled = false;
     ctx.globalAlpha = 1;
-    ctx.clearRect(0, 0, viewW, viewH);
 
     const isTown = currentZone === 'town';
     const isDungeon = currentZone === 'dungeon';
@@ -15419,7 +15581,10 @@ function loop(nowMs) {
     if (uiDirtyPending) {
       renderAllUI();
     }
-    draw();
+    if (steps > 0 || drawDirty) {
+      drawDirty = false;
+      draw();
+    }
     if (nowMs - lastDailyCheckAtMs >= 500) {
       lastDailyCheckAtMs = nowMs;
       updateDailyEventBadge(true);
