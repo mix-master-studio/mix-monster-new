@@ -9162,7 +9162,7 @@ function buildStorageStatHtml(m, spec, isPartyCompact = false) {
   const spdText = getMonsterSpeedLabel(m.type, m.isShiny);
   const speedNote = (isDungeonMonsterType(m.type) ? '(⚔️+0.1)' : '') + (m.isShiny ? '(🌈+0.2)' : '');
   if (isPartyCompact) {
-    const rType = getAttackRangeLabel(m.type);
+    const rType = getAttackRangeType(m.type);
     const roleShort = rType === 'melee' ? '近' : (rType === 'mid' ? '中' : '遠');
     const shinyHtml = m.isShiny ? `<div class="shiny-tag">🌈色違い</div>` : '';
     return `${shinyHtml}<div class="name">No.${spec.no} ${m.isMixBorn ? '🧬' : ''}${spec.name}</div>` +
