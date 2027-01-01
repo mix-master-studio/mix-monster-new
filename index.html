@@ -38,7 +38,7 @@
 </script>
 <link rel="icon" type="image/jpeg" href="アイコン.jpg">
 <link rel="apple-touch-icon" href="アイコン.jpg">
-<link rel="preload" as="image" href="スタート画面.jpg">
+<link rel="preload" as="image" href="スタート画面.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -111,7 +111,20 @@
     transform: translateX(-50%) scale(1.03);
     pointer-events: none;
   }
+  .start-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
   .start-tap-btn {
+    position: relative;
+    z-index: 2;
     padding: 0;
     border: none;
     border-radius: 0;
@@ -2131,6 +2144,7 @@
 
 <!-- スタート画面 -->
 <div id="startScreen" class="start-screen" onclick="startGameFromTitle()" ontouchend="event.preventDefault(); startGameFromTitle();">
+  <img id="startBgImg" class="start-bg-img" src="スタート画面.jpg" alt="" fetchpriority="high" decoding="sync" onload="if(typeof onStartBgImageReady==='function') onStartBgImageReady();" onerror="if(typeof onStartBgImageReady==='function') onStartBgImageReady();">
   <h1 class="sr-only">Mix Monster Lab｜モンスター配合RPG</h1>
   <div class="start-tap-btn">Tap to start</div>
 </div>
@@ -2420,6 +2434,7 @@
       <div class="modal-title">⚓ エルディア港 — 航海先エリア選択</div>
       <button class="modal-close" onclick="closeFacilityModal()">✕ 閉じる</button>
     </div>
+    <div id="gateWeekendBanner" class="mix-weekend-banner hidden">🎉 土日イベント開催中！ドロップ率 2倍！！</div>
     <p style="font-size:11px; color:#475569; margin:0 0 10px;">冒険船に乗って目指す広大な10のモンスター生息エリアを選んで出航しよう！</p>
     <div id="gateAreaList"></div>
   </div>
@@ -2588,12 +2603,27 @@ const RANKING_DISPLAY_LIMIT = 50;
 
 let isTitleActive = true;
 let isStartingFromTitle = false;
+let startBgReadyDone = false;
 let viewW = 540, viewH = 580, canvasDpr = 2;
 let lastCanvasBoxW = 0, lastCanvasBoxH = 0, lastCanvasBoxDpr = 0;
 let drawDirty = true;
 
 function markDrawDirty() {
   drawDirty = true;
+}
+
+function onStartBgImageReady() {
+  if (startBgReadyDone) return;
+  startBgReadyDone = true;
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      if (!isTitleActive || isStartingFromTitle) return;
+      if (typeof initTwemoji === 'function') initTwemoji();
+      if (typeof preloadTownAssetGifs === 'function') preloadTownAssetGifs();
+      if (typeof preloadInitialMonsterGifs === 'function') preloadInitialMonsterGifs();
+      if (typeof warmInitialTownChunks === 'function') setTimeout(warmInitialTownChunks, 120);
+    }, 60);
+  });
 }
 
 function getCanvasDpr() {
@@ -2957,6 +2987,7 @@ function drawRichText(c, text, x, y, opts = {}) {
   c.restore();
 }
 function initTwemoji() {
+  if (isTitleActive && !startBgReadyDone) return;
   preloadAllGameEmojis();
   if (typeof twemoji === 'undefined' || twemojiReady) return;
   twemojiReady = true;
@@ -3198,8 +3229,7 @@ function pauseAllMp3Bgm(resetTime = false) {
     } catch (e) {}
   });
 }
-
-function loadAudioSettings() {
+  function loadAudioSettings() {
   try {
     const raw = localStorage.getItem(AUDIO_SAVE_KEY);
     if (!raw) return;
@@ -3448,6 +3478,7 @@ function unlockTownBgmSynchronously() {
 async function startGameFromTitle() {
   if (!isTitleActive || isStartingFromTitle) return;
   isStartingFromTitle = true;
+  startBgReadyDone = true;
 
   ensureAudioContext();
   if (audioState.ctx) {
@@ -3517,6 +3548,7 @@ async function startGameFromTitle() {
   updateDailyEventBadge(true);
   if (typeof refreshMissionStates === 'function') refreshMissionStates();
   if (typeof updateMissionTrackerUI === 'function') updateMissionTrackerUI();
+  if (typeof renderAllUI === 'function') renderAllUI();
   drawMinimap(true);
   drawDirty = false;
   draw();
@@ -4619,7 +4651,7 @@ const PLAYER_TITLES = {
 
 function getTitleObj(titleId) {
   return (titleId && PLAYER_TITLES[titleId]) ? PLAYER_TITLES[titleId] : null;
-                    }
+}
   const MISSION_DEFS = [
   // ===== 簡単（チュートリアル含む） =====
   {
@@ -4732,7 +4764,7 @@ function getTitleObj(titleId) {
     getVal: () => gold,
     reward: { type: 'title', titleId: 't_merchant' }
   },
-  // ===== 普通 =====
+    // ===== 普通 =====
   {
     id: 'm_norm_stage2',
     diff: 'normal',
@@ -5533,7 +5565,7 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     rawPts[rawPts.length - 1] = { x: goalX, y: goalY };
   }
   return rawPts;
-                   }
+}
   function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field' && currentZone !== 'dungeon') return;
   let pool = null;
@@ -5615,9 +5647,8 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     showOverlayToast(`🌈✨ 激レア色違い「${spec.name}」が出現した！！`);
     setLog(`🌈✨ 超希少な虹色に輝く色違い『${spec.name}』が出現！`);
   }
-}
-
-function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') {
+      }
+  function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') {
   finalizeDungeon10ChestIfOpening(true);
   currentZone = 'town';
   fieldSessionId++;
@@ -5636,8 +5667,11 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
   pendingFacility = null;
   stuckFrames = 0;
   clearPlayerPath();
-  getNavGridForCurrentMap();
-  if (typeof releaseUnusedZoneCaches === 'function') releaseUnusedZoneCaches('town');
+  const deferHeavyInit = isTitleActive && !isStartingFromTitle;
+  if (!deferHeavyInit) {
+    getNavGridForCurrentMap();
+    if (typeof releaseUnusedZoneCaches === 'function') releaseUnusedZoneCaches('town');
+  }
   if (spawnPlace === 'dungeon') {
     player.x = townDungeon.tx;
     player.y = townDungeon.ty;
@@ -5675,7 +5709,7 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
     if (typeof m.walkPhase !== 'number') m.walkPhase = Math.random() * 6;
     m.dead = Boolean(m.dead) || m.hp <= 0;
     if (m.dead) m.hp = 0;
-    if (typeof ensureMonsterGifLoaded === 'function') ensureMonsterGifLoaded(m.type);
+    if (!deferHeavyInit && typeof ensureMonsterGifLoaded === 'function') ensureMonsterGifLoaded(m.type);
   });
   townNpcs.forEach(npc => {
     if (npc.isStatic) return;
@@ -5687,12 +5721,12 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
     if (typeof npc.walkTimer !== 'number') npc.walkTimer = 60 + Math.floor(Math.random() * 60);
     if (typeof npc.waitTimer !== 'number') npc.waitTimer = 0;
   });
-  if (typeof preloadTownAssetGifs === 'function') preloadTownAssetGifs();
+  if (!deferHeavyInit && typeof preloadTownAssetGifs === 'function') preloadTownAssetGifs();
   resetPathHistory();
   snapCameraToPlayer();
   updateZoneUI();
   updateAtmosphereOverlay();
-  renderAllUI();
+  if (!deferHeavyInit) renderAllUI();
   startBgmForCurrentZone();
   if (typeof resetLoopClock === 'function') resetLoopClock();
   if (fromField) playSe('gate');
@@ -6476,8 +6510,8 @@ const RAINBOW_LUT_B = new Uint8Array(360 * 32);
     c.putImageData(imgData, 0, 0);
     return cv;
   }
-}
-function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 0.5, anchorY = 0.88) {
+                                                           }
+  function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 0.5, anchorY = 0.88) {
   if (!spriteCanvas || !spriteCanvas.width || !spriteCanvas.height) return;
   const dw = Math.round(spriteCanvas.width * pixelScale);
   const dh = Math.round(spriteCanvas.height * pixelScale);
@@ -7249,11 +7283,11 @@ function releaseUnusedZoneCaches(targetZone) {
   if (typeof godRaysCacheCv !== 'undefined') godRaysCacheCv = null;
   evictOldMonsterGifs(true);
   markDrawDirty();
-}
-
-function ensureAssetGifLoaded(assetKey) {
+          }
+  function ensureAssetGifLoaded(assetKey) {
   const cands = TOWN_ASSET_GIFS[assetKey];
   if (!cands || cands.length === 0) return;
+  if (isTitleActive && !isStartingFromTitle && !startBgReadyDone) return Promise.resolve();
   const existing = ASSET_GIF_CACHE.get(assetKey);
   if (existing && (existing.status === 'loading' || existing.status === 'ready' || existing.status === 'error')) {
     return existing.promise;
@@ -7445,7 +7479,7 @@ function drawAssetGifOrFallback(assetKey, cx, cy, targetMaxSize, timerSec, fallb
   }
   if (fallbackFn) fallbackFn();
   return false;
-         }
+}
   function onMonsterGifReady(type) {
   for (const key of PORTRAIT_URL_CACHE.keys()) {
     if (key.startsWith(`${type}_`)) PORTRAIT_URL_CACHE.delete(key);
@@ -7501,6 +7535,7 @@ function loadMonsterFallbackImage(type, cands, onDone) {
 
 function ensureMonsterGifLoaded(type, highPriority = false) {
   if (!MONSTER_SPECS[type]) return Promise.resolve();
+  if (isTitleActive && !isStartingFromTitle && !startBgReadyDone) return Promise.resolve();
   const existing = MONSTER_GIF_CACHE.get(type);
   if (existing && existing.promise && existing.status !== 'evicted') {
     if (existing.status === 'ready') touchMonsterGifLru(type);
@@ -8051,9 +8086,8 @@ function updateMissionTrackerUI() {
   }
   const wPct = `${Math.round((st.cur / Math.max(1, st.target)) * 100)}%`;
   if (barEl && barEl.style.width !== wPct) barEl.style.width = wPct;
-}
-
-function refreshMissionStates(silent = false) {
+    }
+  function refreshMissionStates(silent = false) {
   let newlyCompleted = null;
   for (let i = 0; i < MISSION_DEFS.length; i++) {
     const m = MISSION_DEFS[i];
@@ -8436,7 +8470,7 @@ function renderGuideModal() {
         `</ul>` +
       `</div>`;
   }
-                    }
+}
   function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
   const modal = document.getElementById('confirmModal');
   const tEl = document.getElementById('confirmTitle');
@@ -8813,8 +8847,7 @@ function buyPotionsMax() {
   }
   buyPotions(maxBuyable);
 }
-
-function healAtFountain(instant = false) {
+  function healAtFountain(instant = false) {
   if (!missionFlags.usedFountain) {
     missionFlags.usedFountain = true;
     saveGame(true);
@@ -9200,7 +9233,7 @@ function renderCastleModal() {
   if (cDungZuk) cDungZuk.textContent = `${dungNormCount + dungShinyCount}/${dungTotal * 2}`;
   if (cDungNorm) cDungNorm.textContent = `${dungNormCount}/${dungTotal}`;
   if (cDungSh) cDungSh.textContent = `${dungShinyCount}/${dungTotal}`;
-      }
+}
   function updateMixPreviewAndButton() {
   const preview = document.getElementById('mixPreview');
   const execBtn = document.getElementById('modalMixExecBtn');
@@ -9565,8 +9598,8 @@ function executeMixInModal() {
     renderMixModal();
     renderAllUI();
   }, 2250);
-}
-function expandStorageCapacity() {
+      }
+  function expandStorageCapacity() {
   if (boxCapacity >= MAX_BOX_CAPACITY) return;
   const cost = getBoxExpandCost();
   if (gold < cost) {
@@ -9896,6 +9929,8 @@ function reviveAllMonsters() {
   renderAllUI();
 }
 function renderGateModal() {
+  const wkBanner = document.getElementById('gateWeekendBanner');
+  if (wkBanner) wkBanner.classList.toggle('hidden', !isWeekendMixEvent());
   const list = document.getElementById('gateAreaList');
   if (!list) return;
   list.innerHTML = '';
@@ -10032,7 +10067,7 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
       `<div style="font-size:9px; color:#64748b; margin-top:3px;">💡 ${isShinyMode ? '色違い確率0.5%(速度+0.2)！ ' : (isDungeonMode ? 'ダンジョンモンスター(速度+0.1)！ ' : '')}${spec.recipe}</div>`;
   }
   return card;
-        }
+}
   function renderZukanModal() {
   const zGrid = document.getElementById('zukanGrid');
   if (!zGrid) return;
@@ -10314,9 +10349,8 @@ function decodeFirestoreDoc(doc) {
     };
   }).filter(Boolean);
   return normalizeRankingEntry({ uid, name, bestLv, zukanCount, titleId, party: partyList, updatedAt });
-}
-
-function fetchRankingsFromFirestore(forceRefresh = false) {
+                                                   }
+  function fetchRankingsFromFirestore(forceRefresh = false) {
   const existingCache = loadRankingCache();
   if (!forceRefresh && existingCache && isRankingCacheFresh(existingCache)) {
     rkLastErrorType = null;
@@ -10927,7 +10961,7 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-        }
+}
   let targetMonster = null;
 let clickMarker = null;
 const keys = {};
@@ -10989,8 +11023,7 @@ canvas.addEventListener('wheel', e => {
   const delta = e.deltaY < 0 ? 0.12 : -0.12;
   adjustZoom(delta, true);
 }, { passive: false });
-
-function handlePointer(clientX, clientY) {
+  function handlePointer(clientX, clientY) {
   if (activeModal || isTitleActive || isEnteringField) return;
   const rect = canvas.getBoundingClientRect();
   if (!rect || rect.width <= 0 || rect.height <= 0) return;
@@ -11759,7 +11792,7 @@ function updateTownNpcWalk(npc) {
     npc.angle += Math.PI + (Math.random() - 0.5) * 0.6;
     npc.waitTimer = 25 + Math.floor(Math.random() * 35);
   }
-      }
+               }
   function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
@@ -12574,8 +12607,8 @@ function updateTownNpcWalk(npc) {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-}
-// ==========================================
+    }
+  // ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・チャンク地形キャッシュシステム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -12849,7 +12882,7 @@ function drawDungeonBackdrop() {
     c.fillRect(0, 0, viewW, viewH);
   });
   ctx.drawImage(cached, 0, 0, viewW, viewH);
-          }
+}
   function drawFieldBackdrop() {
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const key = `field_${currentAreaIdx}_${viewW}_${viewH}_${canvasDpr}`;
@@ -13362,8 +13395,8 @@ function getOrBuildTerrainChunk(cx, cy) {
   }
   TERRAIN_CHUNK_CACHE.set(key, cv);
   return cv;
-}
-function drawDynamicTerrainEffects() {
+                                                                      }
+  function drawDynamicTerrainEffects() {
   const t = Date.now() * 0.003;
   if (currentZone === 'town') {
     const ms = TOWN_MAP;
@@ -13880,7 +13913,7 @@ function drawPortAndShip(portObj, isReturnPort) {
       'rgba(147, 51, 234, 0.95)'
     );
   }
-      }
+}
   function drawDungeonStairs(posObj, isUp) {
   const p = worldToScreen(posObj.x, posObj.y);
   if (!isScreenObjVisible(p.x, p.y, 90, 100, 40)) return;
@@ -14135,9 +14168,8 @@ function drawTownNpc(npc) {
     ctx.drawImage(sp.cv, sx, sy, sp.w, sp.h);
     ctx.restore();
   }
-}
-
-function drawTownBench(b) {
+                                                                          }
+  function drawTownBench(b) {
   const p = worldToScreen(b.x, b.y);
   if (!isScreenObjVisible(p.x, p.y, 35, 35, 15)) return;
   ctx.fillStyle = 'rgba(69,26,3,0.24)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 2), Math.round(p.y + 6), 14, 6, -0.35, 0, Math.PI * 2); ctx.fill();
@@ -14919,8 +14951,8 @@ function drawFancyProjectile(pr, isEnemy) {
     ctx.fillRect(-1, -2, 6, 4);
   }
   ctx.restore();
-}
-function drawPlayerTitleBadge(px, py) {
+                  }
+  function drawPlayerTitleBadge(px, py) {
   const tObj = getTitleObj(equippedTitleId);
   if (!tObj) return;
   ctx.save();
@@ -15504,7 +15536,7 @@ function drawMonsterAttackEffect(ef) {
       ctx.fillStyle = pal.core;
       ctx.beginPath(); ctx.ellipse(push + 8, 0, Math.round(6 * sc), 2.5, 0, 0, Math.PI * 2); ctx.fill();
       break;
-                           }
+    }
       case '悪魔系': {
       const slashCenter = Math.round(push * 0.68 + 4 * sc);
       const slashR = Math.round(18 * sc);
@@ -15767,8 +15799,8 @@ function drawGodRays() {
     godRaysCacheKey = curKey;
   }
   ctx.drawImage(godRaysCacheCv, 0, 0, viewW, viewH);
-}
-const MINIMAP_SHAPE_CACHE = new Map();
+  }
+  const MINIMAP_SHAPE_CACHE = new Map();
 const FRAME_RENDER_LIST = [];
 let lastMinimapDrawAtMs = 0;
 let lastMinimapKey = '';
@@ -16196,7 +16228,7 @@ function draw() {
     camY = origCamY;
     ctx.restore();
   }
-  }
+}
   function warmInitialTownChunks() {
   if (!isTitleActive || isStartingFromTitle || currentZone !== 'town') return;
   terrainCacheMapKey = 'town';
@@ -16355,12 +16387,14 @@ syncViewportLayout();
 loadGame();
 syncAudioUI();
 updateDailyEventBadge(false);
-preloadTownAssetGifs();
-preloadInitialMonsterGifs();
 enterTown(false);
 refreshMissionStates(true);
-drawMinimap(true);
-setTimeout(warmInitialTownChunks, 120);
+const startBgImgEl = document.getElementById('startBgImg');
+if (startBgImgEl && startBgImgEl.complete) {
+  onStartBgImageReady();
+} else {
+  setTimeout(onStartBgImageReady, 1800);
+}
 resetLoopClock();
 requestAnimationFrame(loop);
 </script>
