@@ -734,6 +734,30 @@
     white-space: nowrap;
     color: #fef08a;
   }
+  .hud-gacha-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: linear-gradient(135deg, rgba(49, 46, 129, 0.94), rgba(88, 28, 135, 0.94));
+    border: 1px solid #f472b6;
+    border-radius: 8px;
+    padding: 3px 6px;
+    font-size: 9px;
+    font-weight: 900;
+    white-space: nowrap;
+    color: #fdf4ff;
+    box-shadow: 0 0 8px rgba(244, 114, 182, 0.35);
+  }
+  .gacha-medal-ico {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-block;
+    background: conic-gradient(from 0deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444);
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.85);
+  }
   .mate-hud-strip {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2192,7 +2216,7 @@
         <div class="hud-bar-bg"><div class="hud-exp-fill" id="pExpBar" style="width:0%;"></div></div>
       </div>
       <div class="hud-gold-chip">🪙<span id="pGoldText">0</span>G</div>
-      <div class="hud-stat-chip">🐾<span id="partyCountText">1/3</span> 📖<span id="zukanCountText">1/300</span></div>
+      <div class="hud-gacha-chip" title="ガチャメダル（最大99枚）"><span class="gacha-medal-ico" aria-hidden="true"></span><span id="pGachaText">0</span>/99</div>
     </div>
 
     <div class="mate-hud-strip" id="mateHudStrip"></div>
@@ -2537,6 +2561,8 @@ const MAX_BOX_CAPACITY = 180;
 const BOX_EXPAND_STEP = 6;
 const MAX_POTIONS = 99;
 const POTION_PRICE = 100;
+const MAX_GACHA_MEDALS = 99;
+const DUNGEON_CHEST_RESPAWN_MS = 60 * 60 * 1000;
 const GAME_FONT_FAMILY = '"M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif';
 // ==========================================
 // Mix Monster Lab 専用 Firebase Firestore REST API 設定 & 負荷対策定数
@@ -2682,7 +2708,7 @@ const PRELOAD_EMOJIS = [
   '🔓', '🧬', '🌈', '⚰️', '❓', '💡', '✏️', '👑', '🎵', '🎶',
   '🔔', '📊', '💾', '📂', '🗑️', '⚠️', '💥', '💓', '⚗️', '🆙',
   '⬆️', '⬇️', '💀', '🍃', '➕', '🗡️', '💫', '💰', '🎉', '⭐',
-  '🎁', '🌅', '☀️', '🌙', '🚪', '🎯', '🌱', '👿', '🌟', '🪐', '🗝️', '⏳'
+  '🎁', '🌅', '☀️', '🌙', '🚪', '🎯', '🌱', '👿', '🌟', '🪐', '🗝️', '⏳', '🏅'
 ];
 const graphemeSegmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
   ? new Intl.Segmenter('ja', { granularity: 'grapheme' })
@@ -2930,7 +2956,7 @@ function drawRichText(c, text, x, y, opts = {}) {
   }
   c.restore();
 }
-  function initTwemoji() {
+function initTwemoji() {
   preloadAllGameEmojis();
   if (typeof twemoji === 'undefined' || twemojiReady) return;
   twemojiReady = true;
@@ -3064,7 +3090,7 @@ function screenToWorld(sx, sy) {
     y: (dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2
   };
 }
-// ==========================================
+  // ==========================================
 // MP3 BGM（水都＆全10ステージ＆ダンジョン専用）＋ Web Audio API SE エンジン
 // ==========================================
 const AUDIO_SAVE_KEY = 'eldia_audio_v3';
@@ -3944,6 +3970,17 @@ function getMonsterGoldDrop(type) {
   return Math.max(4, Math.floor(baseGold / 2));
 }
 
+function getGachaMedalDropRate(areaIdx) {
+  switch (areaIdx) {
+    case 5: return 0.001;
+    case 6: return 0.0015;
+    case 7: return 0.002;
+    case 8: return 0.0025;
+    case 9: return 0.003;
+    default: return 0;
+  }
+}
+
 function getMixCost(resultType) {
   const no = getEffectiveMonsterNo(resultType);
   return Math.max(50, Math.round(40 + no * 35 + Math.pow(no, 1.65) * 10));
@@ -4272,6 +4309,7 @@ const DUNGEON_MAP = { w: 44, h: 44 };
 const DUNGEON_CENTER = { x: 22.0, y: 22.0, r: 17.0 };
 const DUNGEON_DOWN_POS = { x: 22.0, y: 37.6, tx: 22.0, ty: 35.9 };
 const DUNGEON_UP_POS = { x: 22.0, y: 9.5, tx: 22.0, ty: 11.2 };
+const DUNGEON_CHEST_POS = { x: 22.0, y: 21.5, tx: 22.0, ty: 22.8 };
 const DUNGEON_PILLARS = [
   { x: 14.5, y: 14.5 }, { x: 29.5, y: 14.5 },
   { x: 14.5, y: 29.5 }, { x: 29.5, y: 29.5 },
@@ -4581,9 +4619,8 @@ const PLAYER_TITLES = {
 
 function getTitleObj(titleId) {
   return (titleId && PLAYER_TITLES[titleId]) ? PLAYER_TITLES[titleId] : null;
-}
-
-const MISSION_DEFS = [
+                    }
+  const MISSION_DEFS = [
   // ===== 簡単（チュートリアル含む） =====
   {
     id: 'm_tut_port',
@@ -4886,6 +4923,26 @@ const MISSION_DEFS = [
     target: 200,
     getVal: () => discovered.length + shinyDiscovered.length,
     reward: { type: 'title', titleId: 't_zukan200' }
+  },
+  {
+    id: 'm_hard_chest10f',
+    diff: 'hard',
+    isTutorial: false,
+    title: 'ダンジョン10Fの宝箱を開けよう',
+    desc: 'ダンジョン10Fの真ん中にある宝箱を開けて、ガチャメダルを獲得しよう！',
+    target: 1,
+    getVal: () => missionFlags.openedDungeon10Chest ? 1 : 0,
+    reward: { type: 'gacha', amount: 10 }
+  },
+  {
+    id: 'm_hard_gacha_drop',
+    diff: 'hard',
+    isTutorial: false,
+    title: 'ステージでガチャメダルを獲得しよう',
+    desc: 'Stage 6〜Stage 10のモンスターからドロップするガチャメダルを1枚獲得しよう！',
+    target: 1,
+    getVal: () => (missionFlags.gachaMedalDrops || 0),
+    reward: { type: 'gacha', amount: 10 }
   }
 ];
 let nextUid = 1;
@@ -4931,6 +4988,12 @@ resetPathHistory();
 
 let gold = 0;
 let potions = 0;
+let gachaMedals = 0;
+let dungeon10ChestRespawnAt = 0;
+let dungeonChestAnimActive = false;
+let dungeonChestAnimStartMs = 0;
+let dungeonChestAnimDurationMs = 1000;
+let dungeonChestStaticCanvas = null;
 let boxCapacity = BASE_BOX_CAPACITY;
 let party = [createHench('slime', 10, false, false, false, true)];
 let box = [];
@@ -4955,7 +5018,9 @@ let missionFlags = {
   visitedDungeon: false,
   maxAreaReached: 0,
   maxDungeonFloor: 1,
-  dungeon6Kills: 0
+  dungeon6Kills: 0,
+  openedDungeon10Chest: false,
+  gachaMedalDrops: 0
 };
 let activeMissionTab = 'all';
 let activeGuideTab = 'mission';
@@ -4974,6 +5039,7 @@ let storageSort = { key: 'uid', dir: 'asc' };
 let droppedItems = [];
 let droppedCoins = [];
 let droppedPotions = [];
+let droppedGachaMedals = [];
 let projectiles = [];
 let enemyProjectiles = [];
 let slashEffects = [];
@@ -5002,6 +5068,39 @@ let stuckFrames = 0;
 let lastProgressX = player.x;
 let lastProgressY = player.y;
 let uiDirtyPending = false;
+
+function isDungeon10ChestClosed() {
+  return currentZone === 'dungeon' && currentDungeonFloor === 10 && !dungeonChestAnimActive && Date.now() >= dungeon10ChestRespawnAt;
+}
+
+function isDungeon10ChestVisible() {
+  return currentZone === 'dungeon' && currentDungeonFloor === 10 && (dungeonChestAnimActive || Date.now() >= dungeon10ChestRespawnAt);
+}
+
+function finalizeDungeon10ChestIfOpening(silent = false) {
+  if (!dungeonChestAnimActive) return;
+  dungeonChestAnimActive = false;
+  dungeonChestAnimStartMs = 0;
+  const before = gachaMedals;
+  gachaMedals = Math.min(MAX_GACHA_MEDALS, gachaMedals + 1);
+  const gained = gachaMedals - before;
+  dungeon10ChestRespawnAt = Date.now() + DUNGEON_CHEST_RESPAWN_MS;
+  missionFlags.openedDungeon10Chest = true;
+  if (!silent) {
+    playSe('get');
+    if (gained > 0) {
+      pushFloatingEffect({ x: DUNGEON_CHEST_POS.x, y: DUNGEON_CHEST_POS.y, text: '🏅 ガチャメダル +1！', color: '#fde047', life: 52 });
+      showOverlayToast(`🎁 宝箱からガチャメダルを1枚獲得！（所持 ${gachaMedals}/${MAX_GACHA_MEDALS}枚）`);
+      setLog(`🎁 ダンジョン10Fの宝箱が開き、ガチャメダルを1枚獲得！宝箱は消え、1時間後に再出現します。`);
+    } else {
+      showOverlayToast(`🎁 宝箱を開けた！（ガチャメダル上限${MAX_GACHA_MEDALS}枚）`);
+      setLog(`🎁 ダンジョン10Fの宝箱を開けた！（所持上限${MAX_GACHA_MEDALS}枚に達しています・1時間後に再出現）`);
+    }
+  }
+  saveGame(true);
+  refreshMissionStates(false);
+  scheduleUIRender();
+}
 
 function scheduleUIRender() {
   uiDirtyPending = true;
@@ -5222,6 +5321,9 @@ function getNavGridForCurrentMap() {
 }
 
 function isBlocked(nx, ny) {
+  if (isDungeon10ChestVisible() && Math.hypot(nx - DUNGEON_CHEST_POS.x, ny - DUNGEON_CHEST_POS.y) < 0.72) {
+    return true;
+  }
   const nav = getNavGridForCurrentMap();
   const ix = Math.floor(nx), iy = Math.floor(ny);
   if (ix < 0 || ix >= nav.w || iy < 0 || iy >= nav.h) return true;
@@ -5317,8 +5419,8 @@ function isBlockedForPath(nx, ny, avoidFacilityId = null) {
     if (isOtherFacilityTriggerZone(nx, ny, avoidFacilityId, 0.42)) return true;
   }
   return false;
-        }
-  // ==========================================
+}
+// ==========================================
 // 凹型・浮遊島マップ対応 BFS経路探索（事前計算グリッド＋配列再利用で高速化）
 // ==========================================
 let playerPath = [];
@@ -5431,8 +5533,8 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     rawPts[rawPts.length - 1] = { x: goalX, y: goalY };
   }
   return rawPts;
-}
-function spawnMonster(typeOverride = null) {
+                   }
+  function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field' && currentZone !== 'dungeon') return;
   let pool = null;
   if (currentZone === 'dungeon') {
@@ -5455,7 +5557,8 @@ function spawnMonster(typeOverride = null) {
     } while (tries < 110 && (
       isBlocked(x, y) ||
       Math.hypot(x - DUNGEON_DOWN_POS.tx, y - DUNGEON_DOWN_POS.ty) < 3.6 ||
-      (currentDungeonFloor < DUNGEON_MAX_FLOOR && Math.hypot(x - DUNGEON_UP_POS.tx, y - DUNGEON_UP_POS.ty) < 3.6)
+      (currentDungeonFloor < DUNGEON_MAX_FLOOR && Math.hypot(x - DUNGEON_UP_POS.tx, y - DUNGEON_UP_POS.ty) < 3.6) ||
+      (currentDungeonFloor === 10 && Math.hypot(x - DUNGEON_CHEST_POS.x, y - DUNGEON_CHEST_POS.y) < 3.0)
     ));
     if (isBlocked(x, y)) {
       x = DUNGEON_CENTER.x + (Math.random() - 0.5) * 4;
@@ -5515,6 +5618,7 @@ function spawnMonster(typeOverride = null) {
 }
 
 function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') {
+  finalizeDungeon10ChestIfOpening(true);
   currentZone = 'town';
   fieldSessionId++;
   autoHunt = false;
@@ -5523,6 +5627,7 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
   droppedItems = [];
   droppedCoins = [];
   droppedPotions = [];
+  droppedGachaMedals = [];
   projectiles = [];
   enemyProjectiles = [];
   slashEffects = [];
@@ -5605,6 +5710,7 @@ function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') 
 
 async function enterField(areaIdx) {
   if (isEnteringField) return;
+  finalizeDungeon10ChestIfOpening(true);
   isEnteringField = true;
   closeFacilityModal();
 
@@ -5634,6 +5740,7 @@ async function enterField(areaIdx) {
   droppedItems = [];
   droppedCoins = [];
   droppedPotions = [];
+  droppedGachaMedals = [];
   projectiles = [];
   enemyProjectiles = [];
   slashEffects = [];
@@ -5689,11 +5796,13 @@ async function enterField(areaIdx) {
 
 async function enterDungeon(floor = 1, fromDir = 'enter') {
   if (isEnteringField) return;
+  finalizeDungeon10ChestIfOpening(true);
   const targetFloor = Math.max(1, Math.min(DUNGEON_MAX_FLOOR, Math.floor(floor)));
   const floorPool = DUNGEON_FLOOR_POOLS[targetFloor];
   if (typeof ensureDungeonUpStairImage === 'function') ensureDungeonUpStairImage();
   if (typeof ensureDungeonDownStairImage === 'function') ensureDungeonDownStairImage();
   if (typeof ensureDungeonExitImage === 'function') ensureDungeonExitImage();
+  if (targetFloor === 10 && typeof ensureAssetGifLoaded === 'function') ensureAssetGifLoaded('chest');
   if (floorPool && floorPool.length > 0) {
     isEnteringField = true;
     closeFacilityModal();
@@ -5722,6 +5831,7 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
   droppedItems = [];
   droppedCoins = [];
   droppedPotions = [];
+  droppedGachaMedals = [];
   projectiles = [];
   enemyProjectiles = [];
   slashEffects = [];
@@ -5949,7 +6059,7 @@ function syncBestPlayerLv() {
 function buildSavePayload() {
   syncBestPlayerLv();
   return {
-    nextUid, gold, potions, boxCapacity,
+    nextUid, gold, potions, gachaMedals, dungeon10ChestRespawnAt, boxCapacity,
     playerLv: player.lv, playerExp: player.exp, playerNextExp: player.nextExp,
     playerHp: player.hp, playerMaxHp: player.maxHp, playerAtk: player.atk,
     party, box, discovered, shinyDiscovered, killCount, mixCount, currentAreaIdx,
@@ -5998,6 +6108,10 @@ function applySaveDataObject(d) {
   if (typeof d.nextUid === 'number') nextUid = d.nextUid;
   if (typeof d.gold === 'number') gold = Math.max(0, Math.floor(d.gold));
   potions = typeof d.potions === 'number' ? Math.max(0, Math.min(MAX_POTIONS, Math.floor(d.potions))) : 0;
+  gachaMedals = typeof d.gachaMedals === 'number' ? Math.max(0, Math.min(MAX_GACHA_MEDALS, Math.floor(d.gachaMedals))) : 0;
+  dungeon10ChestRespawnAt = typeof d.dungeon10ChestRespawnAt === 'number' ? Math.max(0, Math.floor(d.dungeon10ChestRespawnAt)) : 0;
+  dungeonChestAnimActive = false;
+  dungeonChestAnimStartMs = 0;
   if (typeof d.boxCapacity === 'number') {
     boxCapacity = Math.max(BASE_BOX_CAPACITY, Math.min(MAX_BOX_CAPACITY, Math.floor(d.boxCapacity)));
   }
@@ -6038,7 +6152,9 @@ function applySaveDataObject(d) {
     visitedDungeon: Boolean(mf.visitedDungeon) || discovered.some(k => isDungeonMonsterType(k)) || shinyDiscovered.some(k => isDungeonMonsterType(k)),
     maxAreaReached: Math.max(currentAreaIdx || 0, typeof mf.maxAreaReached === 'number' ? mf.maxAreaReached : 0),
     maxDungeonFloor: Math.min(DUNGEON_MAX_FLOOR, Math.max(1, typeof mf.maxDungeonFloor === 'number' ? mf.maxDungeonFloor : 1)),
-    dungeon6Kills: Math.max(0, typeof mf.dungeon6Kills === 'number' ? Math.floor(mf.dungeon6Kills) : 0)
+    dungeon6Kills: Math.max(0, typeof mf.dungeon6Kills === 'number' ? Math.floor(mf.dungeon6Kills) : 0),
+    openedDungeon10Chest: Boolean(mf.openedDungeon10Chest),
+    gachaMedalDrops: Math.max(0, typeof mf.gachaMedalDrops === 'number' ? Math.floor(mf.gachaMedalDrops) : 0)
   };
   notifiedClaimableIds = new Set();
   giftExp100x = Boolean(d.giftExp100x);
@@ -6103,8 +6219,8 @@ function loadGame() {
     if (!raw) return;
     applySaveDataObject(JSON.parse(raw));
   } catch (e) {}
-      }
-  // ==========================================
+}
+// ==========================================
 // HD-2D 高精細ピクセルアートエンジン＆64x64 GIFモンスター／建物・船描画システム
 // ==========================================
 const PX_SPRITE_CACHE = new Map();
@@ -6175,8 +6291,7 @@ const RAINBOW_LUT_B = new Uint8Array(360 * 32);
     }
   }
 })();
-
-class PixelCanvas {
+  class PixelCanvas {
   constructor(w, h) {
     this.w = w | 0;
     this.h = h | 0;
@@ -6559,7 +6674,8 @@ const TOWN_ASSET_GIFS = {
   houseB:   ['街の民家B.gif'],
   settings: ['設定工房.gif'],
   dungeon:  ['ダンジョン.gif'],
-  revive:   ['魂の神殿 (復活所) .gif', '魂の神殿（復活所）.gif', '魂の神殿（復活所） .gif', '魂の神殿(復活所).gif']
+  revive:   ['魂の神殿 (復活所) .gif', '魂の神殿（復活所）.gif', '魂の神殿（復活所） .gif', '魂の神殿(復活所).gif'],
+  chest:    ['宝箱.gif']
 };
 
 let dungeonUpStairImg = null;
@@ -6814,8 +6930,8 @@ function lzwDecodeGif(minCodeSize, data, pixelCount) {
     oldCode = code;
   }
   return output;
-  }
-  function decodeGifBuffer(arrayBuffer, opts = null) {
+}
+function decodeGifBuffer(arrayBuffer, opts = null) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length < 13) throw new Error('GIF_TOO_SHORT');
   const sig = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5]);
@@ -7157,6 +7273,15 @@ function ensureAssetGifLoaded(assetKey) {
       img.onload = () => {
         img.loaded = true;
         ASSET_GIF_IMG_FALLBACK.set(assetKey, img);
+        if (assetKey === 'chest' && !dungeonChestStaticCanvas) {
+          try {
+            const scv = document.createElement('canvas');
+            scv.width = img.naturalWidth || 64;
+            scv.height = img.naturalHeight || 64;
+            scv.getContext('2d').drawImage(img, 0, 0, scv.width, scv.height);
+            dungeonChestStaticCanvas = scv;
+          } catch (e) {}
+        }
         markDrawDirty();
         resolve();
       };
@@ -7256,6 +7381,43 @@ function getAssetGifFrame(assetKey, timerSec) {
   return null;
 }
 
+function getChestGifFrame(isOpening, elapsedMs) {
+  ensureAssetGifLoaded('chest');
+  const entry = ASSET_GIF_CACHE.get('chest');
+  if (entry && entry.status === 'ready' && entry.data && entry.data.frames && entry.data.frames.length > 0) {
+    const gif = entry.data;
+    if (!isOpening) {
+      return gif.frames[0].canvas;
+    }
+    let fIdx = gif.frames.length - 1;
+    for (let i = 0; i < gif.cumTimes.length; i++) {
+      if (elapsedMs < gif.cumTimes[i]) {
+        fIdx = i;
+        break;
+      }
+    }
+    const frameObj = gif.frames[fIdx] || gif.frames[gif.frames.length - 1];
+    if (frameObj && frameObj.canvas && frameObj.canvas.width > 0) return frameObj.canvas;
+  }
+  const fb = ASSET_GIF_IMG_FALLBACK.get('chest');
+  if (fb && fb.loaded) {
+    if (!isOpening) {
+      if (!dungeonChestStaticCanvas) {
+        try {
+          const scv = document.createElement('canvas');
+          scv.width = fb.naturalWidth || 64;
+          scv.height = fb.naturalHeight || 64;
+          scv.getContext('2d').drawImage(fb, 0, 0, scv.width, scv.height);
+          dungeonChestStaticCanvas = scv;
+        } catch (e) {}
+      }
+      return dungeonChestStaticCanvas || fb;
+    }
+    return fb;
+  }
+  return null;
+}
+
 function drawAssetGifOrFallback(assetKey, cx, cy, targetMaxSize, timerSec, fallbackFn, anchorY = 0.90) {
   const frame = getAssetGifFrame(assetKey, timerSec);
   if (frame) {
@@ -7283,8 +7445,8 @@ function drawAssetGifOrFallback(assetKey, cx, cy, targetMaxSize, timerSec, fallb
   }
   if (fallbackFn) fallbackFn();
   return false;
-}
-function onMonsterGifReady(type) {
+         }
+  function onMonsterGifReady(type) {
   for (const key of PORTRAIT_URL_CACHE.keys()) {
     if (key.startsWith(`${type}_`)) PORTRAIT_URL_CACHE.delete(key);
   }
@@ -7404,6 +7566,9 @@ function preloadDungeonMonsterGifs(floor = 1, timeoutMs = 2400) {
   ensureDungeonDownStairImage();
   ensureDungeonExitImage();
   const promises = Array.from(types).map(t => ensureMonsterGifLoaded(t, true));
+  if (floor === 10) {
+    promises.push(Promise.resolve(ensureAssetGifLoaded('chest')));
+  }
   return Promise.race([
     Promise.all(promises),
     new Promise(res => setTimeout(res, timeoutMs))
@@ -7527,8 +7692,8 @@ function drawShinyMagicCircle(c, timer, sc, cyOffset = 4, radiusScale = 1.0) {
     c.fillRect(Math.round(px - 1.5), Math.round(py - 1.5), 3, 3);
   }
   c.restore();
-    }
-  const AURA_SPRITE_CACHE = new Map();
+}
+const AURA_SPRITE_CACHE = new Map();
 function getAuraSpriteCanvas(color) {
   const key = color || '#38bdf8';
   if (AURA_SPRITE_CACHE.has(key)) return AURA_SPRITE_CACHE.get(key);
@@ -7768,6 +7933,7 @@ function formatMissionRewardShort(reward) {
   if (!reward) return '';
   if (reward.type === 'gold') return `🪙${reward.amount.toLocaleString()}G`;
   if (reward.type === 'potion') return `🧪×${reward.amount}`;
+  if (reward.type === 'gacha') return `🏅×${reward.amount}`;
   if (reward.type === 'title') {
     const t = getTitleObj(reward.titleId);
     const icon = t ? (t.icon || (t.isRainbow ? '🌈' : '👑')) : '👑';
@@ -7946,6 +8112,12 @@ function applySingleMissionReward(mDef) {
     potions = Math.min(MAX_POTIONS, potions + r.amount);
     const added = potions - before;
     return `🧪 ポーション×${added > 0 ? added : r.amount}`;
+  }
+  if (r.type === 'gacha') {
+    const before = gachaMedals;
+    gachaMedals = Math.min(MAX_GACHA_MEDALS, gachaMedals + r.amount);
+    const added = gachaMedals - before;
+    return `🏅 ガチャメダル×${added > 0 ? added : r.amount}`;
   }
   if (r.type === 'title') {
     if (!unlockedTitles.includes(r.titleId)) unlockedTitles.push(r.titleId);
@@ -8264,7 +8436,7 @@ function renderGuideModal() {
         `</ul>` +
       `</div>`;
   }
-    }
+                    }
   function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
   const modal = document.getElementById('confirmModal');
   const tEl = document.getElementById('confirmTitle');
@@ -8480,6 +8652,10 @@ function confirmResetSaveData() {
       nextUid = 1;
       gold = 0;
       potions = 0;
+      gachaMedals = 0;
+      dungeon10ChestRespawnAt = 0;
+      dungeonChestAnimActive = false;
+      dungeonChestAnimStartMs = 0;
       boxCapacity = BASE_BOX_CAPACITY;
       party = [createHench('slime', 10, false, false, false, true)];
       box = [];
@@ -8499,7 +8675,9 @@ function confirmResetSaveData() {
         visitedDungeon: false,
         maxAreaReached: 0,
         maxDungeonFloor: 1,
-        dungeon6Kills: 0
+        dungeon6Kills: 0,
+        openedDungeon10Chest: false,
+        gachaMedalDrops: 0
       };
       notifiedClaimableIds = new Set();
       giftExp100x = false;
@@ -9022,8 +9200,8 @@ function renderCastleModal() {
   if (cDungZuk) cDungZuk.textContent = `${dungNormCount + dungShinyCount}/${dungTotal * 2}`;
   if (cDungNorm) cDungNorm.textContent = `${dungNormCount}/${dungTotal}`;
   if (cDungSh) cDungSh.textContent = `${dungShinyCount}/${dungTotal}`;
-}
-function updateMixPreviewAndButton() {
+      }
+  function updateMixPreviewAndButton() {
   const preview = document.getElementById('mixPreview');
   const execBtn = document.getElementById('modalMixExecBtn');
   const hintEl = document.getElementById('mixSelectHint');
@@ -9073,8 +9251,8 @@ function refreshMixGridSelectionClasses() {
     const uid = Number(sl.dataset.uid);
     sl.classList.toggle('selected', mixSelectedUids.includes(uid));
   });
-      }
-  function renderMixModal() {
+}
+function renderMixModal() {
   const mixGoldEl = document.getElementById('mixGoldText');
   if (mixGoldEl) mixGoldEl.textContent = `${gold.toLocaleString()} G`;
 
@@ -9854,7 +10032,7 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
       `<div style="font-size:9px; color:#64748b; margin-top:3px;">💡 ${isShinyMode ? '色違い確率0.5%(速度+0.2)！ ' : (isDungeonMode ? 'ダンジョンモンスター(速度+0.1)！ ' : '')}${spec.recipe}</div>`;
   }
   return card;
-    }
+        }
   function renderZukanModal() {
   const zGrid = document.getElementById('zukanGrid');
   if (!zGrid) return;
@@ -10691,8 +10869,8 @@ function renderMateHudStrip() {
     if (hpFill && hpFill.style.width !== hpW) hpFill.style.width = hpW;
     if (expFill && expFill.style.width !== expW) expFill.style.width = expW;
   }
-      }
-  function setHudTextIfChanged(id, val) {
+}
+function setHudTextIfChanged(id, val) {
   const el = document.getElementById(id);
   const str = String(val);
   if (el && el.dataset.lastVal !== str) {
@@ -10709,10 +10887,7 @@ function renderAllUI() {
   setHudTextIfChanged('pHpText', `${Math.ceil(player.hp)}/${player.maxHp}`);
   setHudTextIfChanged('pExpText', player.lv >= PLAYER_MAX_LV ? 'MAX' : `${player.exp}/${player.nextExp}`);
   setHudTextIfChanged('pGoldText', gold.toLocaleString());
-  setHudTextIfChanged('partyCountText', `${party.length}/3`);
-  const allZukanFound = discovered.length + shinyDiscovered.length;
-  const allZukanTotal = (ALL_SPECS_SORTED_ASC.length + DUNGEON_SPECS_SORTED_ASC.length) * 2;
-  setHudTextIfChanged('zukanCountText', `${allZukanFound}/${allZukanTotal}`);
+  setHudTextIfChanged('pGachaText', gachaMedals);
 
   const potBtn = document.getElementById('potionUseBtn');
   if (potBtn) {
@@ -10752,8 +10927,8 @@ function renderAllUI() {
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
   if (activeModal === 'data') renderDataModal();
-}
-let targetMonster = null;
+        }
+  let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
@@ -10854,6 +11029,24 @@ function handlePointer(clientX, clientY) {
       }
     }
   } else if (currentZone === 'dungeon') {
+    if (isDungeon10ChestClosed()) {
+      const cp = worldToScreen(DUNGEON_CHEST_POS.x, DUNGEON_CHEST_POS.y);
+      const cmp = worldToScreen(DUNGEON_CHEST_POS.tx, DUNGEON_CHEST_POS.ty);
+      if (Math.hypot(csx - cp.x, csy - (cp.y - 16)) < 44 || Math.hypot(csx - cmp.x, csy - cmp.y) < 28) {
+        playSe('ui');
+        autoHunt = false;
+        targetMonster = null;
+        updateZoneUI();
+        pendingFacility = 'dungeonChest';
+        player.targetX = DUNGEON_CHEST_POS.tx;
+        player.targetY = DUNGEON_CHEST_POS.ty;
+        stuckFrames = 0;
+        clearPlayerPath();
+        clickMarker = { x: DUNGEON_CHEST_POS.tx, y: DUNGEON_CHEST_POS.ty, alpha: 1.0 };
+        setLog('🎁 宝箱の○へ向かっています…');
+        return;
+      }
+    }
     const dp = worldToScreen(DUNGEON_DOWN_POS.x, DUNGEON_DOWN_POS.y);
     const dmp = worldToScreen(DUNGEON_DOWN_POS.tx, DUNGEON_DOWN_POS.ty);
     if (Math.hypot(csx - dp.x, csy - (dp.y - 14)) < 42 || Math.hypot(csx - dmp.x, csy - dmp.y) < 26) {
@@ -11086,6 +11279,10 @@ function findNonOverlappingDropPos(baseX, baseY) {
       const dx = droppedPotions[i].x - px, dy = droppedPotions[i].y - py;
       if (dx * dx + dy * dy < minDistSq) return false;
     }
+    for (let i = 0; i < droppedGachaMedals.length; i++) {
+      const dx = droppedGachaMedals[i].x - px, dy = droppedGachaMedals[i].y - py;
+      if (dx * dx + dy * dy < minDistSq) return false;
+    }
     return true;
   };
 
@@ -11171,10 +11368,29 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
       }
     }
 
-    if (gotMonDrop || gotPotionDrop) {
+    let gachaDropChance = (currentZone === 'field') ? getGachaMedalDropRate(currentAreaIdx) : 0;
+    if (giftDrop100x && gachaDropChance > 0) {
+      gachaDropChance = Math.min(1, gachaDropChance * 100);
+    }
+    const gotGachaMedalDrop = gachaDropChance > 0 && Math.random() < gachaDropChance;
+    if (gotGachaMedalDrop) {
+      if (droppedGachaMedals.length >= 30) {
+        droppedGachaMedals.shift();
+        if (gachaMedals < MAX_GACHA_MEDALS) {
+          gachaMedals++;
+          missionFlags.gachaMedalDrops = (missionFlags.gachaMedalDrops || 0) + 1;
+        }
+      }
+      const gmPos = findNonOverlappingDropPos(mon.x, mon.y);
+      droppedGachaMedals.push({ x: gmPos.x, y: gmPos.y, phase: Math.random() * 6, warned: false });
+      showOverlayToast('🌈✨ レア！ガチャメダルがドロップした！');
+    }
+
+    if (gotMonDrop || gotPotionDrop || gotGachaMedalDrop) {
       playSe('drop');
       const parts = [];
       if (gotMonDrop) parts.push(`${mon.isShiny ? '🌈色違い ' : ''}No.${MONSTER_SPECS[mon.type].no} ${MONSTER_SPECS[mon.type].name}`);
+      if (gotGachaMedalDrop) parts.push('🌈🏅ガチャメダル');
       if (gotPotionDrop) parts.push(potionDropCount > 1 ? `🧪ポーション×${potionDropCount}` : '🧪ポーション');
       parts.push(`🪙${coinAmt}G${dailyInfo.active ? '(🔥2倍)' : ''}`);
       setLog(`✨ ${parts.join(' と ')} がドロップ！(+${gainExp}EXP)`);
@@ -11581,17 +11797,23 @@ function updateTownNpcWalk(npc) {
       player.targetX = nearCoin.x;
       player.targetY = nearCoin.y;
     } else {
-      const nearPot = (potions < MAX_POTIONS && droppedPotions.length > 0) ? findNearestUnexpired(droppedPotions, nowMs) : null;
-      if (nearPot) {
-        player.targetX = nearPot.x;
-        player.targetY = nearPot.y;
+      const nearGacha = (gachaMedals < MAX_GACHA_MEDALS && droppedGachaMedals.length > 0) ? findNearestUnexpired(droppedGachaMedals, nowMs) : null;
+      if (nearGacha) {
+        player.targetX = nearGacha.x;
+        player.targetY = nearGacha.y;
       } else {
-        const nearDrop = ((party.length < 3 || box.length < boxCapacity) && droppedItems.length > 0) ? findNearestUnexpired(droppedItems, nowMs) : null;
-        if (nearDrop) {
-          player.targetX = nearDrop.x;
-          player.targetY = nearDrop.y;
-        } else if (wildMonsters.length > 0) {
-          targetMonster = findNearestUnexpired(wildMonsters, nowMs) || wildMonsters[0];
+        const nearPot = (potions < MAX_POTIONS && droppedPotions.length > 0) ? findNearestUnexpired(droppedPotions, nowMs) : null;
+        if (nearPot) {
+          player.targetX = nearPot.x;
+          player.targetY = nearPot.y;
+        } else {
+          const nearDrop = ((party.length < 3 || box.length < boxCapacity) && droppedItems.length > 0) ? findNearestUnexpired(droppedItems, nowMs) : null;
+          if (nearDrop) {
+            player.targetX = nearDrop.x;
+            player.targetY = nearDrop.y;
+          } else if (wildMonsters.length > 0) {
+            targetMonster = findNearestUnexpired(wildMonsters, nowMs) || wildMonsters[0];
+          }
         }
       }
     }
@@ -11795,6 +12017,11 @@ function updateTownNpcWalk(npc) {
               const dx = c.x - player.targetX, dy = c.y - player.targetY;
               if (dx * dx + dy * dy < 0.64) c.skipUntil = nowMs + 5000;
             }
+            for (let i = 0; i < droppedGachaMedals.length; i++) {
+              const c = droppedGachaMedals[i];
+              const dx = c.x - player.targetX, dy = c.y - player.targetY;
+              if (dx * dx + dy * dy < 0.64) c.skipUntil = nowMs + 5000;
+            }
             for (let i = 0; i < droppedPotions.length; i++) {
               const c = droppedPotions[i];
               const dx = c.x - player.targetX, dy = c.y - player.targetY;
@@ -11861,6 +12088,11 @@ function updateTownNpcWalk(npc) {
             }
             for (let i = 0; i < droppedCoins.length; i++) {
               const c = droppedCoins[i];
+              const dx = c.x - player.targetX, dy = c.y - player.targetY;
+              if (dx * dx + dy * dy < 0.64) c.skipUntil = nowMs + 5000;
+            }
+            for (let i = 0; i < droppedGachaMedals.length; i++) {
+              const c = droppedGachaMedals[i];
               const dx = c.x - player.targetX, dy = c.y - player.targetY;
               if (dx * dx + dy * dy < 0.64) c.skipUntil = nowMs + 5000;
             }
@@ -11941,6 +12173,28 @@ function updateTownNpcWalk(npc) {
     }
   } else {
     if (currentZone === 'dungeon') {
+      if (currentDungeonFloor === 10 && isDungeon10ChestClosed()) {
+        const cDist = Math.hypot(player.x - DUNGEON_CHEST_POS.tx, player.y - DUNGEON_CHEST_POS.ty);
+        if ((pendingFacility === 'dungeonChest' && cDist < 1.15) || (!pendingFacility && cDist < 1.05)) {
+          pendingFacility = null;
+          player.targetX = player.x;
+          player.targetY = player.y;
+          clearPlayerPath();
+          dungeonChestAnimActive = true;
+          dungeonChestAnimStartMs = performance.now();
+          const chestEntry = ASSET_GIF_CACHE.get('chest');
+          dungeonChestAnimDurationMs = (chestEntry && chestEntry.status === 'ready' && chestEntry.data && chestEntry.data.totalDuration)
+            ? Math.max(400, chestEntry.data.totalDuration)
+            : 1000;
+          playSe('ui');
+          setLog('🎁 宝箱を開けている…！');
+        }
+      }
+      if (currentDungeonFloor === 10 && dungeonChestAnimActive) {
+        if ((performance.now() - dungeonChestAnimStartMs) >= dungeonChestAnimDurationMs) {
+          finalizeDungeon10ChestIfOpening(false);
+        }
+      }
       const dDist = Math.hypot(player.x - DUNGEON_DOWN_POS.tx, player.y - DUNGEON_DOWN_POS.ty);
       const uDist = currentDungeonFloor < DUNGEON_MAX_FLOOR
         ? Math.hypot(player.x - DUNGEON_UP_POS.tx, player.y - DUNGEON_UP_POS.ty)
@@ -12059,6 +12313,29 @@ function updateTownNpcWalk(npc) {
         } else if (!pItem.warned) {
           pItem.warned = true;
           showOverlayToast('⚠️ ポーションは99個までしか持てません！');
+        }
+      }
+    }
+
+    for (let i = droppedGachaMedals.length - 1; i >= 0; i--) {
+      const gItem = droppedGachaMedals[i];
+      gItem.phase += 0.13;
+      const gdx = player.x - gItem.x, gdy = player.y - gItem.y;
+      if (gdx * gdx + gdy * gdy < 1.3225) {
+        if (gachaMedals < MAX_GACHA_MEDALS) {
+          gachaMedals++;
+          missionFlags.gachaMedalDrops = (missionFlags.gachaMedalDrops || 0) + 1;
+          playSe('get');
+          pushFloatingEffect({ x: gItem.x, y: gItem.y, text: '🏅 +1ガチャメダル', color: '#f472b6', life: 44 });
+          showOverlayToast(`🌈 ガチャメダルを拾った！（所持 ${gachaMedals}/${MAX_GACHA_MEDALS}枚）`);
+          setLog(`🌈 ドロップしたガチャメダルを拾った！（現在 ${gachaMedals}/${MAX_GACHA_MEDALS}枚）`);
+          droppedGachaMedals.splice(i, 1);
+          saveGame(true);
+          refreshMissionStates(false);
+          scheduleUIRender();
+        } else if (!gItem.warned) {
+          gItem.warned = true;
+          showOverlayToast('⚠️ ガチャメダルは99枚までしか持てません！');
         }
       }
     }
@@ -12572,7 +12849,7 @@ function drawDungeonBackdrop() {
     c.fillRect(0, 0, viewW, viewH);
   });
   ctx.drawImage(cached, 0, 0, viewW, viewH);
-      }
+          }
   function drawFieldBackdrop() {
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const key = `field_${currentAreaIdx}_${viewW}_${viewH}_${canvasDpr}`;
@@ -13458,7 +13735,7 @@ function drawMixBuilding() {
     drawLabelPill(p.x, p.y - 141, '土日イベント開催中！ 配合成功率 +5% !', 'rgba(225, 29, 72, 0.95)');
   }
 }
-  function drawStorageBuilding() {
+function drawStorageBuilding() {
   const p = worldToScreen(townStorage.x, townStorage.y);
   if (!isScreenObjVisible(p.x, p.y, 90, 140, 40)) return;
   const matP = worldToScreen(townStorage.tx, townStorage.ty);
@@ -13603,8 +13880,8 @@ function drawPortAndShip(portObj, isReturnPort) {
       'rgba(147, 51, 234, 0.95)'
     );
   }
-}
-function drawDungeonStairs(posObj, isUp) {
+      }
+  function drawDungeonStairs(posObj, isUp) {
   const p = worldToScreen(posObj.x, posObj.y);
   if (!isScreenObjVisible(p.x, p.y, 90, 100, 40)) return;
   const matP = worldToScreen(posObj.tx, posObj.ty);
@@ -13651,6 +13928,67 @@ function drawDungeonStairs(posObj, isUp) {
     : (isUp ? `⬆️ ${currentDungeonFloor + 1}Fへ上がる` : `⬇️ ${currentDungeonFloor - 1}Fへ降りる`);
   const bgCol = isExit ? 'rgba(2, 132, 199, 0.92)' : (isUp ? 'rgba(180, 83, 9, 0.92)' : 'rgba(51, 65, 85, 0.92)');
   drawLabelPill(p.x, p.y - 68, label, bgCol);
+}
+
+function drawDungeon10Chest() {
+  if (!isDungeon10ChestVisible()) return;
+  const p = worldToScreen(DUNGEON_CHEST_POS.x, DUNGEON_CHEST_POS.y);
+  if (!isScreenObjVisible(p.x, p.y, 90, 100, 40)) return;
+  const t = Date.now() * 0.004;
+
+  if (!dungeonChestAnimActive) {
+    const matP = worldToScreen(DUNGEON_CHEST_POS.tx, DUNGEON_CHEST_POS.ty);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(250, 204, 21, 0.96)';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.ellipse(matP.x, matP.y + 4, 17 + Math.sin(t) * 1.4, 8.5 + Math.sin(t) * 0.7, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.ellipse(matP.x, matP.y + 4, 10.5, 5.2, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  ctx.fillStyle = 'rgba(2, 6, 23, 0.44)';
+  ctx.beginPath(); ctx.ellipse(Math.round(p.x), Math.round(p.y + 8), 22, 10, 0, 0, Math.PI * 2); ctx.fill();
+
+  const elapsedMs = dungeonChestAnimActive ? Math.max(0, performance.now() - dungeonChestAnimStartMs) : 0;
+  const frame = getChestGifFrame(dungeonChestAnimActive, elapsedMs);
+  if (frame) {
+    const iw = frame.naturalWidth || frame.width || 64;
+    const ih = frame.naturalHeight || frame.height || 64;
+    if (iw > 0 && ih > 0) {
+      const targetSize = 68;
+      const sc = targetSize / Math.max(iw, ih);
+      const dw = Math.round(iw * sc);
+      const dh = Math.round(ih * sc);
+      const dx = Math.round(p.x - dw * 0.5);
+      const dy = Math.round(p.y + 10 - dh * 0.90);
+      const curScale = (typeof camZoom === 'number' && camZoom > 0.01) ? camZoom : 1.0;
+      const physDw = dw * canvasDpr * curScale;
+      if (iw > physDw * 1.15) {
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(frame, dx, dy, dw, dh);
+        ctx.restore();
+      } else {
+        ctx.drawImage(frame, dx, dy, dw, dh);
+      }
+    }
+  } else {
+    ctx.fillStyle = '#d97706';
+    ctx.fillRect(Math.round(p.x - 16), Math.round(p.y - 22), 32, 24);
+    ctx.fillStyle = '#fde047';
+    ctx.fillRect(Math.round(p.x - 16), Math.round(p.y - 12), 32, 4);
+  }
+
+  if (!dungeonChestAnimActive) {
+    drawLabelPill(p.x, p.y - 58, '🎁 宝箱', 'rgba(180, 83, 9, 0.94)');
+  }
 }
 
 function drawDungeonPillar(pl) {
@@ -14243,8 +14581,8 @@ function getStagePropPixelSprite(kind) {
   const cv = p.toCanvas();
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
-           }
-  function drawFieldProp(pr) {
+}
+function drawFieldProp(pr) {
   const p = worldToScreen(pr.x, pr.y);
   if (!isScreenObjVisible(p.x, p.y, 70, 95, 25)) return;
   const t = Date.now() * 0.004;
@@ -14373,6 +14711,47 @@ function drawDropPotion(pItem) {
   }
 }
 
+function drawDropGachaMedal(mItem) {
+  const p = worldToScreen(mItem.x, mItem.y);
+  if (!isScreenObjVisible(p.x, p.y, 26, 36, 18)) return;
+  const rx = Math.round(p.x);
+  const fy = Math.round(p.y - 8 + Math.sin(mItem.phase) * 3);
+  const spinW = Math.max(3, Math.round(Math.abs(Math.cos(mItem.phase * 0.9)) * 7) + 1.5);
+  const hue = Math.floor(Date.now() * 0.22 + mItem.phase * 35) % 360;
+
+  ctx.fillStyle = 'rgba(15,23,42,0.34)';
+  ctx.beginPath(); ctx.ellipse(rx, Math.round(p.y + 5), 8, 4, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.save();
+  ctx.globalAlpha = 0.34;
+  ctx.fillStyle = getCachedHsl(hue, 95, 68);
+  ctx.beginPath(); ctx.arc(rx, fy, 13, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle = getCachedHsl(hue + 210, 88, 42);
+  ctx.beginPath(); ctx.ellipse(rx, fy, spinW + 1.5, 8.5, 0, 0, Math.PI * 2); ctx.fill();
+
+  const grad = ctx.createLinearGradient(rx - spinW, fy - 7, rx + spinW, fy + 7);
+  grad.addColorStop(0, getCachedHsl(hue, 96, 64));
+  grad.addColorStop(0.25, getCachedHsl(hue + 75, 96, 64));
+  grad.addColorStop(0.5, getCachedHsl(hue + 150, 96, 66));
+  grad.addColorStop(0.75, getCachedHsl(hue + 225, 96, 64));
+  grad.addColorStop(1, getCachedHsl(hue + 300, 96, 64));
+  ctx.fillStyle = grad;
+  ctx.beginPath(); ctx.ellipse(rx, fy, spinW, 7.2, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.fillRect(rx - 1, fy - 4, 2, 7);
+  if (spinW >= 5) {
+    ctx.fillRect(rx - 2, fy - 1, 4, 2);
+  }
+  ctx.restore();
+}
+
 function drawDropItem(c) {
   const p = worldToScreen(c.x, c.y);
   if (!isScreenObjVisible(p.x, p.y, 30, 40, 15)) return;
@@ -14399,7 +14778,7 @@ function drawDropItem(c) {
   ctx.fillRect(rx - 2, fy - 6, 4, 12);
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
 }
-function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
+  function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
   if (isShiny) {
     const hue = Math.floor(Date.now() * 0.36) % 360;
     return {
@@ -14912,8 +15291,8 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
       });
     }
   }
-                                        }
-  function drawMonsterAttackEffect(ef) {
+}
+function drawMonsterAttackEffect(ef) {
   const pFrom = worldToScreen(ef.sx, ef.sy);
   const pTo = worldToScreen(ef.tx, ef.ty);
   if (!isScreenObjVisible(pFrom.x, pFrom.y, 110, 110, 110) && !isScreenObjVisible(pTo.x, pTo.y, 110, 110, 110)) return;
@@ -15125,8 +15504,8 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
       ctx.fillStyle = pal.core;
       ctx.beginPath(); ctx.ellipse(push + 8, 0, Math.round(6 * sc), 2.5, 0, 0, Math.PI * 2); ctx.fill();
       break;
-    }
-    case '悪魔系': {
+                           }
+      case '悪魔系': {
       const slashCenter = Math.round(push * 0.68 + 4 * sc);
       const slashR = Math.round(18 * sc);
 
@@ -15571,6 +15950,11 @@ function drawMinimap(force = false) {
       mCtx.drawImage(bgShape, 0, 0, w, h);
     }
 
+    if (isDungeon && currentDungeonFloor === 10 && isDungeon10ChestVisible()) {
+      mCtx.fillStyle = '#fde047';
+      mCtx.fillRect(ox + DUNGEON_CHEST_POS.x * scale - 1.8, oy + DUNGEON_CHEST_POS.y * scale - 1.8, 3.6, 3.6);
+    }
+
     for (let i = 0; i < wildMonsters.length; i++) {
       const m = wildMonsters[i];
       mCtx.fillStyle = m.isShiny ? '#e879f9' : '#f87171';
@@ -15580,6 +15964,11 @@ function drawMinimap(force = false) {
     for (let i = 0; i < droppedCoins.length; i++) {
       const c = droppedCoins[i];
       mCtx.fillRect(ox + c.x * scale - 1.0, oy + c.y * scale - 1.0, 2.0, 2.0);
+    }
+    mCtx.fillStyle = '#f472b6';
+    for (let i = 0; i < droppedGachaMedals.length; i++) {
+      const gm = droppedGachaMedals[i];
+      mCtx.fillRect(ox + gm.x * scale - 1.3, oy + gm.y * scale - 1.3, 2.6, 2.6);
     }
     mCtx.fillStyle = '#22d3ee';
     for (let i = 0; i < droppedPotions.length; i++) {
@@ -15690,11 +16079,15 @@ function draw() {
       if (currentDungeonFloor < DUNGEON_MAX_FLOOR) {
         renderList.push({ depth: DUNGEON_UP_POS.x + DUNGEON_UP_POS.y, fn: () => drawDungeonStairs(DUNGEON_UP_POS, true) });
       }
+      if (currentDungeonFloor === 10 && isDungeon10ChestVisible()) {
+        renderList.push({ depth: DUNGEON_CHEST_POS.x + DUNGEON_CHEST_POS.y, fn: drawDungeon10Chest });
+      }
       for (let i = 0; i < DUNGEON_PILLARS.length; i++) {
         const pl = DUNGEON_PILLARS[i];
         renderList.push({ depth: pl.x + pl.y, fn: () => drawDungeonPillar(pl) });
       }
       for (let i = 0; i < droppedCoins.length; i++) { const c = droppedCoins[i]; renderList.push({ depth: c.x + c.y, fn: () => drawDropCoin(c) }); }
+      for (let i = 0; i < droppedGachaMedals.length; i++) { const gm = droppedGachaMedals[i]; renderList.push({ depth: gm.x + gm.y, fn: () => drawDropGachaMedal(gm) }); }
       for (let i = 0; i < droppedPotions.length; i++) { const pt = droppedPotions[i]; renderList.push({ depth: pt.x + pt.y, fn: () => drawDropPotion(pt) }); }
       for (let i = 0; i < droppedItems.length; i++) { const c = droppedItems[i]; renderList.push({ depth: c.x + c.y, fn: () => drawDropItem(c) }); }
       for (let i = 0; i < wildMonsters.length; i++) { const m = wildMonsters[i]; renderList.push({ depth: m.x + m.y, fn: () => drawMonsterSprite(m.type, m.x, m.y, m.timer, true, m, null) }); }
@@ -15710,6 +16103,7 @@ function draw() {
         }
       }
       for (let i = 0; i < droppedCoins.length; i++) { const c = droppedCoins[i]; renderList.push({ depth: c.x + c.y, fn: () => drawDropCoin(c) }); }
+      for (let i = 0; i < droppedGachaMedals.length; i++) { const gm = droppedGachaMedals[i]; renderList.push({ depth: gm.x + gm.y, fn: () => drawDropGachaMedal(gm) }); }
       for (let i = 0; i < droppedPotions.length; i++) { const pt = droppedPotions[i]; renderList.push({ depth: pt.x + pt.y, fn: () => drawDropPotion(pt) }); }
       for (let i = 0; i < droppedItems.length; i++) { const c = droppedItems[i]; renderList.push({ depth: c.x + c.y, fn: () => drawDropItem(c) }); }
       for (let i = 0; i < wildMonsters.length; i++) { const m = wildMonsters[i]; renderList.push({ depth: m.x + m.y, fn: () => drawMonsterSprite(m.type, m.x, m.y, m.timer, true, m, null) }); }
@@ -15802,7 +16196,7 @@ function draw() {
     camY = origCamY;
     ctx.restore();
   }
-                   }
+  }
   function warmInitialTownChunks() {
   if (!isTitleActive || isStartingFromTitle || currentZone !== 'town') return;
   terrainCacheMapKey = 'town';
