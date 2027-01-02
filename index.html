@@ -698,6 +698,7 @@
   .interact-prompt.potionshop { background: linear-gradient(135deg, #0891b2, #155e75); }
   .interact-prompt.dungeon { background: linear-gradient(135deg, #475569, #1e293b); }
   .interact-prompt.titleshop { background: linear-gradient(135deg, #db2777, #9333ea); }
+  .interact-prompt.gacha { background: linear-gradient(135deg, #ec4899, #9333ea); }
   @keyframes promptFloat {
     0%   { transform: translate(-50%, 0) scale(1); }
     100% { transform: translate(-50%, -4px) scale(1.03); }
@@ -1521,6 +1522,9 @@
     text-align: center;
     touch-action: manipulation;
   }
+  .guide-tab-btn.full-span {
+    grid-column: span 2;
+  }
   .guide-tab-btn.active {
     background: linear-gradient(135deg, #16a34a, #15803d);
     border-color: #4ade80;
@@ -1694,7 +1698,7 @@
     color: #0284c7;
     white-space: nowrap;
   }
-  /* ===== 称号バッジ＆称号設定所スタイル（全16称号すべて別色デザイン） ===== */
+  /* ===== 称号バッジ＆称号設定所スタイル（全称号デザイン対応） ===== */
   .title-badge-pill {
     display: inline-flex;
     align-items: center;
@@ -2137,6 +2141,729 @@
     background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px;
     padding: 9px 10px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
+
+  /* ===== ガチャラボ専用モーダル（縦スクロール禁止・固定レイアウト） ===== */
+  .modal-card.gacha-modal-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: calc(100% - 4px);
+    max-height: calc(100% - 4px);
+    padding: 8px 10px;
+    background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+    border: 2.5px solid #f472b6;
+    color: #f8fafc;
+    user-select: none;
+  }
+  .modal-card.gacha-modal-card .modal-head {
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+    border-bottom-color: #334155;
+    flex-shrink: 0;
+  }
+  .modal-card.gacha-modal-card .modal-title {
+    color: #fef08a;
+    font-size: 13.5px;
+  }
+  .modal-card.gacha-modal-card .modal-close {
+    background: #334155;
+    color: #f8fafc;
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+  .gacha-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 2px 6px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .gacha-medal-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+    border: 1.8px solid #f472b6;
+    border-radius: 999px;
+    padding: 3px 10px;
+    box-shadow: 0 0 10px rgba(244, 114, 182, 0.35);
+  }
+  .gacha-medal-icon {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444);
+    border: 1.8px solid #ffffff;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+    flex-shrink: 0;
+    display: inline-block;
+  }
+  .gacha-medal-label {
+    font-size: 10px;
+    font-weight: 900;
+    color: #fdf4ff;
+  }
+  .gacha-medal-val {
+    color: #fde047;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+  }
+  .gacha-header-actions {
+    display: flex;
+    gap: 5px;
+  }
+  .gacha-mini-btn {
+    background: linear-gradient(180deg, #334155, #1e293b);
+    border: 1.5px solid #64748b;
+    border-bottom: 2.5px solid #0f172a;
+    color: #f8fafc;
+    border-radius: 9px;
+    padding: 5px 8px;
+    font-size: 10px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .gacha-mini-btn:active { transform: translateY(1px); }
+
+  .gacha-scene {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 180px;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 2.5px solid #d7b84e;
+    background: radial-gradient(ellipse at 50% 36%, #1e3a8a 0%, #0f172a 60%, #020617 100%);
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8), 0 6px 18px rgba(0, 0, 0, 0.55);
+  }
+  .gacha-magic-circle-wrap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 280px;
+    height: 280px;
+    transform: translate(-50%, -52%);
+    pointer-events: none;
+    transition: filter 0.5s ease;
+  }
+  .gacha-magic-circle-outer {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed rgba(125, 211, 252, 0.45);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.35), inset 0 0 18px rgba(56, 189, 248, 0.2);
+    animation: gachaCircleSpin 22s linear infinite;
+  }
+  .gacha-magic-circle-inner {
+    position: absolute;
+    inset: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(253, 224, 71, 0.5);
+    animation: gachaCircleSpinRev 16s linear infinite;
+  }
+  .gacha-magic-circle-inner:after {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 130px;
+    color: rgba(253, 224, 71, 0.08);
+  }
+  @keyframes gachaCircleSpin { to { transform: rotate(360deg); } }
+  @keyframes gachaCircleSpinRev { to { transform: rotate(-360deg); } }
+
+  .gacha-scene.fever .gacha-magic-circle-outer {
+    border-color: #f472b6;
+    box-shadow: 0 0 32px #f472b6, 0 0 56px #38bdf8;
+    animation: gachaCircleSpin 4s linear infinite;
+  }
+  .gacha-scene.fever .gacha-magic-circle-inner {
+    border-color: #fde047;
+    animation: gachaCircleSpinRev 3s linear infinite;
+  }
+  .gacha-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 15% 15%, white, transparent),
+      radial-gradient(2px 2px at 80% 20%, #fde047, transparent),
+      radial-gradient(1.5px 1.5px at 25% 65%, white, transparent),
+      radial-gradient(2px 2px at 70% 75%, #38bdf8, transparent),
+      radial-gradient(1.5px 1.5px at 50% 10%, #f472b6, transparent);
+    background-size: 160px 160px;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .gacha-machine {
+    --m-scale: 0.86;
+    position: absolute;
+    z-index: 3;
+    top: 54%;
+    left: 50%;
+    width: 250px;
+    height: 380px;
+    transform-origin: center center;
+    transform: translate(-50%, -50%) scale(var(--m-scale));
+    transition: transform 0.15s;
+  }
+  .gacha-machine.shake {
+    animation: gachaMachineRumble 0.08s infinite alternate;
+  }
+  @keyframes gachaMachineRumble {
+    0% { transform: translate(-50%, -50%) scale(var(--m-scale)) translate(-3px, 1px) rotate(-0.5deg); }
+    100% { transform: translate(-50%, -50%) scale(var(--m-scale)) translate(3px, -1px) rotate(0.5deg); }
+  }
+  .gacha-machine-roof {
+    position: absolute;
+    top: 6px;
+    left: 24px;
+    width: 202px;
+    height: 38px;
+    background: linear-gradient(180deg, #7e22ce 0%, #4c1d95 55%, #2e1065 100%);
+    border: 3.5px solid #fbbf24;
+    border-radius: 100px 100px 8px 8px;
+    box-shadow: 0 -4px 18px rgba(251, 191, 36, 0.35), 0 4px 12px rgba(0,0,0,0.6), inset 0 3px 6px rgba(253, 224, 71, 0.45);
+    z-index: 4;
+  }
+  .gacha-roof-gem {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle at 32% 30%, #e0f2fe 0%, #38bdf8 40%, #1d4ed8 85%, #1e1b4b 100%);
+    border: 3px solid #fde047;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 0 16px #38bdf8, 0 0 6px #fde047;
+  }
+  .gacha-roof-gem:after {
+    content: "✦";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fef08a;
+    font-size: 13px;
+    text-shadow: 0 0 8px #fde047;
+  }
+  .gacha-roof-trim {
+    position: absolute;
+    bottom: -6px;
+    left: -10px;
+    right: -10px;
+    height: 11px;
+    background: linear-gradient(180deg, #fef08a 0%, #f59e0b 50%, #b45309 100%);
+    border: 2.5px solid #451a03;
+    border-radius: 999px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+  }
+  .gacha-glass {
+    position: absolute;
+    top: 40px;
+    left: 28px;
+    width: 194px;
+    height: 188px;
+    background: radial-gradient(circle at 50% 25%, rgba(167, 139, 250, 0.35) 0%, rgba(56, 189, 248, 0.2) 50%, rgba(15, 23, 42, 0.85) 100%);
+    border: 4px solid #d97706;
+    border-top: none;
+    border-radius: 16px 16px 8px 8px;
+    box-shadow: inset 0 0 28px rgba(139, 92, 246, 0.55), inset 0 0 12px rgba(56, 189, 248, 0.4), 0 0 20px rgba(56, 189, 248, 0.25);
+    overflow: hidden;
+  }
+  .gacha-glass-pillar {
+    position: absolute;
+    top: 42px;
+    width: 12px;
+    height: 185px;
+    background: linear-gradient(90deg, #92400e, #fbbf24 45%, #fef08a 60%, #b45309);
+    border: 2px solid #451a03;
+    border-radius: 4px;
+    z-index: 4;
+    box-shadow: 0 0 8px rgba(0,0,0,0.5);
+  }
+  .gacha-glass-pillar.left { left: 22px; }
+  .gacha-glass-pillar.right { right: 22px; }
+  .gacha-glass-reflection {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    width: 12px;
+    height: 130px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(186,230,253,0.15), transparent);
+    border-radius: 999px;
+    transform: rotate(-6deg);
+    pointer-events: none;
+  }
+  .gacha-dome-balls {
+    position: absolute;
+    inset: 0;
+  }
+  .gacha-dome-ball {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid #fde68a;
+    box-shadow: inset 0 -3px 6px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .gacha-dome-ball.b-purple {
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.8) 0%, transparent 32%), linear-gradient(var(--rot, 135deg), #9333ea 45%, #fbbf24 46%, #fbbf24 54%, #f3e8ff 55%);
+  }
+  .gacha-dome-ball.b-green {
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.8) 0%, transparent 32%), linear-gradient(var(--rot, 135deg), #059669 45%, #fbbf24 46%, #fbbf24 54%, #d1fae5 55%);
+  }
+  .gacha-dome-ball.b-orange {
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.8) 0%, transparent 32%), linear-gradient(var(--rot, 135deg), #d97706 45%, #fef08a 46%, #fef08a 54%, #fef3c7 55%);
+  }
+  .gacha-dome-ball.b-red {
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.8) 0%, transparent 32%), linear-gradient(var(--rot, 135deg), #e11d48 45%, #fbbf24 46%, #fbbf24 54%, #ffe4e6 55%);
+  }
+  .gacha-dome-ball.b-blue {
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.8) 0%, transparent 32%), linear-gradient(var(--rot, 135deg), #2563eb 45%, #fbbf24 46%, #fbbf24 54%, #dbeafe 55%);
+  }
+  .gacha-machine.shake .gacha-dome-ball {
+    animation: gachaBallDance 0.14s infinite alternate ease-in-out;
+  }
+  @keyframes gachaBallDance {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(var(--dx, 2px), var(--dy, -6px)) rotate(var(--dr, 20deg)); }
+  }
+  .gacha-machine-body {
+    position: absolute;
+    top: 224px;
+    left: 18px;
+    width: 214px;
+    height: 132px;
+    background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.35), transparent 70%), linear-gradient(180deg, #3b0764 0%, #1e1b4b 55%, #0f172a 100%);
+    border: 3.5px solid #f59e0b;
+    border-radius: 10px 10px 6px 6px;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.75), inset 0 2px 4px rgba(253, 224, 71, 0.45);
+  }
+  .gacha-machine-body:before {
+    content: "✦ ✧ ✦ ✧ ✦";
+    position: absolute;
+    top: -8px;
+    left: 8px;
+    right: 8px;
+    height: 14px;
+    background: linear-gradient(180deg, #fde047, #d97706);
+    border: 2px solid #451a03;
+    border-radius: 999px;
+    font-size: 8px;
+    line-height: 10px;
+    letter-spacing: 6px;
+    text-align: center;
+    color: #451a03;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  }
+  .gacha-machine-base {
+    position: absolute;
+    bottom: 0;
+    left: 8px;
+    width: 234px;
+    height: 24px;
+    background: linear-gradient(180deg, #f59e0b 0%, #b45309 45%, #451a03 100%);
+    border: 3.5px solid #fde047;
+    border-radius: 8px 8px 10px 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.75), 0 0 12px rgba(251, 191, 36, 0.25);
+  }
+  .gacha-machine-base:after {
+    content: "◈ ───── ✦ ───── ◈";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: #fef08a;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 2px #000;
+  }
+  .gacha-dispenser {
+    position: absolute;
+    top: 20px;
+    left: 16px;
+    width: 68px;
+    height: 88px;
+    background: radial-gradient(circle at 50% 45%, #3730a3 0%, #1e1b4b 55%, #020617 100%);
+    border: 3.5px solid #fbbf24;
+    border-radius: 36px 36px 8px 8px;
+    box-shadow: inset 0 0 16px rgba(99, 102, 241, 0.8), 0 0 10px rgba(251, 191, 36, 0.3);
+    overflow: hidden;
+  }
+  .gacha-dispenser:before {
+    content: "✦";
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 26px;
+    color: rgba(165, 180, 252, 0.35);
+    text-shadow: 0 0 10px #818cf8;
+  }
+  .gacha-dispenser-bottom-flap {
+    position: absolute;
+    bottom: 0;
+    left: -2px;
+    right: -2px;
+    height: 15px;
+    background: linear-gradient(180deg, #d97706, #78350f);
+    border-top: 2.5px solid #fde047;
+  }
+  .gacha-coin-slot {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle, #fde047 0%, #b45309 100%);
+    border: 2.5px solid #451a03;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 8px rgba(253, 224, 71, 0.45);
+  }
+  .gacha-coin-slot:after {
+    content: "";
+    width: 3.5px;
+    height: 13px;
+    background: #1e1b4b;
+    border-radius: 2px;
+  }
+  .gacha-handle-wrap {
+    position: absolute;
+    top: 42px;
+    right: 16px;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      #f59e0b 0deg 22deg, #78350f 22deg 45deg,
+      #fbbf24 45deg 67deg, #78350f 67deg 90deg,
+      #f59e0b 90deg 112deg, #78350f 112deg 135deg,
+      #fbbf24 135deg 157deg, #78350f 157deg 180deg,
+      #f59e0b 180deg 202deg, #78350f 202deg 225deg,
+      #fbbf24 225deg 247deg, #78350f 247deg 270deg,
+      #f59e0b 270deg 292deg, #78350f 292deg 315deg,
+      #fbbf24 315deg 337deg, #78350f 337deg 360deg
+    );
+    border: 3.5px solid #fef08a;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6), 0 0 12px rgba(251, 191, 36, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+  .gacha-handle-inner-disc {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #4c1d95 30%, #1e1b4b 85%);
+    border: 2.5px solid #f59e0b;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gacha-handle-bar-knob {
+    width: 70px;
+    height: 22px;
+    background: linear-gradient(180deg, #fef08a 0%, #f59e0b 50%, #92400e 100%);
+    border: 3px solid #451a03;
+    border-radius: 999px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gacha-handle-bar-knob:after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fbcfe8, #ec4899 55%, #831843 100%);
+    border: 2px solid #fef08a;
+    box-shadow: 0 0 8px #f472b6;
+  }
+  .gacha-handle-wrap.turn {
+    animation: gachaHandleRotate 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @keyframes gachaHandleRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  #gachaDropCapsule {
+    position: absolute;
+    z-index: 10;
+    top: 58%;
+    left: 50%;
+    width: 52px;
+    height: 52px;
+    margin-left: -26px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #gachaDropCapsule .gacha-cap-ball {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3.5px solid #fde047;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 12px rgba(253, 224, 71, 0.35);
+  }
+  #gachaDropCapsule.roll {
+    animation: gachaCapsuleEject 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+  }
+  @keyframes gachaCapsuleEject {
+    0%   { opacity: 1; transform: translate(-24px, -18px) scale(0.6) rotate(0deg); }
+    35%  { opacity: 1; transform: translate(-8px, 16px) scale(0.9) rotate(220deg); }
+    65%  { opacity: 1; transform: translate(-28px, 44px) scale(1.1) rotate(480deg); }
+    85%  { opacity: 1; transform: translate(-4px, 70px) scale(1.22) rotate(640deg); }
+    100% { opacity: 1; transform: translate(-12px, 66px) scale(1.25) rotate(720deg); }
+  }
+  #gachaDropCapsule.rainbow .gacha-cap-ball {
+    background: linear-gradient(135deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899) !important;
+    border-color: #ffffff;
+    box-shadow: 0 0 20px #ffffff, 0 0 35px #f472b6, 0 0 50px #38bdf8;
+    animation: gachaRainbowCapsulePulse 0.4s infinite alternate;
+  }
+  @keyframes gachaRainbowCapsulePulse {
+    0%   { transform: scale(1.24); filter: brightness(1.1); }
+    100% { transform: scale(1.38); filter: brightness(1.65); }
+  }
+  #gachaSceneMessage {
+    position: absolute;
+    z-index: 12;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92);
+    border: 1.8px solid #fde047;
+    border-radius: 999px;
+    padding: 3px 12px;
+    color: #fef08a;
+    font-size: 11px;
+    font-weight: 900;
+    text-align: center;
+    white-space: nowrap;
+    max-width: 94%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    pointer-events: none;
+  }
+  #gachaSingleRewardStage {
+    position: absolute;
+    z-index: 15;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .gacha-reward-card {
+    width: 184px;
+    background: linear-gradient(180deg, #1e293b, #0f172a);
+    border: 3px solid #fde047;
+    border-radius: 14px;
+    padding: 9px 8px;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.8), 0 0 16px rgba(253, 224, 71, 0.4);
+    animation: gachaPopReward 0.45s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+  }
+  .gacha-reward-card.rainbow {
+    border-color: #ffffff;
+    background: linear-gradient(135deg, #3b0764, #1e1b4b);
+    box-shadow: 0 0 25px rgba(244, 114, 182, 0.8), 0 0 40px rgba(56, 189, 248, 0.6);
+  }
+  @keyframes gachaPopReward {
+    0%   { transform: scale(0.3) translateY(34px); opacity: 0; }
+    75%  { transform: scale(1.08) translateY(-4px); opacity: 1; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .gacha-reward-step-badge {
+    font-size: 9.5px;
+    font-weight: 900;
+    color: #38bdf8;
+    margin-bottom: 2px;
+  }
+  .gacha-reward-icon { font-size: 32px; line-height: 1; margin-bottom: 3px; }
+  .gacha-reward-name { font-size: 11.5px; font-weight: 900; color: #f8fafc; margin-bottom: 4px; }
+  .gacha-reward-detail { font-size: 13px; font-weight: 900; color: #fde047; }
+  .gacha-reward-card.rainbow .gacha-reward-detail { color: #f472b6; text-shadow: 0 0 8px #f472b6; }
+
+  .gacha-control-panel {
+    flex-shrink: 0;
+    margin-top: 8px;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    border: 1.5px solid #475569;
+    border-radius: 13px;
+    padding: 8px 9px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  }
+  .gacha-btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .gacha-action-btn {
+    padding: 8px 6px;
+    border: none;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #ffffff;
+    border-bottom: 3.5px solid rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.08s, filter 0.1s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .gacha-action-btn:active { transform: translateY(2px); }
+  .gacha-action-btn:disabled {
+    opacity: 0.45;
+    filter: grayscale(0.7);
+    cursor: not-allowed;
+    transform: none;
+  }
+  .gacha-btn-single {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+  }
+  .gacha-btn-multi {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+  }
+  .gacha-cost-pill {
+    font-size: 10px;
+    font-weight: 800;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    color: #fef08a;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .gacha-extra-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    gap: 8px;
+  }
+  .gacha-skip-toggle {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #cbd5e1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .gacha-skip-toggle input { cursor: pointer; accent-color: #38bdf8; }
+  .gacha-status-msg {
+    font-size: 10px;
+    font-weight: 800;
+    color: #94a3b8;
+    text-align: right;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .gacha-sub-card {
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    border: 2.5px solid #fde047;
+    color: #f8fafc;
+  }
+  .gacha-sub-card .modal-head {
+    border-bottom-color: #334155;
+  }
+  .gacha-sub-card .modal-title {
+    color: #fef08a;
+  }
+  .gacha-sub-card .modal-close {
+    background: #334155;
+    color: #e2e8f0;
+  }
+  .gacha-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .gacha-result-slot {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1.5px solid #475569;
+    border-radius: 10px;
+    padding: 6px 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .gacha-result-slot.win {
+    border-color: #f472b6;
+    background: linear-gradient(135deg, rgba(88, 28, 135, 0.55), rgba(49, 46, 129, 0.55));
+    box-shadow: 0 0 10px rgba(244, 114, 182, 0.4);
+  }
+  .gacha-result-slot-icon { font-size: 20px; line-height: 1; flex-shrink: 0; }
+  .gacha-result-slot-info { min-width: 0; flex: 1; }
+  .gacha-result-slot-name { font-size: 10px; font-weight: 900; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gacha-result-slot-val { font-size: 11px; font-weight: 900; color: #fde047; }
+  .gacha-result-slot.win .gacha-result-slot-val { color: #f472b6; }
+  .gacha-rates-box {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1.5px solid #334155;
+    border-radius: 10px;
+    padding: 9px;
+    font-size: 10.5px;
+    line-height: 1.55;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+  }
+  .gacha-rates-summary {
+    display: flex;
+    justify-content: space-around;
+    background: #334155;
+    border-radius: 8px;
+    padding: 5px;
+    margin-bottom: 6px;
+    font-weight: 900;
+    color: #fef08a;
+  }
+  .gacha-rates-list-title {
+    font-size: 11px;
+    font-weight: 900;
+    color: #38bdf8;
+    margin: 8px 0 4px;
+  }
+  .gacha-table-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 4px;
+    border-bottom: 1px dashed #334155;
+    font-size: 10.5px;
+  }
+  .gacha-table-row:last-child { border-bottom: none; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -2404,7 +3131,7 @@
       </div>
       <button class="btn btn-release" id="titleUnequipBtn" style="padding:6px 10px; font-size:10.5px; flex-shrink:0;" onclick="equipPlayerTitle(null)">外す</button>
     </div>
-    <p style="font-size:10px; color:#475569; margin:0 0 6px; line-height:1.4;">ミッション報酬で手に入れた個性豊かな称号を設定できます！高難度ミッションの称号は特別な輝きを放ちます！</p>
+    <p style="font-size:10px; color:#475569; margin:0 0 6px; line-height:1.4;">ミッションやガチャラボ報酬で手に入れた個性豊かな称号を設定できます！特別な効果を持つ称号もあります！</p>
     <div class="scroll-list-area" id="titleListArea"></div>
   </div>
 </div>
@@ -2420,6 +3147,7 @@
       <button class="guide-tab-btn" data-tab="mix" onclick="switchGuideTab('mix')">⚗️ ミックスラボ(配合)</button>
       <button class="guide-tab-btn" data-tab="battle" onclick="switchGuideTab('battle')">⚓ 冒険・バトル</button>
       <button class="guide-tab-btn" data-tab="town" onclick="switchGuideTab('town')">💧 回復・イベント</button>
+      <button class="guide-tab-btn full-span" data-tab="gacha" onclick="switchGuideTab('gacha')">🔮 ガチャラボ・ガチャメダル</button>
     </div>
     <div class="scroll-list-area" id="guideContentArea"></div>
     <a href="https://x.com/mixmonsterlab" target="_blank" rel="noopener noreferrer" class="x-social-link" onclick="playSe('ui')">
@@ -2486,6 +3214,129 @@
     <div id="boardRankingList" class="scroll-list-area" data-twemoji-done="1"></div>
   </div>
 </div>
+
+<!-- 🔮 ガチャラボモーダル（縦スクロール禁止・固定画面） -->
+<div id="gachaModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
+  <div class="modal-card gacha-modal-card">
+    <div class="modal-head">
+      <div class="modal-title">🔮 ガチャラボ — ファンタジーガチャ</div>
+      <button class="modal-close" id="gachaCloseBtn" onclick="closeFacilityModal()">✕ 閉じる</button>
+    </div>
+
+    <div class="gacha-header-bar">
+      <div class="gacha-medal-box">
+        <div class="gacha-medal-icon"></div>
+        <span class="gacha-medal-label">所持メダル:</span>
+        <span class="gacha-medal-val" id="gachaMedalVal">0</span>
+        <span style="font-size:10px; color:#f472b6; font-weight:900;">枚</span>
+      </div>
+      <div class="gacha-header-actions">
+        <button class="gacha-mini-btn" onclick="openGachaRatesModal()">📜 報酬一覧</button>
+        <button class="gacha-mini-btn" id="gachaAudioToggleBtn" onclick="toggleQuickMute()">🔊 SE</button>
+      </div>
+    </div>
+
+    <div class="gacha-scene" id="gachaScene">
+      <div class="gacha-stars"></div>
+      <div class="gacha-magic-circle-wrap">
+        <div class="gacha-magic-circle-outer"></div>
+        <div class="gacha-magic-circle-inner"></div>
+      </div>
+
+      <div class="gacha-machine" id="gachaMachine">
+        <div class="gacha-machine-roof">
+          <div class="gacha-roof-gem"></div>
+          <div class="gacha-roof-trim"></div>
+        </div>
+        <div class="gacha-glass-pillar left"></div>
+        <div class="gacha-glass-pillar right"></div>
+        <div class="gacha-glass">
+          <div class="gacha-glass-reflection"></div>
+          <div class="gacha-dome-balls" id="gachaDomeBalls"></div>
+        </div>
+        <div class="gacha-machine-body">
+          <div class="gacha-dispenser">
+            <div class="gacha-dispenser-bottom-flap"></div>
+          </div>
+          <div class="gacha-coin-slot"></div>
+          <div class="gacha-handle-wrap" id="gachaHandle">
+            <div class="gacha-handle-inner-disc">
+              <div class="gacha-handle-bar-knob"></div>
+            </div>
+          </div>
+        </div>
+        <div class="gacha-machine-base"></div>
+      </div>
+
+      <div id="gachaDropCapsule">
+        <div class="gacha-cap-ball" id="gachaDropCapsuleBall"></div>
+      </div>
+
+      <div id="gachaSceneMessage">✨ メダルを入れてハンドルを回そう！</div>
+      <div id="gachaSingleRewardStage"></div>
+    </div>
+
+    <div class="gacha-control-panel">
+      <div class="gacha-btn-grid">
+        <button class="gacha-action-btn gacha-btn-single" id="gachaBtnSingle" onclick="startGacha(1)">
+          <span>1回ガチャ</span>
+          <span class="gacha-cost-pill"><span class="gacha-medal-icon" style="width:11px;height:11px;"></span> 1枚</span>
+        </button>
+        <button class="gacha-action-btn gacha-btn-multi" id="gachaBtnMulti" onclick="startGacha(10)">
+          <span>10連ガチャ！</span>
+          <span class="gacha-cost-pill"><span class="gacha-medal-icon" style="width:11px;height:11px;"></span> 10枚</span>
+        </button>
+      </div>
+      <div class="gacha-extra-row">
+        <label class="gacha-skip-toggle">
+          <input type="checkbox" id="gachaSkipAnimCheck">
+          <span>⚡ 演出スキップ</span>
+        </label>
+        <div class="gacha-status-msg" id="gachaStatusMsg">限定称号（重複なし）を獲得しよう！</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 📜 ガチャ報酬一覧（提供割合）モーダル -->
+<div id="gachaRatesModal" class="modal-backdrop confirm-layer hidden" onclick="if(event.target===this) closeGachaRatesModal()">
+  <div class="modal-card fixed-list-modal gacha-sub-card">
+    <div class="modal-head">
+      <div class="modal-title">📜 ガチャ提供割合・報酬一覧</div>
+      <button class="modal-close" onclick="closeGachaRatesModal()">✕ 閉じる</button>
+    </div>
+    <div class="scroll-list-area">
+      <div class="gacha-rates-box">
+        <div class="gacha-rates-summary">
+          <span>🌈 限定称号: 最大1.0%</span>
+          <span>🪙 ゴールド: 99.0%〜</span>
+        </div>
+        ・ガチャメダル1枚で1回まわせます。<br>
+        ・限定称号が当選すると<b>虹色に輝くカプセル</b>が出現します！<br>
+        ・<b>一度獲得した称号は二度とガチャから出ません</b>（未獲得の分のみ抽選され、獲得済み枠の確率はゴールドに割り振られます）。
+      </div>
+      <div class="gacha-rates-list-title">👑 ガチャ限定称号（設定効果つき・重複なし）</div>
+      <div id="gachaRatesTitleList"></div>
+      <div class="gacha-rates-list-title" style="margin-top:12px; color:#fde047;">🪙 ゴールド報酬</div>
+      <div id="gachaRatesGoldList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 🎉 ガチャ10連リザルトモーダル -->
+<div id="gachaMultiResultModal" class="modal-backdrop confirm-layer hidden" onclick="if(event.target===this) closeGachaMultiResultModal()">
+  <div class="modal-card fixed-list-modal gacha-sub-card">
+    <div class="modal-head">
+      <div class="modal-title">🎉 10連ガチャ結果</div>
+      <button class="modal-close" onclick="closeGachaMultiResultModal()">✕ 閉じる</button>
+    </div>
+    <div class="scroll-list-area">
+      <div class="gacha-result-grid" id="gachaMultiResultGrid"></div>
+    </div>
+    <button class="gacha-action-btn gacha-btn-multi" style="width:100%; padding:10px;" onclick="closeGachaMultiResultModal()">OK（受け取る）</button>
+  </div>
+</div>
+
 <!-- ⚙️ 設定工房（音量・プレゼントコード・データ引継ぎ・初期化）モーダル -->
 <div id="dataModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFacilityModal()">
   <div class="modal-card">
@@ -2701,6 +3552,9 @@ function syncViewportLayout() {
     }
   }
   resizeGameCanvas();
+  if (typeof resizeGachaMachineScale === 'function' && activeModal === 'gacha') {
+    resizeGachaMachineScale();
+  }
 }
 
 window.addEventListener('resize', syncViewportLayout);
@@ -2738,7 +3592,7 @@ const PRELOAD_EMOJIS = [
   '🔓', '🧬', '🌈', '⚰️', '❓', '💡', '✏️', '👑', '🎵', '🎶',
   '🔔', '📊', '💾', '📂', '🗑️', '⚠️', '💥', '💓', '⚗️', '🆙',
   '⬆️', '⬇️', '💀', '🍃', '➕', '🗡️', '💫', '💰', '🎉', '⭐',
-  '🎁', '🌅', '☀️', '🌙', '🚪', '🎯', '🌱', '👿', '🌟', '🪐', '🗝️', '⏳', '🏅'
+  '🎁', '🌅', '☀️', '🌙', '🚪', '🎯', '🌱', '👿', '🌟', '🪐', '🗝️', '⏳', '🏅', '🔮', '📜'
 ];
 const graphemeSegmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
   ? new Intl.Segmenter('ja', { granularity: 'grapheme' })
@@ -3229,7 +4083,7 @@ function pauseAllMp3Bgm(resetTime = false) {
     } catch (e) {}
   });
 }
-  function loadAudioSettings() {
+function loadAudioSettings() {
   try {
     const raw = localStorage.getItem(AUDIO_SAVE_KEY);
     if (!raw) return;
@@ -3315,6 +4169,7 @@ function syncAudioUI() {
   const sText = document.getElementById('seVolText');
   const sBtn = document.getElementById('seMuteBtn');
   const qBtn = document.getElementById('quickMuteBtn');
+  const gBtn = document.getElementById('gachaAudioToggleBtn');
 
   if (bSlider) bSlider.value = audioState.bgmVol;
   if (bText) bText.textContent = `${audioState.bgmVol}%`;
@@ -3328,10 +4183,19 @@ function syncAudioUI() {
     sBtn.textContent = audioState.seMuted ? 'OFF' : 'ON';
     sBtn.classList.toggle('muted', audioState.seMuted);
   }
+  const allMuted = (audioState.bgmMuted || audioState.bgmVol === 0) && (audioState.seMuted || audioState.seVol === 0);
   if (qBtn) {
-    const allMuted = (audioState.bgmMuted || audioState.bgmVol === 0) && (audioState.seMuted || audioState.seVol === 0);
     qBtn.textContent = allMuted ? '🔇' : '🔊';
     qBtn.classList.toggle('active', !allMuted);
+  }
+  if (gBtn) {
+    const seOff = audioState.seMuted || audioState.seVol === 0;
+    const gTxt = seOff ? '🔇 SE' : '🔊 SE';
+    if (gBtn.dataset.lastTxt !== gTxt) {
+      gBtn.dataset.lastTxt = gTxt;
+      gBtn.dataset.twemojiDone = '1';
+      gBtn.innerHTML = toTwemojiHtml(gTxt, true);
+    }
   }
 }
 
@@ -3741,6 +4605,38 @@ function playSe(type) {
       playSynthTone(210, 0.32, 'sawtooth', 0.36, g, 0.16, 95);
       playNoiseBurst(0.28, 600, 0.32, g, 0.12);
       break;
+    case 'gachaClick':
+      playSynthTone(900, 0.04, 'sine', 0.25, g, 0, 1200);
+      break;
+    case 'gachaHandle':
+      [240, 290, 360].forEach((f, i) => playSynthTone(f, 0.05, 'square', 0.16, g, i * 0.08));
+      break;
+    case 'gachaShake':
+      playSynthTone(85, 0.18, 'triangle', 0.35, g, 0, 45);
+      break;
+    case 'gachaDrop':
+      playSynthTone(520, 0.08, 'sine', 0.30, g, 0, 340);
+      playSynthTone(440, 0.12, 'triangle', 0.35, g, 0.06);
+      break;
+    case 'gachaBounce':
+      playSynthTone(280, 0.07, 'sine', 0.28, g, 0, 180);
+      break;
+    case 'gachaFever':
+      [330, 440, 550, 660, 880, 1100].forEach((f, i) => {
+        playSynthTone(f, 0.12, 'sawtooth', 0.15, g, i * 0.08);
+      });
+      break;
+    case 'gachaOpenNormal':
+      playSynthTone(523, 0.10, 'triangle', 0.35, g, 0);
+      playSynthTone(659, 0.12, 'triangle', 0.35, g, 0.08);
+      playSynthTone(784, 0.18, 'sine', 0.40, g, 0.16);
+      break;
+    case 'gachaOpenRainbow':
+      [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => {
+        playSynthTone(f, 0.28, 'triangle', 0.38, g, i * 0.08);
+      });
+      playSynthTone(1568, 0.45, 'sine', 0.32, g, 0.48);
+      break;
   }
 }
 
@@ -3921,7 +4817,7 @@ const MONSTER_SPECS = {
   d_chaosgod:    { no: 149, name: '混沌神カオス',       race: '謎系',   hp: 2605,  atk: 321,  exp: 6060,   baseLv: 49,  color: '#f43f5e', dark: '#1e1b4b', scale: 1.60, recipe: 'ダンジョン10Fで出現（配合時はNo.1になる）' },
   d_apocalypse:  { no: 150, name: '破滅神アポカリプス', race: '悪魔系', hp: 2700,  atk: 330,  exp: 6200,   baseLv: 50,  color: '#fbbf24', dark: '#450a0a', scale: 1.64, recipe: 'ダンジョン10Fで出現（配合時はNo.1になる）' }
 };
-  Object.values(MONSTER_SPECS).forEach(s => {
+Object.values(MONSTER_SPECS).forEach(s => {
   if (s.no <= 50) s.baseLv = Math.min(50, s.baseLv);
   else if (s.no <= 100) s.baseLv = Math.min(MONSTER_MAX_LV, s.no);
   else s.baseLv = Math.max(1, s.baseLv);
@@ -3987,7 +4883,8 @@ function getPlayerMoveSpeed() {
 function getPlayerNextExp(lv) {
   if (lv >= PLAYER_MAX_LV) return 0;
   const tierMult = lv < 10 ? 1.0 : (lv < 30 ? 1.25 : (lv < 70 ? 1.55 : (lv < 150 ? 1.9 : 2.3)));
-  return Math.max(20, Math.floor((12 * Math.pow(lv, 1.95) + lv * 13) * tierMult));
+  const highLvMult = lv >= 500 ? (3.2 + (lv - 500) * 0.035) : 1.0;
+  return Math.max(20, Math.floor((12 * Math.pow(lv, 1.95) + lv * 13) * tierMult * highLvMult));
 }
 
 function getMonsterNextExp(lv) {
@@ -4066,7 +4963,7 @@ function updateDailyEventBadge(announceIfNew = false) {
   }
   lastDailyEventActive = info.active;
 }
-const AREAS = [
+  const AREAS = [
   { id: 0, name: '🌿 そよ風のエメラルド草原', reqLv: 1,   skyTop: '#0d2818', skyBot: '#1b4332', tileA: '#52b788', tileB: '#40916c', roadA: '#e9d8a6', roadB: '#d4be8d', pool: ['slime', 'rabbit', 'goblin', 'bat', 'frog', 'bee', 'spider', 'crab', 'fox', 'golem'] },
   { id: 1, name: '🏛️ 翡翠の古代遺跡',       reqLv: 6,   skyTop: '#082026', skyBot: '#115e59', tileA: '#4b7f78', tileB: '#3b6a64', roadA: '#cbd5e1', roadB: '#94a3b8', pool: ['kingslime', 'orc', 'scorpion', 'penguin', 'wolf', 'kraken', 'polarbear', 'ghost', 'tiger', 'trex'] },
   { id: 2, name: '❄️ 蒼氷の雪原',           reqLv: 14,  skyTop: '#0c2340', skyBot: '#1e3a8a', tileA: '#7dd3fc', tileB: '#38bdf8', roadA: '#f0f9ff', roadB: '#e0f2fe', pool: ['knight', 'dragon', 'cerberus', 'phoenix', 'medusa', 'unicorn', 'vampire', 'devil', 'chaosdragon', 'seraph'] },
@@ -4326,6 +5223,9 @@ function getMixSuccessRate(resultType) {
   if (isWeekendMixEvent()) {
     rate = Math.min(100, rate + 5);
   }
+  if (typeof equippedTitleId === 'string' && equippedTitleId === 't_gacha_master') {
+    rate = Math.min(100, Math.round((rate + 2.5) * 10) / 10);
+  }
   return rate;
 }
 
@@ -4412,6 +5312,7 @@ const townSettings   = { x: 25.0, y: 38.0, tx: 23.60, ty: 37.60, label: '⚙️ 
 const townPotionShop = { x: 17.0, y: 9.5,  tx: 17.15, ty: 10.60, label: '🧪 ポーション屋' };
 const townTitleShop  = { x: 27.0, y: 9.5,  tx: 26.35, ty: 10.60, label: '👑 称号設定所' };
 const townDungeon    = { x: 6.0,  y: 18.0, tx: 6.80,  ty: 19.60, label: '⚔️ ダンジョン' };
+const townGachaLab   = { x: 36.8, y: 18.2, tx: 36.50, ty: 19.60, label: '🔮 ガチャラボ' };
 
 const TOWN_TRIGGERS = [
   { id: 'gate',       x: townGate.tx,       y: townGate.ty,       r: 1.05 },
@@ -4426,7 +5327,8 @@ const TOWN_TRIGGERS = [
   { id: 'guide',      x: townGuide.tx,      y: townGuide.ty,      r: 0.90 },
   { id: 'board',      x: townBoard.tx,      y: townBoard.ty,      r: 0.85 },
   { id: 'settings',   x: townSettings.tx,   y: townSettings.ty,   r: 0.95 },
-  { id: 'dungeon',    x: townDungeon.tx,    y: townDungeon.ty,    r: 0.95 }
+  { id: 'dungeon',    x: townDungeon.tx,    y: townDungeon.ty,    r: 0.95 },
+  { id: 'gacha',      x: townGachaLab.tx,   y: townGachaLab.ty,   r: 0.95 }
 ];
 
 const townHouses = [
@@ -4485,10 +5387,10 @@ const townNpcs = [
   { col: '#facc15', hair: '#fef08a', sx: 25.4, sy: 22.8, x: 25.4, y: 22.8, angle: 1.2,  walkTimer: 85,  waitTimer: 10, chat: 'エルディア城では冒険レコードを確認できるよ！', t: 4.4 },
   { col: '#f43f5e', hair: '#1e293b', sx: 21.6, sy: 8.6,  x: 21.6, y: 8.6,  angle: 3.6,  walkTimer: 100, waitTimer: 0,  chat: '北の港には新しい大陸へ向かう船が停まっているぞ。', t: 2.3 },
   { col: '#fb923c', hair: '#78350f', sx: 19.2, sy: 11.8, x: 19.2, y: 11.8, angle: 0.8,  walkTimer: 75,  waitTimer: 15, chat: '東の紅白屋台ではミッション報酬の称号を設定できるよ！', t: 5.2 },
- { col: '#0284c7', hair: '#fef08a', sx: 23.8, sy: 3.8,  x: 23.8, y: 3.8,  isStatic: true, isSailor: true, chat: '出航の準備は万端だ！船に乗るなら港へどうぞ！', t: 0 },
+  { col: '#0284c7', hair: '#fef08a', sx: 23.8, sy: 3.8,  x: 23.8, y: 3.8,  isStatic: true, isSailor: true, chat: '出航の準備は万端だ！船に乗るなら港へどうぞ！', t: 0 },
   { col: '#34d399', hair: '#451a03', sx: 8.1,  sy: 18.0, x: 8.1,  y: 18.0, isStatic: true, chat: '西のダンジョンは1F〜10Fまであるらしいぞ！', t: 1.2 },
   { col: '#60a5fa', hair: '#1e293b', sx: 7.4,  sy: 31.0, x: 7.4,  y: 31.0, angle: 4.4,  walkTimer: 90,  waitTimer: 0,  chat: '水都の端までお散歩中だよ。', t: 3.7 },
-  { col: '#f472b6', hair: '#78350f', sx: 36.5, sy: 19.2, x: 36.5, y: 19.2, angle: 1.7,  walkTimer: 85,  waitTimer: 25, chat: '難しいミッションの称号は特別な輝きを放つんですって！', t: 2.5 },
+  { col: '#f472b6', hair: '#78350f', sx: 37.0, sy: 24.5, x: 37.0, y: 24.5, angle: 1.7,  walkTimer: 85,  waitTimer: 25, chat: 'ガチャラボではガチャメダルで限定称号が当たるんですって！', t: 2.5 },
   { col: '#a78bfa', hair: '#fef08a', sx: 36.5, sy: 31.2, x: 36.5, y: 31.2, angle: 2.9,  walkTimer: 80,  waitTimer: 15, chat: '南の水路の先には設定工房があるんだって。', t: 4.9 },
   { col: '#fbbf24', hair: '#92400e', sx: 20.5, sy: 37.8, x: 20.5, y: 37.8, angle: 0.2,  walkTimer: 90,  waitTimer: 0,  chat: '南端の工房で音量調整や引継ぎ・コード入力ができるぞ！', t: 0.9 }
 ];
@@ -4627,32 +5529,34 @@ Object.keys(BASE_FIELD_FEATURES).forEach(k => {
     props: (src.props || []).map(pr => ({ x: pr.x * 2, y: pr.y * 2, kind: pr.kind }))
   };
 });
-  // ==========================================
+// ==========================================
 // 称号＆ミッション定義データ
 // ==========================================
 const PLAYER_TITLES = {
-  t_mixer1:     { id: 't_mixer1',     name: '見習い配合師',     desc: '「ミックスラボで初めての配合」を達成で獲得',         isRainbow: false, styleKey: 'mint',      icon: '🧪' },
-  t_merchant:   { id: 't_merchant',   name: 'ゴールドハンター', desc: '「大金持ちへの第一歩」を達成で獲得',               isRainbow: false, styleKey: 'gold',      icon: '🪙' },
-  t_mixer5:     { id: 't_mixer5',     name: '配合マイスター',   desc: '「配合を5回実行」を達成で獲得',                   isRainbow: false, styleKey: 'alchemy',   icon: '🧬' },
-  t_slayer100:  { id: 't_slayer100',  name: '百戦錬磨の狩人',   desc: '「モンスターを100体討伐」を達成で獲得',           isRainbow: false, styleKey: 'crimson',   icon: '⚔️' },
-  t_zukan50:    { id: 't_zukan50',    name: 'モンスター博士',   desc: '「図鑑を合計50種登録」を達成で獲得',              isRainbow: false, styleKey: 'sapphire',  icon: '📚' },
-  t_skyexplorer:{ id: 't_skyexplorer',name: '蒼穹の冒険家',     desc: '「Stage 5「星屑の天空神殿」へ出航」を達成で獲得', isRainbow: false, styleKey: 'sky',       icon: '🌌' },
-  t_abysswalker:{ id: 't_abysswalker',name: '奈落の踏破者',     desc: '「ダンジョン8Fに到達」を達成で獲得',              isRainbow: false, styleKey: 'emerald',   icon: '🗝️' },
-  t_slayer300:  { id: 't_slayer300',  name: '歴戦の討伐王',     desc: '「モンスターを300体討伐」を達成で獲得',           isRainbow: false, styleKey: 'amber',     icon: '🗡️' },
-  t_shiny:      { id: 't_shiny',      name: '虹色ハンター',     desc: '「色違いモンスターを仲間にする」を達成で獲得',     isRainbow: true,  styleKey: 'rainbow',   icon: '🌈' },
-  t_dungeon6:   { id: 't_dungeon6',   name: '深淵の征服者',     desc: '「ダンジョン6F以降で50体討伐」を達成で獲得',       isRainbow: true,  styleKey: 'abyss',     icon: '👿' },
-  t_alchemist:  { id: 't_alchemist',  name: '伝説の錬金術師',   desc: '「配合を30回実行」を達成で獲得',                  isRainbow: true,  styleKey: 'goldrose',  icon: '⚗️' },
-  t_zukan100:   { id: 't_zukan100',   name: '博識の賢者',       desc: '「図鑑を合計100種登録」を達成で獲得',             isRainbow: true,  styleKey: 'indigo',    icon: '📖' },
-  t_champion:   { id: 't_champion',   name: 'エルディアの覇者', desc: '「プレイヤーLv.100に到達」を達成で獲得',          isRainbow: true,  styleKey: 'imperial',  icon: '👑' },
-  t_sanctuary:  { id: 't_sanctuary',  name: '聖域の守護者',     desc: '「最終ステージ「創世の光の聖域」へ出航」で獲得',   isRainbow: true,  styleKey: 'aurora',    icon: '✨' },
-  t_genesis:    { id: 't_genesis',    name: '創世の創造神',     desc: '「No.100 創世神ジェネシスを図鑑登録」を達成で獲得', isRainbow: true,  styleKey: 'celestial', icon: '🌟' },
-  t_zukan200:   { id: 't_zukan200',   name: '真・図鑑王',       desc: '「図鑑を合計200種登録」を達成で獲得',             isRainbow: true,  styleKey: 'galaxy',    icon: '🪐' }
+  t_mixer1:         { id: 't_mixer1',         name: '見習い配合師',         desc: '「ミックスラボで初めての配合」を達成で獲得',                   isRainbow: false, styleKey: 'mint',      icon: '🧪' },
+  t_merchant:       { id: 't_merchant',       name: 'ゴールドハンター',     desc: '「大金持ちへの第一歩」を達成で獲得',                         isRainbow: false, styleKey: 'gold',      icon: '🪙' },
+  t_mixer5:         { id: 't_mixer5',         name: '配合マイスター',       desc: '「配合を5回実行」を達成で獲得',                             isRainbow: false, styleKey: 'alchemy',   icon: '🧬' },
+  t_slayer100:      { id: 't_slayer100',      name: '百戦錬磨の狩人',       desc: '「モンスターを100体討伐」を達成で獲得',                     isRainbow: false, styleKey: 'crimson',   icon: '⚔️' },
+  t_zukan50:        { id: 't_zukan50',        name: 'モンスター博士',       desc: '「図鑑を合計50種登録」を達成で獲得',                        isRainbow: false, styleKey: 'sapphire',  icon: '📚' },
+  t_skyexplorer:    { id: 't_skyexplorer',    name: '蒼穹の冒険家',         desc: '「Stage 5「星屑の天空神殿」へ出航」を達成で獲得',           isRainbow: false, styleKey: 'sky',       icon: '🌌' },
+  t_abysswalker:    { id: 't_abysswalker',    name: '奈落の踏破者',         desc: '「ダンジョン8Fに到達」を達成で獲得',                        isRainbow: false, styleKey: 'emerald',   icon: '🗝️' },
+  t_slayer300:      { id: 't_slayer300',      name: '歴戦の討伐王',         desc: '「モンスターを300体討伐」を達成で獲得',                     isRainbow: false, styleKey: 'amber',     icon: '🗡️' },
+  t_shiny:          { id: 't_shiny',          name: '虹色ハンター',         desc: '「色違いモンスターを仲間にする」を達成で獲得',               isRainbow: true,  styleKey: 'rainbow',   icon: '🌈' },
+  t_dungeon6:       { id: 't_dungeon6',       name: '深淵の征服者',         desc: '「ダンジョン6F以降で50体討伐」を達成で獲得',                 isRainbow: true,  styleKey: 'abyss',     icon: '👿' },
+  t_alchemist:      { id: 't_alchemist',      name: '伝説の錬金術師',       desc: '「配合を30回実行」を達成で獲得',                            isRainbow: true,  styleKey: 'goldrose',  icon: '⚗️' },
+  t_zukan100:       { id: 't_zukan100',       name: '博識の賢者',           desc: '「図鑑を合計100種登録」を達成で獲得',                       isRainbow: true,  styleKey: 'indigo',    icon: '📖' },
+  t_champion:       { id: 't_champion',       name: 'エルディアの覇者',     desc: '「プレイヤーLv.100に到達」を達成で獲得',                    isRainbow: true,  styleKey: 'imperial',  icon: '👑' },
+  t_sanctuary:      { id: 't_sanctuary',      name: '聖域の守護者',         desc: '「最終ステージ「創世の光の聖域」へ出航」で獲得',             isRainbow: true,  styleKey: 'aurora',    icon: '✨' },
+  t_genesis:        { id: 't_genesis',        name: '創世の創造神',         desc: '「No.100 創世神ジェネシスを図鑑登録」を達成で獲得',           isRainbow: true,  styleKey: 'celestial', icon: '🌟' },
+  t_zukan200:       { id: 't_zukan200',       name: '真・図鑑王',           desc: '「図鑑を合計200種登録」を達成で獲得',                       isRainbow: true,  styleKey: 'galaxy',    icon: '🪐' },
+  t_gacha_medalist: { id: 't_gacha_medalist', name: '幸運のメダリスト',     desc: 'ガチャラボ限定！設定効果：モンスタードロップ率 1.5倍',       isRainbow: false, styleKey: 'gold',      icon: '🌟' },
+  t_gacha_master:   { id: 't_gacha_master',   name: '星屑のガチャマスター', desc: 'ガチャラボ限定！設定効果：配合成功率 +2.5%',                 isRainbow: true,  styleKey: 'rainbow',   icon: '👑' }
 };
 
 function getTitleObj(titleId) {
   return (titleId && PLAYER_TITLES[titleId]) ? PLAYER_TITLES[titleId] : null;
 }
-  const MISSION_DEFS = [
+const MISSION_DEFS = [
   // ===== 簡単（チュートリアル含む） =====
   {
     id: 'm_tut_port',
@@ -4764,7 +5668,7 @@ function getTitleObj(titleId) {
     getVal: () => gold,
     reward: { type: 'title', titleId: 't_merchant' }
   },
-    // ===== 普通 =====
+  // ===== 普通 =====
   {
     id: 'm_norm_stage2',
     diff: 'normal',
@@ -5092,6 +5996,7 @@ let pendingFacility = null;
 let insideTriggerId = null;
 let nearbyPromptId = null;
 let isMixingAnim = false;
+let isGachaBusy = false;
 let isEnteringField = false;
 let fieldSessionId = 0;
 let confirmCallback = null;
@@ -5259,6 +6164,7 @@ function isBlockedRaw(zone, areaIdx, nx, ny) {
     if (Math.hypot(nx - townPotionShop.x, ny - townPotionShop.y) < 0.95) return true;
     if (Math.hypot(nx - townTitleShop.x, ny - townTitleShop.y) < 0.95) return true;
     if (Math.hypot(nx - townDungeon.x, ny - townDungeon.y) < 0.98) return true;
+    if (Math.hypot(nx - townGachaLab.x, ny - townGachaLab.y) < 0.95) return true;
     for (let i = 0; i < townHouses.length; i++) {
       const h = townHouses[i];
       if (Math.hypot(nx - h.x, ny - h.y) < 1.05) return true;
@@ -5388,7 +6294,8 @@ function isNpcBlocked(nx, ny, selfNpc = null) {
     { obj: townSettings, rad: 1.32, backRad: 1.90 },
     { obj: townPotionShop, rad: 1.25, backRad: 1.75 },
     { obj: townTitleShop, rad: 1.25, backRad: 1.75 },
-    { obj: townDungeon, rad: 1.42, backRad: 2.30 }
+    { obj: townDungeon, rad: 1.42, backRad: 2.30 },
+    { obj: townGachaLab, rad: 1.32, backRad: 1.95 }
   ];
   for (let i = 0; i < facilities.length; i++) {
     const f = facilities[i];
@@ -5565,7 +6472,7 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     rawPts[rawPts.length - 1] = { x: goalX, y: goalY };
   }
   return rawPts;
-}
+  }
   function spawnMonster(typeOverride = null) {
   if (currentZone !== 'field' && currentZone !== 'dungeon') return;
   let pool = null;
@@ -5647,8 +6554,9 @@ function findGridPath(startX, startY, goalX, goalY, avoidFacilityId = null) {
     showOverlayToast(`🌈✨ 激レア色違い「${spec.name}」が出現した！！`);
     setLog(`🌈✨ 超希少な虹色に輝く色違い『${spec.name}』が出現！`);
   }
-      }
-  function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') {
+}
+
+function enterTown(fromField = false, customMsg = null, spawnPlace = 'default') {
   finalizeDungeon10ChestIfOpening(true);
   currentZone = 'town';
   fieldSessionId++;
@@ -5933,6 +6841,7 @@ async function enterDungeon(floor = 1, fromDir = 'enter') {
     draw();
   }
 }
+
 function returnToTown() {
   if (currentZone === 'town') return;
   if (currentZone === 'dungeon') {
@@ -6325,7 +7234,8 @@ const RAINBOW_LUT_B = new Uint8Array(360 * 32);
     }
   }
 })();
-  class PixelCanvas {
+
+class PixelCanvas {
   constructor(w, h) {
     this.w = w | 0;
     this.h = h | 0;
@@ -6510,8 +7420,9 @@ const RAINBOW_LUT_B = new Uint8Array(360 * 32);
     c.putImageData(imgData, 0, 0);
     return cv;
   }
-                                                           }
-  function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 0.5, anchorY = 0.88) {
+}
+
+function drawPixelSprite(targetCtx, spriteCanvas, cx, cy, pixelScale, anchorX = 0.5, anchorY = 0.88) {
   if (!spriteCanvas || !spriteCanvas.width || !spriteCanvas.height) return;
   const dw = Math.round(spriteCanvas.width * pixelScale);
   const dh = Math.round(spriteCanvas.height * pixelScale);
@@ -6709,7 +7620,8 @@ const TOWN_ASSET_GIFS = {
   settings: ['設定工房.gif'],
   dungeon:  ['ダンジョン.gif'],
   revive:   ['魂の神殿 (復活所) .gif', '魂の神殿（復活所）.gif', '魂の神殿（復活所） .gif', '魂の神殿(復活所).gif'],
-  chest:    ['宝箱.gif']
+  chest:    ['宝箱.gif'],
+  gacha:    ['ガチャラボ.gif']
 };
 
 let dungeonUpStairImg = null;
@@ -6964,7 +7876,7 @@ function lzwDecodeGif(minCodeSize, data, pixelCount) {
     oldCode = code;
   }
   return output;
-}
+    }
 function decodeGifBuffer(arrayBuffer, opts = null) {
   const bytes = new Uint8Array(arrayBuffer);
   if (bytes.length < 13) throw new Error('GIF_TOO_SHORT');
@@ -7283,8 +8195,9 @@ function releaseUnusedZoneCaches(targetZone) {
   if (typeof godRaysCacheCv !== 'undefined') godRaysCacheCv = null;
   evictOldMonsterGifs(true);
   markDrawDirty();
-          }
-  function ensureAssetGifLoaded(assetKey) {
+}
+
+function ensureAssetGifLoaded(assetKey) {
   const cands = TOWN_ASSET_GIFS[assetKey];
   if (!cands || cands.length === 0) return;
   if (isTitleActive && !isStartingFromTitle && !startBgReadyDone) return Promise.resolve();
@@ -7480,7 +8393,7 @@ function drawAssetGifOrFallback(assetKey, cx, cy, targetMaxSize, timerSec, fallb
   if (fallbackFn) fallbackFn();
   return false;
 }
-  function onMonsterGifReady(type) {
+function onMonsterGifReady(type) {
   for (const key of PORTRAIT_URL_CACHE.keys()) {
     if (key.startsWith(`${type}_`)) PORTRAIT_URL_CACHE.delete(key);
   }
@@ -7940,8 +8853,8 @@ function createPortraitImg(type, cssSize = 56, isShiny = false, isDead = false, 
   }
   img.src = getPortraitDataUrl(type, cssSize, isShiny, isDead);
   return img;
-}
-// ==========================================
+  }
+  // ==========================================
 // UI・ミッション・称号・施設モーダル制御
 // ==========================================
 function buildTitleBadgeHtml(titleId, compact = false) {
@@ -8086,8 +8999,9 @@ function updateMissionTrackerUI() {
   }
   const wPct = `${Math.round((st.cur / Math.max(1, st.target)) * 100)}%`;
   if (barEl && barEl.style.width !== wPct) barEl.style.width = wPct;
-    }
-  function refreshMissionStates(silent = false) {
+}
+
+function refreshMissionStates(silent = false) {
   let newlyCompleted = null;
   for (let i = 0; i < MISSION_DEFS.length; i++) {
     const m = MISSION_DEFS[i];
@@ -8294,6 +9208,7 @@ function renderMissionModal() {
   });
   listEl.appendChild(frag);
 }
+
 function openTitleShopModal() {
   playSe('ui');
   activeModal = 'titleshop';
@@ -8318,8 +9233,11 @@ function equipPlayerTitle(titleId) {
   const t = getTitleObj(equippedTitleId);
   if (t) {
     const icon = t.icon || (t.isRainbow ? '🌈' : '👑');
-    showOverlayToast(`${icon} 称号「${t.name}」を頭上に設定しました！`);
-    setLog(`👑 称号「${icon}${t.name}」を設定！プレイヤーの頭上に表示されます（ランキング公開時にも反映）。`);
+    let effNote = '';
+    if (t.id === 't_gacha_medalist') effNote = '（設定効果：モンスタードロップ率1.5倍発動！）';
+    else if (t.id === 't_gacha_master') effNote = '（設定効果：配合成功率+2.5%発動！）';
+    showOverlayToast(`${icon} 称号「${t.name}」を頭上に設定しました！${effNote}`);
+    setLog(`👑 称号「${icon}${t.name}」を設定！${effNote || 'プレイヤーの頭上に表示されます（ランキング公開時にも反映）。'}`);
   } else {
     showOverlayToast('称号を外しました');
   }
@@ -8381,7 +9299,7 @@ function renderTitleShopModal() {
 }
 
 function switchGuideTab(tab) {
-  activeGuideTab = ['mission', 'mix', 'battle', 'town'].includes(tab) ? tab : 'mission';
+  activeGuideTab = ['mission', 'mix', 'battle', 'town', 'gacha'].includes(tab) ? tab : 'mission';
   playSe('ui');
   renderGuideModal();
 }
@@ -8403,14 +9321,14 @@ function renderGuideModal() {
         `<ul class="guide-list">` +
           `<li>画面左上の<b>ミッション表示</b>を見れば、次にやるべき目標が一目で分かります！</li>` +
           `<li>画面右下の「<b>🎯 ミッション</b>」ボタンから、<b>簡単・普通・難しい</b>全ミッションの確認と報酬受取ができます。</li>` +
-          `<li>条件を達成したら左のガイドかミッション画面をタップして、<b>ゴールド・ポーション・称号</b>を受け取りましょう！</li>` +
+          `<li>条件を達成したら左のガイドかミッション画面をタップして、<b>ゴールド・ポーション・ガチャメダル・称号</b>を受け取りましょう！</li>` +
         `</ul>` +
       `</div>` +
       `<div class="guide-card">` +
         `<div class="guide-card-head">👑 2. 称号の獲得と設定方法</div>` +
         `<ul class="guide-list">` +
-          `<li>特定のミッションを達成すると、報酬として「<b>称号</b>」が手に入ります。</li>` +
-          `<li>難しいミッション報酬の称号は<b>🌈 虹色やオーロラなど特別なデザインで輝く</b>称号です！</li>` +
+          `<li>特定のミッションや<b>🔮 ガチャラボ</b>の報酬として「<b>称号</b>」が手に入ります。</li>` +
+          `<li>難しいミッションやガチャ報酬の称号は<b>🌈 虹色や特別なデザインで輝く</b>ほか、特別な<b>設定効果</b>を持つものもあります！</li>` +
           `<li>街の東側（預かり所の北）にある紅白屋台「<b>👑 称号設定所</b>」で称号を設定すると、<b>プレイヤーの頭上</b>と<b>ランキング掲示板</b>に表示されます！</li>` +
         `</ul>` +
       `</div>`;
@@ -8430,7 +9348,7 @@ function renderGuideModal() {
           `<li><b>No.51〜100</b>のモンスターは野生ドロップしない<b>配合限定</b>です（配合レシピは📚王立図書館で確認できます）。</li>` +
           `<li><b>失敗リスク：</b>成功率に外れると選んだ2体と費用は消滅します。大切なモンスターは右上の「<b>🔒 鍵ボタン</b>」で保護しましょう！</li>` +
           `<li><b>特別ルール：</b>⭐初期スライムは配合不可／⚔️ダンジョンモンスター（No.101〜）を混ぜると結果は必ずNo.1になります。</li>` +
-          `<li><b>🎉 土日イベント：</b>毎週土日は配合成功率が<b>＋5%</b>アップ！</li>` +
+          `<li><b>🎉 土日イベント：</b>毎週土日は配合成功率が<b>＋5%</b>アップ！さらにガチャ限定称号で成功率アップも可能！</li>` +
         `</ul>` +
       `</div>`;
   } else if (activeGuideTab === 'battle') {
@@ -8444,11 +9362,39 @@ function renderGuideModal() {
         `</ul>` +
       `</div>` +
       `<div class="guide-card">` +
-        `<div class="guide-card-head">⚔️ 2. バトル・攻撃タイプ・ドロップ</div>` +
+        `<div class="guide-card-head">⚔️ 2. バトル・攻撃タイプ・ドロップ・レベル</div>` +
         `<ul class="guide-list">` +
           `<li>味方モンスターは <b>近距離（No.1〜50・101〜125）</b>／<b>中距離（No.51〜75・126〜150）</b>／<b>遠距離（No.76〜100）</b> の3タイプに分かれています。</li>` +
           `<li>プレイヤーのHPと攻撃力は「パーティーの平均の半分」になるため、強い仲間を編成するほど主人公も強くなります！</li>` +
           `<li>野生ドロップは<b>No.1(10%)〜No.50(0.1%)</b>（ダンジョン1F〜10Fも同様）。<b>土日はドロップ率2倍！</b></li>` +
+          `<li><b>レベル上限：</b>プレイヤーLvは最大999まで上がりますが、<b>Lv.500以降</b>はレベルが上がりにくくなります！</li>` +
+        `</ul>` +
+      `</div>`;
+  } else if (activeGuideTab === 'gacha') {
+    area.innerHTML =
+      `<div class="guide-card">` +
+        `<div class="guide-card-head">🔮 1. ガチャラボの場所と回し方</div>` +
+        `<ul class="guide-list">` +
+          `<li>水都エルディアの東側（東の運河の橋を渡った先・ピンクとミント色の建物）に「<b>🔮 ガチャラボ</b>」があります！</li>` +
+          `<li>建物前の<b>○を踏む</b>とガチャ画面が開き、<b>ガチャメダル 1枚</b>で1回ガチャ、<b>10枚</b>で10連ガチャを回せます。</li>` +
+          `<li>限定称号が当たると<b>虹色に輝くカプセル</b>が出現！なお、<b>一度出た限定称号は二度とガチャから出ません</b>（重複なし）。</li>` +
+        `</ul>` +
+      `</div>` +
+      `<div class="guide-card">` +
+        `<div class="guide-card-head">🏅 2. ガチャメダルの集め方（最大99枚）</div>` +
+        `<ul class="guide-list">` +
+          `<li><b>Stage 6〜Stage 10：</b>野生モンスターを倒すと低確率でドロップします（Stage 6：0.1% 〜 Stage 10：0.3%）。</li>` +
+          `<li><b>ダンジョン 10F：</b>フロア中央にある「<b>🎁 宝箱</b>」を開けるとガチャメダルを1枚獲得できます（1時間後に再出現）。</li>` +
+          `<li><b>ミッション報酬：</b>難しいミッションを達成すると、報酬として大量のガチャメダルを受け取れます！</li>` +
+        `</ul>` +
+      `</div>` +
+      `<div class="guide-card">` +
+        `<div class="guide-card-head">👑 3. ガチャ限定称号の特別な「設定効果」</div>` +
+        `<ul class="guide-list">` +
+          `<li>ガチャで獲得した称号を「<b>👑 称号設定所</b>」で装備（設定）すると、冒険や配合が有利になる<b>設定効果</b>が発動します！</li>` +
+          `<li>🌟 <b>幸運のメダリスト</b>（確率 0.6%）：設定中、<b>モンスタードロップ率 1.5倍</b>！</li>` +
+          `<li>👑 <b>星屑のガチャマスター</b>（確率 0.4%）：設定中、<b>配合成功率 +2.5%</b>！</li>` +
+          `<li>※その他、外れ枠でも <b>300G〜10,000G</b> の大量ゴールドが獲得できます！</li>` +
         `</ul>` +
       `</div>`;
   } else {
@@ -8466,12 +9412,435 @@ function renderGuideModal() {
         `<ul class="guide-list">` +
           `<li><b>毎日イベント：</b>毎日 <b>8時・12時・20時</b> から1時間、討伐の<b>EXP＆ゴールドが2倍</b>！</li>` +
           `<li><b>土日イベント：</b>毎週土日は <b>ドロップ率2倍 ＆ 配合成功率＋5%</b>！</li>` +
-          `<li><b>街の施設：</b>「🏰 エルディア城」で記録確認、「📚 王立図書館」で図鑑300種確認、「🏆 掲示板」で全国ランキング参加、「⚙️ 設定工房」で音量・引継ぎ・コード入力が可能です！</li>` +
+          `<li><b>街の施設：</b>「🏰 エルディア城」で記録確認、「🔮 ガチャラボ」でメダルガチャ、「📚 王立図書館」で図鑑300種確認、「🏆 掲示板」で全国ランキング参加、「⚙️ 設定工房」で音量・引継ぎ・コード入力が可能です！</li>` +
         `</ul>` +
       `</div>`;
   }
 }
-  function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
+
+// ==========================================
+// 🔮 ガチャラボ（ファンタジーガチャ）システム
+// ==========================================
+const GACHA_EXCLUSIVE_TITLES = [
+  {
+    id: 't_gacha_medalist',
+    name: '幸運のメダリスト',
+    desc: '設定効果：モンスタードロップ率 1.5倍',
+    icon: '🌟',
+    style: 'gold',
+    rate: 0.6
+  },
+  {
+    id: 't_gacha_master',
+    name: '星屑のガチャマスター',
+    desc: '設定効果：配合成功率 +2.5%',
+    icon: '👑',
+    style: 'rainbow',
+    rate: 0.4
+  }
+];
+
+const GACHA_GOLD_REWARDS = [
+  { amount: 300,   weight: 40 },
+  { amount: 500,   weight: 34 },
+  { amount: 1000,  weight: 18 },
+  { amount: 3000,  weight: 5 },
+  { amount: 5000,  weight: 1.7 },
+  { amount: 10000, weight: 0.3 }
+];
+
+const gachaWait = ms => new Promise(res => setTimeout(res, ms));
+let gachaDomeInitialized = false;
+
+function resizeGachaMachineScale() {
+  const scene = document.getElementById('gachaScene');
+  const machine = document.getElementById('gachaMachine');
+  if (!scene || !machine) return;
+  const h = scene.clientHeight;
+  if (h <= 0) return;
+  const sc = Math.max(0.50, Math.min(1.0, (h - 36) / 390));
+  machine.style.setProperty('--m-scale', sc.toFixed(3));
+}
+
+function initGachaDomeBalls() {
+  const container = document.getElementById('gachaDomeBalls');
+  if (!container) return;
+  if (gachaDomeInitialized && container.children.length > 0) return;
+  gachaDomeInitialized = true;
+  container.innerHTML = '';
+  const ballClasses = ['b-purple', 'b-green', 'b-orange', 'b-red', 'b-blue'];
+  const count = 18;
+  for (let i = 0; i < count; i++) {
+    const ball = document.createElement('div');
+    const styleClass = ballClasses[i % ballClasses.length];
+    ball.className = `gacha-dome-ball ${styleClass}`;
+    const col = i % 4;
+    const row = Math.floor(i / 4);
+    const left = 14 + col * 42 + (Math.random() * 10 - 5);
+    const bottom = 8 + row * 32 + (Math.random() * 8 - 4);
+    const rot = Math.floor(Math.random() * 360);
+    ball.style.left = `${left}px`;
+    ball.style.bottom = `${bottom}px`;
+    ball.style.setProperty('--rot', `${rot}deg`);
+    ball.style.setProperty('--dx', `${(Math.random() - 0.5) * 14}px`);
+    ball.style.setProperty('--dy', `${-8 - Math.random() * 16}px`);
+    ball.style.setProperty('--dr', `${(Math.random() - 0.5) * 45}deg`);
+    container.appendChild(ball);
+  }
+}
+
+function setGachaMessage(txt) {
+  const el = document.getElementById('gachaSceneMessage');
+  if (el) {
+    el.dataset.twemojiDone = '1';
+    el.innerHTML = toTwemojiHtml(txt, true);
+  }
+}
+
+function setGachaStatus(txt) {
+  const el = document.getElementById('gachaStatusMsg');
+  if (el) {
+    el.dataset.twemojiDone = '1';
+    el.innerHTML = toTwemojiHtml(txt, true);
+  }
+}
+
+function renderGachaUI() {
+  const medalEl = document.getElementById('gachaMedalVal');
+  if (medalEl) medalEl.textContent = gachaMedals;
+  const singleBtn = document.getElementById('gachaBtnSingle');
+  const multiBtn = document.getElementById('gachaBtnMulti');
+  const closeBtn = document.getElementById('gachaCloseBtn');
+  if (singleBtn) singleBtn.disabled = isGachaBusy || gachaMedals < 1;
+  if (multiBtn) multiBtn.disabled = isGachaBusy || gachaMedals < 10;
+  if (closeBtn) closeBtn.disabled = isGachaBusy;
+  syncAudioUI();
+}
+
+function openGachaModal() {
+  playSe('ui');
+  activeModal = 'gacha';
+  pendingFacility = null;
+  initGachaDomeBalls();
+  const stage = document.getElementById('gachaSingleRewardStage');
+  if (stage) stage.innerHTML = '';
+  const scene = document.getElementById('gachaScene');
+  if (scene) scene.classList.remove('fever');
+  const dropCapsule = document.getElementById('gachaDropCapsule');
+  if (dropCapsule) {
+    dropCapsule.className = '';
+    dropCapsule.style.opacity = '0';
+  }
+  setGachaMessage('✨ メダルを入れてハンドルを回そう！');
+  const allTitlesGot = GACHA_EXCLUSIVE_TITLES.every(t => unlockedTitles.includes(t.id));
+  setGachaStatus(allTitlesGot ? '全限定称号獲得済み！（ゴールド排出中）' : '限定称号（重複なし）を獲得しよう！');
+  renderGachaUI();
+  const modal = document.getElementById('gachaModal');
+  if (modal) modal.classList.remove('hidden');
+  requestAnimationFrame(() => resizeGachaMachineScale());
+}
+
+function randomGachaReward() {
+  const rnd = Math.random() * 100;
+  let acc = 0;
+
+  const hasMaster = unlockedTitles.includes('t_gacha_master');
+  const hasMedalist = unlockedTitles.includes('t_gacha_medalist');
+
+  if (!hasMaster) {
+    acc += 0.4;
+    if (rnd < acc) {
+      return { type: 'title', ...GACHA_EXCLUSIVE_TITLES[1] };
+    }
+  }
+  if (!hasMedalist) {
+    acc += 0.6;
+    if (rnd < acc) {
+      return { type: 'title', ...GACHA_EXCLUSIVE_TITLES[0] };
+    }
+  }
+
+  const totalW = GACHA_GOLD_REWARDS.reduce((sum, r) => sum + r.weight, 0);
+  let n = Math.random() * totalW;
+  for (let i = 0; i < GACHA_GOLD_REWARDS.length; i++) {
+    const r = GACHA_GOLD_REWARDS[i];
+    n -= r.weight;
+    if (n < 0) return { type: 'gold', amount: r.amount };
+  }
+  return { type: 'gold', amount: 300 };
+}
+
+function applyGachaReward(rew) {
+  if (!rew) return;
+  if (rew.type === 'gold') {
+    gold += rew.amount;
+  } else if (rew.type === 'title') {
+    if (!unlockedTitles.includes(rew.id)) {
+      unlockedTitles.push(rew.id);
+    }
+  }
+}
+
+function getGachaCapsuleGradient(reward) {
+  if (reward.type === 'title') {
+    return 'linear-gradient(135deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899)';
+  }
+  const palettes = [
+    'radial-gradient(circle at 30% 25%, rgba(255,255,255,0.8) 0%, transparent 32%), linear-gradient(135deg, #9333ea 45%, #fbbf24 46%, #fbbf24 54%, #f3e8ff 55%)',
+    'radial-gradient(circle at 30% 25%, rgba(255,255,255,0.8) 0%, transparent 32%), linear-gradient(135deg, #059669 45%, #fbbf24 46%, #fbbf24 54%, #d1fae5 55%)',
+    'radial-gradient(circle at 30% 25%, rgba(255,255,255,0.8) 0%, transparent 32%), linear-gradient(135deg, #d97706 45%, #fef08a 46%, #fef08a 54%, #fef3c7 55%)',
+    'radial-gradient(circle at 30% 25%, rgba(255,255,255,0.8) 0%, transparent 32%), linear-gradient(135deg, #e11d48 45%, #fbbf24 46%, #fbbf24 54%, #ffe4e6 55%)',
+    'radial-gradient(circle at 30% 25%, rgba(255,255,255,0.8) 0%, transparent 32%), linear-gradient(135deg, #2563eb 45%, #fbbf24 46%, #fbbf24 54%, #dbeafe 55%)'
+  ];
+  return palettes[Math.floor(Math.random() * palettes.length)];
+}
+
+function showGachaSingleRewardCard(rew, stepNum = 1, totalTimes = 1) {
+  const stage = document.getElementById('gachaSingleRewardStage');
+  if (!stage) return;
+  stage.innerHTML = '';
+
+  const card = document.createElement('div');
+  const isWin = rew.type === 'title';
+  card.className = `gacha-reward-card ${isWin ? 'rainbow' : ''}`;
+  const stepBadge = totalTimes > 1 ? `<div class="gacha-reward-step-badge">${stepNum} / ${totalTimes} 回目</div>` : '';
+
+  if (isWin) {
+    card.innerHTML =
+      `${stepBadge}` +
+      `<div class="gacha-reward-icon">${toTwemojiHtml(rew.icon, true)}</div>` +
+      `<div class="gacha-reward-name">限定称号獲得！（重複なし）</div>` +
+      `<div class="gacha-reward-detail">${buildTitleBadgeHtml(rew.id)}</div>` +
+      `<div style="font-size:9px; color:#bae6fd; font-weight:800; margin-top:4px;">${toTwemojiHtml(rew.desc, true)}</div>`;
+  } else {
+    card.innerHTML =
+      `${stepBadge}` +
+      `<div class="gacha-reward-icon">${toTwemojiHtml('🪙', false)}</div>` +
+      `<div class="gacha-reward-name">ゴールド獲得</div>` +
+      `<div class="gacha-reward-detail">+${rew.amount.toLocaleString()} G</div>`;
+  }
+  stage.appendChild(card);
+}
+
+function showGachaMultiResultModal(results) {
+  const modal = document.getElementById('gachaMultiResultModal');
+  const grid = document.getElementById('gachaMultiResultGrid');
+  if (!modal || !grid) return;
+  grid.dataset.twemojiDone = '1';
+  grid.innerHTML = '';
+
+  results.forEach(r => {
+    const isWin = r.type === 'title';
+    const slot = document.createElement('div');
+    slot.className = `gacha-result-slot ${isWin ? 'win' : ''}`;
+    slot.innerHTML =
+      `<div class="gacha-result-slot-icon">${toTwemojiHtml(isWin ? r.icon : '🪙', true)}</div>` +
+      `<div class="gacha-result-slot-info">` +
+        `<div class="gacha-result-slot-name">${toTwemojiHtml(isWin ? r.name : 'ゴールド', true)}</div>` +
+        `<div class="gacha-result-slot-val">${isWin ? toTwemojiHtml('✨ 限定称号！', true) : '+' + r.amount.toLocaleString() + ' G'}</div>` +
+      `</div>`;
+    grid.appendChild(slot);
+  });
+
+  modal.classList.remove('hidden');
+}
+
+function closeGachaMultiResultModal() {
+  playSe('gachaClick');
+  const modal = document.getElementById('gachaMultiResultModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function openGachaRatesModal() {
+  playSe('gachaClick');
+  const tList = document.getElementById('gachaRatesTitleList');
+  const gList = document.getElementById('gachaRatesGoldList');
+  if (!tList || !gList) return;
+  tList.dataset.twemojiDone = '1';
+  gList.dataset.twemojiDone = '1';
+  tList.innerHTML = '';
+  gList.innerHTML = '';
+
+  GACHA_EXCLUSIVE_TITLES.forEach(t => {
+    const owned = unlockedTitles.includes(t.id);
+    const row = document.createElement('div');
+    row.className = 'gacha-table-row';
+    row.innerHTML =
+      `<div style="min-width:0; flex:1;">` +
+        `${buildTitleBadgeHtml(t.id)}` +
+        `<div style="font-size:9.5px; color:#cbd5e1; font-weight:800; margin-top:3px;">${toTwemojiHtml(t.desc, true)}</div>` +
+      `</div>` +
+      `<div style="font-weight:900; color:${owned ? '#94a3b8' : '#f472b6'}; text-align:right; flex-shrink:0;">` +
+        `${owned ? '✓ 獲得済<br><span style="font-size:9px;">排出なし</span>' : t.rate.toFixed(1) + '%'}` +
+      `</div>`;
+    tList.appendChild(row);
+  });
+
+  GACHA_GOLD_REWARDS.forEach(g => {
+    const row = document.createElement('div');
+    row.className = 'gacha-table-row';
+    row.innerHTML =
+      `<div>${toTwemojiHtml('🪙', false)} <b>${g.amount.toLocaleString()} G</b></div>` +
+      `<div style="font-weight:900; color:#fde047;">${g.weight}%</div>`;
+    gList.appendChild(row);
+  });
+
+  const modal = document.getElementById('gachaRatesModal');
+  if (modal) modal.classList.remove('hidden');
+}
+
+function closeGachaRatesModal() {
+  playSe('gachaClick');
+  const modal = document.getElementById('gachaRatesModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+async function startGacha(times) {
+  if (isGachaBusy) return;
+  if (gachaMedals < times) {
+    playSe('gachaShake');
+    setGachaMessage(`⚠️ ガチャメダルが足りません！（必要: ${times}枚）`);
+    showOverlayToast(`⚠️ ガチャメダルが足りません！（必要: ${times}枚）`);
+    return;
+  }
+
+  isGachaBusy = true;
+  gachaMedals -= times;
+  saveGame(true);
+  renderGachaUI();
+  renderAllUI();
+
+  const skipEl = document.getElementById('gachaSkipAnimCheck');
+  const isSkip = Boolean(skipEl && skipEl.checked);
+  const scene = document.getElementById('gachaScene');
+  const machine = document.getElementById('gachaMachine');
+  const handle = document.getElementById('gachaHandle');
+  const dropCapsule = document.getElementById('gachaDropCapsule');
+  const dropBall = document.getElementById('gachaDropCapsuleBall');
+  const singleStage = document.getElementById('gachaSingleRewardStage');
+
+  if (singleStage) singleStage.innerHTML = '';
+
+  if (times === 10 && isSkip) {
+    playSe('gachaHandle');
+    const results = [];
+    let gotTitleNames = [];
+    let totalGoldWon = 0;
+    for (let i = 0; i < 10; i++) {
+      const rew = randomGachaReward();
+      applyGachaReward(rew);
+      results.push(rew);
+      if (rew.type === 'title') gotTitleNames.push(rew.name);
+      else totalGoldWon += rew.amount;
+    }
+    saveGame(true);
+    showGachaMultiResultModal(results);
+    isGachaBusy = false;
+    renderGachaUI();
+    renderAllUI();
+    setGachaMessage('🎉 10連ガチャ完了！');
+    setGachaStatus(gotTitleNames.length > 0 ? `🌟 限定称号「${gotTitleNames.join('・')}」獲得！` : `🪙 合計 +${totalGoldWon.toLocaleString()}G 獲得！`);
+    if (gotTitleNames.length > 0) {
+      playSe('gachaOpenRainbow');
+      setLog(`🔮 ガチャラボ10連で限定称号「${gotTitleNames.join('・')}」と ${totalGoldWon.toLocaleString()} G を獲得した！`);
+    } else {
+      playSe('gachaOpenNormal');
+      setLog(`🔮 ガチャラボ10連で合計 ${totalGoldWon.toLocaleString()} G を獲得した！`);
+    }
+    return;
+  }
+
+  const multiResults = [];
+  let gotTitleNames = [];
+  let totalGoldWon = 0;
+
+  for (let step = 0; step < times; step++) {
+    if (singleStage) singleStage.innerHTML = '';
+
+    const rew = randomGachaReward();
+    applyGachaReward(rew);
+    multiResults.push(rew);
+    if (rew.type === 'title') gotTitleNames.push(rew.name);
+    else totalGoldWon += rew.amount;
+
+    const isWin = rew.type === 'title';
+
+    setGachaMessage(`魔導ガチャ起動中… (${step + 1}/${times})`);
+    setGachaStatus('魔法カプセルを召喚中…');
+
+    if (scene) {
+      if (isWin) {
+        scene.classList.add('fever');
+        playSe('gachaFever');
+      } else {
+        scene.classList.remove('fever');
+      }
+    }
+
+    if (machine) machine.classList.add('shake');
+    if (handle) {
+      handle.classList.remove('turn');
+      void handle.offsetWidth;
+      handle.classList.add('turn');
+    }
+    playSe('gachaHandle');
+    playSe('gachaShake');
+
+    await gachaWait(isSkip ? 200 : 520);
+    if (machine) machine.classList.remove('shake');
+
+    if (dropCapsule && dropBall) {
+      dropCapsule.className = '';
+      dropCapsule.style.opacity = '0';
+      dropBall.style.background = getGachaCapsuleGradient(rew);
+      if (isWin) dropCapsule.classList.add('rainbow');
+      void dropCapsule.offsetWidth;
+      dropCapsule.classList.add('roll');
+    }
+    playSe('gachaDrop');
+
+    await gachaWait(isSkip ? 340 : 820);
+    playSe('gachaBounce');
+
+    if (dropCapsule) {
+      dropCapsule.style.opacity = '0';
+      dropCapsule.className = '';
+    }
+
+    if (isWin) {
+      playSe('gachaOpenRainbow');
+      setGachaMessage(times > 1 ? `(${step + 1}/${times}) 🌈 超激レア！！限定称号を獲得！！` : '🌈 超激レア！！限定称号を獲得！！');
+    } else {
+      playSe('gachaOpenNormal');
+      setGachaMessage(times > 1 ? `(${step + 1}/${times}) 🪙 ゴールドを獲得！！` : '🪙 ゴールドを獲得！！');
+    }
+
+    showGachaSingleRewardCard(rew, step + 1, times);
+
+    await gachaWait(isSkip ? 240 : 720);
+  }
+
+  if (scene) scene.classList.remove('fever');
+  saveGame(true);
+
+  if (times === 10) {
+    if (singleStage) singleStage.innerHTML = '';
+    showGachaMultiResultModal(multiResults);
+  }
+
+  isGachaBusy = false;
+  renderGachaUI();
+  renderAllUI();
+  setGachaStatus(gotTitleNames.length > 0 ? `🌟 限定称号「${gotTitleNames.join('・')}」獲得！（称号設定所で装備可）` : 'ガチャ完了！おめでとうございます！');
+  if (gotTitleNames.length > 0) {
+    showOverlayToast(`🌈 ガチャ限定称号「${gotTitleNames.join('・')}」獲得！`);
+    setLog(`🔮 ガチャラボで限定称号「${gotTitleNames.join('・')}」を獲得！「👑 称号設定所」で設定できます！`);
+  } else {
+    setLog(`🔮 ガチャラボで ${totalGoldWon.toLocaleString()} G を獲得した！`);
+  }
+}
+
+function openConfirmModal(title, bodyHtml, okLabel, okBtnClass, onConfirm) {
   const modal = document.getElementById('confirmModal');
   const tEl = document.getElementById('confirmTitle');
   const bEl = document.getElementById('confirmBody');
@@ -8847,7 +10216,8 @@ function buyPotionsMax() {
   }
   buyPotions(maxBuyable);
 }
-  function healAtFountain(instant = false) {
+
+function healAtFountain(instant = false) {
   if (!missionFlags.usedFountain) {
     missionFlags.usedFountain = true;
     saveGame(true);
@@ -8911,7 +10281,8 @@ function walkToFacility(which) {
     fountain: townFountain,
     potionshop: townPotionShop,
     titleshop: townTitleShop,
-    dungeon: townDungeon
+    dungeon: townDungeon,
+    gacha: townGachaLab
   }[which];
   if (!mapObj) return;
   pendingFacility = which;
@@ -8943,7 +10314,7 @@ function triggerPromptAction() {
       enterDungeon(1, 'enter');
       return;
     }
-    if (['castle', 'gate', 'mix', 'storage', 'library', 'revive', 'guide', 'board', 'settings', 'potionshop', 'titleshop'].includes(nearbyPromptId)) {
+    if (['castle', 'gate', 'mix', 'storage', 'library', 'revive', 'guide', 'board', 'settings', 'potionshop', 'titleshop', 'gacha'].includes(nearbyPromptId)) {
       openFacilityModal(nearbyPromptId);
     }
   } else if (currentZone === 'dungeon') {
@@ -8986,6 +10357,10 @@ function openFacilityModal(which) {
   }
   if (which === 'titleshop') {
     openTitleShopModal();
+    return;
+  }
+  if (which === 'gacha') {
+    openGachaModal();
     return;
   }
   activeModal = which;
@@ -9033,9 +10408,11 @@ function openFacilityModal(which) {
 }
 
 function closeFacilityModal() {
-  if (isMixingAnim) return;
+  if (isMixingAnim || isGachaBusy) return;
   closeConfirmModal();
   closeImportModal();
+  closeGachaRatesModal();
+  closeGachaMultiResultModal();
   if (activeModal) playSe('close');
   activeModal = null;
   zukanRenderToken++;
@@ -9043,7 +10420,7 @@ function closeFacilityModal() {
     clearInterval(rkRefreshTimerId);
     rkRefreshTimerId = null;
   }
-  ['partyModal', 'castleModal', 'mixModal', 'storageModal', 'reviveModal', 'potionShopModal', 'missionModal', 'titleShopModal', 'guideModal', 'gateModal', 'zukanModal', 'boardModal', 'dataModal'].forEach(id => {
+  ['partyModal', 'castleModal', 'mixModal', 'storageModal', 'reviveModal', 'potionShopModal', 'missionModal', 'titleShopModal', 'guideModal', 'gateModal', 'zukanModal', 'boardModal', 'gachaModal', 'dataModal'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
   });
@@ -9052,7 +10429,7 @@ function closeFacilityModal() {
     draw();
   }
 }
-function findHenchLoc(uid) {
+  function findHenchLoc(uid) {
   const pIdx = party.findIndex(m => m.uid === uid);
   if (pIdx !== -1) return { place: 'party', idx: pIdx, mon: party[pIdx] };
   const bIdx = box.findIndex(m => m.uid === uid);
@@ -9234,7 +10611,7 @@ function renderCastleModal() {
   if (cDungNorm) cDungNorm.textContent = `${dungNormCount}/${dungTotal}`;
   if (cDungSh) cDungSh.textContent = `${dungShinyCount}/${dungTotal}`;
 }
-  function updateMixPreviewAndButton() {
+function updateMixPreviewAndButton() {
   const preview = document.getElementById('mixPreview');
   const execBtn = document.getElementById('modalMixExecBtn');
   const hintEl = document.getElementById('mixSelectHint');
@@ -9255,10 +10632,11 @@ function renderCastleModal() {
       const known = discovered.includes(resType);
       const rateColor = rate >= 70 ? '#16a34a' : (rate >= 40 ? '#d97706' : '#dc2626');
       const weekendTag = isWeekendMixEvent() ? ' <span style="color:#db2777;">(🎉土日+5%)</span>' : '';
+      const titleBonusTag = (equippedTitleId === 't_gacha_master') ? ' <span style="color:#9333ea;">(👑称号+2.5%)</span>' : '';
       if (preview) {
         preview.innerHTML = `🧬 <b>No.${MONSTER_SPECS[a.mon.type].no} ${MONSTER_SPECS[a.mon.type].name}</b> × <b>No.${MONSTER_SPECS[b.mon.type].no} ${MONSTER_SPECS[b.mon.type].name}</b><br>` +
           `➡️ 誕生予測：<b style="color:#d97706;">No.${resSpec.no} ${known ? resSpec.name : '？？？'} (Lv.${resLv})</b><br>` +
-          `✨ 成功率：<b style="color:${rateColor}; font-size:11px;">${rate}%</b>${weekendTag} ／ 🪙 費用：<b style="color:${canAfford ? '#b45309' : '#dc2626'}; font-size:11px;">${mixCost.toLocaleString()} G</b>` +
+          `✨ 成功率：<b style="color:${rateColor}; font-size:11px;">${rate}%</b>${weekendTag}${titleBonusTag} ／ 🪙 費用：<b style="color:${canAfford ? '#b45309' : '#dc2626'}; font-size:11px;">${mixCost.toLocaleString()} G</b>` +
           (canAfford ? '' : '<br><span style="color:#dc2626;">※所持ゴールドが不足しています！</span>');
       }
       if (execBtn) {
@@ -9400,12 +10778,13 @@ function confirmMixInModal() {
   const specA = MONSTER_SPECS[a.mon.type];
   const specB = MONSTER_SPECS[b.mon.type];
   const known = discovered.includes(resType);
+  const rateExtra = (isWeekendMixEvent() ? ' 🎉土日+5%込' : '') + (equippedTitleId === 't_gacha_master' ? ' 👑称号+2.5%込' : '');
   openConfirmModal(
     '⚗️ ミックス配合の確認',
     `以下の2体を配合してよろしいですか？<br><br>` +
     `・${a.mon.isShiny ? '🌈' : ''}No.${specA.no} <b>${specA.name}</b> (Lv.${a.mon.lv})<br>` +
     `・${b.mon.isShiny ? '🌈' : ''}No.${specB.no} <b>${specB.name}</b> (Lv.${b.mon.lv})<br><br>` +
-    `➡️ 結果：<b>No.${resSpec.no} ${known ? resSpec.name : '？？？'} (Lv.1)</b>（成功率 <b>${rate}%</b>${isWeekendMixEvent() ? ' 🎉土日+5%込' : ''}）<br>` +
+    `➡️ 結果：<b>No.${resSpec.no} ${known ? resSpec.name : '？？？'} (Lv.1)</b>（成功率 <b>${rate}%</b>${rateExtra}）<br>` +
     `🪙 費用：<b>${mixCost.toLocaleString()} G</b><br>` +
     `<span style="color:#dc2626; font-size:10.5px;">※配合すると選んだ2体と費用は失われます（失敗時も消滅します）。</span>`,
     '✨ 配合する！',
@@ -9598,8 +10977,9 @@ function executeMixInModal() {
     renderMixModal();
     renderAllUI();
   }, 2250);
-      }
-  function expandStorageCapacity() {
+}
+
+function expandStorageCapacity() {
   if (boxCapacity >= MAX_BOX_CAPACITY) return;
   const cost = getBoxExpandCost();
   if (gold < cost) {
@@ -9928,6 +11308,7 @@ function reviveAllMonsters() {
   renderReviveModal();
   renderAllUI();
 }
+
 function renderGateModal() {
   const wkBanner = document.getElementById('gateWeekendBanner');
   if (wkBanner) wkBanner.classList.toggle('hidden', !isWeekendMixEvent());
@@ -10039,8 +11420,12 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
     card.appendChild(img);
 
     const baseDrop = getMonsterDropRate(key);
-    const dropVal = baseDrop > 0 ? Math.min(1, baseDrop * (isWeekend ? 2 : 1)) : 0;
-    const dropRateStr = formatDropRatePct(dropVal) + (dropVal > 0 && isWeekend ? '(土日2倍)' : '');
+    const isMedalistTitle = equippedTitleId === 't_gacha_medalist';
+    const dropVal = baseDrop > 0 ? Math.min(1, baseDrop * (isWeekend ? 2 : 1) * (isMedalistTitle ? 1.5 : 1)) : 0;
+    const dropTags = [];
+    if (isWeekend) dropTags.push('土日2倍');
+    if (isMedalistTitle) dropTags.push('🌟称号1.5倍');
+    const dropRateStr = formatDropRatePct(dropVal) + (dropVal > 0 && dropTags.length > 0 ? `(${dropTags.join('・')})` : '');
     const mixRatePct = getMixSuccessRate(key);
     const mixCostStr = getMixCost(key).toLocaleString() + 'G';
     const roleStr = getAttackRangeLabel(key);
@@ -10068,7 +11453,7 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
   }
   return card;
 }
-  function renderZukanModal() {
+function renderZukanModal() {
   const zGrid = document.getElementById('zukanGrid');
   if (!zGrid) return;
   const token = ++zukanRenderToken;
@@ -10168,8 +11553,8 @@ function buildZukanCardNode(key, isShinyMode, isWeekend, obs, isDungeonMode = fa
   if (cursor < allKeys.length) {
     requestAnimationFrame(appendChunk);
   }
-}
-// ==========================================
+      }
+  // ==========================================
 // Firebase Firestore ランキング通信・キャッシュ・制限時フォールバック
 // ==========================================
 let rkLastErrorType = null;
@@ -10349,8 +11734,8 @@ function decodeFirestoreDoc(doc) {
     };
   }).filter(Boolean);
   return normalizeRankingEntry({ uid, name, bestLv, zukanCount, titleId, party: partyList, updatedAt });
-                                                   }
-  function fetchRankingsFromFirestore(forceRefresh = false) {
+}
+function fetchRankingsFromFirestore(forceRefresh = false) {
   const existingCache = loadRankingCache();
   if (!forceRefresh && existingCache && isRankingCacheFresh(existingCache)) {
     rkLastErrorType = null;
@@ -10419,6 +11804,7 @@ function decodeFirestoreDoc(doc) {
 
   return rkInflightFetch;
 }
+
 function ensureRankingLoadedOnOpen() {
   const cache = loadRankingCache();
   if (!cache || !isRankingCacheFresh(cache)) {
@@ -10904,6 +12290,7 @@ function renderMateHudStrip() {
     if (expFill && expFill.style.width !== expW) expFill.style.width = expW;
   }
 }
+
 function setHudTextIfChanged(id, val) {
   const el = document.getElementById(id);
   const str = String(val);
@@ -10960,9 +12347,11 @@ function renderAllUI() {
   if (activeModal === 'guide') renderGuideModal();
   if (activeModal === 'zukan') renderZukanModal();
   if (activeModal === 'board') renderBoardModal();
+  if (activeModal === 'gacha') renderGachaUI();
   if (activeModal === 'data') renderDataModal();
 }
-  let targetMonster = null;
+
+let targetMonster = null;
 let clickMarker = null;
 const keys = {};
 window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
@@ -11023,7 +12412,8 @@ canvas.addEventListener('wheel', e => {
   const delta = e.deltaY < 0 ? 0.12 : -0.12;
   adjustZoom(delta, true);
 }, { passive: false });
-  function handlePointer(clientX, clientY) {
+
+function handlePointer(clientX, clientY) {
   if (activeModal || isTitleActive || isEnteringField) return;
   const rect = canvas.getBoundingClientRect();
   if (!rect || rect.width <= 0 || rect.height <= 0) return;
@@ -11048,7 +12438,8 @@ canvas.addEventListener('wheel', e => {
       { id: 'settings',   obj: townSettings,   r: 48 },
       { id: 'potionshop', obj: townPotionShop, r: 46 },
       { id: 'titleshop',  obj: townTitleShop,  r: 46 },
-      { id: 'dungeon',    obj: townDungeon,    r: 58 }
+      { id: 'dungeon',    obj: townDungeon,    r: 58 },
+      { id: 'gacha',      obj: townGachaLab,   r: 48 }
     ];
     for (let f of facs) {
       const fp = worldToScreen(f.obj.x, f.obj.y);
@@ -11378,6 +12769,9 @@ function damageWildMonster(mon, dmg, color, attackerMate = null) {
     if (isWeekendMixEvent() && dropChance > 0) {
       dropChance = Math.min(1, dropChance * 2);
     }
+    if (equippedTitleId === 't_gacha_medalist' && dropChance > 0) {
+      dropChance = Math.min(1, dropChance * 1.5);
+    }
     if (giftDrop100x && dropChance > 0) {
       dropChance = Math.min(1, dropChance * 100);
     }
@@ -11479,6 +12873,7 @@ function spawnMonsterAttackEffect(type, startX, startY, targetX, targetY, kind =
     seed: Math.random() * 100
   });
 }
+
 function tryMovePlayerWithCheck(dx, dy, step, checkFn) {
   const len = Math.hypot(dx, dy) || 1;
   const nx = player.x + (dx / len) * step;
@@ -11542,6 +12937,8 @@ function updateInteractPrompt() {
       nextId = 'settings'; label = '⚙️ 設定工房に入る'; cls = 'settings';
     } else if (Math.hypot(player.x - townDungeon.tx, player.y - townDungeon.ty) <= 1.6) {
       nextId = 'dungeon'; label = '⚔️ ダンジョン（1F）に入る'; cls = 'dungeon';
+    } else if (Math.hypot(player.x - townGachaLab.tx, player.y - townGachaLab.ty) <= 1.6) {
+      nextId = 'gacha'; label = '🔮 ガチャラボに入る'; cls = 'gacha';
     }
   } else if (currentZone === 'dungeon' && !activeModal && !isTitleActive && !isEnteringField) {
     if (Math.hypot(player.x - DUNGEON_DOWN_POS.tx, player.y - DUNGEON_DOWN_POS.ty) <= 1.8) {
@@ -11792,7 +13189,7 @@ function updateTownNpcWalk(npc) {
     npc.angle += Math.PI + (Math.random() - 0.5) * 0.6;
     npc.waitTimer = 25 + Math.floor(Math.random() * 35);
   }
-               }
+    }
   function update() {
   if (fountainHealCooldown > 0) fountainHealCooldown--;
   if (activeModal || isTitleActive || isEnteringField) return;
@@ -12607,8 +14004,8 @@ function updateTownNpcWalk(npc) {
     if (effects[i].life <= 0) effects.splice(i, 1);
   }
   updateInteractPrompt();
-    }
-  // ==========================================
+}
+// ==========================================
 // HD-2D 高精細ドット絵タイル（54×32原寸）・背景・チャンク地形キャッシュシステム
 // ==========================================
 const PX_TILE_CACHE = new Map();
@@ -12883,7 +14280,7 @@ function drawDungeonBackdrop() {
   });
   ctx.drawImage(cached, 0, 0, viewW, viewH);
 }
-  function drawFieldBackdrop() {
+function drawFieldBackdrop() {
   const area = AREAS[currentAreaIdx] || AREAS[0];
   const key = `field_${currentAreaIdx}_${viewW}_${viewH}_${canvasDpr}`;
   const cached = getOrBuildBgCache(key, (c) => {
@@ -13193,8 +14590,8 @@ function getChunkTileBounds(ox, oy, sz, ms) {
     y0: Math.max(0, Math.floor(Math.min(c0.y, c1.y, c2.y, c3.y)) - 2),
     y1: Math.min(ms.h - 1, Math.ceil(Math.max(c0.y, c1.y, c2.y, c3.y)) + 2)
   };
-}
-function getOrBuildTerrainChunk(cx, cy) {
+                }
+  function getOrBuildTerrainChunk(cx, cy) {
   const key = `${terrainCacheMapKey}_${cx}_${cy}`;
   if (TERRAIN_CHUNK_CACHE.has(key)) {
     const existing = TERRAIN_CHUNK_CACHE.get(key);
@@ -13395,8 +14792,8 @@ function getOrBuildTerrainChunk(cx, cy) {
   }
   TERRAIN_CHUNK_CACHE.set(key, cv);
   return cv;
-                                                                      }
-  function drawDynamicTerrainEffects() {
+}
+function drawDynamicTerrainEffects() {
   const t = Date.now() * 0.003;
   if (currentZone === 'town') {
     const ms = TOWN_MAP;
@@ -13504,6 +14901,7 @@ function drawMapBase() {
 
   drawDynamicTerrainEffects();
 }
+
 function isScreenObjVisible(px, py, padX = 90, heightAbove = 220, padBelow = 40) {
   const z = camZoom > 0.01 ? camZoom : 1.0;
   const halfW = (viewW * 0.5) / z;
@@ -13554,7 +14952,8 @@ function drawFacilityIconBadge(x, y, kind) {
     guide:      { bg: '#15803d', border: '#fde047', emoji: '🪧' },
     board:      { bg: '#b45309', border: '#fef08a', emoji: '🏆' },
     settings:   { bg: '#334155', border: '#94a3b8', emoji: '⚙️' },
-    dungeon:    { bg: '#334155', border: '#fde047', emoji: '⚔️' }
+    dungeon:    { bg: '#334155', border: '#fde047', emoji: '⚔️' },
+    gacha:      { bg: '#db2777', border: '#fde047', emoji: '🔮' }
   };
   const st = styles[kind] || styles.gate;
 
@@ -13680,6 +15079,27 @@ function drawDungeonBuilding() {
   if (isWeekendMixEvent()) {
     drawLabelPill(p.x, p.y - 209, '土日イベント開催中！ドロップ率 2倍！', 'rgba(147, 51, 234, 0.95)');
   }
+}
+
+function drawGachaLabBuilding() {
+  const p = worldToScreen(townGachaLab.x, townGachaLab.y);
+  if (!isScreenObjVisible(p.x, p.y, 100, 140, 40)) return;
+  const matP = worldToScreen(townGachaLab.tx, townGachaLab.ty);
+  const t = Date.now() * 0.005;
+
+  ctx.save();
+  ctx.strokeStyle = 'rgba(236, 72, 153, 0.95)'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 17, 8.5, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(253, 224, 71, 0.88)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.ellipse(matP.x, matP.y + 4, 11 + Math.sin(t * 2) * 1.4, 5.5 + Math.sin(t * 2) * 0.7, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = 'rgba(131, 24, 67, 0.28)';
+  ctx.beginPath(); ctx.ellipse(Math.round(p.x + 5), Math.round(p.y + 10), 40, 18, 0, 0, Math.PI * 2); ctx.fill();
+  drawAssetGifOrFallback('gacha', p.x, p.y + 12, 98, Date.now() * 0.001, null, 0.90);
+
+  drawFacilityIconBadge(p.x, p.y - 84, 'gacha');
+  drawLabelPill(p.x, p.y - 104, '🔮 ガチャラボ', 'rgba(219, 39, 119, 0.94)');
 }
 
 function drawPotionShopBuilding() {
@@ -13914,7 +15334,8 @@ function drawPortAndShip(portObj, isReturnPort) {
     );
   }
 }
-  function drawDungeonStairs(posObj, isUp) {
+
+function drawDungeonStairs(posObj, isUp) {
   const p = worldToScreen(posObj.x, posObj.y);
   if (!isScreenObjVisible(p.x, p.y, 90, 100, 40)) return;
   const matP = worldToScreen(posObj.tx, posObj.ty);
@@ -14168,8 +15589,8 @@ function drawTownNpc(npc) {
     ctx.drawImage(sp.cv, sx, sy, sp.w, sp.h);
     ctx.restore();
   }
-                                                                          }
-  function drawTownBench(b) {
+}
+function drawTownBench(b) {
   const p = worldToScreen(b.x, b.y);
   if (!isScreenObjVisible(p.x, p.y, 35, 35, 15)) return;
   ctx.fillStyle = 'rgba(69,26,3,0.24)'; ctx.beginPath(); ctx.ellipse(Math.round(p.x + 2), Math.round(p.y + 6), 14, 6, -0.35, 0, Math.PI * 2); ctx.fill();
@@ -14214,6 +15635,7 @@ function drawTownPlanter(pl) {
   const sprite = PX_SPRITE_CACHE.get(key);
   drawPixelSprite(ctx, sprite, p.x, p.y + 8, 1.6 * (18 / sprite.width), 0.5, 0.88);
 }
+
 function drawTownFountain() {
   const p = worldToScreen(townFountain.x, townFountain.y);
   if (!isScreenObjVisible(p.x, p.y, 100, 130, 50)) return;
@@ -14614,6 +16036,7 @@ function getStagePropPixelSprite(kind) {
   PX_SPRITE_CACHE.set(key, cv);
   return cv;
 }
+
 function drawFieldProp(pr) {
   const p = worldToScreen(pr.x, pr.y);
   if (!isScreenObjVisible(p.x, p.y, 70, 95, 25)) return;
@@ -14809,7 +16232,7 @@ function drawDropItem(c) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(rx - 2, fy - 6, 4, 12);
   ctx.fillRect(rx - 6, fy - 2, 12, 4);
-}
+    }
   function getRaceAttackPalette(race, fallbackCol, fallbackDark, isShiny) {
   if (isShiny) {
     const hue = Math.floor(Date.now() * 0.36) % 360;
@@ -14951,8 +16374,9 @@ function drawFancyProjectile(pr, isEnemy) {
     ctx.fillRect(-1, -2, 6, 4);
   }
   ctx.restore();
-                  }
-  function drawPlayerTitleBadge(px, py) {
+}
+
+function drawPlayerTitleBadge(px, py) {
   const tObj = getTitleObj(equippedTitleId);
   if (!tObj) return;
   ctx.save();
@@ -15174,6 +16598,7 @@ function drawPlayer() {
 
   drawPlayerTitleBadge(p.x, p.y);
 }
+
 const MONSTER_LABEL_CACHE = new Map();
 function getMonsterLabelSprite(type, isShiny) {
   const dpr = Math.max(2, getCanvasDpr());
@@ -15229,6 +16654,7 @@ function getMonsterLabelSprite(type, isShiny) {
   }
   return res;
 }
+
 function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
   const p = worldToScreen(wx, wy);
   if (!isScreenObjVisible(p.x, p.y, 95, 165, 45)) return;
@@ -15324,6 +16750,7 @@ function drawMonsterSprite(type, wx, wy, timer, isWild, mObj, mateObj = null) {
     }
   }
 }
+
 function drawMonsterAttackEffect(ef) {
   const pFrom = worldToScreen(ef.sx, ef.sy);
   const pTo = worldToScreen(ef.tx, ef.ty);
@@ -15537,7 +16964,7 @@ function drawMonsterAttackEffect(ef) {
       ctx.beginPath(); ctx.ellipse(push + 8, 0, Math.round(6 * sc), 2.5, 0, 0, Math.PI * 2); ctx.fill();
       break;
     }
-      case '悪魔系': {
+    case '悪魔系': {
       const slashCenter = Math.round(push * 0.68 + 4 * sc);
       const slashR = Math.round(18 * sc);
 
@@ -15624,20 +17051,17 @@ function drawMonsterAttackEffect(ef) {
       break;
     }
     case '鉄系': {
-      // 重厚な打撃エフェクト（十字なし）：突進する鉄拳/ハンマー打撃＋円弧衝撃波＋飛び散る鉄片火花
       const headW = Math.round(13 * sc);
       const headH = Math.round(17 * sc);
       const lunge = Math.sin(Math.min(1, prog * 1.45) * Math.PI * 0.5);
       const hx = Math.round((4 + lunge * reachPx) * 0.95);
       const halfH = Math.floor(headH / 2);
 
-      // 打撃の推進軌跡ライン
       ctx.fillStyle = pal.dark;
       ctx.fillRect(Math.max(-4, hx - Math.round(15 * sc)), -4, Math.round(15 * sc) + 2, 8);
       ctx.fillStyle = pal.mid;
       ctx.fillRect(Math.max(-3, hx - Math.round(14 * sc)), -2, Math.round(14 * sc), 4);
 
-      // 重厚な鋼鉄ブロックヘッド
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(hx - 1, -halfH - 1, headW + 2, headH + 2);
       ctx.fillRect(hx + headW, -halfH + 2, 3, headH - 4);
@@ -15652,7 +17076,6 @@ function drawMonsterAttackEffect(ef) {
       ctx.fillStyle = pal.core;
       ctx.fillRect(hx + headW - 4, -halfH + 2, 3, headH - 5);
 
-      // 衝突点の重たい打撃衝撃波（円弧波＋集中打撃フラッシュ、十字なし）
       const tipX = hx + headW + 3;
       const waveR = Math.round((9 + prog * 16) * sc);
       ctx.strokeStyle = '#0f172a';
@@ -15668,7 +17091,6 @@ function drawMonsterAttackEffect(ef) {
       ctx.fillStyle = pal.core;
       ctx.beginPath(); ctx.arc(tipX + 2, 0, Math.max(2, Math.round(dentR * 0.52)), 0, Math.PI * 2); ctx.fill();
 
-      // 周囲に弾け飛ぶ金属片と打撃スパーク
       for (let k = 0; k < 9; k++) {
         const a = (k - 4) * 0.34;
         const sd = Math.round((6 + prog * 22) * sc * (0.78 + (k % 2) * 0.25));
@@ -15682,7 +17104,6 @@ function drawMonsterAttackEffect(ef) {
       break;
     }
     case '謎系': {
-      // 回転する魔導リング＆菱形オーブ（十字なし）
       for (let r = 0; r < 3; r++) {
         const rx = Math.round((8 + r * 9) * sc + prog * 16 * sc);
         const ringRad = Math.round((9 - r * 1.4) * sc);
@@ -15718,7 +17139,6 @@ function drawMonsterAttackEffect(ef) {
       break;
     }
     default: {
-      // 神聖系：光っぽい攻撃エフェクト（十字なし・広がる光輪＋輝く光線ビーム＋光の粒子）
       const hx = push + Math.round(10 * sc);
       const haloR = Math.round((11 + prog * 13) * sc);
 
@@ -15727,7 +17147,6 @@ function drawMonsterAttackEffect(ef) {
       ctx.beginPath(); ctx.arc(hx, 0, Math.round(haloR * 1.15), 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = baseAlpha;
 
-      // ターゲットへ伸びる光の帯（光線）
       const beamLen = Math.round((18 + prog * 24) * sc);
       ctx.fillStyle = pal.mid;
       ctx.fillRect(Math.max(-2, hx - beamLen), -5, beamLen, 10);
@@ -15736,7 +17155,6 @@ function drawMonsterAttackEffect(ef) {
       ctx.fillStyle = pal.core;
       ctx.fillRect(Math.max(2, hx - Math.round(beamLen * 0.7)), -1.5, Math.round(beamLen * 0.7), 3);
 
-      // 輝く光の二重リング
       ctx.strokeStyle = pal.mid;
       ctx.lineWidth = Math.max(2, Math.round(3.4 * (1 - prog * 0.4)));
       ctx.beginPath(); ctx.arc(hx, 0, haloR, 0, Math.PI * 2); ctx.stroke();
@@ -15744,7 +17162,6 @@ function drawMonsterAttackEffect(ef) {
       ctx.lineWidth = 2.0;
       ctx.beginPath(); ctx.arc(hx, 0, Math.round(haloR * 0.62), 0, Math.PI * 2); ctx.stroke();
 
-      // 光のコア＆回転する光の筋（6方向・十字ではない）
       ctx.fillStyle = pal.core;
       ctx.beginPath(); ctx.arc(hx, 0, Math.round(5.5 * sc), 0, Math.PI * 2); ctx.fill();
       const spin = prog * 1.8 + ef.seed;
@@ -15799,8 +17216,9 @@ function drawGodRays() {
     godRaysCacheKey = curKey;
   }
   ctx.drawImage(godRaysCacheCv, 0, 0, viewW, viewH);
-  }
-  const MINIMAP_SHAPE_CACHE = new Map();
+}
+
+const MINIMAP_SHAPE_CACHE = new Map();
 const FRAME_RENDER_LIST = [];
 let lastMinimapDrawAtMs = 0;
 let lastMinimapKey = '';
@@ -15940,6 +17358,7 @@ function getTownMinimapBgCanvas(w, h) {
   drawStaticDot(townFountain.x, townFountain.y, '#38bdf8', 2.6);
   drawStaticDot(townSettings.x, townSettings.y, '#cbd5e1', 2.6);
   drawStaticDot(townDungeon.x, townDungeon.y, '#94a3b8', 2.8);
+  drawStaticDot(townGachaLab.x, townGachaLab.y, '#f472b6', 2.8);
 
   TOWN_MINIMAP_BG_CACHE = cv;
   return cv;
@@ -16020,6 +17439,7 @@ function drawMinimap(force = false) {
   mCtx.fillStyle = '#22c55e';
   mCtx.beginPath(); mCtx.arc(ox + player.x * scale, oy + player.y * scale, pulse, 0, Math.PI * 2); mCtx.fill();
 }
+
 function draw() {
   drawDirty = false;
   resizeGameCanvas();
@@ -16099,6 +17519,7 @@ function draw() {
       renderList.push({ depth: townBoard.x + townBoard.y, fn: drawBoardObject });
       renderList.push({ depth: townSettings.x + townSettings.y, fn: drawSettingsBuilding });
       renderList.push({ depth: townDungeon.x + townDungeon.y, fn: drawDungeonBuilding });
+      renderList.push({ depth: townGachaLab.x + townGachaLab.y, fn: drawGachaLabBuilding });
       for (let i = 0; i < townHouses.length; i++) { const h = townHouses[i]; renderList.push({ depth: h.x + h.y, fn: () => drawTownHouse(h) }); }
       for (let i = 0; i < townTrees.length; i++) { const t = townTrees[i]; renderList.push({ depth: t.x + t.y, fn: () => drawTree(t) }); }
       for (let i = 0; i < townLamps.length; i++) { const l = townLamps[i]; renderList.push({ depth: l.x + l.y, fn: () => drawLamp(l) }); }
@@ -16229,7 +17650,8 @@ function draw() {
     ctx.restore();
   }
 }
-  function warmInitialTownChunks() {
+
+function warmInitialTownChunks() {
   if (!isTitleActive || isStartingFromTitle || currentZone !== 'town') return;
   terrainCacheMapKey = 'town';
   const z = camZoom > 0.01 ? camZoom : 1.0;
